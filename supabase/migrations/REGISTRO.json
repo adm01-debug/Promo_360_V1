@@ -41,6 +41,13 @@
       "lote": "F2-1",
       "etapa": "041",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190600_nucleo_calendario.sql",
+      "md5": "d3f01bc75b8464c6a25009b9652fd1e2",
+      "lote": "F2-1",
+      "etapa": "042",
+      "aplicada_em_producao": null
     }
   ]
 }

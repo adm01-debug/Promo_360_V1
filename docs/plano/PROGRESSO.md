@@ -52,7 +52,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 039 | Criar `nucleo.posto_ref` e `nucleo.cobertura_ref` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; coberto por `nucleo/estrutura.sql` |
 | 040 | Criar `nucleo.escala_ref` e a regra "escala não cadastrada" | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `nucleo/escala.sql` 9 itens ok |
 | 041 | Criar `nucleo.feriado_ref` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; coberto por `nucleo/calendario.sql` |
-| 042 | Criar as funções de dias úteis e de horas úteis | F2 | A | a fazer | — | — |
+| 042 | Criar as funções de dias úteis e de horas úteis | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `nucleo/calendario.sql` 24 itens ok |
 | 043 | Aplicar o lote F2-1 em produção (fundação e núcleo) | F2 | A | a fazer | — | — |
 | 044 | Criar `acesso.perfil` e `acesso.usuario` | F2 | A | a fazer | — | — |
 | 045 | Criar as funções de perfil e exigir duas etapas dentro da RLS | F2 | A | a fazer | — | — |
