@@ -19,7 +19,7 @@ Painel de gestão da diretoria. Sistema separado, que **só lê** indicadores do
 
 ## Stack e comandos
 
-Vite + React + TypeScript (strict) + Tailwind + React Router + `@supabase/supabase-js`. Gerenciador: npm. Gráficos (Recharts) só entram quando houver dado real para desenhar.
+Vite + React + TypeScript (strict) + Tailwind + React Router + `@supabase/supabase-js`. Gerenciador: npm. Pastas e fronteiras: `docs/plano/ESTRUTURA.md` (só `src/dados/` importa o supabase-js, por `src/dados/cliente.ts`; `src/design/` não importa `src/dados/`; o `lint` confere). Gráficos (Recharts) só entram quando houver dado real para desenhar.
 
 | Comando | O que faz |
 |---|---|

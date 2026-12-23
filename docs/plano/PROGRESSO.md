@@ -22,7 +22,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 009 | Gerar o catálogo de indicadores e alertas a partir das fichas | F0 | A | em curso | — | `npm run catalogo:gerar` → `13 fichas, 642 indicadores, 274 alertas`; 77 números de entrada; nenhum código repetido |
 | 010 | Tirar o texto das fichas do pacote público da tela | F0 | A | aguardando o dono | — | código no lado seguro: `npm run build && npx tsx scripts/conferir-pacote.ts` → `0 trechos de ficha em dist/` (antes: 3); falta o dono confirmar a opção em `docs/decisoes/0006`. **Trava a publicação (246)** |
 | 011 | Decidir a hospedagem da tela | F0 | A | em curso | — | `docs/decisoes/0007-hospedagem.md`: dono decidiu Cloudflare (Q71, 23/12/2026); `npm run preview` devolve 200 em `/painel/gravacao`; nenhum serviço criado; publicação só na 246, depois da 010 |
-| 012 | Levar a base atual para a estrutura de pastas da espinha | F0 | A | a fazer | — | — |
+| 012 | Levar a base atual para a estrutura de pastas da espinha | F0 | A | em curso | — | 4 arquivos renomeados com `git mv`; `src/lib` e `src/paginas` não existem; só `src/dados/` importa o supabase-js; `docs/plano/ESTRUTURA.md` |
 | 013 | Definir os tokens de design nos dois temas | F1 | A | a fazer | — | — |
 | 014 | Fixar tipografia, números tabulares e formatos | F1 | A | a fazer | — | — |
 | 015 | Construir o fundo com profundidade e a superfície de vidro | F1 | A | a fazer | — | — |

@@ -4,6 +4,11 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
+const SO_EM_DADOS = {
+  name: '@supabase/supabase-js',
+  message: 'Só src/dados/ importa o supabase-js. Use src/dados/cliente.ts.',
+}
+
 export default tseslint.config(
   { ignores: ['dist', 'coverage', 'docs'] },
   {
@@ -20,6 +25,27 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['error', { allowConstantExport: true }],
+    },
+  },
+  // Fronteiras das pastas (docs/plano/ESTRUTURA.md). Só src/dados/ fala com o supabase-js.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/dados/**'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [SO_EM_DADOS] }],
+    },
+  },
+  // src/design/ é desenho puro: não conhece o banco nem a camada de dados.
+  {
+    files: ['src/design/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [SO_EM_DADOS],
+          patterns: [{ group: ['**/dados', '**/dados/**'], message: 'src/design/ não importa src/dados/.' }],
+        },
+      ],
     },
   },
 )
