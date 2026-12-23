@@ -1,5 +1,8 @@
-// Confere que o texto das fichas (definições e regras de alerta) não foi parar no pacote público
-// da tela: procura em dist/ três frases tiradas das fichas e falha se achar alguma.
+// Confere o pacote público da tela (dist/):
+//   1. o texto das fichas (definições e regras de alerta) não foi parar nele: procura três frases
+//      tiradas das fichas e falha se achar alguma (docs/decisoes/0006-fichas-fora-do-pacote.md);
+//   2. não existe 404.html na raiz: no Cloudflare Pages ele desliga a regra "toda rota abre o
+//      index.html" (docs/decisoes/0007-hospedagem.md).
 // Uso: npm run build && npx tsx scripts/conferir-pacote.ts
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -61,6 +64,10 @@ function principal(): void {
   console.log(`${achados.length} trechos de ficha em dist/`)
   if (achados.length > 0) {
     console.error('o texto das fichas está no pacote público (docs/decisoes/0006-fichas-fora-do-pacote.md)')
+    process.exit(1)
+  }
+  if (existsSync(join(dist, '404.html'))) {
+    console.error('erro: dist/404.html desliga a regra de rota única da hospedagem (docs/decisoes/0007-hospedagem.md)')
     process.exit(1)
   }
 }
