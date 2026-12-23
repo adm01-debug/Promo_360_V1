@@ -1,0 +1,123 @@
+/* Tokens de design do Promo 360 — fonte única de cor, raio, sombra, espaçamento e texto.
+   Referência visual: docs/design/REFERENCIA-VISUAL.md (Q91 e Q92). Valores escritos à mão.
+   Cores em canais RGB ("R G B") para o Tailwind aplicar transparência: rgb(var(--token) / alfa).
+   Tabela token × claro × escuro × uso: docs/design/TOKENS.md.
+   O teste src/design/tokens.test.ts confere que os dois temas têm a mesma lista. */
+
+/* O que não muda com o tema. */
+:root {
+  --raio-cartao: 20px;
+  --raio-controle: 10px;
+  --raio-pilula: 999px;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 20px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-10: 40px;
+  --espaco-12: 48px;
+
+  /* Escala de texto (etapa 014): tamanho / altura de linha. */
+  --texto-numero-grande: 2.5rem;
+  --texto-numero: 1.75rem;
+  --texto-titulo: 1.0625rem;
+  --texto-corpo: 0.875rem;
+  --texto-legenda: 0.75rem;
+
+  --largura-trilho: 232px;
+  --largura-trilho-recolhido: 76px;
+  --altura-topo: 68px;
+}
+
+/* Tema claro (padrão). */
+:root,
+[data-tema='claro'] {
+  --fundo: 241 243 245;
+  --superficie: 255 255 255;
+  --relevo: 245 246 248;
+  --borda: 226 229 233;
+  --texto: 10 12 14;
+  --suave: 92 98 108;
+
+  /* Uma cor de destaque só (Q92). Sobre ela o texto é sempre escuro. */
+  --destaque: 154 230 0;
+  --sobre-destaque: 18 24 4;
+  /* Texto e ícone na cor de destaque: tom fechado no claro, para passar no contraste. */
+  --destaque-texto: 58 102 0;
+  --destaque-suave: 236 249 208;
+  --foco: 58 102 0;
+
+  /* Estado (semáforo) — separado do destaque; nunca vem só pela cor. */
+  --cinza-fundo: 233 236 240;
+  --cinza-texto: 84 90 100;
+  --ok-fundo: 214 243 233;
+  --ok-texto: 0 104 79;
+  --ambar-fundo: 255 237 213;
+  --ambar-texto: 138 66 0;
+  --critico-fundo: 254 226 226;
+  --critico-texto: 170 20 20;
+  --erro-fundo: 253 226 226;
+  --erro-texto: 153 27 27;
+
+  /* Cartão (os nomes "vidro" vêm do plano; o valor é o cartão sólido do Kinora, sem desfoque). */
+  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0) 100%);
+  --vidro-borda: rgb(10 12 14 / 0.07);
+  --vidro-sombra: 0 1px 2px rgb(16 24 40 / 0.04);
+  --vidro-desfoque: 0px;
+
+  --sombra-1: 0 1px 2px rgb(16 24 40 / 0.05);
+  --sombra-2: 0 6px 16px -6px rgb(16 24 40 / 0.12);
+  --sombra-3: 0 24px 48px -16px rgb(16 24 40 / 0.22);
+
+  --fundo-mancha-1: rgb(255 255 255 / 0.9);
+  --fundo-mancha-2: rgb(214 220 226 / 0.55);
+  --veu: rgb(10 12 14 / 0.32);
+
+  color-scheme: light;
+}
+
+/* Tema escuro. */
+[data-tema='escuro'] {
+  --fundo: 5 5 6;
+  --superficie: 14 16 17;
+  --relevo: 24 27 29;
+  --borda: 38 41 43;
+  --texto: 244 245 246;
+  --suave: 160 166 174;
+
+  --destaque: 154 230 0;
+  --sobre-destaque: 18 24 4;
+  --destaque-texto: 154 230 0;
+  --destaque-suave: 30 44 8;
+  --foco: 154 230 0;
+
+  --cinza-fundo: 36 39 42;
+  --cinza-texto: 176 182 190;
+  --ok-fundo: 8 56 44;
+  --ok-texto: 110 231 190;
+  --ambar-fundo: 70 44 10;
+  --ambar-texto: 255 200 140;
+  --critico-fundo: 84 22 22;
+  --critico-texto: 255 196 196;
+  --erro-fundo: 80 24 24;
+  --erro-texto: 254 202 202;
+
+  /* Brilho muito sutil no topo do cartão. */
+  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0) 46%);
+  --vidro-borda: rgb(255 255 255 / 0.1);
+  --vidro-sombra: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --vidro-desfoque: 0px;
+
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --sombra-2: 0 8px 20px -8px rgb(0 0 0 / 0.7);
+  --sombra-3: 0 28px 56px -16px rgb(0 0 0 / 0.85);
+
+  --fundo-mancha-1: rgb(255 255 255 / 0.035);
+  --fundo-mancha-2: rgb(154 230 0 / 0.025);
+  --veu: rgb(0 0 0 / 0.62);
+
+  color-scheme: dark;
+}
