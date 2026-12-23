@@ -12,7 +12,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "lint": "eslint . --max-warnings 0",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verificar": "tsx scripts/verificar.ts",
+    "verificar:migrations": "tsx scripts/verificar-migrations.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

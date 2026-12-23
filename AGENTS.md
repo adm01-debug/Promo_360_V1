@@ -28,6 +28,17 @@ Vite + React + TypeScript (strict) + Tailwind + React Router + `@supabase/supaba
 | `npm run typecheck` | confere os tipos |
 | `npm run lint` | ESLint sem avisos |
 | `npm run test` | testes unitários (Vitest) |
+| `npm run verificar` | **verificação completa antes de toda PR** (ver abaixo) |
+| `npm run verificar:migrations` | confere as migrations: regras estáticas e aplicação do zero no banco descartável |
+
+## Verificação antes da PR
+
+Não há CI: o comando único é `npm run verificar`, e a saída (a tabela passo × resultado × duração) vai colada na PR.
+
+- Passos, em ordem, parando no primeiro erro: `typecheck`, `lint`, `test`, `build`, `gitleaks detect --config .gitleaks.toml`, `verificar:migrations`, verificação das fichas e `conferir-progresso`.
+- `verificar:migrations` confere cada arquivo de `supabase/migrations/`: nome `AAAAMMDDHHMMSS_slug.sql`; toda tabela com `enable row level security`, `grant` e `create policy` no mesmo arquivo; toda função `security definer` com `set search_path = ''`; nenhum objeto em `public`. Depois aplica tudo do zero no banco descartável (`scripts/db/subir.sh`) e roda `supabase/tests/`.
+- Ferramenta ausente (gitleaks, Docker) é **erro**, com a instrução de instalação. Passo nunca é "pulado".
+- Ambiente local e banco descartável: `docs/plano/AMBIENTE.md`.
 
 ## Regras deste sistema
 
@@ -36,7 +47,7 @@ Vite + React + TypeScript (strict) + Tailwind + React Router + `@supabase/supaba
 - Cada número mostra de onde veio e a hora da atualização. Indicador ganha dado real em PR própria, lendo do sistema dono.
 - **Nenhuma informação sai do sistema**: não crie exportar, baixar, copiar tudo ou imprimir.
 - O painel não cria usuário: a pessoa nasce no Departamento Pessoal; aqui o dono só define o que cada uma vê. Todos entram com confirmação em duas etapas.
-- **Sem workflow em `.github/`** enquanto o dono não aprovar (repositório privado, custo zero). Rode `typecheck`, `lint`, `test` e `build` na máquina antes da PR e cole a saída.
+- **Sem workflow em `.github/`** enquanto o dono não aprovar (repositório privado, custo zero). Rode `npm run verificar` na máquina antes da PR e cole a saída.
 - Cores só pelos tokens de `src/index.css`. Destaque em preto/neutro; a cor da marca fica só no logotipo.
 
 ## Pendências abertas (registradas aqui, não espalhadas no código)

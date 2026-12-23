@@ -38,4 +38,4 @@ npm install
 npm run dev
 ```
 
-Antes de abrir PR: `npm run typecheck`, `npm run lint`, `npm run test` e `npm run build`.
+Antes de abrir PR: `npm run verificar` (o comando único; a saída vai colada na PR). Ambiente local e banco descartável: `docs/plano/AMBIENTE.md`.
