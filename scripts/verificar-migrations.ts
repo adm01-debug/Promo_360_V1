@@ -1,7 +1,10 @@
 // Confere as migrations de supabase/migrations/ em duas passadas:
 //   1. estática: nome do arquivo, RLS + GRANT + policy por tabela, search_path das funções
-//      SECURITY DEFINER e nenhum objeto no esquema public;
-//   2. de verdade: aplica tudo do zero no banco descartável e roda os testes de banco.
+//      SECURITY DEFINER e nenhum objeto no esquema public; irmão de verificação, reversão e
+//      registro (scripts/db/conferir-migrations.mjs); matriz de acesso em dia;
+//   2. de verdade: no banco descartável, aplica do zero, reverte, reaplica, roda os testes de banco
+//      e confere os tipos gerados da tela.
+// Os irmãos `*.verify.sql` não são migrations: só leem, e rodam depois de aplicar.
 // Uso: npm run verificar:migrations [-- --pasta <pasta>] [-- --so-estatico]
 import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -84,7 +87,7 @@ export interface ProblemaDeArquivo {
 /** Passada estática sobre todos os .sql de uma pasta, em ordem de nome. */
 export function conferirPasta(pasta: string): { arquivos: number; problemas: ProblemaDeArquivo[] } {
   const arquivos = readdirSync(pasta)
-    .filter((nome) => nome.endsWith('.sql'))
+    .filter((nome) => nome.endsWith('.sql') && !nome.endsWith('.verify.sql'))
     .sort()
   const problemas: ProblemaDeArquivo[] = []
   for (const arquivo of arquivos) {
@@ -98,12 +101,18 @@ export function conferirPasta(pasta: string): { arquivos: number; problemas: Pro
 const RAIZ = fileURLToPath(new URL('..', import.meta.url))
 const BANCO = join(RAIZ, 'scripts/db/subir.sh')
 
-function banco(comando: string, pasta: string): boolean {
-  const feito = spawnSync(BANCO, [comando], {
+function banco(comando: string, pasta: string, ...opcoes: string[]): boolean {
+  const feito = spawnSync(BANCO, [comando, ...opcoes], {
     stdio: 'inherit',
     env: { ...process.env, PROMO360_MIGRATIONS: pasta },
   })
   if (feito.error) console.error(`erro: não foi possível rodar ${BANCO}: ${feito.error.message}`)
+  return feito.status === 0
+}
+
+function rodar(comando: string, argumentos: string[]): boolean {
+  const feito = spawnSync(comando, argumentos, { cwd: RAIZ, stdio: 'inherit' })
+  if (feito.error) console.error(`erro: não foi possível rodar ${comando}: ${feito.error.message}`)
   return feito.status === 0
 }
 
@@ -117,11 +126,20 @@ function principal(): void {
   for (const { arquivo, problema } of problemas) console.error(`- ${arquivo}: ${problema}`)
   console.log(`conferência estática: ${arquivos} migrations, ${problemas.length} problemas`)
   if (problemas.length > 0) process.exit(1)
+
+  // Irmão de verificação, reversão, registro e matriz de acesso: só para as migrations de verdade.
+  const pastaOficial = pasta === resolve(RAIZ, 'supabase/migrations')
+  if (pastaOficial) {
+    const emOrdem =
+      rodar('node', ['scripts/db/conferir-migrations.mjs']) && rodar('node', ['scripts/db/matriz.mjs', '--conferir'])
+    if (!emOrdem) process.exit(1)
+  }
   if (soEstatico) return
 
   // O banco descartável nasce do zero a cada conferência: o que sobrou de outra rodada sai antes.
   let aprovado = banco('derrubar', pasta) && banco('subir', pasta)
-  if (aprovado) aprovado = banco('aplicar', pasta) && banco('testar', pasta)
+  if (aprovado) aprovado = banco('aplicar', pasta, ...(pastaOficial ? ['--ida-volta'] : [])) && banco('testar', pasta)
+  if (aprovado && pastaOficial) aprovado = rodar(join(RAIZ, 'scripts/db/tipos.sh'), ['--conferir'])
   const removido = banco('derrubar', pasta)
   if (!aprovado || !removido) {
     console.error('erro: as migrations não passaram no banco descartável')

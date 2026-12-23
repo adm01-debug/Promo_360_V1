@@ -67,7 +67,7 @@ create trigger so_acrescimo_truncate
   for each statement execute function acesso.recusar_alteracao();
 
 -- Grava sempre auth.uid(): não aceita usuário por parâmetro. Sem a segunda etapa só aceita `negado`.
-create function api.registrar_acesso(p_tipo text, p_painel integer, p_alvo uuid) returns void
+create function api.registrar_acesso(p_tipo text, p_painel integer default null, p_alvo uuid default null) returns void
 language plpgsql
 security definer
 set search_path = ''

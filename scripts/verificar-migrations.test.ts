@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { conferirMigration, conferirPasta } from './verificar-migrations'
@@ -51,5 +52,15 @@ describe('verificar-migrations (conferência estática)', () => {
       create policy p on medida.ab for select using (true);
     `
     expect(conferirMigration(NOME, sql)).toHaveLength(3)
+  })
+
+  it('não trata os irmãos *.verify.sql como migration', () => {
+    const { arquivos, problemas } = conferirPasta(fileURLToPath(new URL('../supabase/migrations', import.meta.url)))
+    expect(problemas).toEqual([])
+    expect(arquivos).toBeGreaterThan(0)
+    expect(arquivos).toBe(
+      readdirSync(fileURLToPath(new URL('../supabase/migrations', import.meta.url))).filter((n) => n.endsWith('.verify.sql'))
+        .length,
+    )
   })
 })
