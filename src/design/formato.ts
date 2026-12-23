@@ -123,3 +123,35 @@ export function formatar(valor: Numero, formato: Formato): string {
       return duracao(valor, 'dias-uteis')
   }
 }
+
+/** Sentido do indicador: diz se subir é bom, ruim ou indiferente. Vem do catálogo, não do sinal do número. */
+export type Sentido = 'maior-melhor' | 'menor-melhor' | 'neutro'
+
+const UNIDADES = ['mi', 'mil', 'bi', '%', 'min', 'h', 'dias úteis', 'dia útil']
+const COM_UNIDADE = new RegExp(`^(-?)(R\\$)?\\s?([\\d.,]+)\\s?(${UNIDADES.join('|')})?$`)
+
+/** Separa "R$ 1,28 mi" em prefixo, número e unidade, para a unidade sair menor ao lado do número. */
+export function partesDoValor(texto: string): { prefixo: string; numero: string; unidade: string } {
+  const partes = COM_UNIDADE.exec(texto.replace(/\u00a0|\u202f/g, ' ').trim())
+  if (!partes) return { prefixo: '', numero: texto, unidade: '' }
+  return { prefixo: partes[2] ?? '', numero: `${partes[1] ?? ''}${partes[3] ?? ''}`, unidade: partes[4] ?? '' }
+}
+
+/** "+14,0%" / "-3,2%" / "0,0%": variação já calculada pelo banco, em pontos percentuais. */
+export function variacao(valor: Numero, casas = 1): string {
+  if (ausente(valor)) return SEM_DADO
+  const sinal = valor > 0 ? '+' : valor < 0 ? '-' : ''
+  return `${sinal}${decimal(casas).format(Math.abs(valor))}%`
+}
+
+const soDia = new Intl.DateTimeFormat(LOCAL, { timeZone: FUSO, day: '2-digit', month: '2-digit', year: 'numeric' })
+
+/** 23/12/2026. Data sem hora ("2026-12-23") é lida como dia de calendário, sem trocar de dia pelo fuso. */
+export function dia(momento: Momento): string {
+  if (typeof momento === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(momento)) {
+    const [ano, mes, numero] = momento.split('-')
+    return `${numero}/${mes}/${ano}`
+  }
+  const data = comoData(momento)
+  return data ? soDia.format(data) : SEM_DADO
+}

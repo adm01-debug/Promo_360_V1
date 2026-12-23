@@ -1,5 +1,5 @@
 // Textos dos estados sem número. Único lugar onde "sem dado" é escrito; as telas importam daqui.
-import type { CorDoSemaforo } from './estado'
+import type { CorDoSemaforo, EstadoDoDado } from './estado'
 
 /** O que todo formatador e todo componente mostra quando não há valor. Nunca zero, nunca traço. */
 export const SEM_DADO = 'sem dado'
@@ -14,3 +14,56 @@ export const TEXTO_DO_SEMAFORO: Record<CorDoSemaforo, string> = {
 export const FONTE_NAO_LIGADA = 'fonte ainda não ligada'
 export const SEM_HORA = 'sem hora de atualização'
 export const DESATUALIZADO = 'desatualizado'
+
+/** As cinco variantes do `EstadoVazio` (seção 3.5 da espinha). "Carregando" é o `Esqueleto`. */
+export type TipoDeVazio = 'sem-dado' | 'aguardando-implantacao' | 'historico-em-formacao' | 'sem-permissao' | 'erro'
+
+export const TIPOS_DE_VAZIO: readonly TipoDeVazio[] = [
+  'sem-dado',
+  'aguardando-implantacao',
+  'historico-em-formacao',
+  'sem-permissao',
+  'erro',
+]
+
+export const TITULO_DO_VAZIO: Record<TipoDeVazio, string> = {
+  'sem-dado': SEM_DADO,
+  'aguardando-implantacao': 'aguardando implantação',
+  'historico-em-formacao': 'histórico em formação',
+  'sem-permissao': 'você não tem acesso a este conteúdo',
+  erro: 'não foi possível carregar',
+}
+
+export const DETALHE_DO_VAZIO: Record<TipoDeVazio, string | null> = {
+  'sem-dado': null,
+  'aguardando-implantacao': 'o sistema de origem ainda não entrega este número',
+  'historico-em-formacao': null,
+  'sem-permissao': null,
+  erro: null,
+}
+
+/** "conta a partir de 02/01/2027" — a data vem do banco; sem ela, o texto não inventa uma. */
+export const contaAPartirDe = (data: string) => `conta a partir de ${data}`
+
+export const TENTAR_DE_NOVO = 'tentar de novo'
+export const CARREGANDO = 'carregando'
+
+/** Converte o estado do dado no tipo de vazio; `ok` não tem vazio. */
+export function vazioDoEstado(estado: EstadoDoDado): TipoDeVazio | 'carregando' | null {
+  return estado === 'ok' ? null : estado
+}
+
+/** Meta ainda em branco: o dono preenche na administração (metas em branco nos 3 primeiros meses). */
+export const SUA_META = '[SUA META]'
+
+/** Selo de maturidade da previsão (Q36). */
+export type SeloDePrevisao = 'baseada-em-fatos' | 'estimativa-simples' | 'modelo-testado'
+
+export const TEXTO_DO_SELO: Record<SeloDePrevisao, string> = {
+  'baseada-em-fatos': 'Baseada em fatos',
+  'estimativa-simples': 'Estimativa simples',
+  'modelo-testado': 'Modelo testado',
+}
+
+export const ACERTO_NAO_MEDIDO = 'acerto ainda não medido'
+export const PREVISAO_SEM_FAIXA = 'previsão sem faixa não é exibida'
