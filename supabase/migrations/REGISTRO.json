@@ -307,6 +307,13 @@
       "lote": "F4-1",
       "etapa": "087",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100400_medida_serie_diaria.sql",
+      "md5": "574360733d1d9f7d9e16a302ee7c176e",
+      "lote": "F4-1",
+      "etapa": "088",
+      "aplicada_em_producao": null
     }
   ]
 }
