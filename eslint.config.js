@@ -22,7 +22,7 @@ const SO_NO_CATALOGO = {
 }
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'docs'] },
+  { ignores: ['dist', 'coverage', 'docs', 'supabase/functions/_shared/promo-tarefas'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
