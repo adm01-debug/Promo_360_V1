@@ -156,7 +156,7 @@
     },
     {
       "nome": "20261223200100_ingestao_fonte_contrato.sql",
-      "md5": "65052d2da0257618fce92f47c9dbacb5",
+      "md5": "f548b7dc8e5543dc1d1ef8f858be684f",
       "lote": "F3-1",
       "etapa": "065",
       "aplicada_em_producao": null
@@ -194,6 +194,48 @@
       "md5": "915ba758876936e5c4e3e4a94fc9eb94",
       "lote": "F3-1",
       "etapa": "070",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200700_ingestao_agenda.sql",
+      "md5": "571b6a6b9980762a2b102d373f21466f",
+      "lote": "F3-1",
+      "etapa": "071",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200800_ingestao_ordem.sql",
+      "md5": "eddb4aba2e8bad75dc6d7ef44080d52d",
+      "lote": "F3-1",
+      "etapa": "072",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200900_ingestao_relogio.sql",
+      "md5": "8b57084a464543204b5c549745c04a63",
+      "lote": "F3-1",
+      "etapa": "073",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201000_ingestao_evento.sql",
+      "md5": "a1a59e6b3945ade13a7d8559ad949142",
+      "lote": "F3-2",
+      "etapa": "074",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201100_ingestao_saude.sql",
+      "md5": "ce1f2e9629fac8af25eb7921c026bcec",
+      "lote": "F3-2",
+      "etapa": "077",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201200_ingestao_saude_rotina.sql",
+      "md5": "93594bfec688b2fc6a1b6fdd36b2a243",
+      "lote": "F3-2",
+      "etapa": "078",
       "aplicada_em_producao": null
     }
   ]
