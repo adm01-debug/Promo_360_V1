@@ -67,3 +67,41 @@ export const TEXTO_DO_SELO: Record<SeloDePrevisao, string> = {
 
 export const ACERTO_NAO_MEDIDO = 'acerto ainda não medido'
 export const PREVISAO_SEM_FAIXA = 'previsão sem faixa não é exibida'
+
+export const NADA_PEDE_ATENCAO = 'nada pede a sua atenção agora'
+export const TITULO_DA_ATENCAO = 'Precisa da sua atenção'
+/** Teto da lista de atenção (seção 2 das melhorias): no máximo 7, um por causa. */
+export const MAXIMO_DE_ATENCAO = 7
+
+/** Estado da margem (melhorias 3.3): só o custo fechado é margem de verdade. */
+export type EstadoDaMargem = 'prevista' | 'provisoria' | 'fechada'
+
+export const TEXTO_DA_MARGEM: Record<EstadoDaMargem, string> = {
+  prevista: 'margem prevista',
+  provisoria: 'margem provisória',
+  fechada: 'margem fechada',
+}
+
+export const GARGALO = 'gargalo'
+
+/** Os quatro estados de `cruzamento.trecho_dia`. O componente descreve o sinal; não rotula conduta. */
+export type EstadoDoTrecho = 'ativo' | 'parado' | 'fora_previsto' | 'sem_dado'
+
+export const ESTADOS_DO_TRECHO: readonly EstadoDoTrecho[] = ['ativo', 'parado', 'fora_previsto', 'sem_dado']
+
+export const TEXTO_DO_TRECHO: Record<EstadoDoTrecho, string> = {
+  ativo: 'ativo',
+  parado: 'parado',
+  fora_previsto: 'fora do previsto',
+  sem_dado: SEM_DADO,
+}
+
+export const ESCALA_NAO_CADASTRADA = 'escala não cadastrada'
+export const TRILHA_INDISPONIVEL = 'indisponível'
+
+/** Comparação entre pessoas (Q41, melhorias 8.4). */
+export const GRUPO_MINIMO = 5
+export const AMOSTRA_MINIMA = 20
+export const GRUPO_PEQUENO = 'grupo pequeno: sem posição'
+export const VISAO_INDIVIDUAL = 'visão individual: não exibir em tela coletiva'
+export const MAXIMO_LADO_A_LADO = 4

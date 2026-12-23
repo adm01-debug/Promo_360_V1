@@ -209,3 +209,94 @@
 [data-vidro='desligado'] .grafico-brilho {
   filter: none;
 }
+
+/* ---------- Tabela (etapa 022) ---------- */
+
+/* Linha sob o cabeçalho fixo: com `border-collapse` a borda não acompanha o cabeçalho ao rolar. */
+.cabecalho-fixo {
+  box-shadow: 0 1px 0 rgb(var(--borda));
+}
+
+/* ---------- Gaveta (etapa 023) ---------- */
+
+.veu {
+  background: var(--veu);
+}
+
+@keyframes gaveta-entra {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gaveta-entra {
+  animation: gaveta-entra 180ms ease-out;
+}
+.veu-entra {
+  animation: surge 180ms ease-out;
+}
+
+/* Movimento reduzido: nenhum deslizamento; no máximo troca de opacidade. */
+@media (prefers-reduced-motion: reduce) {
+  .gaveta-entra {
+    animation: surge 120ms linear;
+  }
+  .veu-entra {
+    animation: none;
+  }
+}
+
+/* ---------- Desenhos dos painéis (etapas 024 e 025) ---------- */
+
+/* Sem dado: cinza hachurado. Nunca a cor do valor zero, nunca a cor de "parado". */
+.hachura {
+  background-color: rgb(var(--cinza-fundo));
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(var(--cinza-texto) / 0.28) 0 2px,
+    transparent 2px 7px
+  );
+}
+
+/* Padrões da linha do dia: cada estado tem desenho próprio, além do tom. */
+.padrao-ativo {
+  background-color: rgb(var(--texto));
+}
+.padrao-parado {
+  background-color: rgb(var(--ambar-fundo));
+  background-image: repeating-linear-gradient(90deg, rgb(var(--ambar-texto) / 0.55) 0 2px, transparent 2px 6px);
+}
+.padrao-fora-previsto {
+  background-color: rgb(var(--relevo));
+  background-image: radial-gradient(rgb(var(--suave) / 0.7) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+  box-shadow: inset 0 0 0 1px rgb(var(--borda));
+}
+.padrao-sem-dado {
+  background-color: rgb(var(--cinza-fundo));
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(var(--cinza-texto) / 0.28) 0 2px,
+    transparent 2px 7px
+  );
+}
+
+/* Tempo de espera na linha do pedido: tracejado, para não se confundir com tempo trabalhado. */
+.padrao-espera {
+  background-color: rgb(var(--cinza-fundo));
+  background-image: repeating-linear-gradient(90deg, rgb(var(--cinza-texto) / 0.45) 0 3px, transparent 3px 7px);
+}
