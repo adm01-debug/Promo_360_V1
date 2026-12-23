@@ -3,8 +3,6 @@ import { useId } from 'react'
 /** A forma do gráfico que o lugar vai ter quando a fonte for ligada. */
 export type TipoDeSilhueta = 'barras' | 'linha' | 'anel' | 'medidor' | 'rosca' | 'barra-meta'
 
-export const TIPOS_DE_SILHUETA: readonly TipoDeSilhueta[] = ['barras', 'linha', 'anel', 'medidor', 'rosca', 'barra-meta']
-
 interface Propriedades {
   tipo: TipoDeSilhueta
   /** `faixa` ocupa a largura toda (rodapé do cartão); `selo` é o quadrado ao lado do texto. */
@@ -56,8 +54,8 @@ export function Silhueta({ tipo, formato = 'faixa', className = '' }: Propriedad
     >
       <defs>
         <linearGradient id={degrade} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgb(var(--destaque))" stopOpacity={0.16} />
-          <stop offset="100%" stopColor="rgb(var(--destaque))" stopOpacity={0} />
+          <stop offset="0%" stopColor="currentColor" stopOpacity={0.16} className="text-destaque" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity={0} className="text-destaque" />
         </linearGradient>
       </defs>
 

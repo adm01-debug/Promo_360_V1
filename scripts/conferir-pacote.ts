@@ -55,11 +55,12 @@ export function trechosNoPacote(pasta: string, frases: string[] = frasesDeContro
   return achados
 }
 
-/** Avisos fixos das páginas que só existem em desenvolvimento (catálogo e prévia da casca). */
-export const MARCAS_DE_DESENVOLVIMENTO = [
-  'demonstração de componentes — não são números da empresa',
-  'prévia da casca em desenvolvimento',
-]
+/**
+ * Avisos fixos das páginas que só existem em desenvolvimento (catálogo e prévia da casca).
+ * Do aviso do catálogo entra só o começo: o fim ("não são números da empresa") é igual ao da faixa do
+ * modo de exemplo (src/exemplo/modo.ts), que faz parte do pacote de propósito e não pode ser acusada.
+ */
+export const MARCAS_DE_DESENVOLVIMENTO = ['demonstração de componentes', 'prévia da casca em desenvolvimento']
 
 function principal(): void {
   const dist = fileURLToPath(new URL('../dist', import.meta.url))

@@ -47,14 +47,15 @@ export function Anel({ proporcao, rotulo, interna, tamanho = 96, espessura = 10,
             cx={50}
             cy={50}
             r={raio}
-            stroke="rgb(var(--suave) / 0.18)"
+            stroke="currentColor"
+            className="text-suave/20"
             strokeWidth={espessura}
             strokeDasharray={meia ? `${volta.toFixed(2)} ${(2 * Math.PI * raio).toFixed(2)}` : undefined}
           />
           <circle cx={50} cy={50} r={raio} stroke="currentColor" strokeWidth={espessura} strokeDasharray={traco(raio, proporcao, volta)} />
           {interna !== undefined && !meia && (
             <>
-              <circle cx={50} cy={50} r={raioInterno} stroke="rgb(var(--suave) / 0.14)" strokeWidth={espessura * 0.7} />
+              <circle cx={50} cy={50} r={raioInterno} stroke="currentColor" className="text-suave/15" strokeWidth={espessura * 0.7} />
               <circle
                 cx={50}
                 cy={50}

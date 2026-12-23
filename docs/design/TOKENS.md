@@ -1,6 +1,6 @@
 # Tokens de design
 
-Fonte única: `src/design/tokens.css`, importado por `src/index.css`. O Tailwind lê os tokens em `tailwind.config.ts`; nas telas a cor entra só por classe (`bg-superficie`, `text-suave`, `text-ok-texto`…). Nenhuma cor solta em `.tsx`: `grep -rnE "#[0-9a-fA-F]{3,8}|rgb\(" src --include=*.tsx` devolve vazio.
+Fonte única: `src/design/tokens.css`, importado por `src/index.css`. O Tailwind lê os tokens em `tailwind.config.ts`; nas telas a cor entra só por classe (`bg-superficie`, `text-suave`, `text-ok-texto`…). Nenhuma cor solta em `.tsx` (gráfico em SVG usa `currentColor` com classe de cor): `grep -rnE "#[0-9a-fA-F]{3,8}|rgb\(" src --include=*.tsx` devolve vazio.
 
 Referência: `docs/design/REFERENCIA-VISUAL.md` (Kinora, Q91; verde-limão, Q92). Valores escritos à mão, olhando as três capturas; nada copiado do template.
 
@@ -17,6 +17,7 @@ Referência: `docs/design/REFERENCIA-VISUAL.md` (Kinora, Q91; verde-limão, Q92)
 | `--borda-controle` | `128 135 145` | `112 118 126` | Borda de campo, seletor e botão leve: 3:1 contra a superfície (etapa 029) |
 | `--texto` | `10 12 14` | `244 245 246` | Texto principal e números |
 | `--suave` | `92 98 108` | `160 166 174` | Rótulo, legenda, unidade |
+| `--lateral` | `247 248 250` | `9 10 11` | Barra lateral e painel de marca da entrada: um degrau entre o fundo e o cartão |
 | `--destaque` | `154 230 0` | `154 230 0` | A única cor de destaque (Q92): botão principal, série do gráfico, item ativo |
 | `--sobre-destaque` | `18 24 4` | `18 24 4` | Texto sobre o destaque: sempre escuro |
 | `--destaque-texto` | `58 102 0` | `154 230 0` | Texto e ícone na cor de destaque; no claro, tom fechado para passar no contraste |
@@ -32,18 +33,21 @@ Estado nunca vem só pela cor: `Pilula` e `Semaforo` sempre trazem ícone e text
 
 ## Cartão
 
-O plano chama estes tokens de "vidro". Por decisão do dono (Q91) o valor é o cartão do Kinora: fundo sólido, borda de 1 px quase invisível, brilho sutil no topo no tema escuro, **sem desfoque**.
+O plano chama estes tokens de "vidro". Por decisão do dono (Q91) o valor é o cartão do Kinora: fundo sólido com degradê vertical leve, borda de 1 px em degradê (realce no topo no tema escuro), sombra macia, **sem desfoque**. O modo desempenho (`data-vidro='desligado'`) tira o degradê, a sombra, os halos e o desfoque do topo.
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `--vidro-preenchimento` | gradiente nulo | branco a 5% no topo até transparente em 46% | Brilho do cartão, sobre `--superficie` |
-| `--vidro-borda` | preto a 7% | branco a 10% | Borda de 1 px do cartão |
-| `--vidro-sombra` | `0 1px 2px` a 4% | filete interno branco a 4% | Sombra mínima |
+| `--vidro-preenchimento` | branco até quase-branco, de cima para baixo | branco a 6% no topo, 1,8% a 42%, transparente embaixo | Degradê vertical do cartão, sobre `--superficie` |
+| `--vidro-borda` | preto a 7% | branco a 9% | Borda de 1 px de bloco dentro do cartão, do topo e da barra lateral |
+| `--vidro-aresta` | preto de 5% a 10%, de cima para baixo | branco de 24% no alto a 5% | A borda de 1 px do cartão é este degradê: no escuro, realce no topo |
+| `--vidro-sombra` | `0 1px 2px` a 4% + `0 16px 32px -20px` a 18% | filete interno branco a 5% + `0 22px 44px -22px` preto a 95% | Sombra macia: o cartão sai do fundo |
+| `--chip-fundo` / `--chip-anel` | destaque a 16% / anel de 1 px no tom fechado a 24% | destaque a 13% / anel de 1 px a 30% com brilho | Chip de ícone (`ChipDeIcone`): decoração, não diz estado |
+| `--ativo-fundo` / `--ativo-anel` | branco / anel de 1 px com sombra curta | degradê de destaque de 20% a 6% / anel com brilho | Item ativo da barra lateral (`.item-ativo`) |
 | `--vidro-desfoque` | `0px` | `0px` | Mantido pelo nome do plano; o Kinora não usa desfoque |
 | `--sombra-1` | `0 1px 2px` a 5% | `0 1px 2px` preto a 50% | Controle |
 | `--sombra-2` | `0 6px 16px -6px` a 12% | `0 8px 20px -8px` preto a 70% | Dica flutuante, menu |
 | `--sombra-3` | `0 24px 48px -16px` a 22% | `0 28px 56px -16px` preto a 85% | Gaveta |
-| `--fundo-mancha-1` / `--fundo-mancha-2` | branco a 90% / cinza a 55% | branco a 3,5% / destaque a 2,5% | Profundidade do fundo (`Fundo`) |
+| `--fundo-mancha-1` / `--fundo-mancha-2` / `--fundo-mancha-3` | branco a 95% / destaque a 14% / destaque a 7% | branco a 5% / destaque a 11% / destaque a 4,5% | Profundidade do fundo (`Fundo`): mancha clara no alto, halo verde-limão no canto de cima à direita e outro, mais fraco, embaixo à esquerda |
 | `--veu` | preto a 32% | preto a 62% | Escurecimento atrás da gaveta |
 
 ## Forma, espaço e texto (iguais nos dois temas)

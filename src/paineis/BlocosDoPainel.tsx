@@ -104,7 +104,7 @@ export function CartaoDeTendencia({ ficha, estado, className = '' }: { ficha: Fi
   const vazio = vazioDoEstado(estado)
   const id = `tendencia-${ficha.n}`
   const pontos = JANELAS_DA_TENDENCIA.find((j) => j.id === janela)?.pontos ?? 30
-  const numero = exemplo && principal ? exemplo.numeroDeExemplo(codigoDaEntrada(ficha.n, 0), naturezaDoNumero(principal.nome, principal.o_que_e)) : null
+  const numero = exemplo && principal ? exemplo.numeroDeExemplo(codigoDaEntrada(ficha.n, 0), naturezaDoNumero(principal.nome)) : null
 
   return (
     <Superficie como="section" aria-labelledby={id} data-tendencia-do-painel className={`flex flex-col gap-4 ${className}`.trim()}>

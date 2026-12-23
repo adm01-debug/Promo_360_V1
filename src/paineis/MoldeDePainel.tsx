@@ -94,7 +94,7 @@ function desenhosDoNumero(
   silhueta: TipoDeSilhueta,
   grande: boolean,
 ) {
-  const dado = exemplo.numeroDeExemplo(codigo, naturezaDoNumero(numero.nome, numero.o_que_e))
+  const dado = exemplo.numeroDeExemplo(codigo, naturezaDoNumero(numero.nome))
   const redondo = silhueta === 'anel' || silhueta === 'medidor' || silhueta === 'rosca'
   const parte = percentual(dado.proporcao * 100, 0)
   const anel = (tamanho: number) => (
@@ -150,7 +150,7 @@ function FamiliaDeIndicadores(props: {
   const linhas: LinhaDeIndicador[] = props.familia.indicadores.map((texto, i) => {
     const codigo = codigoDoIndicador(props.painel, props.indice, i)
     const partes = separarIndicador(texto)
-    const dado = exemplo && aberta ? exemplo.numeroDeExemplo(codigo, naturezaDoNumero(partes.nome, partes.definicao)) : null
+    const dado = exemplo && aberta ? exemplo.numeroDeExemplo(codigo, naturezaDoNumero(partes.nome)) : null
     return dado
       ? { codigo, ...partes, valor: dado.valor, formato: dado.formato, comparacao: dado.comparacao, meta: 'sua-meta', tendencia: dado.serie, origem: dado.origem, estado: 'ok' }
       : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
@@ -261,7 +261,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         <div data-entrada className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visiveis.map((numero, i) => {
             const codigo = codigoDaEntrada(ficha.n, i)
-            const silhueta = silhuetaDoNumero(numero.nome, numero.o_que_e)
+            const silhueta = silhuetaDoNumero(numero.nome)
             const grande = i === 0
             const desenhos = exemplo ? desenhosDoNumero(exemplo, codigo, numero, silhueta, grande) : null
             return (

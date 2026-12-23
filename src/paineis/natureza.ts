@@ -14,41 +14,36 @@ const semAcento = (texto: string) =>
 
 const PERCENTUAL = /%|percentual|convers|sobre a receita|sobre o faturamento|no prazo|na primeira vez|reprova|margem|cobertura|capacidade|explicado|desconto/
 const TEMPO = /\btempo\b|\bdias\b|\bhoras\b|semana|\bidade\b/
-const DINHEIRO = /valor|caixa|faturamento|custo|frete|a receber|a pagar|economia|ticket|imposto|perda|reais|realizado|vendas|folha|orcamento/
+const DINHEIRO = /valor|caixa|faturamento|custo|frete|a receber|a pagar|economia|ticket|imposto|perda|reais|realizado|vendas|folha/
 const CONTRA_UM_ALVO = /contra a meta|contra o orcamento|cobertura da meta|contra capacidade/
 const PARTE_DE_UM_TODO = /\bx de y\b|no prazo|na primeira vez|convers|explicado|presenca/
 const FILA = /aguardando|parad|fila|sem resposta|sem retorno|sem contato|em aberto|abert|pendente|atrasad|vencid/
 
-function primeira<T>(textos: readonly string[], regras: readonly (readonly [RegExp, T])[], padrao: T): T {
-  for (const texto of textos) {
-    for (const [regra, resposta] of regras) if (regra.test(texto)) return resposta
-  }
-  return padrao
-}
-
-/** Dinheiro, percentual, tempo ou quantidade — pelo nome do número e, se ele não disser, pela definição. */
-export function naturezaDoNumero(nome: string, definicao = ''): Natureza {
-  return primeira<Natureza>(
-    [semAcento(nome), semAcento(definicao)],
-    [
-      [PERCENTUAL, 'percentual'],
-      [TEMPO, 'tempo'],
-      [DINHEIRO, 'dinheiro'],
-    ],
-    'quantidade',
-  )
+/** Dinheiro, percentual, tempo ou quantidade — só pelo nome do número; sem pista, é quantidade. */
+export function naturezaDoNumero(nome: string): Natureza {
+  const texto = semAcento(nome)
+  // "Pedidos com margem negativa" é uma contagem; "Perda de margem" é um valor em reais.
+  if (/^(pedidos|ordens|clientes|entregas|amostras|ligacoes|tarefas|recebimentos|setores|postos)\b/.test(texto)) return 'quantidade'
+  if (/^perda\b/.test(texto)) return 'dinheiro'
+  if (PERCENTUAL.test(texto)) return 'percentual'
+  if (/^tempo\b/.test(texto)) return 'tempo'
+  if (DINHEIRO.test(texto)) return 'dinheiro'
+  if (TEMPO.test(texto)) return 'tempo'
+  return 'quantidade'
 }
 
 /** A forma do gráfico que o número vai ter: medidor, anel, barra contra a meta, linha ou barras. */
-export function silhuetaDoNumero(nome: string, definicao = ''): TipoDeSilhueta {
+export function silhuetaDoNumero(nome: string): TipoDeSilhueta {
   const texto = semAcento(nome)
   if (/capacidade/.test(texto)) return 'medidor'
   if (CONTRA_UM_ALVO.test(texto)) return 'barra-meta'
   if (PARTE_DE_UM_TODO.test(texto)) return 'anel'
-  const natureza = naturezaDoNumero(nome, definicao)
+  const natureza = naturezaDoNumero(nome)
   if (natureza === 'percentual') return 'medidor'
   if (natureza === 'tempo') return 'linha'
   if (natureza === 'dinheiro') return /caixa|semana|previs/.test(texto) ? 'linha' : 'barras'
+  // Retrato do momento ("agora", "hoje") vai em barras; fila que se acumula, em linha.
+  if (/\b(agora|hoje)\b/.test(texto)) return 'barras'
   return FILA.test(texto) ? 'linha' : 'barras'
 }
 
