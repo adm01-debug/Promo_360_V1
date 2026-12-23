@@ -149,7 +149,7 @@
     },
     {
       "nome": "20261223200000_ingestao_validar_carga.sql",
-      "md5": "a73a7bb82c012dca6b35480d5b798031",
+      "md5": "c13c8ada76fb6c43acead4f6f77f8d29",
       "lote": "F3-1",
       "etapa": "064",
       "aplicada_em_producao": null
@@ -173,6 +173,27 @@
       "md5": "8d737a3dec90955538b18d95099753ec",
       "lote": "F3-1",
       "etapa": "067",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200400_ingestao_coletar.sql",
+      "md5": "2e5448509cc125811e502d152f130ee0",
+      "lote": "F3-1",
+      "etapa": "068",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200500_ingestao_recolher.sql",
+      "md5": "7d786ff7c8f1f3aa0c552c2a959583eb",
+      "lote": "F3-1",
+      "etapa": "069",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200600_ingestao_processar_carga.sql",
+      "md5": "915ba758876936e5c4e3e4a94fc9eb94",
+      "lote": "F3-1",
+      "etapa": "070",
       "aplicada_em_producao": null
     }
   ]
