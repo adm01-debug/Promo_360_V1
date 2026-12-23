@@ -36,6 +36,7 @@ export function Casca() {
       <TrilhoLateral
         podeVer={(painel) => podeVerPainel(usuario, painel)}
         ehMaster={ehMaster(usuario)}
+        mostrarCatalogo={import.meta.env.DEV}
         email={usuario?.email}
         recolhido={recolhido}
       />
