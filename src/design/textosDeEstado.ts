@@ -98,3 +98,10 @@ export const TEXTO_DO_TRECHO: Record<EstadoDoTrecho, string> = {
 
 export const ESCALA_NAO_CADASTRADA = 'escala não cadastrada'
 export const TRILHA_INDISPONIVEL = 'indisponível'
+
+/** Comparação entre pessoas (Q41, melhorias 8.4). */
+export const GRUPO_MINIMO = 5
+export const AMOSTRA_MINIMA = 20
+export const GRUPO_PEQUENO = 'grupo pequeno: sem posição'
+export const VISAO_INDIVIDUAL = 'visão individual: não exibir em tela coletiva'
+export const MAXIMO_LADO_A_LADO = 4
