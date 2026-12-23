@@ -56,7 +56,7 @@
         },
         "valor": { "type": ["number", "null"] },
         "unidade": { "type": "string", "minLength": 1 },
-        "n_amostra": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0 }] },
+        "n_amostra": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0, "maximum": 999999999 }] },
         "referencia_abrir": { "anyOf": [{ "type": "null" }, { "type": "string", "pattern": "^https://" }] }
       }
     }
