@@ -279,6 +279,20 @@
       "lote": "F2-4",
       "etapa": "010",
       "aplicada_em_producao": "2026-12-23"
+    },
+    {
+      "nome": "20261225100000_medida_indicador_catalogo.sql",
+      "md5": "965db177b452dd0a12b3885946c0e54a",
+      "lote": "F4-1",
+      "etapa": "085",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100100_carga_catalogo_indicadores.sql",
+      "md5": "d92c4f566bca76a315fb6c40fda603ba",
+      "lote": "F4-1",
+      "etapa": "085",
+      "aplicada_em_producao": null
     }
   ]
 }
