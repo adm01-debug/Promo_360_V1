@@ -22,6 +22,7 @@ BASE="http://${PONTE}:${PORTA_SIM}"
 
 limpar() {
   [ -n "${PID_SIM:-}" ] && kill "$PID_SIM" 2>/dev/null || true
+  [ -n "${PID_SIM2:-}" ] && kill "$PID_SIM2" 2>/dev/null || true
   sql >/dev/null 2>&1 <<'SQL' || true
 delete from ingestao.fonte where tipo = 'teste';
 delete from vault.secrets where name like 'promo360\_leitura\_simulador%';
@@ -31,12 +32,17 @@ SQL
 trap limpar EXIT
 limpar
 
-SIM_HOST="$PONTE" SIM_PORTA="$PORTA_SIM" SIM_CHAVE="$CHAVE" node "$RAIZ/ferramentas/simulador-fonte/servidor.mjs" >/dev/null 2>&1 &
+# Um simulador por fonte: a carga traz o código da fonte, e carga de outra fonte é recusada.
+PORTA_SIM2=$((PORTA_SIM + 1))
+BASE2="http://${PONTE}:${PORTA_SIM2}"
+SIM_HOST="$PONTE" SIM_PORTA="$PORTA_SIM" SIM_CHAVE="$CHAVE" SIM_FONTE=simulador node "$RAIZ/ferramentas/simulador-fonte/servidor.mjs" >/dev/null 2>&1 &
 PID_SIM=$!
+SIM_HOST="$PONTE" SIM_PORTA="$PORTA_SIM2" SIM_CHAVE="$CHAVE" SIM_FONTE=simulador2 node "$RAIZ/ferramentas/simulador-fonte/servidor.mjs" >/dev/null 2>&1 &
+PID_SIM2=$!
 sleep 1
-curl -s -o /dev/null "${BASE}/saude" || { echo "erro: o simulador não subiu em ${BASE}" >&2; exit 1; }
+curl -s -o /dev/null "${BASE}/saude" && curl -s -o /dev/null "${BASE2}/saude" || { echo "erro: o simulador não subiu em ${BASE} e ${BASE2}" >&2; exit 1; }
 
-sql -v base="$BASE" -v chave="$CHAVE" >/dev/null <<'SQL'
+sql -v base="$BASE" -v base2="$BASE2" -v chave="$CHAVE" >/dev/null <<'SQL'
 insert into medida.indicador (codigo, painel, familia, nome) values
   ('P07.F1.I01', 7, 'F1', 'indicador do simulador'), ('P07.E.01', 7, 'E', 'indicador do simulador')
 on conflict (codigo) do nothing;
@@ -44,7 +50,7 @@ select vault.create_secret(:'chave', 'promo360_leitura_simulador', 'segredo loca
 select vault.create_secret(:'chave', 'promo360_leitura_simulador2', 'segredo local de teste');
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, nome_segredo_vault, ativa, ligada_em, estagio, deslocamento_s) values
   ('simulador', 'Simulador local', 'teste', :'base' || '/boa/indicadores-360', 'promo360_leitura_simulador', true, now(), 'em_implantacao', 0),
-  ('simulador2', 'Simulador local 2', 'teste', :'base' || '/vazia/indicadores-360', 'promo360_leitura_simulador2', true, now(), 'em_implantacao', 5);
+  ('simulador2', 'Simulador local 2', 'teste', :'base2' || '/vazia/indicadores-360', 'promo360_leitura_simulador2', true, now(), 'em_implantacao', 5);
 insert into ingestao.contrato (fonte, versao, esquema, vigente_desde)
 select codigo, '1', 'indicadores-360.v1', current_date from ingestao.fonte where tipo = 'teste';
 SQL

@@ -20,7 +20,7 @@ create table ingestao.fonte (
   -- Data de estreia (Q55): antes dela nada é lido.
   ligada_em timestamptz,
   -- Avisos empurrados (etapas 074 e 076): tipos aceitos (lista explícita, sem curinga) e modo da assinatura.
-  tipos_aceitos text[] not null default '{}' check (not ('*' = any (tipos_aceitos))),
+  tipos_aceitos text[] not null default '{}' check (array_to_string(tipos_aceitos, ',') !~ '\*'),
   modo_assinatura text not null default 'estrito' check (modo_assinatura in ('estrito', 'transicao')),
   transicao_ate date,
   -- 401 ou 403 na porta (etapa 069): alimenta o alerta "Credencial" do painel Sistemas.

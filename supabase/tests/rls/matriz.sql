@@ -108,6 +108,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('api.admin_historico(integer,integer,text)', 'linhas', $$select 1 from api.admin_historico(100, 0, 'config.meta')$$, 'negado negado negado negado negado responde vazio negado'),
   ('api.admin_registro_acesso(integer,integer,uuid)', 'linhas', $$select 1 from api.admin_registro_acesso()$$, 'negado negado negado negado negado responde responde negado'),
   ('api.admin_pedidos_recuperacao(integer,integer)', 'linhas', $$select 1 from api.admin_pedidos_recuperacao()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)', 'autoriza', $$select api.registrar_evento(null, null, null, null, null)$$, 'negado negado negado negado negado negado negado negado'),
   ('config.calcular_cor(boolean,numeric,numeric,text,numeric,boolean,boolean)', 'exec', $$select config.calcular_cor(true, 1, 1, 'maior_melhor', 10, false, false)$$, 'negado responde responde responde responde responde responde responde'),
   ('config.chave_ligada(text)', 'bool', $$select config.chave_ligada('pessoa_onde_esteve')$$, 'negado nao nao nao nao nao nao nao'),
   ('config.regra_posto_vigente(uuid,date)', 'linhas', $$select 1 from config.regra_posto_vigente((select id from nucleo.pessoa_ref where chave_dp = 'dp-ficticio-leitor_com'), current_date)$$, 'negado vazio vazio vazio vazio responde responde vazio'),

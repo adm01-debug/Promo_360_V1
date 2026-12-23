@@ -99,6 +99,9 @@ export type Database = {
                            },
 "registrar_acesso":
 { Args: { "p_alvo"?: string,"p_painel"?: number,"p_tipo": string }; Returns: undefined
+                           },
+"registrar_evento":
+{ Args: { "p_corpo"?: Json,"p_correlacao_id"?: string,"p_dialeto"?: string,"p_evento_id": string,"p_fonte": string,"p_ocorrido_em": string,"p_tipo": string,"p_versao": string }; Returns: string
                            }
           }
           Enums: {
