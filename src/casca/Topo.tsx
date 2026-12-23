@@ -92,47 +92,94 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
   }
 
   return (
-    <header className="sticky top-0 z-30 flex min-h-[var(--altura-topo)] flex-wrap items-center gap-x-4 gap-y-2 border-b border-borda bg-superficie px-5 py-2">
-      <BotaoDeIcone
-        icone="recolher-trilho"
-        rotulo={trilhoRecolhido ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
-        aoClicar={aoAlternarTrilho}
-        pressionado={trilhoRecolhido}
-      />
+    <header className="sticky top-0 z-30 border-b border-borda bg-superficie">
+      <div className="flex min-h-[var(--altura-topo)] items-center gap-4 px-5 py-2">
+        <BotaoDeIcone
+          icone="recolher-trilho"
+          rotulo={trilhoRecolhido ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
+          aoClicar={aoAlternarTrilho}
+          pressionado={trilhoRecolhido}
+        />
 
-      <div className="flex min-w-0 flex-col">
-        <p className="text-legenda text-suave">{saudacao(agora)}</p>
-        <MigalhasNivel empresa={nomeDaEmpresa} setor={recorte.setor} pessoa={recorte.pessoa} aoSubir={subirPara} />
+        <div className="flex min-w-0 flex-col">
+          <p className="text-legenda text-suave">{saudacao(agora)}</p>
+          <MigalhasNivel empresa={nomeDaEmpresa} setor={recorte.setor} pessoa={recorte.pessoa} aoSubir={subirPara} />
+        </div>
+
+        <div className="ml-auto flex items-center gap-2">
+          <form role="search" onSubmit={aoBuscar} className="relative hidden items-center md:flex">
+            <span aria-hidden="true" className="pointer-events-none absolute left-3 text-suave">
+              <Icone nome="busca" tamanho={16} />
+            </span>
+            <input
+              type="search"
+              aria-label="Ir para o painel"
+              placeholder="Ir para o painel…"
+              list={idDaLista}
+              value={busca}
+              onChange={(evento) => {
+                setBusca(evento.target.value)
+                irParaOPainel(evento.target.value, true)
+              }}
+              className="min-h-10 w-56 rounded-pilula border border-borda-controle bg-relevo pl-9 pr-3 text-corpo text-texto placeholder:text-suave"
+            />
+            <datalist id={idDaLista}>
+              {paineis.map((painel) => (
+                <option key={painel.slug} value={painel.nome} />
+              ))}
+            </datalist>
+          </form>
+
+          <div className="flex items-center gap-1">
+            <BotaoDeIcone
+              icone={tema === 'escuro' ? 'sol' : 'lua'}
+              rotulo="Tema escuro"
+              pressionado={tema === 'escuro'}
+              aoClicar={() => aplicarTema(tema === 'escuro' ? 'claro' : 'escuro')}
+            />
+            <BotaoDeIcone
+              icone="desempenho"
+              rotulo="Modo desempenho (sem brilho nem sombra)"
+              pressionado={vidro === 'desligado'}
+              aoClicar={() => aplicarVidro(vidro === 'desligado' ? 'ligado' : 'desligado')}
+            />
+            <div className="relative" onKeyDown={(evento) => evento.key === 'Escape' && setAlertasAbertos(false)}>
+              <BotaoDeIcone
+                icone="sino"
+                rotulo="Alertas"
+                expandido={alertasAbertos}
+                controla={idDosAlertas}
+                aoClicar={() => setAlertasAbertos((aberto) => !aberto)}
+              />
+              {alertasAbertos && (
+                <section
+                  id={idDosAlertas}
+                  aria-label="Alertas"
+                  className="absolute right-0 top-12 z-40 w-80 rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
+                >
+                  <EstadoVazio
+                    tipo="aguardando-implantacao"
+                    tamanho="cartao"
+                    detalhe="nenhum alerta está ativo: os avisos começam quando a fonte de cada um for ligada"
+                  />
+                </section>
+              )}
+            </div>
+          </div>
+
+          <button type="button" className="botao-leve min-h-10" onClick={aoSair}>
+            <Icone nome="sair" tamanho={16} />
+            Sair
+          </button>
+        </div>
       </div>
 
-      <div className="ml-auto flex flex-wrap items-center gap-2">
-        <form role="search" onSubmit={aoBuscar} className="relative hidden items-center lg:flex">
-          <span aria-hidden="true" className="pointer-events-none absolute left-3 text-suave">
-            <Icone nome="busca" tamanho={16} />
-          </span>
-          <input
-            type="search"
-            aria-label="Ir para o painel"
-            placeholder="Ir para o painel…"
-            list={idDaLista}
-            value={busca}
-            onChange={(evento) => {
-              setBusca(evento.target.value)
-              irParaOPainel(evento.target.value, true)
-            }}
-            className="min-h-10 w-52 rounded-controle border border-borda-controle bg-relevo pl-9 pr-3 text-corpo text-texto placeholder:text-suave"
-          />
-          <datalist id={idDaLista}>
-            {paineis.map((painel) => (
-              <option key={painel.slug} value={painel.nome} />
-            ))}
-          </datalist>
-        </form>
-
+      {/* Barra do recorte: o que vale para a tela inteira (empresa e período) e a hora do dado. */}
+      <div data-recorte className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-borda px-5 py-2">
         <SeletorEmpresa valor={recorte.empresa} todas={TODAS_AS_EMPRESAS} empresas={empresas} aoMudar={(empresa) => mudar({ empresa })} />
         <SeletorPeriodo valor={recorte.periodo} opcoes={PERIODOS} aoMudar={(periodo) => mudar({ periodo })} />
 
-        <span data-ultima-atualizacao className="hidden items-center md:flex">
+        <span data-ultima-atualizacao className="ml-auto flex items-center">
           {atualizadoEm ? (
             <span className="flex items-center gap-1.5 text-legenda text-suave">
               <Icone nome="relogio" tamanho={16} />
@@ -144,48 +191,6 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
             </Pilula>
           )}
         </span>
-
-        <div className="flex items-center gap-1">
-          <BotaoDeIcone
-            icone={tema === 'escuro' ? 'sol' : 'lua'}
-            rotulo="Tema escuro"
-            pressionado={tema === 'escuro'}
-            aoClicar={() => aplicarTema(tema === 'escuro' ? 'claro' : 'escuro')}
-          />
-          <BotaoDeIcone
-            icone="desempenho"
-            rotulo="Modo desempenho (sem brilho nem sombra)"
-            pressionado={vidro === 'desligado'}
-            aoClicar={() => aplicarVidro(vidro === 'desligado' ? 'ligado' : 'desligado')}
-          />
-          <div className="relative" onKeyDown={(evento) => evento.key === 'Escape' && setAlertasAbertos(false)}>
-            <BotaoDeIcone
-              icone="sino"
-              rotulo="Alertas"
-              expandido={alertasAbertos}
-              controla={idDosAlertas}
-              aoClicar={() => setAlertasAbertos((aberto) => !aberto)}
-            />
-            {alertasAbertos && (
-              <section
-                id={idDosAlertas}
-                aria-label="Alertas"
-                className="absolute right-0 top-12 z-40 w-80 rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
-              >
-                <EstadoVazio
-                  tipo="aguardando-implantacao"
-                  tamanho="cartao"
-                  detalhe="nenhum alerta está ativo: os avisos começam quando a fonte de cada um for ligada"
-                />
-              </section>
-            )}
-          </div>
-        </div>
-
-        <button type="button" className="botao-leve min-h-10" onClick={aoSair}>
-          <Icone nome="sair" tamanho={16} />
-          Sair
-        </button>
       </div>
     </header>
   )

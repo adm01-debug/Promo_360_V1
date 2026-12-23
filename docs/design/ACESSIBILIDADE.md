@@ -33,9 +33,9 @@ Conferido no navegador de verdade (Chromium, pelo `scripts/capturar-telas.ts`) n
 
 | Passo | Como | Estado |
 |---|---|---|
-| 1. Entrar | Tab até e-mail, senha e "Entrar"; código da segunda etapa | campos e botão alcançados por Tab (tela de entrada); **entrar de verdade NÃO VERIFICADO**: exige conta real com duas etapas |
-| 2. Trocar de painel | Tab até a barra lateral, setas para descer, Enter | ver `CONFERENCIA.md` |
-| 3. Abrir a gaveta | Tab até um cartão de número, Enter | ver `CONFERENCIA.md` |
-| 4. Fechar a gaveta | Esc; o foco volta ao cartão | ver `CONFERENCIA.md` |
-| 5. Trocar o tema | Tab até "Tema escuro", Espaço | ver `CONFERENCIA.md` |
+| 1. Entrar | Tab até e-mail, senha e "Entrar"; código da segunda etapa | **NÃO VERIFICADO**: sem ambiente configurado a tela não mostra o formulário, e entrar exige conta real com duas etapas |
+| 2. Trocar de painel | Tab até a barra lateral, setas para descer, Enter | ok |
+| 3. Abrir a gaveta | Tab até um cartão de número, Enter | ok; o foco entra e fica preso na gaveta |
+| 4. Fechar a gaveta | Esc; o foco volta ao cartão | ok |
+| 5. Trocar o tema | Tab até "Tema escuro", Espaço | ok; sobrevive a recarregar |
 | 6. Sair | Tab até "Sair", Enter | botão alcançado por Tab; **sair de verdade NÃO VERIFICADO**: exige sessão real |

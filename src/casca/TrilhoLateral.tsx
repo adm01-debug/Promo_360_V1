@@ -92,7 +92,7 @@ export function TrilhoLateral({
         <Marca compacta={recolhido} />
       </div>
 
-      <nav aria-label="Painéis" onKeyDown={aoTeclar} className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 pb-4">
+      <nav aria-label="Painéis" onKeyDown={aoTeclar} className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-3">
         {estado === 'carregando' && (
           <div className="flex flex-col gap-2 pt-2">
             <Esqueleto forma="numero" rotulo="Carregando os painéis liberados" className="[&>span:first-child]:w-full" />
@@ -102,13 +102,13 @@ export function TrilhoLateral({
         )}
         {estado === 'erro' && <EstadoVazio tipo="erro" tamanho="cartao" titulo="não foi possível ler as suas permissões" />}
         {grupos.map(({ grupo, paineis }) => (
-          <div key={grupo.id} role="group" aria-label={grupo.titulo} data-grupo={grupo.id} className="flex flex-col gap-1">
+          <div key={grupo.id} role="group" aria-label={grupo.titulo} data-grupo={grupo.id} className="flex flex-col gap-0.5">
             {/* Grupo de um painel só não repete o título; recolhido, o título vira uma divisória. */}
             {grupo.paineis.length > 1 &&
               (recolhido ? (
                 <hr className="mx-2 my-2 border-borda" />
               ) : (
-                <p aria-hidden="true" className="px-3 pb-1 pt-4 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-suave">
+                <p aria-hidden="true" className="truncate px-3 pb-1 pt-3 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-suave">
                   {grupo.titulo}
                 </p>
               ))}
@@ -127,9 +127,9 @@ export function TrilhoLateral({
         ))}
       </nav>
 
-      <div className="flex shrink-0 flex-col gap-1 border-t border-borda p-3">
+      <div className="flex shrink-0 flex-col gap-0.5 border-t border-borda px-3 py-2">
         {(ehMaster || mostrarCatalogo) && (
-          <nav aria-label="Configuração" className="flex flex-col gap-1">
+          <nav aria-label="Configuração" className="flex flex-col gap-0.5">
             {ehMaster && <Item para="/administracao" icone="engrenagem" nome="Administração" recolhido={recolhido} />}
             {mostrarCatalogo && <Item para="/dev/componentes" icone="componentes" nome="Componentes" recolhido={recolhido} />}
           </nav>

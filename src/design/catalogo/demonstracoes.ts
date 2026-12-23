@@ -13,16 +13,21 @@ import type { LinhaDeIndicador } from '../TabelaIndicadores'
 
 export const FAIXA_DE_AVISO = 'demonstração de componentes — não são números da empresa'
 
-/** Momento fixo, para as imagens do catálogo não mudarem a cada captura. */
-export const AGORA_DA_DEMONSTRACAO = new Date('2026-01-15T15:00:00Z')
+/** "Agora" do catálogo: as horas de demonstração são contadas a partir da abertura da página. */
+export const AGORA_DA_DEMONSTRACAO = new Date()
+
+const haMinutos = (minutos: number) => new Date(AGORA_DA_DEMONSTRACAO.getTime() - minutos * 60_000).toISOString()
 
 export const ORIGEM_A: Origem = {
   fonte: 'Sistema A',
-  atualizadoEm: '2026-01-15T14:55:00Z',
+  atualizadoEm: haMinutos(5),
   referenciaAbrir: 'https://sistema-a.exemplo.invalid/item/demonstracao',
 }
 
-export const ORIGEM_VELHA: Origem = { fonte: 'Sistema B', atualizadoEm: '2026-01-14T09:00:00Z' }
+export const ORIGEM_VELHA: Origem = { fonte: 'Sistema B', atualizadoEm: haMinutos(30 * 60) }
+
+export const AVALIADO_HA_POUCO = haMinutos(1)
+export const PREVISTA_DE_MANHA = haMinutos(4 * 60)
 
 const dias = (valores: (number | null)[]): Ponto[] =>
   valores.map((valor, i) => ({ data: `2026-01-${String(i + 1).padStart(2, '0')}`, valor }))
@@ -39,7 +44,7 @@ export const ITENS_DE_ATENCAO: ItemDeAtencao[] = Array.from({ length: 9 }, (_, i
   detalhe: i % 3 === 0 ? 'motivo crítico de demonstração' : 'motivo de demonstração',
   area: `Área ${String.fromCharCode(65 + (i % 4))}`,
   gravidade: i % 3 === 0 ? 'critica' : i % 3 === 1 ? 'atencao' : 'informativa',
-  desde: `2026-01-15T${String(8 + (i % 6)).padStart(2, '0')}:00:00Z`,
+  desde: haMinutos(40 + i * 55),
   referenciaAbrir: i % 4 === 3 ? null : `https://sistema-a.exemplo.invalid/item/${i + 1}`,
 }))
 

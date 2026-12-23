@@ -1,6 +1,7 @@
 // Textos fixos do molde de painel.
 export const MAXIMO_DE_ENTRADA = 5
 
+export const SOBRE_O_PAINEL = 'Sobre este painel: recorte, quem vê e fontes previstas'
 export const TITULO_DA_ENTRADA = 'Números de entrada'
 export const TITULO_DAS_FAMILIAS = 'Indicadores por pergunta'
 export const NOTA_DAS_FAMILIAS = 'Abra uma pergunta para ver os indicadores; clique em um deles para ver a definição.'

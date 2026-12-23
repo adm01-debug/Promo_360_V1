@@ -1,0 +1,58 @@
+[
+  {
+    "passo": "Tab alcança a barra lateral",
+    "ok": true,
+    "visto": "a:Visão geralsem dado"
+  },
+  {
+    "passo": "seta para baixo vai ao painel seguinte",
+    "ok": true,
+    "visto": "a:Visão geralsem dado → a:Comercialsem dado"
+  },
+  {
+    "passo": "Enter abre o painel",
+    "ok": true,
+    "visto": "/dev/casca/painel/comercial"
+  },
+  {
+    "passo": "Enter no cartão abre a gaveta",
+    "ok": true,
+    "visto": "/dev/casca/painel/comercial?detalhe=P02.E.01"
+  },
+  {
+    "passo": "o foco entra na gaveta",
+    "ok": true,
+    "visto": "button:Fechar o detalhe"
+  },
+  {
+    "passo": "Tab não sai da gaveta",
+    "ok": true,
+    "visto": "button:Fechar o detalhe"
+  },
+  {
+    "passo": "Esc fecha a gaveta e o foco volta ao cartão",
+    "ok": true,
+    "visto": "button:Realizado contra a meta do mês — abrir o detalhe"
+  },
+  {
+    "passo": "Espaço no botão de tema troca para o escuro",
+    "ok": true,
+    "visto": "data-tema=\"escuro\""
+  },
+  {
+    "passo": "o tema sobrevive a recarregar",
+    "ok": true,
+    "visto": "data-tema=\"escuro\""
+  },
+  {
+    "passo": "Tab alcança \"Sair\"",
+    "ok": true,
+    "visto": "button:Sair"
+  },
+  {
+    "passo": "na entrada, Tab alcança os campos e o botão",
+    "ok": true,
+    "naoVerificado": true,
+    "visto": "NÃO VERIFICADO: sem ambiente configurado a tela de entrada não mostra o formulário"
+  }
+]

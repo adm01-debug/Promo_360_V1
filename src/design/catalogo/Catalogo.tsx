@@ -32,6 +32,7 @@ import { SUA_META, TIPOS_DE_VAZIO, contaAPartirDe, type SeloDePrevisao } from '.
 import { useTema, useVidro } from '../useAparencia'
 import {
   AGORA_DA_DEMONSTRACAO,
+  AVALIADO_HA_POUCO,
   EMPRESAS_DE_DEMONSTRACAO,
   ESCALA,
   ETAPAS,
@@ -46,6 +47,7 @@ import {
   PASSOS_DA_CASCATA,
   PERIODOS_DE_DEMONSTRACAO,
   PESSOAS,
+  PREVISTA_DE_MANHA,
   SERIE_CHEIA,
   SERIE_COM_BURACO,
   SERIE_CURTA,
@@ -106,8 +108,8 @@ function FileiraDeCartoes() {
         codigo="P00.E.03"
         rotulo="Indicador de demonstração C"
         legenda="legenda de demonstração"
-        valor={200}
-        formato="duracao"
+        valor={86.4}
+        formato="percentual"
         estado="ok"
         icone="relogio"
         origem={ORIGEM_A}
@@ -192,7 +194,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           <div className="grid gap-4 xl:grid-cols-[1.25fr_1fr_1fr]">
             <ListaAtencao
               itens={ITENS_DE_ATENCAO.slice(0, 4)}
-              avaliadoEm="2026-01-15T14:59:00Z"
+              avaliadoEm={AVALIADO_HA_POUCO}
               agora={AGORA_DA_DEMONSTRACAO}
               aoVerAlertas={() => {}}
             />
@@ -204,7 +206,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
                 </Pilula>
               </div>
               <div className="mt-auto">
-                <Tendencia rotulo="Série de demonstração" pontos={SERIE_CHEIA} largura={320} altura={190} sentido="maior-melhor" />
+                <Tendencia rotulo="Série de demonstração" pontos={SERIE_CHEIA} largura={320} altura={260} />
               </div>
             </Superficie>
             <FaixaPrevisao
@@ -216,7 +218,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
               estimado={460000}
               selo="estimativa-simples"
               acerto={null}
-              previstaEm="2026-01-15T11:00:00Z"
+              previstaEm={PREVISTA_DE_MANHA}
               formato="moeda-curta"
               estado="ok"
               origem={ORIGEM_A}
@@ -287,7 +289,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
         <Secao nome="Semaforo" nota="Cor nunca vem sozinha: sempre ícone e texto. Valor ausente ou desconhecido cai em cinza.">
           <div className="flex flex-wrap items-center gap-3">
             {CORES.map((cor) => (
-              <Semaforo key={cor ?? 'ausente'} cor={cor} desde="2026-01-15T11:00:00Z" agora={AGORA_DA_DEMONSTRACAO} />
+              <Semaforo key={cor ?? 'ausente'} cor={cor} desde={PREVISTA_DE_MANHA} agora={AGORA_DA_DEMONSTRACAO} />
             ))}
             <Semaforo cor="amarelo" rotulo="rótulo próprio" />
             <span className="flex items-center gap-2 text-legenda text-suave">
@@ -376,7 +378,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
                 estimado={460000}
                 selo={selo}
                 acerto={i === 0 ? null : 78 + i}
-                previstaEm="2026-01-15T11:00:00Z"
+                previstaEm={PREVISTA_DE_MANHA}
                 formato="moeda-curta"
                 estado="ok"
                 origem={ORIGEM_A}
@@ -416,7 +418,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           <div className="grid gap-4 xl:grid-cols-2">
             <ListaAtencao itens={ITENS_DE_ATENCAO} agora={AGORA_DA_DEMONSTRACAO} aoVerAlertas={() => {}} />
             <div className="flex flex-col gap-4">
-              <ListaAtencao itens={[]} avaliadoEm="2026-01-15T14:59:00Z" />
+              <ListaAtencao itens={[]} avaliadoEm={AVALIADO_HA_POUCO} />
               <ListaAtencao itens={[]} />
               <ListaAtencao itens={ITENS_DE_ATENCAO} estado="sem-permissao" />
             </div>

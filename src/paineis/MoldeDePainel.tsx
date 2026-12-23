@@ -26,6 +26,7 @@ import {
   NOTA_DAS_FAMILIAS,
   NOTA_DOS_ALERTAS,
   SEM_ALERTA_PREVISTO,
+  SOBRE_O_PAINEL,
   TITULO_DA_ENTRADA,
   TITULO_DAS_FAMILIAS,
   TITULO_DOS_ALERTAS,
@@ -122,16 +123,25 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao' }: Prop
         </div>
         <p className="max-w-4xl text-lg text-texto">{ficha.pergunta}</p>
         <p className="max-w-4xl text-corpo text-suave">{ficha.estado_nota}</p>
-        <dl className="grid gap-x-8 gap-y-1.5 pt-1 text-corpo sm:grid-cols-[max-content_1fr]">
-          <dt className="font-medium">Recorte</dt>
-          <dd className="text-suave">
-            {TODAS_AS_EMPRESAS_ROTULO} · {rotuloDe(PERIODOS, recorte.periodo)}
-          </dd>
-          <dt className="font-medium">Quem vê</dt>
-          <dd className="text-suave">{ficha.quem_ve}</dd>
-          <dt className="font-medium">Fontes previstas</dt>
-          <dd className="text-suave">{ficha.fontes.join(' · ')}</dd>
-        </dl>
+        <details className="group max-w-4xl text-corpo">
+          <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-controle font-medium text-destaque-texto">
+            <Icone nome="info" tamanho={16} />
+            {SOBRE_O_PAINEL}
+            <span className="flex transition-transform group-open:rotate-180">
+              <Icone nome="abaixo" tamanho={16} />
+            </span>
+          </summary>
+          <dl className="grid gap-x-8 gap-y-1.5 pb-1 pt-2 sm:grid-cols-[max-content_1fr]">
+            <dt className="font-medium">Recorte</dt>
+            <dd className="text-suave">
+              {TODAS_AS_EMPRESAS_ROTULO} · {rotuloDe(PERIODOS, recorte.periodo)}
+            </dd>
+            <dt className="font-medium">Quem vê</dt>
+            <dd className="text-suave">{ficha.quem_ve}</dd>
+            <dt className="font-medium">Fontes previstas</dt>
+            <dd className="text-suave">{ficha.fontes.join(' · ')}</dd>
+          </dl>
+        </details>
       </header>
 
       {/* Sem hora de avaliação a lista não diz "tudo certo": mostra o estado dos alertas, em cinza. */}
@@ -239,9 +249,15 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao' }: Prop
               <dd className="text-right">
                 {TODAS_AS_EMPRESAS_ROTULO} · {rotuloDe(PERIODOS, recorte.periodo)}
               </dd>
-              <dt className="text-suave">Fontes previstas</dt>
-              <dd className="text-right">{ficha.fontes.join(' · ')}</dd>
             </dl>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-legenda font-medium uppercase tracking-[0.08em] text-suave">Fontes previstas do painel</h3>
+              <ul className="flex flex-col gap-1 text-corpo text-suave">
+                {ficha.fontes.map((fonte) => (
+                  <li key={fonte}>{fonte}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         ) : (
           <EstadoVazio tipo="sem-dado" titulo={TITULO_DO_VAZIO['sem-dado']} detalhe={ITEM_NAO_ENCONTRADO} />
