@@ -62,6 +62,13 @@
       "lote": "F2-2",
       "etapa": "045",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191200_acesso_painel.sql",
+      "md5": "edc396107a249395aaaf24cf08fd5d3e",
+      "lote": "F2-2",
+      "etapa": "046",
+      "aplicada_em_producao": null
     }
   ]
 }

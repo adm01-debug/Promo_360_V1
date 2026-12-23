@@ -56,7 +56,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 043 | Aplicar o lote F2-1 em produção (fundação e núcleo) | F2 | A | aguardando o dono | — | lote pronto em `docs/plano/APLICACAO-EM-PRODUCAO.md` (sete migrations, ordem, md5, conferência e reversão); nada aplicado; falta `APROVADO lote F2-1` do dono e a etapa 007 |
 | 044 | Criar `acesso.perfil` e `acesso.usuario` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `acesso/usuario.sql` 21 itens ok |
 | 045 | Criar as funções de perfil e exigir duas etapas dentro da RLS | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; coberto por `acesso/usuario.sql` e pela matriz de acesso |
-| 046 | Criar `acesso.permissao_painel` e `acesso.pode_ver_painel(int)` | F2 | A | a fazer | — | — |
+| 046 | Criar `acesso.permissao_painel` e `acesso.pode_ver_painel(int)` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `acesso/permissoes.sql` 27 itens ok |
 | 047 | Criar `acesso.permissao_dado_sensivel` e `api.minhas_permissoes()` | F2 | A | a fazer | — | — |
 | 048 | Criar `acesso.registro_acesso` e o pedido de troca do autenticador | F2 | A | a fazer | — | — |
 | 049 | Aplicar o lote F2-2 e criar o master e o desenvolvedor | F2 | A | a fazer | — | — |
