@@ -150,3 +150,39 @@ chave do colaborador, quando a pessoa tiver usuário no painel. O nome não entr
 
 **Desfaz:** as nove reversões, da última para a primeira. **Perde** o que o dono já tiver ajustado em
 `config.*` (o histórico também sai com a tabela): só com cópia externa feita.
+
+## Lote F2-4 — fichas pelo banco (etapa 010) · **aguardando o dono**
+
+Liberação esperada: `APROVADO lote F2-4`. Depende dos lotes F2-1, F2-2 e F2-3 já aplicados.
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261224000000_config_ficha_painel.sql` | 010 | `fbd376f0e477efd83d5f09d7784d47da` |
+| 2 | `20261224000100_carga_fichas_painel.sql` | 010 | `4a6d49abfd3ae3c82d98522a6bc1f836` |
+
+**O que entra:** a tabela `config.ficha_painel` (uma linha por painel, com a ficha inteira e o md5 do
+arquivo de origem), a função `api.painel(n)` e a carga das 13 fichas de `docs/paineis/fichas/`.
+É o que faz cada painel mostrar a pergunta, os números de entrada (em "aguardando implantação") e as
+famílias de indicadores a quem entrou com as duas etapas e tem o painel liberado.
+**O que não muda:** nenhum número é criado (os cartões continuam sem dado até a fonte ser ligada);
+ninguém lê a tabela direto (nem o dono: só pela função); nenhuma permissão é alterada.
+**Tamanho:** a carga tem cerca de 280 KB de SQL (uma chamada só); no banco descartável, 224 kB na tabela e 136 kB na
+cópia que o histórico de alterações guarda (medido em 23/12/2026).
+
+**Ordem com a tela:** primeiro este lote, depois publicar a tela desta mesma revisão (origem `banco`
+em `src/dados/fonteDasFichas.ts`). Tela nova publicada antes do lote mostra "Não foi possível ler este
+painel agora" em todo painel, porque a função ainda não existe.
+
+**Conferência própria do lote:**
+
+- `select count(*) from config.ficha_painel` → 13.
+- O dono entra com as duas etapas, abre Gravação e vê a pergunta, os números de entrada e as famílias.
+- `curl` com a chave pública, sem sessão, em `/rest/v1/rpc/painel` com `{"p_painel": 7}` → 401.
+
+**Desfaz:** as duas reversões, da última para a primeira, e republicar a tela com a origem `desligada`
+(volta ao "aguardando implantação"). Não perde dado de negócio: a fonte das fichas é o repositório.
+
+**Ficha mudou depois de o lote estar aplicado:** a carga aplicada não muda. Gerar uma carga nova com
+`npm run fichas:carga -- --nova <AAAAMMDDHHMMSS> --lote <FN-N> --etapa <NNN>` (atualiza só as fichas
+cujo arquivo mudou) e aplicar como lote próprio. `npm run fichas:conferir` reprova a PR que mudar uma
+ficha sem a carga correspondente.
