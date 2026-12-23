@@ -132,9 +132,8 @@ export function CartaoNumero({
           ) : (
             <EstadoVazio tipo={vazio ?? 'sem-dado'} tamanho={reservado ? 'marca' : 'cartao'} />
           )}
-          {legenda && <p className={`text-legenda text-suave ${reservado || temValor ? 'line-clamp-3' : ''}`}>{legenda}</p>}
+          {legenda && !temValor && <p className={`text-legenda text-suave ${reservado ? 'line-clamp-3' : ''}`}>{legenda}</p>}
         </div>
-        {deExemplo && temValor && <MarcaDeExemplo />}
         {temValor && miniatura && (
           <div
             data-miniatura
@@ -145,6 +144,8 @@ export function CartaoNumero({
         )}
       </div>
 
+      {legenda && temValor && <p className="line-clamp-2 text-legenda text-suave">{legenda}</p>}
+
       {temValor && grafico && (
         <div data-grafico className="mt-auto">
           {grafico}
@@ -152,22 +153,24 @@ export function CartaoNumero({
       )}
 
       {reservado && silhueta && (
-        <div data-lugar-reservado className={`mt-auto flex items-end justify-center ${grande ? 'min-h-32' : 'min-h-16'}`}>
+        <div data-lugar-reservado className={`flex flex-col items-center justify-end gap-4 ${grande ? 'min-h-40 flex-1' : 'mt-auto min-h-16'}`}>
+          {/* No cartão grande a barra contra a meta vem com a linha do período por cima. */}
+          {grande && silhueta === 'barra-meta' && <Silhueta tipo="linha" className="min-h-24 w-full flex-1" />}
           <Silhueta
             tipo={silhueta}
             className={
               silhueta === 'anel' || silhueta === 'rosca'
                 ? grande
-                  ? 'h-32 w-32'
+                  ? 'h-40 w-40'
                   : 'h-16 w-16'
                 : silhueta === 'medidor'
                   ? grande
-                    ? 'h-28 w-48'
+                    ? 'h-32 w-56'
                     : 'h-16 w-28'
                   : silhueta === 'barra-meta'
                     ? 'h-10 w-full'
                     : grande
-                      ? 'h-32 w-full'
+                      ? 'max-h-56 min-h-32 w-full flex-1'
                       : 'h-16 w-full'
             }
           />
@@ -189,11 +192,10 @@ export function CartaoNumero({
         </p>
       )}
 
-      <SeloOrigem
-        {...origem}
-        prevista={fontePrevista}
-        className={`border-t border-borda pt-3 ${(temValor && grafico) || reservado ? '' : 'mt-auto'}`}
-      />
+      <div className={`flex items-center justify-between gap-3 border-t border-borda pt-3 ${(temValor && grafico) || reservado ? '' : 'mt-auto'}`}>
+        <SeloOrigem {...origem} prevista={fontePrevista} className="min-w-0" />
+        {deExemplo && temValor && <MarcaDeExemplo />}
+      </div>
     </Superficie>
   )
 }

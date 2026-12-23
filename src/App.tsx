@@ -5,6 +5,7 @@ import { ehDev } from './auth/permissoes'
 import { ProvedorDeAcesso } from './auth/ProvedorDeAcesso'
 import { RotaProtegida } from './auth/RotaProtegida'
 import { Casca } from './casca/Casca'
+import { MolduraDaEntrada } from './casca/MolduraDaEntrada'
 import { Administracao } from './administracao/Administracao'
 import { DefinirSenha } from './auth/DefinirSenha'
 import { Entrar } from './auth/Entrar'
@@ -41,7 +42,7 @@ export function App() {
     <BrowserRouter>
       <ProvedorDeAcesso>
         <Routes>
-          <Route path="/entrar" element={<Entrar />} />
+          <Route path="/entrar" element={<MolduraDaEntrada><Entrar /></MolduraDaEntrada>} />
           {/* Catálogo interno de componentes: só em desenvolvimento e só para o perfil desenvolvedor. */}
           <Route
             path="/dev/*"
@@ -58,8 +59,8 @@ export function App() {
               )
             }
           />
-          <Route path="/entrar/perdi-o-autenticador" element={<PerdiAutenticador />} />
-          <Route path="/entrar/definir-senha" element={<DefinirSenha />} />
+          <Route path="/entrar/perdi-o-autenticador" element={<MolduraDaEntrada><PerdiAutenticador /></MolduraDaEntrada>} />
+          <Route path="/entrar/definir-senha" element={<MolduraDaEntrada><DefinirSenha /></MolduraDaEntrada>} />
           <Route element={<RotaProtegida />}>
             <Route element={<Casca />}>
               <Route index element={<PaginaInicial />} />

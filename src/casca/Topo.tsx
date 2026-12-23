@@ -106,9 +106,10 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
         <div data-recorte className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
           <SeletorEmpresa valor={recorte.empresa} todas={TODAS_AS_EMPRESAS} empresas={empresas} aoMudar={(empresa) => mudar({ empresa })} />
           <SeletorPeriodo valor={recorte.periodo} opcoes={PERIODOS} aoMudar={(periodo) => mudar({ periodo })} />
-          {(recorte.setor || recorte.empresa !== TODAS_AS_EMPRESAS) && (
+          {/* No nível da empresa a migalha repete o seletor ao lado: fica só para leitor de tela. */}
+          <div className={recorte.setor ? undefined : 'sr-only'}>
             <MigalhasNivel empresa={nomeDaEmpresa} setor={recorte.setor} pessoa={recorte.pessoa} aoSubir={subirPara} />
-          )}
+          </div>
         </div>
 
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">

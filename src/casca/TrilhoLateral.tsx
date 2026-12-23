@@ -30,7 +30,7 @@ const classeDoItem =
   (recolhido: boolean) =>
   ({ isActive }: { isActive: boolean }) =>
     `group relative flex min-h-10 items-center gap-3 rounded-controle text-corpo ${recolhido ? 'justify-center px-0' : 'px-3'} ${
-      isActive ? 'item-ativo font-semibold' : 'text-suave hover:bg-relevo hover:text-texto'
+      isActive ? 'item-ativo font-semibold' : 'text-texto hover:bg-texto/5'
     }`
 
 function Item(props: { para: string; icone: NomeDoIcone; nome: string; recolhido: boolean; cor?: CorDoSemaforo | null; comPonto?: boolean }) {
@@ -106,7 +106,7 @@ export function TrilhoLateral({
               (recolhido ? (
                 <hr className="mx-2 my-2 border-borda" />
               ) : (
-                <p aria-hidden="true" className="truncate px-3 pb-1.5 pt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-suave">
+                <p aria-hidden="true" className="truncate px-3 pb-1.5 pt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-suave">
                   {grupo.titulo}
                 </p>
               ))}

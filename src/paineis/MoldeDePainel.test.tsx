@@ -69,15 +69,26 @@ describe('molde único nos 13 painéis', () => {
       const cartoes = [...container.querySelectorAll('[data-cartao-numero]')]
       expect(cartoes).toHaveLength(Math.min(ficha.entrada.length, 5))
       // Nenhum valor: o único dígito que pode aparecer é o do próprio texto da ficha
-      // (nome e definição do número, como "próximas 13 semanas").
+      // (nome e definição do número, como "próximas 13 semanas", e o nome da fonte prevista, como "DP V3").
       cartoes.forEach((cartao, i) => {
         const numero = ficha.entrada[i]!
-        const semOTextoDaFicha = (cartao.textContent ?? '').replace(numero.nome, '').replace(numero.o_que_e, '')
+        const fonte = cartao.querySelector('[data-fonte-prevista]')?.textContent ?? ''
+        if (fonte) expect(ficha.fontes[0]).toContain(fonte.replace('· virá de ', ''))
+        const semOTextoDaFicha = (cartao.textContent ?? '').replace(numero.nome, '').replace(numero.o_que_e, '').replace(fonte, '')
         expect(semOTextoDaFicha, semOTextoDaFicha).not.toMatch(/\d/)
         expect(cartao.querySelector('[data-valor]')).toBeNull()
         expect(cartao.querySelector('[data-meta]')).toBeNull()
         expect(cartao.querySelector('[data-vazio="aguardando-implantacao"]')).toBeTruthy()
+        // O lugar do gráfico fica reservado em traço fantasma, e nada de exemplo aparece.
+        expect(cartao.querySelector('[data-lugar-reservado] [data-silhueta]')).toBeTruthy()
+        expect(cartao.querySelector('[data-marca-de-exemplo]')).toBeNull()
       })
+      expect(container.querySelector('[data-saudacao]')?.textContent).toMatch(/^(Bom dia|Boa tarde|Boa noite)$/)
+      expect(container.querySelector('[data-faixa-de-exemplo]')).toBeNull()
+      expect(container.querySelector('[data-capa]') !== null).toBe(n === 1)
+      expect(container.querySelector('[data-alertas-do-painel]') !== null).toBe(n !== 1)
+      expect(container.querySelector('[data-tendencia-do-painel] [data-silhueta="linha"]')).toBeTruthy()
+      expect(container.querySelector('[data-saude-das-fontes]')).toBeTruthy()
 
       const pagina = container.querySelector('[data-painel]')!
       for (const elemento of [pagina, ...pagina.querySelectorAll('*')]) {
