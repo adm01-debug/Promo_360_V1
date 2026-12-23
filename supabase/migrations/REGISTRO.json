@@ -335,6 +335,13 @@
       "lote": "F4-1",
       "etapa": "091",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100800_medida_recalcular.sql",
+      "md5": "db086b9bb7645f8c9ea9c82e942bda9a",
+      "lote": "F4-1",
+      "etapa": "092",
+      "aplicada_em_producao": null
     }
   ]
 }
