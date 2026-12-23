@@ -105,3 +105,7 @@ export const AMOSTRA_MINIMA = 20
 export const GRUPO_PEQUENO = 'grupo pequeno: sem posição'
 export const VISAO_INDIVIDUAL = 'visão individual: não exibir em tela coletiva'
 export const MAXIMO_LADO_A_LADO = 4
+
+export const TODAS_AS_EMPRESAS_ROTULO = 'Todas as empresas'
+/** Enquanto `nucleo.empresa_emissora` não existir, só o consolidado. Nenhum nome é inventado. */
+export const EMPRESAS_AGUARDANDO = 'empresas emissoras: aguardando implantação'

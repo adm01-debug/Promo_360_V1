@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
 import { useAcesso } from '../auth/contexto'
 import { podeVerPainel } from '../auth/permissoes'
-import { EMPRESAS, PERIODOS, rotuloDe, useFiltros } from '../casca/filtros'
+import { PERIODOS, rotuloDe, useRecorte } from '../dados/useRecorte'
+import { TODAS_AS_EMPRESAS_ROTULO } from '../design/textosDeEstado'
 import { obterFicha, type FichaObtida } from '../dados/fonteDasFichas'
 import { CLASSE_DO_TOM, tomDoEstado } from '../design/estado'
 import { SEM_DADO } from '../design/textosDeEstado'
@@ -39,7 +40,7 @@ function Secao({ titulo, nota, children }: { titulo: string; nota?: string; chil
 }
 
 function ConteudoDoPainel({ ficha }: { ficha: Ficha }) {
-  const filtros = useFiltros()
+  const { recorte } = useRecorte()
   const grupos = gruposDeAlerta(ficha)
 
   return (
@@ -54,7 +55,7 @@ function ConteudoDoPainel({ ficha }: { ficha: Ficha }) {
         <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-[max-content_1fr]">
           <dt className="font-medium">Recorte</dt>
           <dd className="text-suave">
-            {rotuloDe(EMPRESAS, filtros.empresa)} · {rotuloDe(PERIODOS, filtros.periodo)}
+            {TODAS_AS_EMPRESAS_ROTULO} · {rotuloDe(PERIODOS, recorte.periodo)}
           </dd>
           <dt className="font-medium">Quem vê</dt>
           <dd className="text-suave">{ficha.quem_ve}</dd>
