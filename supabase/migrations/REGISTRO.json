@@ -118,6 +118,13 @@
       "lote": "F2-3",
       "etapa": "055",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192500_carga_decisoes_do_dono.sql",
+      "md5": "e5673a81458017b6d2536d749513e04a",
+      "lote": "F2-3",
+      "etapa": "056",
+      "aplicada_em_producao": null
     }
   ]
 }
