@@ -225,11 +225,43 @@ const CABECALHO_SQL = [
   '-- mude a ficha e rode `npm run catalogo:gerar`. Carga idempotente por código, sem valor de negócio.',
 ]
 
-function cargaDeIndicadores(catalogo: Catalogo): string {
-  const aposentados = new Set(catalogo.codigos.filter((c) => c.estado === 'aposentado').map((c) => c.codigo))
-  const linhas = [
+export type Sentido = 'maior_melhor' | 'menor_melhor' | 'neutro'
+export type TipoDeAgregacao = 'soma' | 'contagem' | 'mediana' | 'pior_caso' | 'ultimo_valor' | 'media'
+
+/** O que as fichas não trazem em campo próprio. Mantido à mão em docs/paineis/catalogo/atributos.json. */
+export interface AtributosDoIndicador {
+  unidade?: string
+  sentido?: Sentido
+  fonte?: string
+  tipo_agregacao?: TipoDeAgregacao
+  serie_por_pessoa?: boolean
+}
+export type Atributos = Record<string, AtributosDoIndicador>
+
+export const CAMINHO_DOS_ATRIBUTOS = 'docs/paineis/catalogo/atributos.json'
+/** Migration que leva o catálogo ao banco (etapa 085). Depois de aplicada em produção ela não muda:
+ *  ficha alterada pede carimbo novo aqui, que gera uma migration nova de recarga. */
+export const MIGRATION_DA_CARGA = 'supabase/migrations/20261225100100_carga_catalogo_indicadores.sql'
+const SENTIDOS: readonly string[] = ['maior_melhor', 'menor_melhor', 'neutro']
+const AGREGACOES: readonly string[] = ['soma', 'contagem', 'mediana', 'pior_caso', 'ultimo_valor', 'media']
+/** Unidades de tempo: média é proibida para elas (decisão Q15; a etapa 089 repete a regra no banco). */
+export const UNIDADES_DE_TEMPO: readonly string[] = ['s', 'min', 'h', 'horas', 'horas_uteis', 'dias', 'dias_uteis']
+
+export function validarAtributos(atributos: Atributos, codigosValidos: ReadonlySet<string>): void {
+  for (const [codigo, a] of Object.entries(atributos)) {
+    if (!codigosValidos.has(codigo)) throw new Error(`atributos.json: ${codigo} não existe no catálogo`)
+    if (a.sentido !== undefined && !SENTIDOS.includes(a.sentido)) throw new Error(`atributos.json: ${codigo} com sentido inválido`)
+    if (a.tipo_agregacao !== undefined && !AGREGACOES.includes(a.tipo_agregacao))
+      throw new Error(`atributos.json: ${codigo} com tipo de agregação inválido`)
+    if (a.tipo_agregacao === 'media' && a.unidade !== undefined && UNIDADES_DE_TEMPO.includes(a.unidade))
+      throw new Error(`atributos.json: ${codigo} mede tempo e não pode usar média (use mediana e pior caso)`)
+  }
+}
+
+function linhasDeIndicadores(catalogo: Catalogo) {
+  return ordenarPorCodigo([
     ...catalogo.entrada.map((e) => ({ codigo: e.codigo, painel: e.painel, familia: 'E', nome: e.nome, entrada: true })),
-    ...catalogo.indicadores.map((i) => ({ ...i, entrada: false })),
+    ...catalogo.indicadores.map((i) => ({ codigo: i.codigo, painel: i.painel, familia: i.familia, nome: i.nome, entrada: false })),
     ...catalogo.codigos
       .filter((c) => c.estado === 'aposentado' && c.tipo !== 'alerta')
       .map((c) => ({
@@ -239,22 +271,73 @@ function cargaDeIndicadores(catalogo: Catalogo): string {
         nome: c.nome,
         entrada: c.tipo === 'entrada',
       })),
-  ]
-  const valores = ordenarPorCodigo(linhas).map(
-    (l) =>
-      `  (${sql(l.codigo)}, ${l.painel}, ${sql(l.familia)}, ${sql(l.nome)}, ${l.entrada}, ${!aposentados.has(l.codigo)})`,
-  )
+  ])
+}
+
+function cargaDeIndicadores(catalogo: Catalogo, atributos: Atributos = {}): string {
+  const aposentados = new Set(catalogo.codigos.filter((c) => c.estado === 'aposentado').map((c) => c.codigo))
+  const linhas = linhasDeIndicadores(catalogo)
+  validarAtributos(atributos, new Set(linhas.map((l) => l.codigo)))
+  const valores = linhas.map((l) => {
+    const a = atributos[l.codigo] ?? {}
+    return (
+      `  (${sql(l.codigo)}, ${l.painel}, ${sql(l.familia)}, ${sql(l.nome)}, ${sqlOuNulo(a.unidade ?? '')}, ` +
+      `${sql(a.sentido ?? 'neutro')}, ${sqlOuNulo(a.fonte ?? '')}, ${sql(a.tipo_agregacao ?? 'ultimo_valor')}, ` +
+      `${a.serie_por_pessoa === true}, ${l.entrada}, ${!aposentados.has(l.codigo)})`
+    )
+  })
   return [
     ...CABECALHO_SQL,
-    '-- Tabela medida.indicador: criada na etapa 085, que acrescenta unidade, sentido, fonte e tipo de agregação.',
-    'insert into medida.indicador (codigo, painel, familia, nome, na_entrada, ativo) values',
+    '-- Tabela medida.indicador: mínimo da etapa 064, completada na etapa 085 (unidade, sentido, fonte, agregação).',
+    'insert into medida.indicador (codigo, painel, familia, nome, unidade, sentido, fonte, tipo_agregacao, serie_por_pessoa, na_entrada, ativo) values',
     valores.join(',\n'),
     'on conflict (codigo) do update set',
     '  painel = excluded.painel,',
     '  familia = excluded.familia,',
     '  nome = excluded.nome,',
+    '  unidade = excluded.unidade,',
+    '  sentido = excluded.sentido,',
+    '  fonte = excluded.fonte,',
+    '  tipo_agregacao = excluded.tipo_agregacao,',
+    '  serie_por_pessoa = excluded.serie_por_pessoa,',
     '  na_entrada = excluded.na_entrada,',
     '  ativo = excluded.ativo;',
+    '',
+  ].join('\n')
+}
+
+function migrationDaCarga(catalogo: Catalogo, atributos: Atributos): string {
+  return [
+    '-- Etapa 085 · lote F4-1 · carga do catálogo de indicadores e números de entrada gerado das 13 fichas.',
+    '-- GERADO por `npm run catalogo:gerar` (scripts/gerar-catalogo.ts). Idempotente: reaplicar não duplica.',
+    `-- Verificação: ${MIGRATION_DA_CARGA.split('/').pop()?.replace(/\.sql$/, '.verify.sql')} · Reversão: supabase/rollback/${MIGRATION_DA_CARGA.split('/').pop()?.replace(/\.sql$/, '.down.sql')}`,
+    '',
+    cargaDeIndicadores(catalogo, atributos).split('\n').slice(CABECALHO_SQL.length + 1).join('\n'),
+  ].join('\n')
+}
+
+function verificacaoDaCarga(catalogo: Catalogo, atributos: Atributos): string {
+  const linhas = linhasDeIndicadores(catalogo)
+  const porPainel = new Map<number, number>()
+  for (const l of linhas) porPainel.set(l.painel, (porPainel.get(l.painel) ?? 0) + 1)
+  const esperado = [...porPainel.entries()].sort((a, b) => a[0] - b[0]).map(([p, n]) => `(${p}, ${n})`).join(', ')
+  const comUnidade = Object.values(atributos).filter((a) => a.unidade !== undefined).length
+  return [
+    `-- Verifica ${MIGRATION_DA_CARGA.split('/').pop()}. Só lê. Cada linha devolve \`ok: …\` ou \`FALHOU: motivo\`.`,
+    '-- GERADO por `npm run catalogo:gerar`.',
+    `select case when count(*) = 0 then 'ok: ${linhas.length} códigos no catálogo, a contagem de cada painel confere com as fichas'`,
+    `            else 'FALHOU: contagem diferente das fichas nos painéis ' || string_agg(e.painel::text, ', ' order by e.painel) end`,
+    `from (values ${esperado}) as e (painel, n)`,
+    'left join (select painel, count(*) as n from medida.indicador group by painel) c on c.painel = e.painel and c.n = e.n',
+    'where c.painel is null;',
+    '',
+    `select case when count(*) = ${catalogo.entrada.length} then 'ok: ${catalogo.entrada.length} números de entrada marcados'`,
+    `            else 'FALHOU: esperados ${catalogo.entrada.length} números de entrada ativos, achados ' || count(*) end`,
+    'from medida.indicador where na_entrada and ativo;',
+    '',
+    `select case when count(*) >= ${comUnidade} then 'ok: ${comUnidade} códigos com unidade declarada; os demais aguardam a ficha dizer a unidade'`,
+    `            else 'FALHOU: esperados ao menos ${comUnidade} códigos com unidade, achados ' || count(*) end`,
+    'from medida.indicador where unidade is not null;',
     '',
   ].join('\n')
 }
@@ -290,14 +373,16 @@ const json = (valor: unknown) => `${JSON.stringify(valor, null, 2)}\n`
 
 export const CAMINHO_DA_TRAVA = 'docs/paineis/catalogo/codigos.json'
 
-/** Os seis arquivos gerados: caminho (a partir da raiz do repositório) → conteúdo. */
-export function arquivosDoCatalogo(catalogo: Catalogo): Record<string, string> {
+/** Os arquivos gerados: caminho (a partir da raiz do repositório) → conteúdo. */
+export function arquivosDoCatalogo(catalogo: Catalogo, atributos: Atributos = lerAtributos()): Record<string, string> {
   return {
     'docs/paineis/catalogo/indicadores.json': json(catalogo.indicadores),
     'docs/paineis/catalogo/entrada.json': json(catalogo.entrada),
     'docs/paineis/catalogo/alertas.json': json(catalogo.alertas),
     [CAMINHO_DA_TRAVA]: json(catalogo.codigos),
-    'supabase/carga/medida_indicador.sql': cargaDeIndicadores(catalogo),
+    'supabase/carga/medida_indicador.sql': cargaDeIndicadores(catalogo, atributos),
+    [MIGRATION_DA_CARGA]: migrationDaCarga(catalogo, atributos),
+    [MIGRATION_DA_CARGA.replace(/\.sql$/, '.verify.sql')]: verificacaoDaCarga(catalogo, atributos),
     'supabase/carga/alerta_regra.sql': cargaDeAlertas(catalogo),
   }
 }
@@ -316,6 +401,12 @@ export function lerFichas(raiz: string = RAIZ): Ficha[] {
         throw new Error(`ficha ${nome}: ${falha instanceof Error ? falha.message : String(falha)}`, { cause: falha })
       }
     })
+}
+
+export function lerAtributos(raiz: string = RAIZ): Atributos {
+  const caminho = join(raiz, CAMINHO_DOS_ATRIBUTOS)
+  if (!existsSync(caminho)) return {}
+  return (JSON.parse(readFileSync(caminho, 'utf8')) as { indicadores?: Atributos }).indicadores ?? {}
 }
 
 export function lerTrava(raiz: string = RAIZ): CodigoTravado[] {
