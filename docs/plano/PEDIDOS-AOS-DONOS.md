@@ -13,8 +13,8 @@ Registro dos pedidos feitos pelo mural (`~/projetos/_registros/mural-agentes.md`
 | 112 | DP V3 | `Departamento_Pessoal_V3` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 113 | DP V3 | `Departamento_Pessoal_V3` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 114 | DP V3 | `Departamento_Pessoal_V3` | 23/12/2026 | aguardando | — | aguardando implantação |
-| 116 | Champions | `Promo_Champions_V2.1` | 23/12/2026 | aguardando | — | aguardando implantação |
-| 117 | Champions | `Promo_Champions_V2.1` | 23/12/2026 | aguardando | — | aguardando implantação |
+| 116 | Champions | `Promo_Champions_V2.1` | 23/12/2026 | ACEITO (mural) | Promo_Champions_V2.1 #1764 | porta criada pelo dono; coleta do Promo 360 ainda não ligada |
+| 117 | Champions | `Promo_Champions_V2.1` | 23/12/2026 | ACEITO (mural) | Promo_Champions_V2.1 #1764 | porta criada pelo dono; coleta do Promo 360 ainda não ligada |
 | 119 | Finance | `Promo_Finance_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 120 | Finance | `Promo_Finance_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 122 | Supply | `Promo_Supply_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
@@ -24,7 +24,7 @@ Registro dos pedidos feitos pelo mural (`~/projetos/_registros/mural-agentes.md`
 | 126 | Promo Design | `Promo_Design_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 127 | Gifts | `Promo_Gifts_V4` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 128 | Singu | `Singu_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
-| 129 | Zapp | `Zapp_Web_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
+| 129 | Zapp | `Zapp_Web_V2` | 23/12/2026 | ACEITO, sem data (mural 23/12 16:20) | — | aguardando implantação |
 | 130 | Zapp | `Zapp_Web_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 131 | Hello | `Hello_V3` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 132 | Fuxico | `Fuxico_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
@@ -159,3 +159,10 @@ Impedimentos informados pela coordenação (não verificados pelo chat do Promo 
 - **Hello:** em 21/12 constava no teto de funções e com token do Supabase inválido. Reconferir antes de contar com porta nova lá.
 - **Fila de verificação do GitHub saturada na conta:** as PRs dos donos vão demorar a ficar verdes.
 - **Fator X:** responde primeiro o custo; só constrói depois de o dono aprovar.
+
+
+## Respostas recebidas
+
+- **Champions (116, 117): ACEITO.** Informou no mural que a função `public.indicadores_360_champions(p_chave text)` está aplicada e testada no banco dele, com 7 indicadores calculando (entre eles `P02.F3.I01`, `P02.F3.I03`, `P01.F2.I04`, `P01.F4.I02`, `P01.F4.I03`), e abriu a PR #1764 no repositório dele. Não verificado pelo chat do Promo 360. Falta do nosso lado: a coleta (F3) e o motor (F4) para ler a porta.
+- **Zapp (129): ACEITO, sem data.** Já tem recebedor de eventos com chave por sistema; a porta de envio de avisos ainda não foi codada. A resposta sobre a 130 está na mesma linha do mural (23/12 16:20).
+- **Fast (110):** sem resposta até 23/12 23:40; pedido reforçado no mural e à coordenação.
