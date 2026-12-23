@@ -3,6 +3,7 @@ import { EstadoVazio } from './EstadoVazio'
 import { dia, formatar, type Formato, type Sentido } from './formato'
 import { caminhoDaArea, caminhoDaLinha, posicoes, trechos, type Ponto } from './graficos/geometria'
 import { temaDosGraficos } from './graficos/tema'
+import { SEM_DADO } from './textosDeEstado'
 import { useTema } from './useAparencia'
 
 interface Propriedades {
@@ -48,7 +49,7 @@ export function Tendencia({
   const descricao = [
     `${rotulo}: de ${formatar(primeiro?.valor, formato)} em ${dia(primeiro?.data)} a ${formatar(ultimo?.valor, formato)} em ${dia(ultimo?.data)}`,
     `${comValor.length} pontos`,
-    comValor.length < pontos.length ? `${pontos.length - comValor.length} sem dado` : '',
+    comValor.length < pontos.length ? `${pontos.length - comValor.length} ${SEM_DADO}` : '',
     LEITURA_DO_SENTIDO[sentido],
   ]
     .filter(Boolean)

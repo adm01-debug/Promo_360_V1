@@ -12,7 +12,7 @@ import { Casca } from '../Casca'
 
 const Catalogo = lazy(() => import('../../design/catalogo/Catalogo'))
 
-export const AVISO_DA_PREVIA = 'prévia da casca em desenvolvimento — sem login e sem dado da empresa'
+export const AVISO_DA_PREVIA = 'prévia da casca em desenvolvimento — sem login e sem números da empresa'
 
 const ACESSO_DE_PREVIA: Acesso = {
   etapa: 'autenticado',

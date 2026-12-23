@@ -24,7 +24,7 @@ export interface ItemDeAtencao {
 
 interface Propriedades {
   itens: readonly ItemDeAtencao[]
-  /** Hora da última avaliação dos alertas. Sem ela, lista vazia não é "tudo certo": é "sem dado". */
+  /** Hora da última avaliação dos alertas. Sem ela, lista vazia não é "tudo certo": é ausência de dado. */
   avaliadoEm?: Date | string | null
   estado?: EstadoDoDado
   /** Abre a lista completa de alertas. */

@@ -423,7 +423,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           </div>
         </Secao>
 
-        <Secao nome="TabelaIndicadores" nota="Os indicadores de uma família. Colunas ordenáveis; linha sem dado vai para o fim.">
+        <Secao nome="TabelaIndicadores" nota="Os indicadores de uma família. Colunas ordenáveis; linha sem valor vai para o fim.">
           <Superficie respiro="nenhum" className="overflow-hidden">
             <TabelaIndicadores titulo="Família de demonstração" linhas={LINHAS_DE_INDICADOR} aoAbrir={() => setGaveta('ok')} />
           </Superficie>
@@ -474,18 +474,18 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           </Superficie>
         </Secao>
 
-        <Secao nome="Cascata" nota="Do preço de lista à margem de contribuição. Com passo sem dado, o total não é desenhado.">
+        <Secao nome="Cascata" nota="Do preço de lista à margem de contribuição. Com passo sem valor, o total não é desenhado.">
           <div className="grid gap-4 xl:grid-cols-2">
             <Superficie>
               <Cascata rotulo="Cascata completa" passos={PASSOS_DA_CASCATA} estadoDaMargem="fechada" />
             </Superficie>
             <Superficie>
-              <Cascata rotulo="Cascata com passo sem dado" passos={PASSOS_COM_BURACO} estadoDaMargem="provisoria" />
+              <Cascata rotulo="Cascata com passo sem valor" passos={PASSOS_COM_BURACO} estadoDaMargem="provisoria" />
             </Superficie>
           </div>
         </Secao>
 
-        <Secao nome="MapaCalor" nota="Um só matiz, neutro. Célula sem dado é hachurada e nunca usa a cor do zero.">
+        <Secao nome="MapaCalor" nota="Um só matiz, neutro. Célula sem valor é hachurada e nunca usa a cor do zero.">
           <Superficie>
             <MapaCalor rotulo="Mapa de demonstração" {...MAPA} />
           </Superficie>
