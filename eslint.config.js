@@ -9,6 +9,11 @@ const SO_EM_DADOS = {
   message: 'Só src/dados/ importa o supabase-js. Use src/dados/cliente.ts.',
 }
 
+const SO_NO_DESIGN = {
+  name: 'lucide-react',
+  message: 'Só src/design/ importa a biblioteca de ícones. Use src/design/Icone.tsx.',
+}
+
 export default tseslint.config(
   { ignores: ['dist', 'coverage', 'docs'] },
   {
@@ -30,9 +35,16 @@ export default tseslint.config(
   // Fronteiras das pastas (docs/plano/ESTRUTURA.md). Só src/dados/ fala com o supabase-js.
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/dados/**'],
+    ignores: ['src/dados/**', 'src/design/**'],
     rules: {
-      'no-restricted-imports': ['error', { paths: [SO_EM_DADOS] }],
+      'no-restricted-imports': ['error', { paths: [SO_EM_DADOS, SO_NO_DESIGN] }],
+    },
+  },
+  // src/dados/ fala com o banco, mas não desenha ícone.
+  {
+    files: ['src/dados/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [SO_NO_DESIGN] }],
     },
   },
   // src/design/ é desenho puro: não conhece o banco nem a camada de dados.
