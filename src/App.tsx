@@ -6,6 +6,7 @@ import { ProvedorDeAcesso } from './auth/ProvedorDeAcesso'
 import { RotaProtegida } from './auth/RotaProtegida'
 import { Casca } from './casca/Casca'
 import { Administracao } from './administracao/Administracao'
+import { DefinirSenha } from './auth/DefinirSenha'
 import { Entrar } from './auth/Entrar'
 import { PaginaInicial } from './auth/PaginaInicial'
 import { EstadoVazio } from './design/EstadoVazio'
@@ -58,6 +59,7 @@ export function App() {
             }
           />
           <Route path="/entrar/perdi-o-autenticador" element={<PerdiAutenticador />} />
+          <Route path="/entrar/definir-senha" element={<DefinirSenha />} />
           <Route element={<RotaProtegida />}>
             <Route element={<Casca />}>
               <Route index element={<PaginaInicial />} />
