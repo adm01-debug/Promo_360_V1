@@ -14,6 +14,7 @@ Referência: `docs/design/REFERENCIA-VISUAL.md` (Kinora, Q91; verde-limão, Q92)
 | `--superficie` | `255 255 255` | `14 16 17` | Cartão, trilho, topo, gaveta |
 | `--relevo` | `245 246 248` | `24 27 29` | Degrau acima da superfície: linha em foco, controle dentro do cartão |
 | `--borda` | `226 229 233` | `38 41 43` | Divisória e contorno de controle |
+| `--borda-controle` | `128 135 145` | `112 118 126` | Borda de campo, seletor e botão leve: 3:1 contra a superfície (etapa 029) |
 | `--texto` | `10 12 14` | `244 245 246` | Texto principal e números |
 | `--suave` | `92 98 108` | `160 166 174` | Rótulo, legenda, unidade |
 | `--destaque` | `154 230 0` | `154 230 0` | A única cor de destaque (Q92): botão principal, série do gráfico, item ativo |

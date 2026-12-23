@@ -37,7 +37,7 @@ Vite + React + TypeScript (strict) + Tailwind + React Router + `@supabase/supaba
 
 Não há CI: o comando único é `npm run verificar`, e a saída (a tabela passo × resultado × duração) vai colada na PR.
 
-- Passos, em ordem, parando no primeiro erro: `typecheck`, `lint`, `test`, `build`, `conferir-pacote` (nenhum texto de ficha em `dist/`), `gitleaks detect --config .gitleaks.toml`, `verificar:migrations`, verificação das fichas, `catalogo:conferir` e `conferir-progresso`.
+- Passos, em ordem, parando no primeiro erro: `typecheck`, `lint`, `test`, `conferir-contraste` (contraste dos pares de cor de `src/design/tokens.css` nos dois temas), `build`, `conferir-pacote` (nenhum texto de ficha em `dist/`), `gitleaks detect --config .gitleaks.toml`, `verificar:migrations`, verificação das fichas, `catalogo:conferir` e `conferir-progresso`.
 - `verificar:migrations` confere cada arquivo de `supabase/migrations/`: nome `AAAAMMDDHHMMSS_slug.sql`; toda tabela com `enable row level security`, `grant` e `create policy` no mesmo arquivo; toda função `security definer` com `set search_path = ''`; nenhum objeto em `public`. Depois aplica tudo do zero no banco descartável (`scripts/db/subir.sh`) e roda `supabase/tests/`.
 - Ferramenta ausente (gitleaks, Docker) é **erro**, com a instrução de instalação. Passo nunca é "pulado".
 - Ambiente local e banco descartável: `docs/plano/AMBIENTE.md`.

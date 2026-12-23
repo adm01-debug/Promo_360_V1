@@ -9,6 +9,7 @@ const CORES = [
   'superficie',
   'relevo',
   'borda',
+  'borda-controle',
   'texto',
   'suave',
   'destaque',
