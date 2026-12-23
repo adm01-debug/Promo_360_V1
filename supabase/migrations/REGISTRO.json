@@ -111,6 +111,13 @@
       "lote": "F2-3",
       "etapa": "054",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192400_api_admin.sql",
+      "md5": "e03da07b55ef5ab3bfedbd137085ac75",
+      "lote": "F2-3",
+      "etapa": "055",
+      "aplicada_em_producao": null
     }
   ]
 }

@@ -65,7 +65,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 052 | Criar `config.meta`, `config.limite_alerta` e `config.destinatario_aviso` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `config/metas_chaves_posto.sql` 27 itens ok |
 | 053 | Criar `config.chave` com os cinco blocos jurídicos desligados | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; oito chaves (espinha, seção 6; o título da etapa fala em cinco), nenhuma ligada; ligar sem parecer e termo falha |
 | 054 | Criar `config.regra_posto` e `config.excecao_pessoa` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; coberto por `config/metas_chaves_posto.sql` |
-| 055 | Criar as RPCs `api.admin_*` | F2 | A | a fazer | — | — |
+| 055 | Criar as RPCs `api.admin_*` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `api/admin.sql` 21 itens ok (18 funções; leitor, só a senha e conta desativada recebem 42501 em todas; dev não liga nem desliga chave, Q74); tipos regenerados |
 | 056 | Carregar os valores iniciais decididos pelo dono | F2 | A | a fazer | — | — |
 | 057 | Carregar a régua do manual (DD-159 e seções 7.1 e 7.2) | F2 | A | a fazer | — | — |
 | 058 | Tratar autenticador perdido, sessão expirada e acesso revogado | F2 | A | a fazer | — | — |

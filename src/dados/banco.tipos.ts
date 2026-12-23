@@ -10,10 +10,96 @@ export type Database = {
             [_ in never]: never
           }
           Views: {
-            [_ in never]: never
+            "parametros": {
+                  Row: {
+                    "chave": string,"descricao": string,"estado": string,"unidade": string | null,"valor": Json | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "chave"?: string | null,"descricao"?: string | null,"estado"?: string | null,"unidade"?: string | null,"valor"?: Json | null
+                         }
+                        Update: {
+                           "chave"?: string | null,"descricao"?: string | null,"estado"?: string | null,"unidade"?: string | null,"valor"?: Json | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
-            [_ in never]: never
+            "admin_definir_destinatario":
+{ Args: { "p_destinatario": Json,"p_motivo": string }; Returns: string
+                           },
+"admin_definir_excecao_pessoa":
+{ Args: { "p_excecao": Json,"p_motivo": string }; Returns: string
+                           },
+"admin_definir_limite":
+{ Args: { "p_motivo": string,"p_nome_limite": string,"p_regra_codigo": string,"p_unidade": string,"p_valor": number }; Returns: string
+                           },
+"admin_definir_meta":
+{ Args: { "p_indicador_codigo": string,"p_motivo": string,"p_periodo": string,"p_recorte": Json,"p_tipo": string,"p_valor": number }; Returns: string
+                           },
+"admin_definir_parametro":
+{ Args: { "p_chave": string,"p_motivo": string,"p_valor": Json }; Returns: undefined
+                           },
+"admin_definir_regra_posto":
+{ Args: { "p_motivo": string,"p_regra": Json }; Returns: string
+                           },
+"admin_desligar_chave":
+{ Args: { "p_codigo": string,"p_motivo": string }; Returns: undefined
+                           },
+"admin_historico":
+{ Args: { "p_deslocamento"?: number,"p_limite"?: number,"p_tabela"?: string }; Returns: {
+              "autor_id": string,"autor_perfil": string,"id": number,"motivo": string,"operacao": string,"quando": string,"registro": string,"tabela": string,"valor_anterior": Json,"valor_novo": Json
+            }[]
+                           },
+"admin_liberar_dado_sensivel":
+{ Args: { "p_motivo": string,"p_tipo": string,"p_usuario": string }; Returns: undefined
+                           },
+"admin_liberar_painel":
+{ Args: { "p_motivo": string,"p_painel": number,"p_usuario": string }; Returns: undefined
+                           },
+"admin_ligar_chave":
+{ Args: { "p_codigo": string,"p_motivo": string,"p_parecer_autor": string,"p_parecer_data": string,"p_parecer_referencia": string,"p_termo_ciencia_data": string,"p_termo_ciencia_referencia": string }; Returns: undefined
+                           },
+"admin_marcar_coordenador_comercial":
+{ Args: { "p_marcado": boolean,"p_motivo": string,"p_usuario": string }; Returns: undefined
+                           },
+"admin_pedidos_recuperacao":
+{ Args: { "p_deslocamento"?: number,"p_limite"?: number }; Returns: {
+              "atendido_em": string,"atendido_por": string,"estado": string,"id": number,"nome_exibicao": string,"pedido_em": string,"usuario_id": string
+            }[]
+                           },
+"admin_registrar_troca_autenticador":
+{ Args: { "p_motivo": string,"p_usuario": string }; Returns: undefined
+                           },
+"admin_registro_acesso":
+{ Args: { "p_deslocamento"?: number,"p_limite"?: number,"p_usuario"?: string }; Returns: {
+              "alvo_pessoa_id": string,"id": number,"nivel_aal": string,"painel": number,"quando": string,"tipo": string,"usuario_id": string
+            }[]
+                           },
+"admin_revogar_dado_sensivel":
+{ Args: { "p_motivo": string,"p_tipo": string,"p_usuario": string }; Returns: undefined
+                           },
+"admin_revogar_painel":
+{ Args: { "p_motivo": string,"p_painel": number,"p_usuario": string }; Returns: undefined
+                           },
+"admin_usuarios":
+{ Args: { "p_deslocamento"?: number,"p_limite"?: number }; Returns: {
+              "ativo": boolean,"criado_em": string,"dados_sensiveis": (string)[],"eh_coordenador_comercial": boolean,"motivo_inativo": string,"nome_exibicao": string,"paineis": (number)[],"perfil": string,"pessoa_id": string,"usuario_id": string
+            }[]
+                           },
+"minhas_permissoes":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "ativo": boolean,"dados_sensiveis": (string)[],"paineis": (number)[],"perfil": string,"pode_administrar": boolean
+            }[]
+                           },
+"pedir_troca_autenticador":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"registrar_acesso":
+{ Args: { "p_alvo"?: string,"p_painel"?: number,"p_tipo": string }; Returns: undefined
+                           }
           }
           Enums: {
             [_ in never]: never
