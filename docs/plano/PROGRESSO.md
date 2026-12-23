@@ -72,7 +72,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 059 | Fixar as regras de cor do semáforo e do envelhecimento | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `config/semaforo_retencao.sql` 20 itens ok (540 combinações sem dado, nenhuma verde; crítico aberto é vermelho; amarelo vence em 5 dias úteis) |
 | 060 | Declarar a política de retenção e de tamanho do banco | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; sete objetos com prazo e fonte; `config.uso_do_banco()` só para dono e dev; banco descartável em 12 MB; orçamento em `docs/banco/ORCAMENTO-DE-ESPACO.md` é estimativa (produção NÃO VERIFICADA) |
 | 061 | Fechar a suíte de RLS com os sete personagens | F2 | A | em curso | — | `npm run db:testar` → `15 arquivos de teste, 330 itens ok, nenhum reprovado`; matriz com 84 sondas × 8 personagens; objeto sem linha reprova; mutação (tirar `duas_etapas` de `acesso.permissao_painel`) reprova a matriz e a guarda; `docs/banco/MATRIZ-DE-ACESSO.md` gerado |
-| 062 | Aplicar o lote F2-3 e encerrar a fase | F2 | A | a fazer | — | — |
+| 062 | Aplicar o lote F2-3 e encerrar a fase | F2 | A | aguardando o dono | — | lote pronto em `docs/plano/APLICACAO-EM-PRODUCAO.md` (nove migrations); nada aplicado; falta `APROVADO lote F2-3` do dono, depois dos lotes F2-1 e F2-2 |
 | 063 | Escrever o contrato de indicadores | F3 | B | a fazer | — | — |
 | 064 | Criar o esquema de validação do contrato | F3 | B | a fazer | — | — |
 | 065 | Criar `ingestao.fonte` e `ingestao.contrato` | F3 | B | a fazer | — | — |
