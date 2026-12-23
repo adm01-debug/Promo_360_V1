@@ -11,7 +11,7 @@
 // As telas vêm do servidor de desenvolvimento, que o próprio script sobe e derruba:
 //   /entrar                 — entrada (sem conta; nada é enviado)
 //   /dev/casca/painel/...   — prévia da casca sem login (só existe em desenvolvimento)
-//   /dev/componentes        — catálogo interno de componentes
+//   /dev/casca/dev/componentes — catálogo interno, pela prévia (a rota direta exige perfil de desenvolvedor)
 // Nenhuma delas mostra número da empresa.
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -70,8 +70,8 @@ const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean
   { nome: 'gravacao', endereco: '/dev/casca/painel/gravacao', espera: '[data-painel="7"]' },
   { nome: 'sistemas', endereco: '/dev/casca/painel/sistemas', espera: '[data-painel="13"]' },
   { nome: 'gaveta-aberta', endereco: '/dev/casca/painel/gravacao?detalhe=P07.E.01', espera: '[role="dialog"]' },
-  { nome: 'catalogo', endereco: '/dev/componentes', espera: '[data-catalogo]' },
-  { nome: 'catalogo-inteiro', endereco: '/dev/componentes', espera: '[data-catalogo]', inteira: true },
+  { nome: 'catalogo', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]' },
+  { nome: 'catalogo-inteiro', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]', inteira: true },
 ]
 
 async function capturar(navegador: Navegador, base: string, tema: Tema): Promise<string[]> {
