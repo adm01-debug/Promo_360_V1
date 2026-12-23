@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react'
+import { COR_DA_FATIA } from './graficos/tema'
 
 export interface FatiaDaRosca {
   rotulo: string
@@ -18,9 +19,6 @@ interface Propriedades {
   children?: ReactNode
 }
 
-/** Cores das fatias, na ordem: destaque, verde da série e o tom fechado. Não dizem estado. */
-export const COR_DA_FATIA = ['rgb(var(--destaque))', 'rgb(var(--destaque-verde))', 'rgb(var(--destaque-profundo))'] as const
-
 const RAIO = 76
 const TRACO = 38
 const VOLTA = 2 * Math.PI * RAIO
@@ -32,7 +30,9 @@ export function Rosca({ rotulo, fatias, total, tamanho = 190, children }: Propri
   const id = `p360-hachura-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const soma = fatias.reduce((acumulado, fatia) => acumulado + Math.max(0, fatia.valor), 0)
   const todo = Math.max(soma, total ?? 0, Number.EPSILON)
-  let inicio = FOLGA / 2
+  // Onde cada fatia começa: a soma das que vieram antes.
+  const comprimentos = fatias.map((fatia) => (Math.max(0, fatia.valor) / todo) * VOLTA)
+  const inicios = comprimentos.map((_, i) => FOLGA / 2 + comprimentos.slice(0, i).reduce((a, b) => a + b, 0))
 
   return (
     <div data-rosca className="relative inline-flex shrink-0 items-center justify-center" style={{ width: tamanho, height: tamanho }}>
@@ -45,12 +45,10 @@ export function Rosca({ rotulo, fatias, total, tamanho = 190, children }: Propri
           </pattern>
         </defs>
         <g transform="rotate(-90 95 95)" fill="none" strokeWidth={TRACO}>
-          <circle data-trilha cx={95} cy={95} r={RAIO} stroke="currentColor" className="text-trilha" />
+          <circle data-pista cx={95} cy={95} r={RAIO} stroke="currentColor" className="text-trilha" />
           {fatias.map((fatia, i) => {
-            const comprimento = (Math.max(0, fatia.valor) / todo) * VOLTA
-            const visivel = Math.max(comprimento - FOLGA, 0)
-            const deslocamento = -inicio
-            inicio += comprimento
+            const visivel = Math.max((comprimentos[i] ?? 0) - FOLGA, 0)
+            const deslocamento = -(inicios[i] ?? 0)
             if (visivel === 0) return null
             return (
               <circle

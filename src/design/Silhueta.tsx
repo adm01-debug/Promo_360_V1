@@ -145,7 +145,7 @@ export function TracoFantasma({ largura = '4rem', alto = false }: { largura?: st
       aria-hidden="true"
       data-traco-fantasma
       style={{ width: largura }}
-      className={`inline-block max-w-full rounded-pilula bg-suave/20 align-middle ${alto ? 'h-5' : 'h-2.5'}`}
+      className={`inline-block max-w-full rounded-pilula bg-suave/[0.14] align-middle ${alto ? 'h-5' : 'h-2.5'}`}
     />
   )
 }

@@ -8,7 +8,7 @@ const MEDIDA = {
   medio: { disco: 36, icone: 22, selo: 44 },
   grande: { disco: 46, icone: 29, selo: 44 },
   /** Ponto focal do cartão largo do painel. */
-  emblema: { disco: 196, icone: 84, selo: 44 },
+  emblema: { disco: 132, icone: 58, selo: 44 },
 } as const
 
 const GLIFO = {

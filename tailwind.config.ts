@@ -62,7 +62,7 @@ export default {
         sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       fontSize: {
-        pagina: ['var(--texto-pagina)', { lineHeight: '1.25' }],
+        cabecalho: ['var(--texto-pagina)', { lineHeight: '1.25' }],
         'numero-grande': ['var(--texto-numero-grande)', { lineHeight: '1' }],
         numero: ['var(--texto-numero)', { lineHeight: '1' }],
         titulo: ['var(--texto-titulo)', { lineHeight: '1.35' }],

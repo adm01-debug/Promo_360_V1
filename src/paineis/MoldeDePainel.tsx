@@ -234,15 +234,17 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
               <span aria-hidden="true" data-emblema className="emblema hidden md:flex">
                 <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="emblema" />
               </span>
-              <p data-saudacao className="relative text-base text-sutil">
-                {saudacao()}
-              </p>
-              <div className="relative mt-[0.8rem] flex flex-wrap items-center gap-3">
-                <h1 className="text-pagina font-medium">{ficha.nome}</h1>
-                <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="medio" quadrado />
+              <div className="relative flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <p data-saudacao className="text-base text-sutil">
+                  {saudacao()}
+                </p>
                 <Pilula tom={tomDoEstado(ficha.estado)}>{ficha.estado}</Pilula>
               </div>
-              <p className="relative mt-4 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:max-w-[60%]">{ficha.pergunta}</p>
+              <div className="relative mt-[0.8rem] flex max-w-full items-center gap-3 md:max-w-[66%]">
+                <h1 className="min-w-0 text-cabecalho font-medium">{ficha.nome}</h1>
+                <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="medio" quadrado className="shrink-0" />
+              </div>
+              <p className="relative mt-4 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:max-w-[62%]">{ficha.pergunta}</p>
               <div className="relative mt-auto flex flex-col gap-2 pt-4">
                 <ul aria-label="O que este painel traz" className="painel-vidro flex max-w-full flex-col items-stretch p-[19px] sm:flex-row md:max-w-[74%]">
                   {conteudo.map((item, i) => (

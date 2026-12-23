@@ -94,7 +94,7 @@ export function TrilhoLateral({
   return (
     <aside
       data-trilho={recolhido ? 'recolhido' : 'aberto'}
-      className={`lateral sticky top-[var(--moldura-borda)] z-[21] flex h-[calc(100vh-2*var(--moldura-borda))] shrink-0 flex-col transition-[width] duration-300 ease-out ${
+      className={`lateral sticky top-[var(--moldura-borda)] z-[21] flex h-[calc(100vh-2*var(--moldura-borda)-var(--pe-ocupado,0px))] shrink-0 flex-col transition-[width] duration-300 ease-out ${
         recolhido ? 'w-trilho-recolhido' : 'w-trilho'
       }`}
     >

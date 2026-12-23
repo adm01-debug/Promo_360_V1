@@ -1,6 +1,7 @@
 import type { EstadoDoDado } from './estado'
 import { formatar, type Formato } from './formato'
-import { COR_DA_FATIA, Rosca } from './Rosca'
+import { COR_DA_FATIA } from './graficos/tema'
+import { Rosca } from './Rosca'
 import { Silhueta, TracoFantasma } from './Silhueta'
 import { vazioDoEstado } from './textosDeEstado'
 

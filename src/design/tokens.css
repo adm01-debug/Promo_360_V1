@@ -463,8 +463,8 @@
 /* Ponto focal do cartão largo: o disco de ícone em tamanho grande, com halo e dois aros de eco. Só enfeite. */
 .emblema {
   position: absolute;
-  right: 5%;
-  top: 30px;
+  right: 30px;
+  top: 34px;
   align-items: center;
   justify-content: center;
   pointer-events: none;
@@ -479,8 +479,8 @@
 .emblema > .chip-icone {
   position: relative;
   box-shadow:
-    0 0 0 18px rgb(var(--texto) / 0.022),
-    0 0 0 40px rgb(var(--texto) / 0.012);
+    0 0 0 14px rgb(var(--texto) / 0.022),
+    0 0 0 30px rgb(var(--texto) / 0.012);
 }
 [data-vidro='desligado'] .emblema::before {
   display: none;
@@ -645,6 +645,11 @@
   border: 1px dashed rgb(var(--borda-controle) / 0.55);
   border-radius: var(--raio-controle);
   background-image: repeating-linear-gradient(135deg, rgb(var(--suave) / 0.07) 0 1px, transparent 1px 9px);
+}
+
+/* Com a faixa do modo de exemplo no pé da janela, a barra lateral termina antes dela. */
+:root:has([data-faixa-de-exemplo]) {
+  --pe-ocupado: 2.75rem;
 }
 
 /* Faixa do modo de exemplo: listras, para não se confundir com nada da tela. */

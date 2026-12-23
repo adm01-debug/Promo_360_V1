@@ -62,3 +62,6 @@ export function temaDosGraficos(tema: Tema = temaAtivo()): TemaDosGraficos {
     brilho: false,
   }
 }
+
+/** Cores das fatias da rosca, na ordem: destaque, verde da série e o tom fechado. Não dizem estado. */
+export const COR_DA_FATIA = [token('destaque'), token('destaque-verde'), token('destaque-profundo')] as const

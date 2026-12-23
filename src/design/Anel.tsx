@@ -51,7 +51,7 @@ export function Anel({ proporcao, rotulo, interna, nucleo, tamanho = 96, espessu
             return (
               <g key={raio}>
                 <circle
-                  data-trilha
+                  data-pista
                   cx={80}
                   cy={80}
                   r={raio}
