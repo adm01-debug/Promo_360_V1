@@ -1,0 +1,132 @@
+import { EstadoVazio } from './EstadoVazio'
+import { Icone } from './Icone'
+import { CLASSE_DO_TOM, TEXTO_DO_TOM, TOM_DA_GRAVIDADE, type EstadoDoDado, type Gravidade } from './estado'
+import { dataHora, haQuantoTempo } from './formato'
+import type { NomeDoIcone } from './icones'
+import { umPorChave } from './ordenacao'
+import { Pilula } from './Pilula'
+import { Superficie } from './Superficie'
+import { MAXIMO_DE_ATENCAO, NADA_PEDE_ATENCAO, SEM_DADO, TITULO_DA_ATENCAO, vazioDoEstado } from './textosDeEstado'
+
+export interface ItemDeAtencao {
+  id: string
+  /** Um item por causa: dois itens com a mesma causa viram um (vale o primeiro recebido). */
+  causa: string
+  titulo: string
+  detalhe: string
+  /** Área ou painel de onde veio. */
+  area: string
+  gravidade: Gravidade
+  desde: Date | string | null
+  /** Abre o item no sistema dono, em aba nova. É a única ação: nada some por "lido". */
+  referenciaAbrir?: string | null
+}
+
+interface Propriedades {
+  itens: readonly ItemDeAtencao[]
+  /** Hora da última avaliação dos alertas. Sem ela, lista vazia não é "tudo certo": é "sem dado". */
+  avaliadoEm?: Date | string | null
+  estado?: EstadoDoDado
+  /** Abre a lista completa de alertas. */
+  aoVerAlertas?: () => void
+  agora?: Date
+}
+
+const ICONE: Record<Gravidade, NomeDoIcone> = { critica: 'critico', atencao: 'atencao', informativa: 'info' }
+const PALAVRA: Record<Gravidade, string> = { critica: 'crítico', atencao: 'atenção', informativa: 'aviso' }
+const ORDEM: Gravidade[] = ['critica', 'atencao', 'informativa']
+
+/** "Precisa da sua atenção": no máximo 7 itens, um por causa. */
+export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, agora }: Propriedades) {
+  const vazio = vazioDoEstado(estado)
+  const unicos = umPorChave(itens, (item) => item.causa)
+  const visiveis = unicos.slice(0, MAXIMO_DE_ATENCAO)
+  const restantes = unicos.length - visiveis.length
+  const pior = ORDEM.find((gravidade) => unicos.some((item) => item.gravidade === gravidade))
+
+  return (
+    <Superficie como="section" aria-label={TITULO_DA_ATENCAO} className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-titulo font-semibold">{TITULO_DA_ATENCAO}</h2>
+        {vazio === null && unicos.length > 0 && pior && (
+          <p data-contagem className={`text-corpo font-semibold ${TEXTO_DO_TOM[TOM_DA_GRAVIDADE[pior]]}`}>
+            <span className="numero">{unicos.length}</span> {unicos.length === 1 ? 'precisa de ação' : 'precisam de ação'}
+          </p>
+        )}
+      </div>
+
+      {vazio !== null ? (
+        <EstadoVazio tipo={vazio} tamanho="secao" />
+      ) : unicos.length === 0 ? (
+        avaliadoEm ? (
+          <p data-lista-vazia className="flex flex-wrap items-center gap-2 py-4 text-corpo text-suave">
+            <Icone nome="info" tamanho={16} />
+            {NADA_PEDE_ATENCAO}
+            <span className="text-legenda">· última avaliação {dataHora(avaliadoEm)}</span>
+          </p>
+        ) : (
+          <EstadoVazio tipo="sem-dado" tamanho="secao" titulo={SEM_DADO} detalhe="os alertas ainda não foram avaliados" />
+        )
+      ) : (
+        <>
+          <ul className="flex flex-col divide-y divide-borda">
+            {visiveis.map((item) => {
+              const tom = TOM_DA_GRAVIDADE[item.gravidade]
+              return (
+                <li key={item.id} data-causa={item.causa} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-pilula ${CLASSE_DO_TOM[tom]}`}
+                  >
+                    <Icone nome={ICONE[item.gravidade]} />
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <p className="text-corpo font-medium">{item.titulo}</p>
+                    <p className={`text-legenda ${TEXTO_DO_TOM[tom]}`}>
+                      <span className="font-semibold">{PALAVRA[item.gravidade]}</span> · {item.detalhe}
+                      {item.desde && <span> · {haQuantoTempo(item.desde, agora)}</span>}
+                    </p>
+                  </div>
+                  <Pilula tom="neutro" className="hidden lg:inline-flex">
+                    {item.area}
+                  </Pilula>
+                  {item.referenciaAbrir && /^https?:\/\//i.test(item.referenciaAbrir) && (
+                    <a
+                      href={item.referenciaAbrir}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="botao-leve min-h-10 shrink-0 px-3 text-legenda"
+                    >
+                      abrir no sistema dono
+                      <Icone nome="abrir-fora" tamanho={16} />
+                      <span className="sr-only">: {item.titulo} (abre em outra aba)</span>
+                    </a>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+          {(restantes > 0 || aoVerAlertas) && (
+            <div className="flex items-center justify-end gap-3 border-t border-borda pt-3 text-legenda text-suave">
+              {restantes > 0 && (
+                <span data-restantes>
+                  mais <span className="numero">{restantes}</span> em Alertas
+                </span>
+              )}
+              {aoVerAlertas && (
+                <button
+                  type="button"
+                  onClick={aoVerAlertas}
+                  className="inline-flex min-h-10 items-center gap-1 rounded-controle px-2 font-semibold text-destaque-texto underline-offset-2 hover:underline"
+                >
+                  ver alertas
+                  <Icone nome="direita" tamanho={16} />
+                </button>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </Superficie>
+  )
+}

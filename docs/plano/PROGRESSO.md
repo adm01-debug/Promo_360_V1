@@ -32,7 +32,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 019 | Criar o `CartaoNumero` | F1 | A | em curso | — | `npx vitest run src/design/CartaoNumero.test.tsx` → 7 testes ok: `valor={null}` mostra "sem dado" sem comparação nem meta; `meta="sua-meta"` mostra "[SUA META]"; `menor-melhor` com alta fica crítico; Enter e Espaço chamam `aoAbrir` (botão nativo); imagem dos sete estados no catálogo (`docs/design/conferencia-visual/`) |
 | 020 | Preparar o tema dos gráficos e a `Tendencia` | F1 | A | em curso | — | `npx vitest run src/design/Tendencia.test.tsx` → 8 testes ok: `null` no meio gera dois traços; série curta mostra "histórico em formação"; `tema.ts` difere no claro e no escuro; `grep -n "recharts" package.json` vazio; `docs/decisoes/0009-graficos.md` |
 | 021 | Criar a `FaixaPrevisao` | F1 | A | em curso | — | `npx vitest run src/design/FaixaPrevisao.test.tsx` → 6 testes ok: três selos com o texto certo; sem `faixa` cai em `EstadoVazio` sem número isolado; `acerto={null}` mostra "acerto ainda não medido"; "previsão" visível em todo estado `ok` |
-| 022 | Criar a `TabelaIndicadores` e a `ListaAtencao` | F1 | A | a fazer | — | — |
+| 022 | Criar a `TabelaIndicadores` e a `ListaAtencao` | F1 | A | em curso | — | `npx vitest run src/design/listas.test.tsx` → 11 testes ok: 10 itens viram 7 e "mais 3 em Alertas"; mesma `causa` vira um; ordenar por valor deixa sem dado no fim; cabeçalhos e linhas por teclado; `grep -rniE "exportar\|baixar\|imprimir\|copiar tudo" src/design` vazio |
 | 023 | Criar a `Gaveta` de detalhe | F1 | A | a fazer | — | — |
 | 024 | Criar `BarraEtapas`, `Cascata` e `MapaCalor` | F1 | A | a fazer | — | — |
 | 025 | Criar a `LinhaDoDia` e a `LinhaDoPedido` | F1 | A | a fazer | — | — |

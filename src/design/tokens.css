@@ -209,3 +209,10 @@
 [data-vidro='desligado'] .grafico-brilho {
   filter: none;
 }
+
+/* ---------- Tabela (etapa 022) ---------- */
+
+/* Linha sob o cabeçalho fixo: com `border-collapse` a borda não acompanha o cabeçalho ao rolar. */
+.cabecalho-fixo {
+  box-shadow: 0 1px 0 rgb(var(--borda));
+}

@@ -67,3 +67,8 @@ export const TEXTO_DO_SELO: Record<SeloDePrevisao, string> = {
 
 export const ACERTO_NAO_MEDIDO = 'acerto ainda não medido'
 export const PREVISAO_SEM_FAIXA = 'previsão sem faixa não é exibida'
+
+export const NADA_PEDE_ATENCAO = 'nada pede a sua atenção agora'
+export const TITULO_DA_ATENCAO = 'Precisa da sua atenção'
+/** Teto da lista de atenção (seção 2 das melhorias): no máximo 7, um por causa. */
+export const MAXIMO_DE_ATENCAO = 7
