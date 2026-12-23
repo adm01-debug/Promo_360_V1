@@ -20,6 +20,13 @@
       "lote": "F2-1",
       "etapa": "038",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190300_nucleo_posto.sql",
+      "md5": "447a0915d9074fc8cefef5e5f13c7a56",
+      "lote": "F2-1",
+      "etapa": "039",
+      "aplicada_em_producao": null
     }
   ]
 }
