@@ -72,3 +72,14 @@ export const NADA_PEDE_ATENCAO = 'nada pede a sua atenção agora'
 export const TITULO_DA_ATENCAO = 'Precisa da sua atenção'
 /** Teto da lista de atenção (seção 2 das melhorias): no máximo 7, um por causa. */
 export const MAXIMO_DE_ATENCAO = 7
+
+/** Estado da margem (melhorias 3.3): só o custo fechado é margem de verdade. */
+export type EstadoDaMargem = 'prevista' | 'provisoria' | 'fechada'
+
+export const TEXTO_DA_MARGEM: Record<EstadoDaMargem, string> = {
+  prevista: 'margem prevista',
+  provisoria: 'margem provisória',
+  fechada: 'margem fechada',
+}
+
+export const GARGALO = 'gargalo'
