@@ -2,6 +2,7 @@
 -- arquivo antes dos testes. Nunca entra em migration e nunca vai à produção.
 -- Cria o esquema `teste`, com o que os testes usam para simular uma sessão da API.
 -- (auth.jwt() e pgTAP vêm de supabase/tests/harness/iniciar.sql, rodado ao subir o banco.)
+set client_min_messages = warning;
 drop schema if exists teste cascade;
 create schema teste;
 grant usage on schema teste to anon, authenticated, service_role;

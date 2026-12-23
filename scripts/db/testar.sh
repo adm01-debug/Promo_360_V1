@@ -37,7 +37,7 @@ while IFS= read -r arquivo; do
         falhar "teste ${rotulo} reprovou"
       }
       echo "$saida"
-      itens=$((itens + $(echo "$saida" | grep -cE '^ok( |$)' || true)))
+      itens=$((itens + $(echo "$saida" | grep -cE '^ok ' || true)))
       ;;
     *)
       saida="$(rodar_sql -A -t <"$arquivo" 2>&1)" || {

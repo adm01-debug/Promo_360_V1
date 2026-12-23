@@ -30,8 +30,14 @@ comment on schema previsao is 'Espelho do livro de previsões do Fator X (F8).';
 comment on schema cruzamento is 'Linha do dia e linha do pedido (F7).';
 comment on schema api is 'Única superfície exposta à tela: views security_invoker e RPCs.';
 
--- Nada do Promo 360 mora em `public`, e a API não tem o que fazer lá.
+-- Nada do Promo 360 mora em `public`, e a API não tem o que fazer lá. Saem os privilégios que o
+-- Supabase dá a `anon` e `authenticated` no esquema e, para o caso de um objeto nascer lá por
+-- engano, os que eles ganhariam sozinhos (privilégios padrão do papel que aplica as migrations).
+-- O USAGE que o Postgres dá a PUBLIC nesse esquema fica: tirá-lo atingiria os papéis internos do Supabase.
 revoke all on schema public from anon, authenticated;
+alter default privileges in schema public revoke all on tables from anon, authenticated;
+alter default privileges in schema public revoke all on sequences from anon, authenticated;
+alter default privileges in schema public revoke all on functions from anon, authenticated;
 
 -- `anon` (quem não entrou) não recebe nada. `authenticated` e `service_role` recebem só USAGE:
 -- as views security_invoker de `api` leem as tabelas com o privilégio de quem chama, e a RLS decide.

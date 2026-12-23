@@ -20,9 +20,16 @@ select case when bool_and(has_schema_privilege('authenticated', nspname, 'USAGE'
 from pg_namespace
 where nspname in ('nucleo','acesso','config','ingestao','medida','alerta','previsao','cruzamento','api');
 
-select case when not has_schema_privilege('anon', 'public', 'USAGE') and not has_schema_privilege('authenticated', 'public', 'USAGE')
-            then 'ok: anon e authenticated sem acesso ao esquema public'
-            else 'FALHOU: anon ou authenticated ainda alcança o esquema public' end;
+select case when count(*) = 0 then 'ok: anon e authenticated sem privilégio próprio no esquema public'
+            else 'FALHOU: anon ou authenticated ainda tem privilégio próprio no esquema public' end
+from pg_namespace n, lateral aclexplode(n.nspacl) a
+where n.nspname = 'public' and a.grantee in ('anon'::regrole, 'authenticated'::regrole);
+
+select case when count(*) = 0 then 'ok: objeto novo em public não nasce liberado a anon nem a authenticated'
+            else 'FALHOU: privilégio padrão em public ainda libera anon ou authenticated' end
+from pg_default_acl d, lateral aclexplode(d.defaclacl) a
+where d.defaclnamespace = 'public'::regnamespace and d.defaclrole = current_user::regrole
+  and a.grantee in ('anon'::regrole, 'authenticated'::regrole);
 
 select case when count(*) = 0 then 'ok: public sem tabela'
             else 'FALHOU: ' || count(*) || ' tabela(s) em public' end

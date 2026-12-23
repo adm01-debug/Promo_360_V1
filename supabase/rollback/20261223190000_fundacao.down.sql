@@ -15,6 +15,9 @@ drop schema if exists nucleo;
 
 -- O acesso de anon e authenticated ao esquema public volta ao padrão do Supabase.
 grant usage on schema public to anon, authenticated;
+alter default privileges in schema public grant all on tables to anon, authenticated;
+alter default privileges in schema public grant all on sequences to anon, authenticated;
+alter default privileges in schema public grant all on functions to anon, authenticated;
 
 -- As extensões ficam: não há como saber, daqui, se já existiam antes da migration (o Vault vem
 -- ligado nos projetos novos). Remover pg_cron ou pg_net é decisão manual, fora da reversão.
