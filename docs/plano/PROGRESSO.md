@@ -48,7 +48,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 035 | Criar extensões, esquemas, GRANTs de base e a exigência de duas etapas | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `guardas/catalogo.sql` 12 itens ok (RLS e `duas_etapas` em toda tabela, nada para `anon`, nada em `public`) |
 | 036 | Expor só o esquema `api` e gerar os tipos da tela | F2 | A | em curso | — | `so_api.sh` → nove linhas `406 PGRST106` e `api` nunca 406; `npm run db:tipos:conferir` → `tipos em dia`, e reprova depois de edição à mão; CLI `supabase` 3.8.0 como dependência de desenvolvimento; ajuste "Esquemas expostos" em produção fica no lote F2-1 |
 | 037 | Criar `nucleo.unidade`, `empresa_emissora`, `setor` e `cargo` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `nucleo/estrutura.sql` 17 itens ok |
-| 038 | Criar `nucleo.pessoa_ref` com a chave única do colaborador | F2 | A | a fazer | — | — |
+| 038 | Criar `nucleo.pessoa_ref` com a chave única do colaborador | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; coberto por `nucleo/estrutura.sql` e pela guarda de colunas de dado pessoal |
 | 039 | Criar `nucleo.posto_ref` e `nucleo.cobertura_ref` | F2 | A | a fazer | — | — |
 | 040 | Criar `nucleo.escala_ref` e a regra "escala não cadastrada" | F2 | A | a fazer | — | — |
 | 041 | Criar `nucleo.feriado_ref` | F2 | A | a fazer | — | — |
