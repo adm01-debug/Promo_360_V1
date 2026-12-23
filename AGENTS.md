@@ -2,6 +2,10 @@
 
 Regras gerais do dono (onde trabalhar, git, banco, segurança, postura): `~/REGRAS-DOS-AGENTES.md`. Leia antes de tudo. Este arquivo só traz o que é próprio deste sistema.
 
+## Antes de cada etapa
+
+Toda etapa do `docs/plano/PLANO.md` começa e termina pelo `docs/plano/PROCEDIMENTO-DO-EXECUTOR.md`: ler as regras, apresentar-se no mural, conferir as PRs abertas, trabalhar em worktree própria e fechar a linha da etapa no quadro de progresso.
+
 ## O que é
 
 Painel de gestão da diretoria. Sistema separado, que **só lê** indicadores dos sistemas donos e não grava em nenhum deles. Uso no computador, tema claro e escuro.
