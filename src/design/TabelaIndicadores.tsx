@@ -9,6 +9,7 @@ import type { Ponto } from './graficos/geometria'
 import { ordenarPorNumero, ordenarPorTexto, type Direcao } from './ordenacao'
 import { Pilula } from './Pilula'
 import { SeloOrigem, type Origem } from './SeloOrigem'
+import { Silhueta, TracoFantasma } from './Silhueta'
 import { Tendencia } from './Tendencia'
 import { SEM_DADO, SUA_META, TITULO_DO_VAZIO, vazioDoEstado } from './textosDeEstado'
 
@@ -143,15 +144,17 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
                   {comDado ? (
                     <span className="numero font-semibold">{formatar(linha.valor, linha.formato)}</span>
                   ) : (
-                    <Pilula tom="cinza" icone="sem-dado">
+                    <Pilula tom="cinza" icone={tipo === 'aguardando-implantacao' ? 'ampulheta' : 'sem-dado'}>
                       {tipo && tipo !== 'carregando' ? TITULO_DO_VAZIO[tipo] : SEM_DADO}
                     </Pilula>
                   )}
                 </td>
                 <td className="numero px-4 py-3 text-right text-suave">
-                  {comDado && linha.mediana != null ? formatar(linha.mediana, linha.formato) : ''}
+                  {comDado ? (linha.mediana != null ? formatar(linha.mediana, linha.formato) : '') : <TracoFantasma largura="2.5rem" />}
                 </td>
-                <td className="px-4 py-3">{comDado && linha.comparacao && <Comparacao {...linha.comparacao} />}</td>
+                <td className="px-4 py-3">
+                  {comDado ? linha.comparacao && <Comparacao {...linha.comparacao} /> : <TracoFantasma largura="5rem" />}
+                </td>
                 <td className="px-4 py-3 text-legenda">
                   {linha.meta === undefined ? (
                     ''
@@ -167,8 +170,10 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
                   )}
                 </td>
                 <td className="w-28 px-4 py-3">
-                  {comDado && linha.tendencia && (
-                    <Tendencia pontos={linha.tendencia} rotulo={linha.nome} formato={linha.formato} altura={32} />
+                  {comDado ? (
+                    linha.tendencia && <Tendencia pontos={linha.tendencia} rotulo={linha.nome} formato={linha.formato} altura={32} />
+                  ) : (
+                    <Silhueta tipo="linha" formato="selo" className="h-8 w-24" />
                   )}
                 </td>
                 <td className="px-4 py-3">

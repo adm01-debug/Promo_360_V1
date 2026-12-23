@@ -12,6 +12,7 @@ const CORES = [
   'borda-controle',
   'texto',
   'suave',
+  'lateral',
   'destaque',
   'sobre-destaque',
   'destaque-texto',

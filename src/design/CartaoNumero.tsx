@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react'
+import { ChipDeIcone } from './ChipDeIcone'
 import { Comparacao, type DadosDaComparacao } from './Comparacao'
 import { EstadoVazio } from './EstadoVazio'
 import { Icone } from './Icone'
 import type { NomeDoIcone } from './icones'
 import type { EstadoDoDado } from './estado'
 import { formatar, partesDoValor, percentual, type Formato } from './formato'
+import { MarcaDeExemplo } from './MarcaDeExemplo'
 import { SeloOrigem, type Origem } from './SeloOrigem'
+import { Silhueta, type TipoDeSilhueta } from './Silhueta'
 import { Superficie } from './Superficie'
 import { SUA_META, vazioDoEstado } from './textosDeEstado'
 
@@ -32,6 +35,15 @@ interface Propriedades {
   icone?: NomeDoIcone
   /** Minigráfico à direita (a `Tendencia`). Só aparece com valor. */
   miniatura?: ReactNode
+  /** Gráfico largo no pé do cartão. Só aparece com valor. */
+  grafico?: ReactNode
+  /** Forma do gráfico que o cartão vai ter: enquanto não há número, ela aparece em traço fantasma. */
+  silhueta?: TipoDeSilhueta
+  /** Sistema de onde o número vai vir ("virá de Fast"). Só aparece enquanto não há fonte ligada. */
+  fontePrevista?: string | null
+  /** Valores do modo de exemplo: o cartão leva a marca "exemplo". */
+  deExemplo?: boolean
+  className?: string
 }
 
 function Valor({ texto, grande }: { texto: string; grande: boolean }) {
@@ -45,7 +57,10 @@ function Valor({ texto, grande }: { texto: string; grande: boolean }) {
   )
 }
 
-/** O cartão dos números de entrada. Sem dado fica esmaecido, em cinza: nunca zero, nunca some. */
+/** Estados em que o cartão guarda o lugar do gráfico: há o que esperar. Erro e falta de acesso não desenham nada. */
+const COM_LUGAR_RESERVADO = new Set(['sem-dado', 'aguardando-implantacao', 'historico-em-formacao'])
+
+/** O cartão dos números de entrada. Sem dado mostra a silhueta do gráfico em traço fantasma: nunca zero, nunca some. */
 export function CartaoNumero({
   codigo,
   rotulo,
@@ -61,10 +76,16 @@ export function CartaoNumero({
   tamanho = 'padrao',
   icone = 'atividade',
   miniatura,
+  grafico,
+  silhueta,
+  fontePrevista,
+  deExemplo = false,
+  className = '',
 }: Propriedades) {
   const vazio = vazioDoEstado(valor === null && estado === 'ok' ? 'sem-dado' : estado)
   const temValor = vazio === null && valor !== null
   const grande = tamanho === 'destaque'
+  const reservado = !temValor && silhueta !== undefined && vazio !== null && COM_LUGAR_RESERVADO.has(vazio)
 
   return (
     <Superficie
@@ -72,22 +93,15 @@ export function CartaoNumero({
       data-cartao-numero
       data-codigo={codigo}
       data-estado={temValor ? 'ok' : vazio}
-      className={`relative flex min-w-0 flex-col gap-4 ${grande ? 'sm:col-span-2' : ''} ${
+      className={`relative flex min-w-0 flex-col gap-4 ${
         aoAbrir ? 'transition-shadow focus-within:shadow-sombra-2 hover:shadow-sombra-2' : ''
-      }`}
+      } ${className}`.trim()}
     >
       {/* A largura que conta é a do cartão, não a da janela: estreito, o minigráfico desce para baixo do texto. */}
       <div data-cabecalho className="flex flex-wrap items-start gap-3 [container-type:inline-size]">
-        <span
-          aria-hidden="true"
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-pilula border ${
-            temValor ? 'border-destaque/40 bg-destaque-suave text-destaque-texto' : 'border-borda bg-cinza-fundo text-cinza-texto'
-          }`}
-        >
-          <Icone nome={icone} />
-        </span>
+        <ChipDeIcone icone={icone} tamanho={grande ? 'grande' : 'medio'} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h3 className="text-legenda font-medium text-suave">
+          <h3 className={`font-medium text-suave ${grande ? 'text-corpo' : 'text-legenda'}`}>
             {aoAbrir ? (
               <button
                 type="button"
@@ -116,10 +130,11 @@ export function CartaoNumero({
               {comparacao && <Comparacao {...comparacao} />}
             </>
           ) : (
-            <EstadoVazio tipo={vazio ?? 'sem-dado'} tamanho="cartao" />
+            <EstadoVazio tipo={vazio ?? 'sem-dado'} tamanho={reservado ? 'marca' : 'cartao'} />
           )}
-          {legenda && <p className="text-legenda text-suave">{legenda}</p>}
+          {legenda && <p className={`text-legenda text-suave ${reservado || temValor ? 'line-clamp-3' : ''}`}>{legenda}</p>}
         </div>
+        {deExemplo && temValor && <MarcaDeExemplo />}
         {temValor && miniatura && (
           <div
             data-miniatura
@@ -129,6 +144,35 @@ export function CartaoNumero({
           </div>
         )}
       </div>
+
+      {temValor && grafico && (
+        <div data-grafico className="mt-auto">
+          {grafico}
+        </div>
+      )}
+
+      {reservado && silhueta && (
+        <div data-lugar-reservado className={`mt-auto flex items-end justify-center ${grande ? 'min-h-32' : 'min-h-16'}`}>
+          <Silhueta
+            tipo={silhueta}
+            className={
+              silhueta === 'anel' || silhueta === 'rosca'
+                ? grande
+                  ? 'h-32 w-32'
+                  : 'h-16 w-16'
+                : silhueta === 'medidor'
+                  ? grande
+                    ? 'h-28 w-48'
+                    : 'h-16 w-28'
+                  : silhueta === 'barra-meta'
+                    ? 'h-10 w-full'
+                    : grande
+                      ? 'h-32 w-full'
+                      : 'h-16 w-full'
+            }
+          />
+        </div>
+      )}
 
       {temValor && meta && (
         <p data-meta className="flex flex-wrap items-center gap-x-2 text-legenda text-suave">
@@ -145,7 +189,11 @@ export function CartaoNumero({
         </p>
       )}
 
-      <SeloOrigem {...origem} className="mt-auto border-t border-borda pt-3" />
+      <SeloOrigem
+        {...origem}
+        prevista={fontePrevista}
+        className={`border-t border-borda pt-3 ${(temValor && grafico) || reservado ? '' : 'mt-auto'}`}
+      />
     </Superficie>
   )
 }

@@ -12,8 +12,8 @@ import { SeletorPeriodo } from '../design/SeletorPeriodo'
 import { aplicarTema, aplicarVidro } from '../design/tema'
 import { TITULO_DO_VAZIO, TODAS_AS_EMPRESAS_ROTULO } from '../design/textosDeEstado'
 import { useTema, useVidro } from '../design/useAparencia'
+import { ChaveDeExemplo } from '../exemplo/ChaveDeExemplo'
 import type { PainelDoCatalogo } from '../paineis/fichas'
-import { saudacao } from './saudacao'
 
 interface Propriedades {
   aoSair: () => void
@@ -25,6 +25,7 @@ interface Propriedades {
   empresas?: readonly { id: string; nome: string }[]
   /** Hora da última coleta. Sem ela, o topo diz que os dados ainda aguardam implantação. */
   atualizadoEm?: Date | string | null
+  /** "Agora" para a conta de "atualizado há…" (os testes fixam a hora). */
   agora?: Date
 }
 
@@ -52,8 +53,8 @@ function BotaoDeIcone(props: {
       aria-pressed={props.pressionado}
       aria-expanded={props.expandido}
       aria-controls={props.controla}
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-controle border text-texto hover:bg-relevo ${
-        props.pressionado ? 'border-borda bg-relevo' : 'border-transparent'
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-pilula border hover:bg-relevo hover:text-texto ${
+        props.pressionado ? 'border-borda bg-relevo text-texto' : 'border-transparent text-suave'
       }`}
     >
       <Icone nome={props.icone} />
@@ -92,8 +93,8 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-borda bg-superficie">
-      <div className="flex min-h-[var(--altura-topo)] items-center gap-4 px-5 py-2">
+    <header className="topo sticky top-0 z-30">
+      <div className="flex min-h-[var(--altura-topo)] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-2">
         <BotaoDeIcone
           icone="recolher-trilho"
           rotulo={trilhoRecolhido ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
@@ -101,12 +102,29 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
           pressionado={trilhoRecolhido}
         />
 
-        <div className="flex min-w-0 flex-col">
-          <p className="text-legenda text-suave">{saudacao(agora)}</p>
-          <MigalhasNivel empresa={nomeDaEmpresa} setor={recorte.setor} pessoa={recorte.pessoa} aoSubir={subirPara} />
+        {/* O recorte vale para a tela inteira: empresa, período e o nível em que a pessoa está. */}
+        <div data-recorte className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+          <SeletorEmpresa valor={recorte.empresa} todas={TODAS_AS_EMPRESAS} empresas={empresas} aoMudar={(empresa) => mudar({ empresa })} />
+          <SeletorPeriodo valor={recorte.periodo} opcoes={PERIODOS} aoMudar={(periodo) => mudar({ periodo })} />
+          {(recorte.setor || recorte.empresa !== TODAS_AS_EMPRESAS) && (
+            <MigalhasNivel empresa={nomeDaEmpresa} setor={recorte.setor} pessoa={recorte.pessoa} aoSubir={subirPara} />
+          )}
         </div>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <span data-ultima-atualizacao className="flex items-center">
+            {atualizadoEm ? (
+              <span className="flex items-center gap-1.5 text-legenda text-suave">
+                <Icone nome="relogio" tamanho={16} />
+                atualizado {haQuantoTempo(atualizadoEm, agora)}
+              </span>
+            ) : (
+              <Pilula tom="cinza" icone="ampulheta">
+                {`dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}
+              </Pilula>
+            )}
+          </span>
+          <ChaveDeExemplo />
           <form role="search" onSubmit={aoBuscar} className="relative hidden items-center md:flex">
             <span aria-hidden="true" className="pointer-events-none absolute left-3 text-suave">
               <Icone nome="busca" tamanho={16} />
@@ -121,7 +139,7 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
                 setBusca(evento.target.value)
                 irParaOPainel(evento.target.value, true)
               }}
-              className="min-h-10 w-56 rounded-pilula border border-borda-controle bg-relevo pl-9 pr-3 text-corpo text-texto placeholder:text-suave"
+              className="min-h-10 w-48 rounded-pilula border border-borda-controle bg-superficie/70 pl-9 pr-3 text-corpo text-texto placeholder:text-suave"
             />
             <datalist id={idDaLista}>
               {paineis.map((painel) => (
@@ -167,30 +185,11 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
             </div>
           </div>
 
-          <button type="button" className="botao-leve min-h-10" onClick={aoSair}>
+          <button type="button" className="botao-leve min-h-10 rounded-pilula" onClick={aoSair}>
             <Icone nome="sair" tamanho={16} />
             Sair
           </button>
         </div>
-      </div>
-
-      {/* Barra do recorte: o que vale para a tela inteira (empresa e período) e a hora do dado. */}
-      <div data-recorte className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-borda px-5 py-2">
-        <SeletorEmpresa valor={recorte.empresa} todas={TODAS_AS_EMPRESAS} empresas={empresas} aoMudar={(empresa) => mudar({ empresa })} />
-        <SeletorPeriodo valor={recorte.periodo} opcoes={PERIODOS} aoMudar={(periodo) => mudar({ periodo })} />
-
-        <span data-ultima-atualizacao className="ml-auto flex items-center">
-          {atualizadoEm ? (
-            <span className="flex items-center gap-1.5 text-legenda text-suave">
-              <Icone nome="relogio" tamanho={16} />
-              atualizado {haQuantoTempo(atualizadoEm, agora)}
-            </span>
-          ) : (
-            <Pilula tom="cinza" icone="ampulheta">
-              {`dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}
-            </Pilula>
-          )}
-        </span>
       </div>
     </header>
   )

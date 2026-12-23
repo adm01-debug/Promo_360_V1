@@ -1,6 +1,6 @@
 import { Icone } from './Icone'
 import { dataHora, haQuantoTempo } from './formato'
-import { DESATUALIZADO, FONTE_NAO_LIGADA, SEM_HORA } from './textosDeEstado'
+import { DESATUALIZADO, FONTE_NAO_LIGADA, SEM_HORA, VIRA_DE } from './textosDeEstado'
 
 export interface Origem {
   /** Nome do sistema dono do dado. */
@@ -11,6 +11,8 @@ export interface Origem {
 }
 
 interface Propriedades extends Origem {
+  /** Sistema de onde o número vai vir quando a fonte for ligada. Só aparece enquanto não há fonte. */
+  prevista?: string | null
   /** Dado mais velho que isto ganha a marca "desatualizado". */
   limiteEmMinutos?: number
   agora?: Date
@@ -20,7 +22,7 @@ interface Propriedades extends Origem {
 const ehEnderecoSeguro = (endereco: string) => /^https?:\/\//i.test(endereco)
 
 /** De onde veio o número e quando foi atualizado. Sem fonte, não mostra hora nenhuma. */
-export function SeloOrigem({ fonte, atualizadoEm, referenciaAbrir, limiteEmMinutos, agora, className = '' }: Propriedades) {
+export function SeloOrigem({ fonte, atualizadoEm, referenciaAbrir, prevista, limiteEmMinutos, agora, className = '' }: Propriedades) {
   const base = `flex flex-wrap items-center gap-x-2 gap-y-1 text-legenda text-suave ${className}`.trim()
 
   if (!fonte) {
@@ -28,6 +30,11 @@ export function SeloOrigem({ fonte, atualizadoEm, referenciaAbrir, limiteEmMinut
       <p data-origem="sem-fonte" className={base}>
         <Icone nome="sem-dado" tamanho={16} />
         {FONTE_NAO_LIGADA}
+        {prevista && (
+          <span data-fonte-prevista className="min-w-0 truncate" title={prevista}>
+            · {VIRA_DE} <span className="font-medium text-texto">{prevista}</span>
+          </span>
+        )}
       </p>
     )
   }
