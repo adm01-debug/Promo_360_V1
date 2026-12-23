@@ -41,10 +41,12 @@ Vite + React + TypeScript (strict) + Tailwind + React Router + `@supabase/supaba
 
 ## Pendências abertas (registradas aqui, não espalhadas no código)
 
-1. **Quem vê qual painel** — `src/auth/permissoes.ts`. O banco ainda não tem tabela de perfis e permissões: hoje todo usuário que entrou com as duas etapas vê os 13 painéis e a administração. Falta a migration (com RLS) e trocar as duas funções desse arquivo: liberação por usuário (Q8, Q14, Q52), Rentabilidade só para o dono e o Coordenador Comercial (Q53), administração só para o dono e o desenvolvedor (Q50). A regra precisa valer no banco, não só na tela.
-2. **Duas etapas no banco** — a tela exige a segunda etapa, mas toda tabela futura precisa exigir o mesmo na RLS (`aal2`), senão a exigência é só visual.
-3. **Empresas emissoras** — `src/casca/filtros.ts`. O seletor só oferece "Todas as empresas": a lista das três emissoras (Q54) ainda não tem fonte.
-4. **Fichas dentro do pacote da tela** — o texto das fichas (definições e regras de alerta) vai no pacote público do site. Antes de hospedar, o dono decide se isso é aceitável ou se as fichas passam a ser servidas pelo banco, só para quem entrou.
-5. **Perda do autenticador** — não há tela de recuperação; hoje a troca é feita pelo dono ou pelo desenvolvedor no console do Supabase.
-6. **Logotipo oficial** — a marca na tela é provisória e neutra (`src/casca/Marca.tsx`).
-7. **Hospedagem** — ainda não definida; a tela usa rotas do navegador e precisa da regra "toda rota abre o `index.html`".
+Cada pendência tem a etapa do `docs/plano/PLANO.md` que a resolve; o andamento fica em `docs/plano/PROGRESSO.md`.
+
+1. **Quem vê qual painel** — `src/auth/permissoes.ts`. O banco ainda não tem tabela de perfis e permissões: hoje todo usuário que entrou com as duas etapas vê os 13 painéis e a administração. Falta a migration (com RLS) e trocar as duas funções desse arquivo: liberação por usuário (Q8, Q14, Q52), Rentabilidade só para o dono e o Coordenador Comercial (Q53), administração só para o dono e o desenvolvedor (Q50). A regra precisa valer no banco, não só na tela. **Resolve:** etapas 046 e 047 (banco) e 050 (tela lê as permissões do banco).
+2. **Duas etapas no banco** — a tela exige a segunda etapa, mas toda tabela futura precisa exigir o mesmo na RLS (`aal2`), senão a exigência é só visual. **Resolve:** etapas 035 e 045.
+3. **Empresas emissoras** — `src/casca/filtros.ts`. O seletor só oferece "Todas as empresas": a lista das três emissoras (Q54) ainda não tem fonte. **Resolve:** etapas 037 (tabela), 121 (carga pelo Finance) e 028 (seletor no topo).
+4. **Fichas dentro do pacote da tela** — o texto das fichas (definições e regras de alerta) vai no pacote público do site. Antes de hospedar, o dono decide se isso é aceitável ou se as fichas passam a ser servidas pelo banco, só para quem entrou. **Resolve:** etapa 010.
+5. **Perda do autenticador** — não há tela de recuperação; hoje a troca é feita pelo dono ou pelo desenvolvedor no console do Supabase. **Resolve:** etapas 048 e 058.
+6. **Logotipo oficial** — a marca na tela é provisória e neutra (`src/casca/Marca.tsx`). **Resolve:** etapa 016.
+7. **Hospedagem** — ainda não definida; a tela usa rotas do navegador e precisa da regra "toda rota abre o `index.html`". **Resolve:** etapa 011 (decisão e regra de rota) e 246 (publicação).
