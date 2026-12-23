@@ -4,7 +4,8 @@ set local search_path = extensions, pg_catalog;
 
 select plan(11);
 
-insert into medida.indicador (codigo, painel, familia, nome) values ('P07.F1.I01', 7, 'F1', 'indicador de teste');
+insert into medida.indicador (codigo, painel, familia, nome) values ('P07.F1.I01', 7, 'F1', 'indicador de teste')
+ on conflict (codigo) do update set nome = excluded.nome, unidade = excluded.unidade, ativo = true;
 insert into ingestao.execucao_coleta (fonte) values ('fast');
 
 select throws_ok(

@@ -13,7 +13,9 @@ insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, est
 insert into ingestao.execucao_coleta (fonte, resultado, respondida_em, gerado_em, sinal_de_vida, itens_aceitos, itens_rejeitados)
 values ('simulador', 'ok', now() - interval '30 seconds', now() - interval '31 seconds', now() - interval '30 seconds', 0, 0);
 
--- Sem catálogo carregado (antes da etapa 085): a rotina roda e não grava item nenhum.
+-- O catálogo já vem carregado (etapa 085): os quatro códigos da saúde saem daqui para provar que,
+-- sem o código no catálogo, a rotina roda e não grava item nenhum.
+delete from medida.indicador where codigo in ('P13.F2.I01', 'P13.F2.I03', 'P13.F2.I06', 'P13.F2.I07');
 select is(ingestao.rodar_saude(), (select count(*)::integer from ingestao.fonte), 'rodar_saude passa por todas as fontes');
 select is((select count(*) from ingestao.item_aceito where fonte = 'promo360'), 0::bigint, 'sem o código no catálogo, nenhum item é inventado');
 select is((select estado from ingestao.saude_fonte where fonte = 'simulador'), 'viva_sem_movimento', 'fonte coletando: viva');
@@ -29,7 +31,8 @@ select is((select estado from ingestao.saude_fonte where fonte = 'simulador'), '
 -- Com o catálogo carregado: grava os números do painel 13 como itens da fonte interna.
 insert into medida.indicador (codigo, painel, familia, nome) values
   ('P13.F2.I01', 13, 'F2', 'Ligações paradas'), ('P13.F2.I03', 13, 'F2', 'Idade do dado mais antigo não entregue'),
-  ('P13.F2.I07', 13, 'F2', 'Rotinas automáticas com falha');
+  ('P13.F2.I07', 13, 'F2', 'Rotinas automáticas com falha')
+ on conflict (codigo) do update set nome = excluded.nome, unidade = excluded.unidade, ativo = true;
 select ingestao.rodar_saude();
 select is((select string_agg(codigo, ', ' order by codigo) from ingestao.item_aceito where fonte = 'promo360'),
           'P13.F2.I01, P13.F2.I03, P13.F2.I07', 'grava só os códigos que existem no catálogo');
