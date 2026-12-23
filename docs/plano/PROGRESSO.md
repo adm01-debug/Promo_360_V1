@@ -90,7 +90,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 077 | Criar `ingestao.saude_fonte`: sinal de vida separado de movimento | F3 | B | a fazer | — | — |
 | 078 | Agendar a rotina `saude-fontes` | F3 | B | a fazer | — | — |
 | 079 | Criar o mapa de chaves entre os sistemas | F3 | B | a fazer | — | — |
-| 080 | Construir o simulador local de fonte | F3 | B | a fazer | — | — |
+| 080 | Construir o simulador local de fonte | F3 | B | em curso | — | `SUPABASE_URL=https://<projeto oficial> npm run simulador` → `trava do simulador: … não é localhost nem 127.0.0.1`, código 1; os modos respondem como descrito (boa e vazia 200, erro500 500, lenta 200 depois do atraso, silencio derruba a conexão, fora_de_ordem alterna agora e um minuto atrás, repetida repete o mesmo `gerado_em`, versao_desconhecida manda `contrato_versao` 9); `git grep -n simulador supabase/migrations` vazio; `ferramentas/simulador-fonte/LEIAME.md`; feita antes da 068 porque os testes da coleta dependem dela |
 | 081 | Montar o conjunto de casos de contrato | F3 | B | a fazer | — | — |
 | 082 | Contar chamadas de edge function e uso do `pg_net` contra o teto | F3 | B | a fazer | — | — |
 | 083 | Agendar a rotina `limpeza-ingestao` | F3 | B | a fazer | — | — |
