@@ -62,14 +62,25 @@ function acharPlaywright(): string {
   return ultimo
 }
 
-/** Telas capturadas na janela de 1440 × 900. `espera` é o seletor que prova que a tela montou. */
-const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean }[] = [
+/**
+ * Telas capturadas na janela de 1440 × 900. `espera` é o seletor que prova que a tela montou.
+ * `exemplo`: abre a prévia como o perfil master (`?como-master`), liga a chave "ver com dados de
+ * exemplo" e espera os valores de demonstração chegarem. A faixa de aviso aparece em toda imagem.
+ */
+const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean; exemplo?: boolean }[] = [
   { nome: 'entrada', endereco: '/entrar', espera: '#raiz > *' },
   { nome: 'visao-geral', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]' },
   { nome: 'visao-geral-inteira', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]', inteira: true },
   { nome: 'gravacao', endereco: '/dev/casca/painel/gravacao', espera: '[data-painel="7"]' },
   { nome: 'sistemas', endereco: '/dev/casca/painel/sistemas', espera: '[data-painel="13"]' },
   { nome: 'gaveta-aberta', endereco: '/dev/casca/painel/gravacao?detalhe=P07.E.01', espera: '[role="dialog"]' },
+  { nome: 'definir-senha', endereco: '/entrar/definir-senha', espera: '#raiz > *' },
+  { nome: 'comercial', endereco: '/dev/casca/painel/comercial', espera: '[data-painel="2"]' },
+  { nome: 'gravacao-inteira', endereco: '/dev/casca/painel/gravacao', espera: '[data-painel="7"]', inteira: true },
+  { nome: 'exemplo-visao-geral', endereco: '/dev/casca/painel/visao-geral?como-master', espera: '[data-painel="1"]', exemplo: true },
+  { nome: 'exemplo-visao-geral-inteira', endereco: '/dev/casca/painel/visao-geral?como-master', espera: '[data-painel="1"]', exemplo: true, inteira: true },
+  { nome: 'exemplo-gravacao', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true },
+  { nome: 'exemplo-gravacao-inteira', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true, inteira: true },
   { nome: 'catalogo', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]' },
   { nome: 'catalogo-inteiro', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]', inteira: true },
 ]
@@ -91,6 +102,11 @@ async function capturar(navegador: Navegador, base: string, tema: Tema): Promise
     const pagina = await contexto.newPage()
     await pagina.goto(base + tela.endereco, { waitUntil: 'networkidle' })
     await pagina.waitForSelector(tela.espera, { timeout: 15_000 })
+    if (tela.exemplo) {
+      await pagina.locator('[data-chave-de-exemplo]').first().click()
+      await pagina.waitForSelector('[data-faixa-de-exemplo]', { timeout: 5000 })
+      await pagina.waitForSelector('[data-cartao-numero] [data-valor]', { timeout: 15_000 })
+    }
     await pagina.evaluate(() => document.fonts.ready.then(() => undefined))
     await pagina.waitForTimeout(150)
     const arquivo = `${tela.nome}-${tema}.png`

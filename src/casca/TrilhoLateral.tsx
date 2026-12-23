@@ -29,10 +29,8 @@ interface Propriedades {
 const classeDoItem =
   (recolhido: boolean) =>
   ({ isActive }: { isActive: boolean }) =>
-    `group flex min-h-10 items-center gap-3 rounded-controle border text-corpo ${recolhido ? 'justify-center px-0' : 'px-3'} ${
-      isActive
-        ? 'border-destaque/40 bg-destaque-suave font-semibold text-destaque-texto'
-        : 'border-transparent text-texto hover:bg-relevo'
+    `group relative flex min-h-10 items-center gap-3 rounded-controle text-corpo ${recolhido ? 'justify-center px-0' : 'px-3'} ${
+      isActive ? 'item-ativo font-semibold' : 'text-texto hover:bg-texto/5'
     }`
 
 function Item(props: { para: string; icone: NomeDoIcone; nome: string; recolhido: boolean; cor?: CorDoSemaforo | null; comPonto?: boolean }) {
@@ -86,7 +84,7 @@ export function TrilhoLateral({
   return (
     <aside
       data-trilho={recolhido ? 'recolhido' : 'aberto'}
-      className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-borda bg-superficie ${recolhido ? 'w-trilho-recolhido' : 'w-trilho'}`}
+      className={`lateral sticky top-0 flex h-screen shrink-0 flex-col ${recolhido ? 'w-trilho-recolhido' : 'w-trilho'}`}
     >
       <div className={`flex h-[var(--altura-topo)] shrink-0 items-center ${recolhido ? 'justify-center' : 'px-5'}`}>
         <Marca compacta={recolhido} />
@@ -108,7 +106,7 @@ export function TrilhoLateral({
               (recolhido ? (
                 <hr className="mx-2 my-2 border-borda" />
               ) : (
-                <p aria-hidden="true" className="truncate px-3 pb-1 pt-3 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-suave">
+                <p aria-hidden="true" className="truncate px-3 pb-1.5 pt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-suave">
                   {grupo.titulo}
                 </p>
               ))}
