@@ -216,3 +216,46 @@
 .cabecalho-fixo {
   box-shadow: 0 1px 0 rgb(var(--borda));
 }
+
+/* ---------- Gaveta (etapa 023) ---------- */
+
+.veu {
+  background: var(--veu);
+}
+
+@keyframes gaveta-entra {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gaveta-entra {
+  animation: gaveta-entra 180ms ease-out;
+}
+.veu-entra {
+  animation: surge 180ms ease-out;
+}
+
+/* Movimento reduzido: nenhum deslizamento; no máximo troca de opacidade. */
+@media (prefers-reduced-motion: reduce) {
+  .gaveta-entra {
+    animation: surge 120ms linear;
+  }
+  .veu-entra {
+    animation: none;
+  }
+}
