@@ -4,6 +4,8 @@
 # resposta boa (ok), 500 (erro_http), lenta além do limite (tempo_esgotado) e silêncio (sem_resposta).
 # Roda dentro de `npm run db:testar`. Nunca chama sistema real: só o simulador, na rede do contêiner.
 set -euo pipefail
+# Não herda a entrada padrão de quem chama (o db:testar lê dela a lista de testes).
+exec </dev/null
 
 NOME="${PROMO360_PG_NOME:-promo360-descartavel}"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"

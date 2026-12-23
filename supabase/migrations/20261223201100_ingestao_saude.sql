@@ -24,11 +24,17 @@ select set_config('p360.motivo', '', false);
 
 create table ingestao.saude_fonte (
   fonte text primary key references ingestao.fonte (codigo) on delete cascade,
+  -- Cópia do cadastro, para quem vê o painel Sistemas ler sem acesso a ingestao.fonte.
+  nome text not null,
+  estagio text not null,
+  critica boolean not null default false,
   -- Última vez que a fonte disse "estou viva" (sinal_de_vida de uma coleta ok, ou um aviso recebido).
   ultimo_sinal_de_vida timestamptz,
   -- Última vez que chegou item novo ou aviso.
   ultimo_movimento timestamptz,
   ultima_coleta_ok timestamptz,
+  -- gerado_em da última coleta ok: a hora do dado que o painel tem agora.
+  ultimo_dado_em timestamptz,
   falhas_seguidas integer not null default 0 check (falhas_seguidas >= 0),
   -- Segundos desde o gerado_em da última coleta ok (quão velho é o dado que o painel tem agora).
   idade_dado_s integer check (idade_dado_s >= 0),
@@ -116,13 +122,14 @@ begin
   end;
 
   insert into ingestao.saude_fonte as s
-    (fonte, ultimo_sinal_de_vida, ultimo_movimento, ultima_coleta_ok, falhas_seguidas, idade_dado_s,
+    (fonte, nome, estagio, critica, ultimo_sinal_de_vida, ultimo_movimento, ultima_coleta_ok, ultimo_dado_em, falhas_seguidas, idade_dado_s,
      idade_mediana_dia_s, idade_pior_dia_s, desvio_relogio_s, estado, atualizado_em)
   values
-    (p_fonte, v_sinal, v_movimento, v_coleta_ok, v_falhas,
+    (p_fonte, v_fonte.nome, v_fonte.estagio, v_fonte.critica, v_sinal, v_movimento, v_coleta_ok, v_gerado, v_falhas,
      greatest(extract(epoch from v_agora - v_gerado), 0)::integer,
      v_mediana, v_pior, ingestao.desvio_relogio(p_fonte), v_estado, v_agora)
   on conflict (fonte) do update set
+    nome = excluded.nome, estagio = excluded.estagio, critica = excluded.critica, ultimo_dado_em = excluded.ultimo_dado_em,
     ultimo_sinal_de_vida = excluded.ultimo_sinal_de_vida, ultimo_movimento = excluded.ultimo_movimento,
     ultima_coleta_ok = excluded.ultima_coleta_ok, falhas_seguidas = excluded.falhas_seguidas,
     idade_dado_s = excluded.idade_dado_s, idade_mediana_dia_s = excluded.idade_mediana_dia_s,
