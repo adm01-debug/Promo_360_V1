@@ -18,6 +18,7 @@ const PASSOS: Passo[] = [
   { nome: 'lint', comando: 'npm', argumentos: ['run', '--silent', 'lint'] },
   { nome: 'test', comando: 'npm', argumentos: ['run', '--silent', 'test'] },
   { nome: 'build', comando: 'npm', argumentos: ['run', '--silent', 'build'] },
+  { nome: 'conferir-pacote', comando: 'npx', argumentos: ['tsx', 'scripts/conferir-pacote.ts'] },
   {
     nome: 'gitleaks',
     comando: 'gitleaks',
