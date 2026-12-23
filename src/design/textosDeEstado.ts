@@ -52,3 +52,6 @@ export const CARREGANDO = 'carregando'
 export function vazioDoEstado(estado: EstadoDoDado): TipoDeVazio | 'carregando' | null {
   return estado === 'ok' ? null : estado
 }
+
+/** Meta ainda em branco: o dono preenche na administração (metas em branco nos 3 primeiros meses). */
+export const SUA_META = '[SUA META]'

@@ -1,4 +1,5 @@
 // Como a tela diz "como está". Cinza é o estado de quem não tem dado: silêncio não é saúde.
+import type { Sentido } from './formato'
 import type { NomeDoIcone } from './icones'
 
 /** Estado de qualquer dado mostrado: só `ok` tem valor para desenhar. */
@@ -82,4 +83,11 @@ const TOM_POR_ESTADO_DA_FICHA: Record<string, Tom> = {
 /** Tom do estado escrito na ficha do painel. Desconhecido cai em cinza; nunca devolve `ok`. */
 export function tomDoEstado(estado: string): Tom {
   return TOM_POR_ESTADO_DA_FICHA[estado.trim().toLowerCase()] ?? 'cinza'
+}
+
+/** Subir é bom ou ruim conforme o sentido do indicador. Sem sentido definido, ou parado, é neutro. */
+export function tomDaComparacao(valor: number, sentido: Sentido): Tom {
+  if (valor === 0 || sentido === 'neutro') return 'cinza'
+  const subiu = valor > 0
+  return subiu === (sentido === 'maior-melhor') ? 'ok' : 'critico'
 }
