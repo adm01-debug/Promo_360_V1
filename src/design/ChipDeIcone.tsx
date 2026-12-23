@@ -7,6 +7,8 @@ const MEDIDA = {
   pequeno: { disco: 34, icone: 21, selo: 40 },
   medio: { disco: 36, icone: 22, selo: 44 },
   grande: { disco: 46, icone: 29, selo: 44 },
+  /** Ponto focal do cartão largo do painel. */
+  emblema: { disco: 196, icone: 84, selo: 44 },
 } as const
 
 const GLIFO = {
@@ -60,7 +62,7 @@ export function ChipDeIcone({ icone, tamanho = 'medio', tom = 'destaque', quadra
         </defs>
       </svg>
       <span data-glifo-caixa className="contents">
-        <Icone nome={icone} tamanho={medida.icone} traco={2.25} cor={`url(#${id})`} />
+        <Icone nome={icone} tamanho={medida.icone} traco={tamanho === 'emblema' ? 1.5 : 2.25} cor={`url(#${id})`} />
       </span>
     </span>
   )

@@ -2,8 +2,8 @@ import { ICONES, type NomeDoIcone } from './icones'
 
 interface Propriedades {
   nome: NomeDoIcone
-  /** 21, 22 e 29 são as medidas do desenho dentro do disco de ícone (`ChipDeIcone`). */
-  tamanho?: 16 | 20 | 21 | 22 | 24 | 29
+  /** Lado do desenho, em px: 16, 20 ou 24 na tela; 21, 22 e 29 dentro do disco de ícone (`ChipDeIcone`). */
+  tamanho?: number
   /** Com rótulo o ícone é lido em voz alta; sem rótulo é só decoração (`aria-hidden`). */
   rotulo?: string
   /** Espessura do traço. */

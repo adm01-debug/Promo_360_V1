@@ -460,6 +460,32 @@
   filter: drop-shadow(0 2px 3px var(--chip-glifo-sombra));
 }
 
+/* Ponto focal do cartão largo: o disco de ícone em tamanho grande, com halo e dois aros de eco. Só enfeite. */
+.emblema {
+  position: absolute;
+  right: 5%;
+  top: 30px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.emblema::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  border-radius: var(--raio-pilula);
+  background: radial-gradient(closest-side, var(--halo-suave) 0%, transparent 72%);
+}
+.emblema > .chip-icone {
+  position: relative;
+  box-shadow:
+    0 0 0 18px rgb(var(--texto) / 0.022),
+    0 0 0 40px rgb(var(--texto) / 0.012);
+}
+[data-vidro='desligado'] .emblema::before {
+  display: none;
+}
+
 /* Selo quadrado ao lado do título da página. */
 .selo-icone {
   display: inline-grid;

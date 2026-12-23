@@ -1,5 +1,6 @@
 import type { EstadoDoDado } from './estado'
 import { formatar, type Formato } from './formato'
+import { COR_DA_FATIA, Rosca } from './Rosca'
 import { Silhueta, TracoFantasma } from './Silhueta'
 import { vazioDoEstado } from './textosDeEstado'
 
@@ -16,14 +17,16 @@ interface Propriedades {
   meta: number | null
   formato?: Formato
   estado: EstadoDoDado
+  /** `rosca`: as partes viram fatias de uma rosca contra a meta, com o total no centro. */
+  forma?: 'barra' | 'rosca'
 }
 
 /** Tom de cada parte, da mais firme à mais incerta; a última (previsão) é hachurada. */
 const TOM = ['bg-destaque', 'bg-destaque/55', 'faixa-prevista'] as const
 const PONTO = ['bg-destaque', 'bg-destaque/55', 'faixa-prevista'] as const
 
-/** Barra de partes somadas contra a meta. Sem dado, guarda o lugar em traço fantasma: os nomes ficam, os valores não. */
-export function BarraDeMeta({ rotulo, partes, meta, formato = 'moeda-curta', estado }: Propriedades) {
+/** Barra (ou rosca) de partes somadas contra a meta. Sem dado, guarda o lugar em traço fantasma: os nomes ficam, os valores não. */
+export function BarraDeMeta({ rotulo, partes, meta, formato = 'moeda-curta', estado, forma = 'barra' }: Propriedades) {
   const comDado = vazioDoEstado(estado) === null && partes.every((p) => p.valor !== null)
   const soma = partes.reduce((total, parte) => total + (parte.valor ?? 0), 0)
   // Escala do desenho: a meta fica a 86% da largura, a não ser que a soma passe dela.
@@ -31,12 +34,69 @@ export function BarraDeMeta({ rotulo, partes, meta, formato = 'moeda-curta', est
   const descricao = comDado
     ? `${rotulo}: ${partes.map((p) => `${p.rotulo} ${formatar(p.valor, formato)}`).join(', ')}${meta !== null ? `; meta ${formatar(meta, formato)}` : ''}`
     : rotulo
+  const rosca = forma === 'rosca'
+  const ultima = partes.length - 1
+
+  const legenda = (
+    <dl className={`grid min-w-0 gap-x-4 gap-y-3 ${rosca ? 'flex-1 grid-cols-2' : 'grid-cols-2 2xl:grid-cols-4'}`}>
+      {[...partes, { rotulo: 'Meta', valor: meta }].map((parte, i) => (
+        <div key={parte.rotulo} className="flex min-w-0 flex-col gap-1">
+          {/* Na tela o valor vem antes do nome (a ordem na marcação continua nome → valor). */}
+          <dt className="order-2 truncate pl-5 text-corpo leading-snug text-suave">{parte.rotulo}</dt>
+          <dd className="numero order-1 flex items-center gap-2.5 text-[1.25rem] font-semibold leading-tight">
+            <span
+              aria-hidden="true"
+              style={comDado && rosca && i < ultima ? { background: COR_DA_FATIA[i % COR_DA_FATIA.length] } : undefined}
+              className={`h-2.5 w-2.5 shrink-0 rounded-pilula ${
+                !comDado
+                  ? 'border border-dashed border-borda-controle'
+                  : i >= partes.length
+                    ? 'bg-texto'
+                    : i === ultima
+                      ? 'faixa-prevista'
+                      : rosca
+                        ? ''
+                        : PONTO[Math.min(i, PONTO.length - 1)]
+              }`}
+            />
+            {comDado && parte.valor !== null ? formatar(parte.valor, formato) : <TracoFantasma largura="3.5rem" alto />}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+
+  if (rosca) {
+    return (
+      <div
+        data-barra-de-meta
+        data-forma="rosca"
+        data-estado={comDado ? 'ok' : (vazioDoEstado(estado) ?? 'sem-dado')}
+        className="flex flex-wrap items-center gap-x-6 gap-y-4"
+      >
+        {comDado ? (
+          <Rosca
+            rotulo={descricao}
+            tamanho={168}
+            total={meta}
+            fatias={partes.map((parte, i) => ({ rotulo: parte.rotulo, valor: parte.valor ?? 0, prevista: i === ultima }))}
+          >
+            <span className="numero text-[1.4375rem] font-medium leading-none">{formatar(soma, formato)}</span>
+            {meta !== null && <span className="mt-1.5 text-rotulo text-suave">de {formatar(meta, formato)}</span>}
+          </Rosca>
+        ) : (
+          <Silhueta tipo="rosca" className="h-[168px] w-[168px]" />
+        )}
+        {legenda}
+      </div>
+    )
+  }
 
   return (
     <div data-barra-de-meta data-estado={comDado ? 'ok' : (vazioDoEstado(estado) ?? 'sem-dado')} className="flex flex-col gap-4">
       {comDado ? (
         <div role="img" aria-label={descricao} className="relative pt-5">
-          <div className="flex h-4 overflow-hidden rounded-pilula bg-suave/15">
+          <div className="flex h-4 overflow-hidden rounded-pilula bg-trilha">
             {partes.map((parte, i) => (
               <span key={parte.rotulo} className={TOM[Math.min(i, TOM.length - 1)]} style={{ width: `${((parte.valor ?? 0) / escala) * 100}%` }} />
             ))}
@@ -51,25 +111,7 @@ export function BarraDeMeta({ rotulo, partes, meta, formato = 'moeda-curta', est
       ) : (
         <Silhueta tipo="barra-meta" className="h-10 w-full" />
       )}
-
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 2xl:grid-cols-4">
-        {[...partes, { rotulo: 'Meta', valor: meta }].map((parte, i) => (
-          <div key={parte.rotulo} className="flex min-w-0 flex-col gap-1">
-            <dt className="flex items-center gap-1.5 text-legenda text-suave">
-              <span
-                aria-hidden="true"
-                className={`h-2 w-2 shrink-0 rounded-pilula ${
-                  !comDado ? 'border border-dashed border-borda-controle' : i < partes.length ? PONTO[Math.min(i, PONTO.length - 1)] : 'bg-texto'
-                }`}
-              />
-              <span className="truncate">{parte.rotulo}</span>
-            </dt>
-            <dd className="numero text-titulo font-semibold">
-              {comDado && parte.valor !== null ? formatar(parte.valor, formato) : <TracoFantasma largura="3.5rem" alto />}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      {legenda}
     </div>
   )
 }

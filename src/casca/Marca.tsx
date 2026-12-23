@@ -5,16 +5,14 @@
  */
 export function Marca({ compacta = false }: { compacta?: boolean }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className={`flex items-center ${compacta ? 'gap-0' : 'gap-2.5'}`}>
       <span
         aria-hidden="true"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-controle bg-texto text-[0.6875rem] font-bold tracking-tight text-superficie"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-texto text-[0.625rem] font-bold tracking-tight text-superficie"
       >
         360
       </span>
-      <span className={compacta ? 'sr-only' : 'text-[0.9375rem] font-semibold uppercase tracking-[0.18em]'}>
-        Promo 360
-      </span>
+      <span className={compacta ? 'sr-only' : 'truncate text-[1.0625rem] font-semibold uppercase tracking-[0.18em]'}>Promo 360</span>
     </div>
   )
 }

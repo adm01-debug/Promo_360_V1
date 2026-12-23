@@ -33,9 +33,15 @@ const COMUM = {
   serieEmFoco: token('destaque'),
   eixo: token('suave'),
   fonte: { familia: '"Inter Variable", Inter, system-ui, sans-serif', tamanho: 11, cor: token('suave') },
+  grade: 'var(--grade)',
+  dica: { fundo: token('bolha'), texto: token('bolha-texto'), borda: token('bolha'), raio: 8 },
+  areaOpacidade: 0.28,
   larguraDaLinha: 2,
-  tracejado: '2 4',
+  tracejado: '4 4',
 } as const
+
+/** As seis cores de série, para gráfico com mais de uma série (a primeira é a mais clara). */
+export const CORES_DE_SERIE = [1, 2, 3, 4, 5, 6].map((n) => token(`serie-${n}`)) as readonly string[]
 
 /** Tema dos gráficos para o tema pedido; sem argumento, lê o tema ativo da página. */
 export function temaDosGraficos(tema: Tema = temaAtivo()): TemaDosGraficos {
@@ -44,10 +50,7 @@ export function temaDosGraficos(tema: Tema = temaAtivo()): TemaDosGraficos {
       ...COMUM,
       tema,
       neutros: [token('texto', 0.7), token('texto', 0.45), token('texto', 0.25)],
-      grade: token('texto', 0.1),
-      dica: { fundo: token('relevo'), texto: token('texto'), borda: token('texto', 0.14), raio: 10 },
-      areaOpacidade: 0.3,
-      barraOpacidade: 0.55,
+      barraOpacidade: 1,
       brilho: true,
     }
   }
@@ -55,10 +58,7 @@ export function temaDosGraficos(tema: Tema = temaAtivo()): TemaDosGraficos {
     ...COMUM,
     tema,
     neutros: [token('texto', 0.75), token('texto', 0.5), token('texto', 0.28)],
-    grade: token('texto', 0.12),
-    dica: { fundo: token('texto'), texto: token('superficie'), borda: token('texto'), raio: 10 },
-    areaOpacidade: 0.38,
-    barraOpacidade: 0.7,
+    barraOpacidade: 1,
     brilho: false,
   }
 }
