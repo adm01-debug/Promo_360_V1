@@ -181,7 +181,7 @@ begin
          or not (v_item ? 'valor') or jsonb_typeof(v_item -> 'valor') not in ('number', 'null')
          or jsonb_typeof(v_item -> 'unidade') is distinct from 'string' or btrim(v_item ->> 'unidade') = ''
          or (v_item ? 'n_amostra' and jsonb_typeof(v_item -> 'n_amostra') <> 'null'
-             and (jsonb_typeof(v_item -> 'n_amostra') <> 'number' or (v_item ->> 'n_amostra') !~ '^[0-9]+$'))
+             and (jsonb_typeof(v_item -> 'n_amostra') <> 'number' or (v_item ->> 'n_amostra') !~ '^[0-9]{1,9}$'))
          or (v_item ? 'referencia_abrir' and jsonb_typeof(v_item -> 'referencia_abrir') <> 'null'
              and (jsonb_typeof(v_item -> 'referencia_abrir') <> 'string'
                   or (v_item ->> 'referencia_abrir') !~ '^https://')) then
