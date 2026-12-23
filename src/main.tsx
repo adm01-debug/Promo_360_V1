@@ -1,10 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
-import { lerTema } from './design/tema'
+import { lerTema, lerVidro } from './design/tema'
 import './index.css'
 
 document.documentElement.dataset.tema = lerTema()
+document.documentElement.dataset.vidro = lerVidro()
 
 createRoot(document.getElementById('raiz')!).render(
   <StrictMode>

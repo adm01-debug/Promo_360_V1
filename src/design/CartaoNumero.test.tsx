@@ -1,0 +1,98 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import { CartaoNumero } from './CartaoNumero'
+import { ESTADOS_DO_DADO, tomDaComparacao } from './estado'
+import { ativarPeloTeclado, focaveis } from './teste/teclado'
+
+afterEach(cleanup)
+
+const base = { codigo: 'P00.E.01', rotulo: 'Indicador de demonstração', formato: 'inteiro' as const }
+const origem = { fonte: 'Sistema A', atualizadoEm: '2026-12-23T16:00:00Z' }
+
+describe('CartaoNumero', () => {
+  it('valor={null} mostra "sem dado" e não mostra comparação nem meta', () => {
+    const { container } = render(
+      <CartaoNumero
+        {...base}
+        valor={null}
+        estado="ok"
+        comparacao={{ valor: 14, rotulo: 'contra o mês anterior', sentido: 'maior-melhor' }}
+        meta="sua-meta"
+        mediana={10}
+        miniatura={<svg data-testid="mini" />}
+      />,
+    )
+    expect(screen.getByText('sem dado')).toBeTruthy()
+    expect(container.querySelector('[data-comparacao]')).toBeNull()
+    expect(container.querySelector('[data-meta]')).toBeNull()
+    expect(screen.queryByTestId('mini')).toBeNull()
+    expect(container.querySelector('[data-valor]')).toBeNull()
+    expect(container.textContent).not.toMatch(/\d/)
+    expect(container.innerHTML).not.toMatch(/ok-texto|ok-fundo/)
+  })
+
+  it('estado diferente de `ok` não mostra o número, mesmo que ele venha', () => {
+    for (const estado of ESTADOS_DO_DADO.filter((e) => e !== 'ok')) {
+      const { container, unmount } = render(<CartaoNumero {...base} valor={1234} estado={estado} />)
+      expect(container.querySelector('[data-valor]')).toBeNull()
+      expect(container.textContent).not.toContain('1.234')
+      expect(container.querySelector(`[data-estado="${estado}"]`)).not.toBeNull()
+      unmount()
+    }
+  })
+
+  it('com dado mostra o valor, a unidade menor, a mediana e a origem com a hora', () => {
+    const { container } = render(
+      <CartaoNumero {...base} formato="moeda-curta" valor={1284530} mediana={980000} estado="ok" origem={origem} />,
+    )
+    expect(container.querySelector('[data-valor]')?.textContent).toBe('1,28')
+    expect(container.textContent).toContain('mi')
+    expect(container.textContent).toContain('mediana')
+    expect(screen.getByText('Sistema A')).toBeTruthy()
+    expect(container.querySelector('time')).not.toBeNull()
+  })
+
+  it('meta="sua-meta" mostra "[SUA META]"; com meta mostra o alvo e o percentual atingido', () => {
+    render(<CartaoNumero {...base} valor={50} estado="ok" meta="sua-meta" />)
+    expect(screen.getByText('[SUA META]').className).toContain('text-cinza-texto')
+    cleanup()
+    const { container } = render(<CartaoNumero {...base} valor={50} estado="ok" meta={{ alvo: 100, atingido: 50 }} />)
+    expect(container.querySelector('[data-meta]')?.textContent).toContain('100')
+    expect(container.querySelector('[data-meta]')?.textContent).toContain('50% atingido')
+  })
+
+  it('sentido="menor-melhor" com alta usa tom crítico', () => {
+    const { container } = render(
+      <CartaoNumero
+        {...base}
+        valor={50}
+        estado="ok"
+        comparacao={{ valor: 14, rotulo: 'contra o mês anterior', sentido: 'menor-melhor' }}
+      />,
+    )
+    expect(container.querySelector('[data-comparacao="critico"]')?.textContent).toContain('+14,0%')
+    expect(screen.getByText('contra o mês anterior', { exact: false })).toBeTruthy()
+    expect(tomDaComparacao(14, 'menor-melhor')).toBe('critico')
+    expect(tomDaComparacao(-14, 'menor-melhor')).toBe('ok')
+    expect(tomDaComparacao(14, 'maior-melhor')).toBe('ok')
+    expect(tomDaComparacao(-14, 'maior-melhor')).toBe('critico')
+    expect(tomDaComparacao(14, 'neutro')).toBe('cinza')
+    expect(tomDaComparacao(0, 'maior-melhor')).toBe('cinza')
+  })
+
+  it('teclado: Enter e Espaço chamam `aoAbrir` (botão nativo, alcançável com Tab)', () => {
+    const aoAbrir = vi.fn()
+    render(<CartaoNumero {...base} valor={50} estado="ok" aoAbrir={aoAbrir} />)
+    const botao = screen.getByRole('button', { name: /Indicador de demonstração/ })
+    expect(focaveis()).toContain(botao)
+    ativarPeloTeclado(botao, 'Enter')
+    ativarPeloTeclado(botao, ' ')
+    expect(aoAbrir).toHaveBeenCalledTimes(2)
+  })
+
+  it('sem `aoAbrir` não há botão; sem origem diz que a fonte não está ligada', () => {
+    render(<CartaoNumero {...base} valor={50} estado="ok" />)
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.getByText('fonte ainda não ligada')).toBeTruthy()
+  })
+})

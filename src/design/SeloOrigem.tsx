@@ -1,0 +1,72 @@
+import { Icone } from './Icone'
+import { dataHora, haQuantoTempo } from './formato'
+import { DESATUALIZADO, FONTE_NAO_LIGADA, SEM_HORA } from './textosDeEstado'
+
+export interface Origem {
+  /** Nome do sistema dono do dado. */
+  fonte?: string | null
+  atualizadoEm?: Date | string | null
+  /** Endereço do item no sistema dono; abre em aba nova. O painel só enxerga (Q57). */
+  referenciaAbrir?: string | null
+}
+
+interface Propriedades extends Origem {
+  /** Dado mais velho que isto ganha a marca "desatualizado". */
+  limiteEmMinutos?: number
+  agora?: Date
+  className?: string
+}
+
+const ehEnderecoSeguro = (endereco: string) => /^https?:\/\//i.test(endereco)
+
+/** De onde veio o número e quando foi atualizado. Sem fonte, não mostra hora nenhuma. */
+export function SeloOrigem({ fonte, atualizadoEm, referenciaAbrir, limiteEmMinutos, agora, className = '' }: Propriedades) {
+  const base = `flex flex-wrap items-center gap-x-2 gap-y-1 text-legenda text-suave ${className}`.trim()
+
+  if (!fonte) {
+    return (
+      <p data-origem="sem-fonte" className={base}>
+        <Icone nome="sem-dado" tamanho={16} />
+        {FONTE_NAO_LIGADA}
+      </p>
+    )
+  }
+
+  const momento = atualizadoEm ? new Date(atualizadoEm) : null
+  const valido = momento !== null && !Number.isNaN(momento.getTime())
+  const idadeEmMinutos = valido ? ((agora ?? new Date()).getTime() - momento.getTime()) / 60_000 : null
+  const velho = limiteEmMinutos !== undefined && idadeEmMinutos !== null && idadeEmMinutos > limiteEmMinutos
+
+  return (
+    <p data-origem="com-fonte" className={base}>
+      <span>
+        Fonte: <span className="font-medium text-texto">{fonte}</span>
+      </span>
+      {valido ? (
+        <time dateTime={momento.toISOString()} title={dataHora(momento)}>
+          atualizado {haQuantoTempo(momento, agora)}
+        </time>
+      ) : (
+        <span>{SEM_HORA}</span>
+      )}
+      {velho && (
+        <span className="inline-flex items-center gap-1 font-semibold text-ambar-texto">
+          <Icone nome="relogio" tamanho={16} />
+          {DESATUALIZADO}
+        </span>
+      )}
+      {referenciaAbrir && ehEnderecoSeguro(referenciaAbrir) && (
+        <a
+          href={referenciaAbrir}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative z-10 inline-flex items-center gap-1 font-medium text-destaque-texto underline-offset-2 hover:underline"
+        >
+          abrir no {fonte}
+          <Icone nome="abrir-fora" tamanho={16} />
+          <span className="sr-only">(abre em outra aba)</span>
+        </a>
+      )}
+    </p>
+  )
+}

@@ -1,65 +1,52 @@
+@import './design/fonte.css';
+@import './design/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens de cor (canais RGB) — tema claro por padrão, escuro em [data-tema='escuro'].
-   Destaque é preto/neutro; a cor da marca fica só no logotipo (decisão do dono). */
-:root {
-  --fundo: 238 240 246;
-  --superficie: 255 255 255;
-  --relevo: 246 247 251;
-  --borda: 221 224 234;
-  --texto: 18 18 20;
-  --suave: 86 91 110;
-  --destaque: 18 18 20;
-  --sobre-destaque: 255 255 255;
-  --cinza-fundo: 232 234 240;
-  --cinza-texto: 86 91 110;
-  --ambar-fundo: 255 232 209;
-  --ambar-texto: 138 66 0;
-  --erro-fundo: 253 226 226;
-  --erro-texto: 153 27 27;
-  color-scheme: light;
-}
-
-[data-tema='escuro'] {
-  --fundo: 14 15 19;
-  --superficie: 24 26 32;
-  --relevo: 32 34 42;
-  --borda: 48 51 62;
-  --texto: 240 241 245;
-  --suave: 160 165 182;
-  --destaque: 240 241 245;
-  --sobre-destaque: 18 18 20;
-  --cinza-fundo: 44 47 58;
-  --cinza-texto: 176 181 196;
-  --ambar-fundo: 74 46 12;
-  --ambar-texto: 255 200 140;
-  --erro-fundo: 80 24 24;
-  --erro-texto: 254 202 202;
-  color-scheme: dark;
-}
+/* As cores, os raios e as sombras vêm de src/design/tokens.css (tema claro e escuro).
+   Uma cor de destaque só (verde-limão, Q92); verde, âmbar e vermelho de estado são outra família. */
 
 @layer base {
   body {
     @apply bg-fundo font-sans text-texto antialiased;
   }
+  /* Foco: anel de 2 px, afastado, visível nos dois temas (o tom vem de --foco). */
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-destaque;
+    @apply outline outline-2 outline-offset-2 outline-foco;
+  }
+  /* Movimento reduzido: nada desliza nem pisca; sobra, no máximo, troca de opacidade. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
   .cartao {
-    @apply rounded-cartao border border-borda bg-superficie;
+    @apply rounded-cartao bg-superficie;
+    border: 1px solid var(--vidro-borda);
+    background-image: var(--vidro-preenchimento);
+    box-shadow: var(--vidro-sombra);
   }
   .campo {
-    @apply min-h-11 w-full rounded-xl border border-borda bg-superficie px-3 text-sm text-texto placeholder:text-suave;
+    @apply min-h-11 w-full rounded-controle border border-borda-controle bg-superficie px-3 text-sm text-texto placeholder:text-suave;
   }
   .botao {
-    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-destaque px-5 text-sm font-semibold text-sobre-destaque disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle bg-destaque px-5 text-sm font-semibold text-sobre-destaque disabled:opacity-50;
+  }
+  /* Números: algarismos tabulares e espaçamento apertado, para alinhar coluna pela direita. */
+  .numero {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
+    letter-spacing: -0.02em;
   }
   .botao-leve {
-    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-borda bg-superficie px-4 text-sm font-medium text-texto hover:bg-relevo;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle border border-borda-controle bg-superficie px-4 text-sm font-medium text-texto hover:bg-relevo;
   }
 }

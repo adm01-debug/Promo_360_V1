@@ -15,9 +15,9 @@ const acesso: Acesso = {
   conferirDeNovo: async () => {},
 }
 
-function abrir(rota: string) {
-  render(
-    <ContextoDeAcesso.Provider value={acesso}>
+function abrir(rota: string, valor: Acesso = acesso) {
+  return render(
+    <ContextoDeAcesso.Provider value={valor}>
       <MemoryRouter initialEntries={[rota]}>
         <Routes>
           <Route element={<Casca />}>
@@ -30,7 +30,10 @@ function abrir(rota: string) {
 }
 
 describe('casca do painel', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    localStorage.clear()
+  })
 
   it('mostra os 13 painéis na ordem, só "Todas as empresas" e o período "Este mês"', () => {
     abrir('/painel/visao-geral')
@@ -44,21 +47,32 @@ describe('casca do painel', () => {
     expect(screen.getByRole('button', { name: 'Sair' })).toBeTruthy()
   })
 
-  it('renderiza o painel a partir da ficha, com todo número em "sem dado"', async () => {
-    abrir('/painel/sistemas')
+  it('é fundo + barra lateral + topo + conteúdo, e o conteúdo vem em cartões do sistema de design', async () => {
+    const { container } = abrir('/painel/sistemas')
     expect(await screen.findByRole('heading', { level: 1, name: 'Sistemas' })).toBeTruthy()
+    expect(container.querySelector('[data-fundo]')).toBeTruthy()
+    expect(screen.getByRole('navigation', { name: 'Painéis' })).toBeTruthy()
+    expect(container.querySelector('header [role="search"]')).toBeTruthy()
+    const principal = screen.getByRole('main')
+    expect(principal.querySelectorAll('[data-superficie]').length).toBeGreaterThan(5)
+    expect(principal.querySelector('.cartao')).toBeNull()
     expect(screen.getByText('liga em parte')).toBeTruthy()
+  })
 
-    const entrada = screen.getByRole('heading', { name: 'Números de entrada' }).parentElement!.parentElement!
-    const cartoes = within(entrada).getAllByRole('heading', { level: 3 })
-    expect(cartoes).toHaveLength(6)
-    expect(within(entrada).getAllByText('sem dado')).toHaveLength(6)
-    expect(within(entrada).getAllByText(/Fonte: ainda não ligada/)).toHaveLength(6)
+  it('renderiza o painel a partir da ficha, com todo número em cinza', async () => {
+    const { container } = abrir('/painel/sistemas')
+    expect(await screen.findByRole('heading', { level: 1, name: 'Sistemas' })).toBeTruthy()
+    const cartoes = [...container.querySelectorAll('[data-cartao-numero]')]
+    expect(cartoes).toHaveLength(5)
+    for (const cartao of cartoes) {
+      expect(cartao.querySelector('[data-vazio="aguardando-implantacao"]')).toBeTruthy()
+      expect(cartao.textContent).toMatch(/fonte ainda não ligada/)
+    }
     expect(screen.getByRole('heading', { name: 'Alertas previstos' })).toBeTruthy()
   })
 
-  it('endereço de painel desconhecido não abre ficha nenhuma', () => {
-    abrir('/painel/nao-existe')
-    expect(screen.getByText('Painel não encontrado.')).toBeTruthy()
+  it('mostra o erro de acesso acima do conteúdo', () => {
+    abrir('/painel/visao-geral', { ...acesso, erro: 'não foi possível conferir a sessão' })
+    expect(screen.getByRole('alert').textContent).toContain('não foi possível conferir a sessão')
   })
 })

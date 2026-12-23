@@ -1,0 +1,89 @@
+# Conferência visual da casca (etapa 032)
+
+Telas capturadas em Chromium, 1440 × 900, por `npx tsx scripts/capturar-telas.ts`, em 2026-12-23.
+Referência: o modelo "Kinora" (decisões Q91 e Q92), em `docs/design/referencia/`. Linguagem, não cópia: nenhum código, imagem ou ícone do modelo está no repositório.
+
+**Aprovação: aguardando o dono** (`docs/decisoes/0011-aprovacao-visual.md`).
+
+## De onde vêm as imagens
+
+Entrar de verdade exige conta real com duas etapas, que o agente não tem. As imagens vêm de páginas que só existem em desenvolvimento (`npm run dev`) e ficam fora do pacote publicado:
+
+- `/dev/casca/…` — a casca e os 13 painéis sem login. Nenhum número: tudo em cinza, "aguardando implantação".
+- `/dev/componentes` — catálogo interno. Os números ali são **exemplos**, com a faixa "demonstração de componentes — não são números da empresa".
+- `/entrar` — sem o endereço do banco configurado na máquina, mostra só o aviso de ambiente; o formulário de entrada **não foi capturado**.
+
+## Pares
+
+| Tela | Claro | Escuro | Par da referência |
+|---|---|---|---|
+| Visão geral | `visao-geral-claro.png` | `visao-geral-escuro.png` | `../referencia/kinora-claro-visao-geral.png`, `../referencia/kinora-escuro-visao-geral.png` |
+| Visão geral, página inteira | `visao-geral-inteira-claro.png` | `visao-geral-inteira-escuro.png` | `../referencia/kinora-claro-atencao.png` |
+| Gravação | `gravacao-claro.png` | `gravacao-escuro.png` | idem Visão geral |
+| Sistemas | `sistemas-claro.png` | `sistemas-escuro.png` | idem Visão geral |
+| Gaveta aberta | `gaveta-aberta-claro.png` | `gaveta-aberta-escuro.png` | sem par (o modelo não tem gaveta) |
+| Catálogo (com números de exemplo) | `catalogo-claro.png` | `catalogo-escuro.png` | `../referencia/kinora-claro-visao-geral.png`, `../referencia/kinora-escuro-visao-geral.png` |
+| Catálogo, página inteira | `catalogo-inteiro-claro.png` | `catalogo-inteiro-escuro.png` | — |
+| Entrada (só o aviso de ambiente) | `entrada-claro.png` | `entrada-escuro.png` | sem par |
+
+## Traço a traço
+
+O plano pede a conferência contra o "MO CRM" e o protótipo antigo; a decisão Q91/Q92 trocou a referência pelo Kinora e vale sobre o texto do plano. As linhas abaixo seguem a referência vigente.
+
+| Traço | Resultado | O que se vê |
+|---|---|---|
+| Fundo com profundidade | igual | cinza muito claro com mancha suave no claro; quase preto no escuro |
+| Cartão (onde o plano dizia "vidro e borda clara") | diferente por decisão | cartão sólido, sem desfoque, borda de 1 px quase invisível e brilho sutil no escuro (Q91) |
+| Raio dos cartões | igual | 20 px no cartão, 10 px nos controles, pílula nos seletores e na busca |
+| Barra lateral com ícone e rótulo | igual | aberta com ícone + nome, recolhível pelo botão do topo; item ativo em verde-limão suave com borda |
+| Grupos na barra lateral | diferente por decisão | o modelo tem lista única; aqui são 13 painéis em 4 grupos com título |
+| Ponto de estado em cada item da barra | diferente por decisão | semáforo de cada painel (cinza enquanto não há dado); o modelo não tem |
+| Topo | igual | botão de recolher, saudação, busca em pílula, tema, sino |
+| Faixa de empresa e período abaixo do topo | diferente por decisão | o painel precisa do recorte global (Q3, Q6); o modelo põe o período dentro de cada cartão |
+| Número grande | igual | algarismos tabulares, prefixo e unidade menores e em cinza (ver catálogo) |
+| Pílulas | igual | cantos totalmente redondos; estado sempre com ícone ou texto, nunca só cor |
+| Cor de destaque | diferente por decisão | verde-limão `#9ae600` (Q92), onde o plano dizia preto; texto sobre o verde é escuro |
+| Verde como estado | diferente por decisão | o verde-limão é a cor da casa e não indica "ok"; o "ok" do semáforo é outro verde, com ícone |
+| Espaçamento | igual | 16 px entre cartões, 24 px de respiro interno |
+| Gráfico limpo | igual | barras de topo redondo e linha com área em degradê na cor de destaque, grade discreta (só no catálogo; nenhum gráfico na tela de negócio até haver dado) |
+| Anel e rosca do modelo | diferente por decisão | não desenhados: sem dado real para eles; a biblioteca de gráficos entra na F6 (`docs/decisoes/0009-graficos.md`) |
+| Fotos e ilustração do modelo | diferente por decisão | nenhuma imagem do modelo foi usada |
+| Tema escuro equivalente | igual | mesmos componentes e hierarquia; superfícies quase pretas, destaque mais vivo |
+| Logotipo | diferente por decisão | marcador de texto "360"; o logotipo oficial ainda não existe no repositório (`docs/decisoes/0008-logotipo.md`, aguardando o dono) |
+| Tela sem dado | diferente por decisão | o modelo está cheio de números; aqui tudo aparece em cinza com o estado escrito, nunca zero |
+
+Nenhuma linha "corrigir" em aberto.
+
+## Corrigido durante a conferência
+
+| O que estava feio | O que foi feito |
+|---|---|
+| O topo quebrava em duas linhas desalinhadas em 1440 px | topo em uma linha (recolher, saudação, busca, tema, sino, sair) e faixa própria para empresa, período e hora do dado |
+| A barra lateral cortava "Sistemas" em 900 px de altura | espaços entre itens e títulos reduzidos; os 13 painéis cabem sem rolar |
+| O cabeçalho do painel empurrava os números para fora da primeira tela | "recorte, quem vê e fontes previstas" recolhido em "Sobre este painel" |
+| No catálogo, o selo dizia "atualizado há 342 dias" | horas de demonstração contadas a partir da abertura da página |
+| Na gaveta, a lista de fontes vinha alinhada à direita em bloco | fontes em lista própria |
+
+## Teclado (roteiro da etapa 029, no navegador)
+
+Resultado gravado em `teclado.json` pela mesma execução.
+
+| Passo | Resultado |
+|---|---|
+| Tab alcança a barra lateral | ok |
+| Seta para baixo vai ao painel seguinte | ok (Visão geral → Comercial) |
+| Enter abre o painel | ok |
+| Enter no cartão abre a gaveta | ok (`?detalhe=P02.E.01`) |
+| O foco entra na gaveta e Tab não sai dela | ok |
+| Esc fecha a gaveta e o foco volta ao cartão | ok |
+| Espaço no botão de tema troca para o escuro, e o tema sobrevive a recarregar | ok |
+| Tab alcança "Sair" | ok |
+| Entrar (campos e botão por Tab) | NÃO VERIFICADO: sem ambiente configurado a tela não mostra o formulário |
+| Entrar e sair de verdade | NÃO VERIFICADO: exigem conta real com duas etapas |
+
+## Não verificado
+
+- Tela de entrada com o formulário e a segunda etapa.
+- A casca com sessão real (o caminho publicado); a prévia usa os mesmos componentes, com um acesso de faz de conta.
+- Gravação de desempenho no navegador (etapa 015).
+- Outros navegadores além do Chromium; larguras abaixo de 1280 px.

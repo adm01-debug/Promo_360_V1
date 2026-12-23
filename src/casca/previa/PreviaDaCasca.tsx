@@ -1,0 +1,54 @@
+// Prévia da casca SEM login — só existe em desenvolvimento (`npm run dev`), em /dev/casca.
+// Serve para conferir a casca e os 13 painéis por imagem e por teclado sem conta real
+// (scripts/capturar-telas.ts). Não há dado de negócio: os painéis leem só o texto das fichas, que em
+// desenvolvimento vem de docs/. A administração fica de fora: ela fala com o banco. Fica fora do pacote de produção; scripts/conferir-pacote.ts confere.
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { ContextoDeAcesso, type Acesso } from '../../auth/contexto'
+import { EstadoVazio } from '../../design/EstadoVazio'
+import { PAINEIS } from '../../paineis/fichas'
+import { RotaDoPainel } from '../../paineis/registro'
+import { Casca } from '../Casca'
+
+const Catalogo = lazy(() => import('../../design/catalogo/Catalogo'))
+
+export const AVISO_DA_PREVIA = 'prévia da casca em desenvolvimento — sem login e sem números da empresa'
+
+const ACESSO_DE_PREVIA: Acesso = {
+  etapa: 'autenticado',
+  usuario: { id: 'previa', email: 'previa@exemplo.invalid' },
+  sessaoExpirada: false,
+  erro: null,
+  sair: async () => {},
+  conferirDeNovo: async () => {},
+}
+
+export default function PreviaDaCasca() {
+  return (
+    <BrowserRouter basename="/dev/casca">
+      <ContextoDeAcesso.Provider value={ACESSO_DE_PREVIA}>
+        <Routes>
+          <Route element={<Casca />}>
+            <Route index element={<Navigate to={`/painel/${PAINEIS[0]?.slug}`} replace />} />
+            <Route path="painel/:slug" element={<RotaDoPainel />} />
+            <Route
+              path="dev/componentes"
+              element={
+                <Suspense fallback={<EstadoVazio tipo="carregando" tamanho="pagina" />}>
+                  <Catalogo />
+                </Suspense>
+              }
+            />
+            <Route path="*" element={<p className="text-sm text-suave">Página não encontrada.</p>} />
+          </Route>
+        </Routes>
+        <p
+          role="note"
+          className="fixed bottom-3 right-3 z-40 rounded-pilula bg-texto px-3 py-1.5 text-legenda font-semibold text-superficie shadow-sombra-2"
+        >
+          {AVISO_DA_PREVIA}
+        </p>
+      </ContextoDeAcesso.Provider>
+    </BrowserRouter>
+  )
+}
