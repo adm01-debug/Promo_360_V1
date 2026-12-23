@@ -59,7 +59,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 046 | Criar `acesso.permissao_painel` e `acesso.pode_ver_painel(int)` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `acesso/permissoes.sql` 27 itens ok |
 | 047 | Criar `acesso.permissao_dado_sensivel` e `api.minhas_permissoes()` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; coberto por `acesso/permissoes.sql` |
 | 048 | Criar `acesso.registro_acesso` e o pedido de troca do autenticador | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `acesso/registro.sql` 15 itens ok |
-| 049 | Aplicar o lote F2-2 e criar o master e o desenvolvedor | F2 | A | a fazer | — | — |
+| 049 | Aplicar o lote F2-2 e criar o master e o desenvolvedor | F2 | A | aguardando o dono | — | lote pronto em `docs/plano/APLICACAO-EM-PRODUCAO.md` (cinco migrations e os passos de autenticação, master e dev); nada aplicado, nenhuma conta criada; falta `APROVADO lote F2-2` do dono, com o nome do desenvolvedor |
 | 050 | Ler as permissões do banco e esconder menus e rotas | F2 | A | a fazer | — | — |
 | 051 | Criar `config.parametro` e `config.historico_alteracao` com gatilho | F2 | A | a fazer | — | — |
 | 052 | Criar `config.meta`, `config.limite_alerta` e `config.destinatario_aviso` | F2 | A | a fazer | — | — |
