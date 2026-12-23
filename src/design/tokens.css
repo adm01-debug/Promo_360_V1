@@ -199,3 +199,13 @@
     background-image: none;
   }
 }
+
+/* ---------- Gráficos (etapa 020) ---------- */
+
+/* No escuro, linha e anel ganham um brilho leve, como na referência. */
+[data-tema='escuro'] .grafico-brilho {
+  filter: drop-shadow(0 0 5px rgb(var(--destaque) / 0.45));
+}
+[data-vidro='desligado'] .grafico-brilho {
+  filter: none;
+}

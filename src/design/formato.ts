@@ -143,3 +143,15 @@ export function variacao(valor: Numero, casas = 1): string {
   const sinal = valor > 0 ? '+' : valor < 0 ? '-' : ''
   return `${sinal}${decimal(casas).format(Math.abs(valor))}%`
 }
+
+const soDia = new Intl.DateTimeFormat(LOCAL, { timeZone: FUSO, day: '2-digit', month: '2-digit', year: 'numeric' })
+
+/** 23/12/2026. Data sem hora ("2026-12-23") é lida como dia de calendário, sem trocar de dia pelo fuso. */
+export function dia(momento: Momento): string {
+  if (typeof momento === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(momento)) {
+    const [ano, mes, numero] = momento.split('-')
+    return `${numero}/${mes}/${ano}`
+  }
+  const data = comoData(momento)
+  return data ? soDia.format(data) : SEM_DADO
+}
