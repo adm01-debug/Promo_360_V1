@@ -125,6 +125,13 @@
       "lote": "F2-3",
       "etapa": "056",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192600_carga_regua_do_manual.sql",
+      "md5": "390af5fb80edfc7c8c22ad48d10346e1",
+      "lote": "F2-3",
+      "etapa": "057",
+      "aplicada_em_producao": null
     }
   ]
 }
