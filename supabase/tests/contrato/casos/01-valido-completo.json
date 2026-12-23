@@ -1,0 +1,61 @@
+{
+  "nome": "01-valido-completo",
+  "descricao": "Carga válida com dois itens: um número do dia e uma entrada sem valor ainda (nulo não vira zero). Dados de teste, sem sentido de negócio.",
+  "cargas": [
+    {
+      "contrato_versao": "1",
+      "fonte": "simulador",
+      "gerado_em": "@agora-30s",
+      "sinal_de_vida": "@agora-30s",
+      "itens": [
+        {
+          "codigo": "P07.F1.I01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "dia",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": 7,
+          "unidade": "ordens",
+          "n_amostra": 12,
+          "referencia_abrir": "https://exemplo.invalid/gravacao/ordens"
+        },
+        {
+          "codigo": "P07.E.01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "agora",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": null,
+          "unidade": "ordens"
+        }
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "resultado": "ok",
+      "aceitos": 2,
+      "rejeitados": 0,
+      "motivos": [],
+      "fila": 2
+    }
+  ]
+}

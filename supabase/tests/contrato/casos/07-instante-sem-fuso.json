@@ -1,0 +1,42 @@
+{
+  "nome": "07-instante-sem-fuso",
+  "descricao": "gerado_em sem fuso: a leitura inteira é recusada. Dados de teste, sem sentido de negócio.",
+  "cargas": [
+    {
+      "contrato_versao": "1",
+      "fonte": "simulador",
+      "gerado_em": "2026-12-01T10:00:00",
+      "sinal_de_vida": "@agora-30s",
+      "itens": [
+        {
+          "codigo": "P07.F1.I01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "dia",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": 7,
+          "unidade": "ordens"
+        }
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "resultado": "contrato_invalido",
+      "aceitos": 0,
+      "rejeitados": 1,
+      "motivos": [
+        "esquema_invalido"
+      ]
+    }
+  ]
+}

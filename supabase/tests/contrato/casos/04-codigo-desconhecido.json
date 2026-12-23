@@ -1,0 +1,60 @@
+{
+  "nome": "04-codigo-desconhecido",
+  "descricao": "Código que não existe no catálogo é recusado; o item bom da mesma carga entra. Dados de teste, sem sentido de negócio.",
+  "cargas": [
+    {
+      "contrato_versao": "1",
+      "fonte": "simulador",
+      "gerado_em": "@agora-30s",
+      "sinal_de_vida": "@agora-30s",
+      "itens": [
+        {
+          "codigo": "P07.F1.I01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "dia",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": 7,
+          "unidade": "ordens"
+        },
+        {
+          "codigo": "P99.F1.I01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "dia",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": 7,
+          "unidade": "ordens"
+        }
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "resultado": "ok",
+      "aceitos": 1,
+      "rejeitados": 1,
+      "motivos": [
+        "codigo_desconhecido"
+      ]
+    }
+  ]
+}
