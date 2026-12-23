@@ -293,6 +293,13 @@
       "lote": "F4-1",
       "etapa": "085",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100200_medida_recorte.sql",
+      "md5": "7d0eb8137d790d28af8a8fe079aeee12",
+      "lote": "F4-1",
+      "etapa": "086",
+      "aplicada_em_producao": null
     }
   ]
 }
