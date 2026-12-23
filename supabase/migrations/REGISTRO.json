@@ -83,6 +83,13 @@
       "lote": "F2-2",
       "etapa": "048",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192000_config_parametro.sql",
+      "md5": "a6f26736de52df90d42a569aba058862",
+      "lote": "F2-3",
+      "etapa": "051",
+      "aplicada_em_producao": null
     }
   ]
 }
