@@ -15,6 +15,12 @@ const Catalogo = lazy(() => import('../../design/catalogo/Catalogo'))
 
 export const AVISO_DA_PREVIA = 'prévia da casca em desenvolvimento — sem login e sem números da empresa'
 
+/**
+ * `/dev/casca/...?como-master` mostra a prévia como o perfil master a vê (com a chave do modo de
+ * exemplo), para a captura das telas. Lido uma vez, na abertura da página.
+ */
+const COMO_MASTER = new URLSearchParams(window.location.search).has('como-master')
+
 const ACESSO_DE_PREVIA: Acesso = {
   etapa: 'autenticado',
   usuario: { id: 'previa', email: 'previa@exemplo.invalid' },
@@ -26,10 +32,10 @@ const ACESSO_DE_PREVIA: Acesso = {
   permissoes: {
     situacao: 'pronto',
     permissoes: {
-      perfil: 'dev',
+      perfil: COMO_MASTER ? 'master' : 'dev',
       paineis: PAINEIS.map((painel) => painel.n),
       dadosSensiveis: [],
-      podeAdministrar: false,
+      podeAdministrar: COMO_MASTER,
       ativo: true,
     },
   },
@@ -47,10 +53,11 @@ export default function PreviaDaCasca() {
               path="dev/componentes"
               element={
                 <Suspense fallback={<EstadoVazio tipo="carregando" tamanho="pagina" />}>
-                  <Catalogo podeVer={ehDev(ACESSO_DE_PREVIA.permissoes?.permissoes)} />
+                  <Catalogo podeVer={COMO_MASTER || ehDev(ACESSO_DE_PREVIA.permissoes?.permissoes)} />
                 </Suspense>
               }
             />
+            <Route path="administracao" element={<p className="text-sm text-suave">A administração fica fora da prévia: ela fala com o banco.</p>} />
             <Route path="*" element={<p className="text-sm text-suave">Página não encontrada.</p>} />
           </Route>
         </Routes>

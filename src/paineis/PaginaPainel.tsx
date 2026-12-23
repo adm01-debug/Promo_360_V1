@@ -8,7 +8,7 @@ import { FalhaAoLerFicha, obterFicha, type FichaObtida } from '../dados/fonteDas
 import { EstadoVazio } from '../design/EstadoVazio'
 import { Superficie } from '../design/Superficie'
 import { CARREGANDO } from '../design/textosDeEstado'
-import { painelPorSlug, type PainelDoCatalogo } from './fichas'
+import { PAINEIS, painelPorSlug, type PainelDoCatalogo } from './fichas'
 import { MoldeDePainel } from './MoldeDePainel'
 import { FICHA_PELO_BANCO, NAO_FOI_POSSIVEL_LER, PAINEL_NAO_ENCONTRADO } from './textos'
 
@@ -26,7 +26,7 @@ function PainelAguardando({ painel }: { painel: PainelDoCatalogo }) {
   )
 }
 
-function PainelCarregado({ painel }: { painel: PainelDoCatalogo }) {
+function PainelCarregado({ painel, areas }: { painel: PainelDoCatalogo; areas: readonly PainelDoCatalogo[] }) {
   const [tentativa, setTentativa] = useState(0)
   const [carga, setCarga] = useState<Carga | null>(null)
   const chave = `${painel.slug}#${tentativa}`
@@ -77,7 +77,7 @@ function PainelCarregado({ painel }: { painel: PainelDoCatalogo }) {
     )
   }
   if (carga.obtida.estado !== 'pronta') return <PainelAguardando painel={painel} />
-  return <MoldeDePainel ficha={carga.obtida.ficha} />
+  return <MoldeDePainel ficha={carga.obtida.ficha} areas={areas} />
 }
 
 export function PaginaPainel() {
@@ -100,5 +100,5 @@ export function PaginaPainel() {
       </Superficie>
     )
   }
-  return <PainelCarregado painel={painel} />
+  return <PainelCarregado painel={painel} areas={PAINEIS.filter((p) => podeVerPainel(permissoes?.permissoes, p))} />
 }

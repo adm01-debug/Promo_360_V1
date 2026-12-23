@@ -17,3 +17,25 @@ export const verTodos = (total: number) => `ver todos os ${total} números`
 export const VER_SO_OS_PRIMEIROS = 'mostrar só os cinco primeiros'
 export const contagemDeIndicadores = (n: number) => (n === 1 ? '1 indicador' : `${n} indicadores`)
 export const NAO_FOI_POSSIVEL_LER = 'Não foi possível ler este painel agora'
+
+export const TITULO_DO_MES = 'O mês até aqui'
+export const TITULO_DAS_AREAS = 'Como está cada área'
+export const TITULO_DA_JORNADA = 'Jornada do pedido'
+export const ABRIR_O_PAINEL = 'abrir o painel'
+export const TITULO_DA_TENDENCIA = 'Tendência'
+export const TITULO_DAS_FONTES = 'Saúde das fontes'
+export const TITULO_DOS_ALERTAS_DO_PAINEL = 'Alertas deste painel'
+export const NENHUM_ALERTA_ATIVO = 'nenhum está ativo: os avisos começam quando a fonte de cada um for ligada'
+export const VER_AS_REGRAS = 'ver as regras de todos'
+export const NENHUMA_FONTE_LIGADA = 'nenhuma ligada ainda'
+export const contagemDeFontes = (n: number) => (n === 1 ? '1 fonte prevista' : `${n} fontes previstas`)
+export const contagemDeAlertas = (n: number) => (n === 1 ? '1 alerta previsto' : `${n} alertas previstos`)
+export const contagemDeNumeros = (n: number) => (n === 1 ? '1 número de entrada' : `${n} números de entrada`)
+export const contagemDePerguntas = (n: number) => (n === 1 ? '1 pergunta' : `${n} perguntas`)
+export const maisFontes = (n: number) => `e mais ${n}`
+export const JANELAS_DA_TENDENCIA = [
+  { id: '30', rotulo: '30 dias', pontos: 30 },
+  { id: '90', rotulo: '90 dias', pontos: 45 },
+  { id: '12m', rotulo: '12 meses', pontos: 12 },
+] as const
+export const NOTA_DO_ESTADO = 'Situação da ligação'
