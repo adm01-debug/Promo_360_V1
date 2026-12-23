@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { supabase } from '../dados/cliente'
 import { mensagemDeErroDeAcesso } from './acesso'
 import { useAcesso } from './contexto'
@@ -33,7 +33,7 @@ function CampoDeCodigo({ valor, aoMudar }: { valor: string; aoMudar: (v: string)
   )
 }
 
-function FormularioDeLogin({ sessaoExpirada }: { sessaoExpirada: boolean }) {
+function FormularioDeLogin({ sessaoExpirada, acessoEncerrado }: { sessaoExpirada: boolean; acessoEncerrado: boolean }) {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -51,7 +51,8 @@ function FormularioDeLogin({ sessaoExpirada }: { sessaoExpirada: boolean }) {
 
   return (
     <form onSubmit={entrar} className="flex flex-col gap-4">
-      {sessaoExpirada && <Aviso tom="neutro">Sua sessão expirou. Entre de novo para continuar.</Aviso>}
+      {acessoEncerrado && <Aviso>Seu acesso foi encerrado. Procure o Departamento Pessoal.</Aviso>}
+      {sessaoExpirada && !acessoEncerrado && <Aviso tom="neutro">Sua sessão terminou. Entre de novo.</Aviso>}
       <label className="flex flex-col gap-1 text-sm font-medium">
         E-mail
         <input
@@ -119,6 +120,9 @@ function ConfirmacaoDoFator() {
       <button className="botao" type="submit" disabled={enviando || codigo.length !== 6}>
         {enviando ? 'Conferindo…' : 'Confirmar'}
       </button>
+      <Link to="/entrar/perdi-o-autenticador" className="text-xs font-semibold text-texto underline">
+        Perdi o autenticador
+      </Link>
     </form>
   )
 }
@@ -206,7 +210,7 @@ function CadastroDoFator() {
 }
 
 export function Entrar() {
-  const { etapa, usuario, sessaoExpirada, erro, sair, conferirDeNovo } = useAcesso()
+  const { etapa, usuario, sessaoExpirada, acessoEncerrado = false, erro, sair, conferirDeNovo } = useAcesso()
   const local = useLocation()
 
   if (etapa === 'autenticado') {
@@ -225,7 +229,7 @@ export function Entrar() {
   } else if (etapa === 'carregando') {
     conteudo = <Aviso tom="neutro">Conferindo o acesso…</Aviso>
   } else if (etapa === 'sem_sessao') {
-    conteudo = <FormularioDeLogin sessaoExpirada={sessaoExpirada} />
+    conteudo = <FormularioDeLogin sessaoExpirada={sessaoExpirada} acessoEncerrado={acessoEncerrado} />
   } else if (etapa === 'confirmar_fator') {
     conteudo = <ConfirmacaoDoFator />
   } else if (etapa === 'cadastrar_fator') {

@@ -98,7 +98,7 @@ export type Database = {
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "registrar_acesso":
-{ Args: { "p_alvo": string,"p_painel": number,"p_tipo": string }; Returns: undefined
+{ Args: { "p_alvo"?: string,"p_painel"?: number,"p_tipo": string }; Returns: undefined
                            }
           }
           Enums: {
