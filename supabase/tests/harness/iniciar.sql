@@ -17,3 +17,14 @@ begin
   end if;
 end
 $$;
+
+-- Lista das migrations já aplicadas neste banco descartável (o papel que, no Supabase, a tabela de
+-- migrations do projeto cumpre). Deixa `npm run db:aplicar` aplicar só o que falta.
+create schema if not exists harness;
+create table if not exists harness.migration_aplicada (
+  nome text primary key,
+  md5 text not null,
+  aplicada_em timestamptz not null default now()
+);
+grant usage on schema harness to postgres;
+grant select, insert, delete on harness.migration_aplicada to postgres;

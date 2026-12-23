@@ -1,0 +1,22 @@
+-- Desfaz 20261223192400_api_admin.sql. Sem as RPCs a administração fica sem porta de escrita (nada é apagado).
+drop function if exists api.admin_pedidos_recuperacao(integer, integer);
+drop function if exists api.admin_registro_acesso(integer, integer, uuid);
+drop function if exists api.admin_historico(integer, integer, text);
+drop function if exists api.admin_usuarios(integer, integer);
+drop function if exists api.admin_marcar_coordenador_comercial(uuid, boolean, text);
+drop function if exists api.admin_revogar_dado_sensivel(uuid, text, text);
+drop function if exists api.admin_liberar_dado_sensivel(uuid, text, text);
+drop function if exists api.admin_revogar_painel(uuid, integer, text);
+drop function if exists api.admin_liberar_painel(uuid, integer, text);
+drop function if exists api.admin_desligar_chave(text, text);
+drop function if exists api.admin_ligar_chave(text, text, date, text, text, date, text);
+drop function if exists api.admin_definir_meta(text, text, text, jsonb, numeric, text);
+drop function if exists api.admin_registrar_troca_autenticador(uuid, text);
+drop function if exists api.admin_definir_excecao_pessoa(jsonb, text);
+drop function if exists api.admin_definir_regra_posto(jsonb, text);
+drop function if exists api.admin_definir_destinatario(jsonb, text);
+drop function if exists api.admin_definir_limite(text, text, numeric, text, text);
+drop function if exists api.admin_definir_parametro(text, jsonb, text);
+drop trigger if exists registrar_alteracao on acesso.pedido_recuperacao;
+drop function if exists config.limite_de_pagina(integer);
+drop function if exists config.exigir_motivo(text);

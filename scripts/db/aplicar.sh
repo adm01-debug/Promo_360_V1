@@ -8,15 +8,27 @@ AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=scripts/db/_comum.sh
 . "$AQUI/_comum.sh"
 
+# Aplica só o que ainda não foi aplicado neste banco (lista em harness.migration_aplicada).
+# Migration já aplicada cujo arquivo mudou é erro: no banco descartável, derrube e suba de novo.
 aplicar_tudo() {
-  local total=0 arquivo
+  local total=0 pulos=0 arquivo nome md5 aplicado
   while IFS= read -r arquivo; do
-    echo "aplicando $(basename "$arquivo")"
-    rodar_sql <"$arquivo" || falhar "migration $(basename "$arquivo") falhou"
+    nome="$(basename "$arquivo")"
+    md5="$(md5sum "$arquivo" | cut -d' ' -f1)"
+    aplicado="$(rodar_sql -A -t -v nome="$nome" <<<"select md5 from harness.migration_aplicada where nome = :'nome'")"
+    if [ -n "$aplicado" ]; then
+      [ "$aplicado" = "$md5" ] ||
+        falhar "migration ${nome} já foi aplicada neste banco e o arquivo mudou. Rode: npm run db:derrubar && npm run db:subir && npm run db:aplicar"
+      pulos=$((pulos + 1))
+      continue
+    fi
+    echo "aplicando ${nome}"
+    rodar_sql <"$arquivo" >/dev/null || falhar "migration ${nome} falhou"
+    rodar_sql -v nome="$nome" -v md5="$md5" <<<"insert into harness.migration_aplicada (nome, md5) values (:'nome', :'md5')"
     total=$((total + 1))
   done < <(listar_migrations)
   recarregar_api
-  echo "ok: ${total} migrations aplicadas"
+  echo "ok: ${total} migrations aplicadas (${pulos} já estavam aplicadas)"
 }
 
 # Cada irmão <migration>.verify.sql só lê e devolve, por linha, `ok: …` ou `FALHOU: motivo`.
@@ -45,7 +57,8 @@ reverter_tudo() {
     volta="$REVERSOES/$(basename "${arquivo%.sql}").down.sql"
     [ -f "$volta" ] || falhar "migration $(basename "$arquivo") não tem reversão em supabase/rollback/"
     echo "revertendo $(basename "$arquivo")"
-    rodar_sql <"$volta" || falhar "reversão $(basename "$volta") falhou"
+    rodar_sql <"$volta" >/dev/null || falhar "reversão $(basename "$volta") falhou"
+    rodar_sql -v nome="$(basename "$arquivo")" <<<"delete from harness.migration_aplicada where nome = :'nome'"
     total=$((total + 1))
   done < <(listar_migrations | LC_ALL=C sort -r)
   recarregar_api
