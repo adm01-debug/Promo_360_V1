@@ -1,0 +1,67 @@
+import type { ReactNode } from 'react'
+import { Esqueleto } from './Esqueleto'
+import { Icone } from './Icone'
+import type { NomeDoIcone } from './icones'
+import { DETALHE_DO_VAZIO, TENTAR_DE_NOVO, TITULO_DO_VAZIO, type TipoDeVazio } from './textosDeEstado'
+
+const ICONE: Record<TipoDeVazio, NomeDoIcone> = {
+  'sem-dado': 'sem-dado',
+  'aguardando-implantacao': 'ampulheta',
+  'historico-em-formacao': 'historico',
+  'sem-permissao': 'cadeado',
+  erro: 'erro',
+}
+
+const TAMANHO = {
+  cartao: { caixa: 'gap-1.5 py-1', titulo: 'text-titulo', icone: 20 },
+  secao: { caixa: 'gap-2 px-5 py-8 items-center text-center', titulo: 'text-titulo', icone: 24 },
+  pagina: { caixa: 'gap-3 px-6 py-16 items-center text-center', titulo: 'text-xl', icone: 24 },
+} as const
+
+interface Propriedades {
+  tipo: TipoDeVazio | 'carregando'
+  titulo?: string
+  detalhe?: string
+  tamanho?: keyof typeof TAMANHO
+  /** Ação opcional; no erro, o padrão é "tentar de novo". */
+  acao?: { rotulo?: string; aoAcionar: () => void }
+  /** Só aparece quando o tipo não é `sem-permissao`: sem acesso, nada do conteúdo é revelado. */
+  children?: ReactNode
+}
+
+/** Tudo o que não é número. Sempre em cinza: nenhum estado vazio usa verde. */
+export function EstadoVazio({ tipo, titulo, detalhe, tamanho = 'secao', acao, children }: Propriedades) {
+  const medida = TAMANHO[tamanho]
+
+  if (tipo === 'carregando') {
+    return (
+      <div data-vazio="carregando" className={`flex flex-col ${medida.caixa}`}>
+        <Esqueleto forma={tamanho === 'cartao' ? 'numero' : 'cartao'} rotulo={titulo} />
+      </div>
+    )
+  }
+
+  const texto = titulo ?? TITULO_DO_VAZIO[tipo]
+  const nota = detalhe ?? DETALHE_DO_VAZIO[tipo]
+
+  return (
+    <div
+      data-vazio={tipo}
+      role={tipo === 'erro' ? 'alert' : undefined}
+      className={`flex flex-col text-cinza-texto ${medida.caixa}`}
+    >
+      <p className={`inline-flex items-center gap-2 font-semibold ${medida.titulo}`}>
+        <Icone nome={ICONE[tipo]} tamanho={medida.icone} />
+        {texto}
+      </p>
+      {nota && <p className="text-corpo text-suave">{nota}</p>}
+      {tipo !== 'sem-permissao' && children}
+      {acao && (
+        <button type="button" className="botao-leve relative z-10 mt-1 self-center" onClick={acao.aoAcionar}>
+          <Icone nome="recarregar" tamanho={16} />
+          {acao.rotulo ?? TENTAR_DE_NOVO}
+        </button>
+      )}
+    </div>
+  )
+}

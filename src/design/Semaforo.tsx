@@ -24,7 +24,7 @@ const PONTO: Record<CorDoSemaforo, string> = {
 
 export function Semaforo({ cor, rotulo, desde, compacto = false, agora }: Propriedades) {
   const efetiva = corDoSemaforo(cor)
-  // Cinza é sempre "sem dado": o rótulo recebido não pode fazer a ausência parecer um estado.
+  // Cinza é sempre SEM_DADO: o rótulo recebido não pode fazer a ausência parecer um estado.
   const texto = efetiva === 'cinza' ? SEM_DADO : (rotulo ?? TEXTO_DO_SEMAFORO[efetiva])
   const quando = efetiva !== 'cinza' && desde ? haQuantoTempo(desde, agora) : null
 
