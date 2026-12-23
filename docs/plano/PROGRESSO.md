@@ -43,7 +43,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 030 | Publicar o catálogo interno de componentes | F1 | A | em curso | https://github.com/adm01-debug/Promo_360_V1/pull/13 | `npx vitest run src/design/catalogo` → 8 testes ok (19 seções, faixa "demonstração de componentes — não são números da empresa", sem perfil dev → "sem permissão", axe nos dois temas); `npx tsx scripts/conferir-pacote.ts` → `0 trechos de página de desenvolvimento em dist/`; rota `/dev/componentes` só existe em `npm run dev`; PARCIAL: o perfil `ehDev` em `src/auth/permissoes.ts` não foi criado (pasta da F2, fora do alcance desta fase) — o componente já aceita `podeVer` |
 | 031 | Refazer a `Casca` e a `PaginaPainel` com os componentes novos | F1 | A | em curso | https://github.com/adm01-debug/Promo_360_V1/pull/13 | `npx vitest run src/paineis src/casca` → 87 testes ok: os 13 endereços com título, cinco cartões, nenhum valor e nenhuma classe de tom `ok`; painel não liberado mostra "sem permissão" sem revelar o nome; `grep -rn "className=\"cartao" src/paineis src/casca` vazio; cinco números + "ver todos" (`docs/decisoes/0010-cinco-numeros.md`, aguardando o dono); o teste de "nenhum dígito" desconta o texto da própria ficha (ex.: "próximas 13 semanas"); descer de nível por clique espera a primeira linha com setor/pessoa (F6); imagens na etapa 032 |
 | 032 | Conferir a tela por imagem contra a referência e o protótipo | F1 | A | aguardando o dono | https://github.com/adm01-debug/Promo_360_V1/pull/13 | `npx tsx scripts/capturar-telas.ts` → 16 imagens (8 telas, claro e escuro) em `docs/design/conferencia-visual/` e roteiro de teclado com 0 falhas; `CONFERENCIA.md` sem linha "corrigir" em aberto, contra o Kinora (Q91/Q92 no lugar do MO CRM); `docs/decisoes/0011-aprovacao-visual.md` aguardando o dono; tela de entrada com formulário e sessão real NÃO VERIFICADAS (sem conta) |
-| 033 | Montar o Postgres descartável e o executor de testes | F2 | A | a fazer | — | — |
+| 033 | Montar o Postgres descartável e o executor de testes | F2 | A | em curso | — | `npm run db:subir && npm run db:aplicar` → código 0; teste reprovado faz `db:testar` sair com código 1; após `teste.entrar_como(id, 'aal1')`, `auth.jwt()->>'aal'` = `aal1`; `DB_HOST` de fora é recusado pela trava; versão do Postgres de produção NÃO VERIFICADA (sem acesso; passo 2 do roteiro de produção) |
 | 034 | Fixar o padrão de migration, verificação, reversão e aplicação em produção | F2 | A | a fazer | — | — |
 | 035 | Criar extensões, esquemas, GRANTs de base e a exigência de duas etapas | F2 | A | a fazer | — | — |
 | 036 | Expor só o esquema `api` e gerar os tipos da tela | F2 | A | a fazer | — | — |
@@ -261,3 +261,13 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 248 | Escrever o manual de operação e de incidentes | F11 | F | a fazer | — | — |
 | 249 | Escrever o guia de uso para o dono | F11 | F | a fazer | — | — |
 | 250 | Encerrar a V1: manual do ecossistema, pendências e relatório final | F11 | F | a fazer | — | — |
+
+## Lotes de migration
+
+Uma linha por lote aplicado no banco oficial. Roteiro, lista de migrations e md5: `docs/plano/APLICACAO-EM-PRODUCAO.md`.
+
+| Lote | Etapas | Data | Quem liberou | Quem aplicou | Evidência |
+|---|---|---|---|---|---|
+| F2-1 | 035, 037 a 042 (aplicação: 043) | — | aguardando o dono | — | não aplicado |
+| F2-2 | 044 a 048 (aplicação: 049) | — | aguardando o dono | — | não aplicado |
+| F2-3 | 051 a 057, 059 e 060 (aplicação: 062) | — | aguardando o dono | — | não aplicado |

@@ -1,0 +1,32 @@
+# Banco descartável do Promo 360: só para testar migration e RLS na própria máquina.
+# Quem sobe é scripts/db/subir.sh (gera a senha e o segredo na hora; nada disso existe em arquivo).
+# Dados em memória: ao derrubar, tudo some.
+name: ${PROMO360_PG_NOME:-promo360-descartavel}
+
+services:
+  db:
+    # Mesma versão maior do projeto oficial (Postgres 17). Troca pontual: PROMO360_PG_IMAGEM.
+    image: ${PROMO360_PG_IMAGEM:-supabase/postgres:17.12.0.012}
+    container_name: ${PROMO360_PG_NOME:-promo360-descartavel}
+    ports:
+      - "127.0.0.1:${PROMO360_PG_PORTA:-54329}:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: ${PROMO360_PG_SENHA:?rode scripts/db/subir.sh}
+      PGPASSWORD: ${PROMO360_PG_SENHA:?rode scripts/db/subir.sh}
+
+  rest:
+    # PostgREST local: prova que a API só enxerga o esquema `api` (supabase/tests/api/so_api.sh).
+    image: ${PROMO360_REST_IMAGEM:-postgrest/postgrest:v13.0.7}
+    container_name: ${PROMO360_PG_NOME:-promo360-descartavel}-rest
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:${PROMO360_REST_PORTA:-54330}:3000"
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${PROMO360_PG_SENHA:?rode scripts/db/subir.sh}@db:5432/postgres
+      PGRST_DB_SCHEMAS: api
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${PROMO360_JWT_SEGREDO:?rode scripts/db/subir.sh}
+      PGRST_DB_CHANNEL_ENABLED: "true"
