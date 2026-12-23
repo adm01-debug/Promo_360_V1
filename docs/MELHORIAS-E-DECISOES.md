@@ -78,7 +78,7 @@ cada painel, com o motivo de cada sugestão.
 | Q75 | Números na tela de entrada | Aprovado em 23/12: cinco em destaque e o sexto em "ver todos" |
 | Q76 | Usuário antes do DP ficar pronto | Aprovado em 23/12: master e desenvolvedor entram sem vínculo com colaborador do DP até o DP entregar a chave única. Exceção temporária à Q52 |
 | Q77 | Avisos assinados sem carimbo de hora | Aprovado em 23/12: o painel aceita em modo de transição os avisos de Champions, Gifts, Design e Estoki enquanto cada um corrige (correção pedida no mural) |
-| Q78 | Substituto nos alertas de furto | Aprovado pelo dono em 23/12: o alerta vai ao dono; sem leitura em 10 min vai ao substituto nomeado pelo dono; em 30 min o painel marca "ninguém viu". **Falta o dono dizer quem é o substituto** |
+| Q78 | Substituto nos alertas de furto | Aprovado pelo dono em 23/12: o alerta vai ao dono; sem leitura em 10 min vai ao substituto nomeado pelo dono; em 30 min o painel marca "ninguém viu". Substituto nomeado pelo dono em 23/12: Danila, do Financeiro. No sistema o substituto é cadastrado na administração pela chave do colaborador no DP, nunca fixo no código; ela precisa de usuário com duas etapas e liberação do master para ver esse alerta |
 | Q79 | Saída do silêncio (completa a Q67) | Aprovado pelo dono em 23/12: o painel mede o acerto de cada alerta e o dono libera um a um para o WhatsApp na administração; referência sugerida: acerto em 8 de cada 10 |
 | Q80 | Resumo das 8h | Aprovado pelo dono em 23/12: saem do resumo "mensagens", "contatos ativos" e "execuções de automação" (volume, que o dono não quer medir) |
 | Q81 | Texto dos resumos por IA | Aprovado pelo dono em 23/12: guardado por 30 dias e apagado, até o advogado dar o prazo definitivo |
