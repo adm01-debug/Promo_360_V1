@@ -48,6 +48,13 @@
       "lote": "F2-1",
       "etapa": "042",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191000_acesso_usuario.sql",
+      "md5": "e7ca1be1164dee6f28c44c9add6b9a8b",
+      "lote": "F2-2",
+      "etapa": "044",
+      "aplicada_em_producao": null
     }
   ]
 }
