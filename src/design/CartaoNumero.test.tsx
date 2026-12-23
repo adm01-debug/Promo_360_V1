@@ -80,6 +80,33 @@ describe('CartaoNumero', () => {
     expect(tomDaComparacao(0, 'maior-melhor')).toBe('cinza')
   })
 
+  it('cartão estreito: a largura medida é a do cartão, o minigráfico desce e o rótulo fica em duas linhas', () => {
+    const { container } = render(
+      <CartaoNumero {...base} formato="moeda-curta" valor={1284530} estado="ok" miniatura={<svg data-testid="mini" />} />,
+    )
+    const cabecalho = container.querySelector('[data-cabecalho]')
+    expect(cabecalho?.className).toContain('[container-type:inline-size]')
+    expect(cabecalho?.className).toContain('flex-wrap')
+
+    // Estreito (padrão): linha própria, alinhada ao texto. Só volta para o lado com largura no cartão.
+    const miniatura = container.querySelector('[data-miniatura]')
+    expect(miniatura?.parentElement).toBe(cabecalho)
+    expect(miniatura?.className).toContain('basis-full')
+    expect(miniatura?.className).toContain('shrink-0')
+    expect(miniatura?.className).toContain('[@container(min-width:19rem)]:basis-auto')
+    expect(miniatura?.className).not.toMatch(/(^|\s)(sm|md|lg|xl|2xl):/)
+    expect(miniatura?.contains(screen.getByTestId('mini'))).toBe(true)
+
+    // O texto pode encolher sem vazar (min-w-0) e o ícone não encolhe.
+    expect(cabecalho?.querySelector(':scope > div:not([data-miniatura])')?.className).toContain('min-w-0')
+    expect(cabecalho?.querySelector(':scope > span[aria-hidden]')?.className).toContain('shrink-0')
+    expect(container.querySelector('[data-valor]')?.parentElement?.className).toContain('flex-wrap')
+
+    const rotulo = container.querySelector('[data-rotulo]')
+    expect(rotulo?.className).toContain('line-clamp-2')
+    expect(rotulo?.getAttribute('title')).toBe(base.rotulo)
+  })
+
   it('teclado: Enter e Espaço chamam `aoAbrir` (botão nativo, alcançável com Tab)', () => {
     const aoAbrir = vi.fn()
     render(<CartaoNumero {...base} valor={50} estado="ok" aoAbrir={aoAbrir} />)
