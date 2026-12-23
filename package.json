@@ -14,7 +14,9 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "verificar": "tsx scripts/verificar.ts",
-    "verificar:migrations": "tsx scripts/verificar-migrations.ts"
+    "verificar:migrations": "tsx scripts/verificar-migrations.ts",
+    "catalogo:gerar": "tsx scripts/gerar-catalogo.ts",
+    "catalogo:conferir": "tsx scripts/gerar-catalogo.ts --conferir"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

@@ -64,9 +64,11 @@ export function painelPorSlug(slug: string | undefined): PainelDoCatalogo | unde
   return PAINEIS.find((p) => p.slug === slug)
 }
 
-const carregadores = import.meta.glob<unknown>('../../docs/paineis/fichas/*.json', {
-  import: 'default',
-})
+// Dentro de função para o gerador do catálogo (Node, sem Vite) poder importar este arquivo.
+const carregadores = () =>
+  import.meta.glob<unknown>('../../docs/paineis/fichas/*.json', {
+    import: 'default',
+  })
 
 const ehTexto = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 const ehObjeto = (v: unknown): v is Record<string, unknown> =>
@@ -117,7 +119,7 @@ export function validarFicha(bruta: unknown): Ficha {
 
 export async function carregarFicha(painel: PainelDoCatalogo): Promise<Ficha> {
   const arquivo = `../../docs/paineis/fichas/${String(painel.n).padStart(2, '0')}.json`
-  const carregar = carregadores[arquivo]
+  const carregar = carregadores()[arquivo]
   if (!carregar) throw new Error(`ficha do painel ${painel.nome} não encontrada`)
   const ficha = validarFicha(await carregar())
   if (ficha.n !== painel.n) {
