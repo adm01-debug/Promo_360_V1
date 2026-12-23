@@ -29,9 +29,12 @@
 
 @layer components {
   .cartao {
-    @apply rounded-cartao bg-superficie;
-    border: 1px solid var(--vidro-borda);
-    background-image: var(--vidro-preenchimento);
+    @apply rounded-cartao;
+    border: 1px solid transparent;
+    background:
+      var(--vidro-preenchimento) padding-box,
+      linear-gradient(rgb(var(--superficie)), rgb(var(--superficie))) padding-box,
+      var(--vidro-aresta) border-box;
     box-shadow: var(--vidro-sombra);
   }
   .campo {

@@ -40,7 +40,7 @@ export function Semaforo({ cor, rotulo, desde, compacto = false, agora }: Propri
   return (
     <span
       data-semaforo={efetiva}
-      className={`inline-flex items-center gap-1.5 rounded-pilula px-2.5 py-1 text-legenda font-semibold ${CLASSE_DO_TOM[TOM_DO_SEMAFORO[efetiva]]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-pilula px-2.5 py-1 text-legenda font-semibold ${CLASSE_DO_TOM[TOM_DO_SEMAFORO[efetiva]]}`}
     >
       <Icone nome={ICONE_DO_SEMAFORO[efetiva]} tamanho={16} />
       <span>{texto}</span>

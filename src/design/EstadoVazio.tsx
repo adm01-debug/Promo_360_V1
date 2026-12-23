@@ -13,6 +13,8 @@ const ICONE: Record<TipoDeVazio, NomeDoIcone> = {
 }
 
 const TAMANHO = {
+  /** Só o ícone e o nome do estado, em uma linha: para quem já desenha a silhueta ao lado. */
+  marca: { caixa: 'gap-1', titulo: 'text-legenda', icone: 16 },
   cartao: { caixa: 'gap-1.5 py-1', titulo: 'text-titulo', icone: 20 },
   secao: { caixa: 'gap-2 px-5 py-8 items-center text-center', titulo: 'text-titulo', icone: 24 },
   pagina: { caixa: 'gap-3 px-6 py-16 items-center text-center', titulo: 'text-xl', icone: 24 },
@@ -36,13 +38,13 @@ export function EstadoVazio({ tipo, titulo, detalhe, tamanho = 'secao', acao, ch
   if (tipo === 'carregando') {
     return (
       <div data-vazio="carregando" className={`flex flex-col ${medida.caixa}`}>
-        <Esqueleto forma={tamanho === 'cartao' ? 'numero' : 'cartao'} rotulo={titulo} />
+        <Esqueleto forma={tamanho === 'cartao' || tamanho === 'marca' ? 'numero' : 'cartao'} rotulo={titulo} />
       </div>
     )
   }
 
   const texto = titulo ?? TITULO_DO_VAZIO[tipo]
-  const nota = detalhe ?? DETALHE_DO_VAZIO[tipo]
+  const nota = tamanho === 'marca' ? detalhe : (detalhe ?? DETALHE_DO_VAZIO[tipo])
 
   return (
     <div
@@ -50,7 +52,7 @@ export function EstadoVazio({ tipo, titulo, detalhe, tamanho = 'secao', acao, ch
       role={tipo === 'erro' ? 'alert' : undefined}
       className={`flex flex-col text-cinza-texto ${medida.caixa}`}
     >
-      <p className={`inline-flex items-center gap-2 font-semibold ${medida.titulo}`}>
+      <p className={`inline-flex items-center font-semibold ${tamanho === 'marca' ? 'gap-1.5' : 'gap-2'} ${medida.titulo}`}>
         <Icone nome={ICONE[tipo]} tamanho={medida.icone} />
         {texto}
       </p>

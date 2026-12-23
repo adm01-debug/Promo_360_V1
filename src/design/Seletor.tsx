@@ -26,7 +26,7 @@ export function Seletor({ rotulo, icone, valor, opcoes, aoMudar, nota }: Proprie
           value={valor}
           onChange={(evento) => aoMudar(evento.target.value)}
           aria-describedby={nota ? idDaNota : undefined}
-          className="min-h-10 appearance-none rounded-pilula border border-borda-controle bg-relevo py-0 pl-9 pr-8 text-corpo font-medium text-texto hover:bg-superficie"
+          className="min-h-10 appearance-none rounded-pilula border border-borda-controle bg-superficie/70 py-0 pl-9 pr-8 text-corpo font-medium text-texto hover:bg-relevo"
         >
           {opcoes.map((opcao) => (
             <option key={opcao.id} value={opcao.id}>
@@ -39,7 +39,7 @@ export function Seletor({ rotulo, icone, valor, opcoes, aoMudar, nota }: Proprie
         </span>
       </label>
       {nota && (
-        <span id={idDaNota} className="hidden text-legenda leading-tight text-cinza-texto lg:inline">
+        <span id={idDaNota} className="hidden max-w-[11rem] text-legenda leading-tight text-cinza-texto 2xl:inline">
           {nota}
         </span>
       )}

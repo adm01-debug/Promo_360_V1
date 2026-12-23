@@ -1,12 +1,15 @@
+import { ChipDeIcone } from './ChipDeIcone'
 import { EstadoVazio } from './EstadoVazio'
 import { Icone } from './Icone'
 import { CLASSE_DO_TOM, TEXTO_DO_TOM, TOM_DA_GRAVIDADE, type EstadoDoDado, type Gravidade } from './estado'
 import { dataHora, haQuantoTempo } from './formato'
 import type { NomeDoIcone } from './icones'
 import { umPorChave } from './ordenacao'
+import { MarcaDeExemplo } from './MarcaDeExemplo'
 import { Pilula } from './Pilula'
+import { TracoFantasma } from './Silhueta'
 import { Superficie } from './Superficie'
-import { MAXIMO_DE_ATENCAO, NADA_PEDE_ATENCAO, SEM_DADO, TITULO_DA_ATENCAO, vazioDoEstado } from './textosDeEstado'
+import { LUGAR_RESERVADO, MAXIMO_DE_ATENCAO, NADA_PEDE_ATENCAO, SEM_DADO, TITULO_DA_ATENCAO, vazioDoEstado } from './textosDeEstado'
 
 export interface ItemDeAtencao {
   id: string
@@ -30,6 +33,35 @@ interface Propriedades {
   /** Abre a lista completa de alertas. */
   aoVerAlertas?: () => void
   agora?: Date
+  /** Itens do modo de exemplo: o bloco leva a marca "exemplo". */
+  deExemplo?: boolean
+  className?: string
+}
+
+/** Larguras fixas das linhas fantasma: só a forma da lista. */
+const LINHAS_FANTASMA = [
+  ['58%', '34%'],
+  ['44%', '52%'],
+  ['66%', '28%'],
+  ['50%', '40%'],
+] as const
+
+/** A lista que vai existir, em traço parado: bolinha, duas linhas e o botão. Só decoração. */
+function ListaFantasma() {
+  return (
+    <ul aria-hidden="true" data-lista-fantasma className="flex flex-col divide-y divide-borda/60">
+      {LINHAS_FANTASMA.map(([titulo, detalhe], i) => (
+        <li key={i} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+          <span className="h-10 w-10 shrink-0 rounded-pilula border border-dashed border-borda-controle/60" />
+          <span className="flex min-w-0 flex-1 flex-col gap-2">
+            <TracoFantasma largura={titulo} />
+            <TracoFantasma largura={detalhe} />
+          </span>
+          <span className="hidden h-8 w-24 shrink-0 rounded-controle border border-dashed border-borda-controle/60 sm:block" />
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 const ICONE: Record<Gravidade, NomeDoIcone> = { critica: 'critico', atencao: 'atencao', informativa: 'info' }
@@ -37,17 +69,24 @@ const PALAVRA: Record<Gravidade, string> = { critica: 'crítico', atencao: 'aten
 const ORDEM: Gravidade[] = ['critica', 'atencao', 'informativa']
 
 /** "Precisa da sua atenção": no máximo 7 itens, um por causa. */
-export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, agora }: Propriedades) {
+export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, agora, deExemplo = false, className = '' }: Propriedades) {
   const vazio = vazioDoEstado(estado)
+  // Há o que esperar (a fonte ainda não foi ligada): guarda o lugar da lista em traço fantasma.
+  const reservado = vazio === 'aguardando-implantacao' || vazio === 'historico-em-formacao' || vazio === 'sem-dado'
   const unicos = umPorChave(itens, (item) => item.causa)
   const visiveis = unicos.slice(0, MAXIMO_DE_ATENCAO)
   const restantes = unicos.length - visiveis.length
   const pior = ORDEM.find((gravidade) => unicos.some((item) => item.gravidade === gravidade))
 
   return (
-    <Superficie como="section" aria-label={TITULO_DA_ATENCAO} className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-titulo font-semibold">{TITULO_DA_ATENCAO}</h2>
+    <Superficie como="section" aria-label={TITULO_DA_ATENCAO} className={`flex flex-col gap-4 ${className}`.trim()}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-3">
+          <ChipDeIcone icone="sino" tamanho="pequeno" />
+          <h2 className="text-titulo font-semibold">{TITULO_DA_ATENCAO}</h2>
+          {deExemplo && <MarcaDeExemplo />}
+        </div>
+        {reservado && vazio && <EstadoVazio tipo={vazio} tamanho="marca" />}
         {vazio === null && unicos.length > 0 && pior && (
           <p data-contagem className={`text-corpo font-semibold ${TEXTO_DO_TOM[TOM_DA_GRAVIDADE[pior]]}`}>
             <span className="numero">{unicos.length}</span> {unicos.length === 1 ? 'precisa de ação' : 'precisam de ação'}
@@ -55,7 +94,12 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
         )}
       </div>
 
-      {vazio !== null ? (
+      {reservado ? (
+        <>
+          <ListaFantasma />
+          <p className="text-legenda text-suave">{LUGAR_RESERVADO}</p>
+        </>
+      ) : vazio !== null ? (
         <EstadoVazio tipo={vazio} tamanho="secao" />
       ) : unicos.length === 0 ? (
         avaliadoEm ? (
