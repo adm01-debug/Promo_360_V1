@@ -349,6 +349,13 @@
       "lote": "F4-1",
       "etapa": "068",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101000_medida_semaforo.sql",
+      "md5": "2c032788eb9803200607f195c8420fc0",
+      "lote": "F4-1",
+      "etapa": "093",
+      "aplicada_em_producao": null
     }
   ]
 }
