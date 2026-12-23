@@ -15,3 +15,4 @@ Lugar único das decisões de arquitetura e de governança do Promo 360. As deci
 |---|---|---|
 | 0001 | Espinha do plano: esquemas, rotinas e edge functions de nomes fixos | decidida |
 | 0002 | Verificação automática (CI) no GitHub | decidida (Q72): sem workflow |
+| 0003 | Proteção da `main` e modelo de PR | aguardando o dono |
