@@ -1,9 +1,28 @@
 # Conferência visual da casca (etapa 032)
 
-Telas capturadas em Chromium, 1440 × 900, por `npx tsx scripts/capturar-telas.ts`, em 2026-12-23.
+Telas capturadas em Chromium, 1440 × 900, por `npx tsx scripts/capturar-telas.ts`, em 2026-12-23 e refeitas em 2026-12-24 (rodada "riqueza").
 Referência: o modelo "Kinora" (decisões Q91 e Q92), em `docs/design/referencia/`. Linguagem, não cópia: nenhum código, imagem ou ícone do modelo está no repositório.
 
 **Aprovação: aguardando o dono** (`docs/decisoes/0011-aprovacao-visual.md`).
+
+## Rodada "riqueza" (24/12/2026)
+
+O dono achou o desenho pobre: fundo preto chapado e uma lista de cartões cinza iguais com "aguardando implantação". Esta rodada fecha a distância para o Kinora sem inventar número.
+
+| O que mudou | Onde ver |
+|---|---|
+| Profundidade: fundo com halo verde-limão no canto, cartão com degradê vertical, borda de 1 px em degradê (realce no topo no escuro) e sombra macia; chip de ícone na cor de destaque; item ativo da barra lateral em pílula; topo translúcido em uma faixa só | todas as imagens |
+| Estado "aguardando implantação" por tipo: cada cartão mostra a silhueta do gráfico que vai ter (barras, linha, anel, medidor, barra contra a meta) em traço pontilhado, sem valor e sem eixo, com a marca pequena do estado e "virá de <sistema principal do painel>" | `gravacao-*.png`, `comercial-*.png`, `sistemas-*.png` |
+| Painel em grade variada: cabeçalho com saudação, título grande e pergunta; cinco números com o primeiro maior; linha do meio com atenção/alertas (largo), tendência com seletor em pílulas e saúde das fontes; famílias em duas colunas, recolhíveis, com a contagem; a nota de estado foi para "Sobre este painel" | `gravacao-inteira-*.png` |
+| Capa da Visão geral: "O mês até aqui" (faturado, já garantido, previsto e meta), "Como está cada área" (12 cartões que levam ao painel) e "Jornada do pedido" (trilha com as etapas da ficha) | `visao-geral-*.png`, `visao-geral-inteira-*.png` |
+| Modo de exemplo (só o perfil master; desligado ao abrir e ao recarregar): preenche os desenhos com valores gerados na tela, com a faixa fixa "DADOS DE EXEMPLO — não são números da empresa" e a marca "exemplo" em cada cartão | `exemplo-visao-geral-*.png`, `exemplo-gravacao-*.png` (e as `-inteira`) |
+| Telas de entrada com o mesmo fundo e um painel de marca ao lado, sem foto | `entrada-*.png`, `definir-senha-*.png` |
+
+As imagens `exemplo-*` vêm da prévia aberta com `?como-master` e a chave ligada pelo próprio roteiro. Nas imagens de página inteira a faixa de exemplo aparece no meio: ela é fixa no pé da janela e a captura junta várias janelas.
+
+O que ainda é mais fraco que a referência: sem dado real, a tela de produção continua sendo silhueta — a riqueza cheia só aparece no modo de exemplo; não há ilustração nem foto (decisão), então falta um ponto focal como o do Kinora; o topo quebra em duas linhas a 1440 px quando a chave de exemplo aparece.
+
+Não conferido nesta rodada: o formulário de entrada com conta real (a máquina não tem o endereço do banco configurado), o trilho recolhido e larguras abaixo de 1280 px.
 
 ## De onde vêm as imagens
 

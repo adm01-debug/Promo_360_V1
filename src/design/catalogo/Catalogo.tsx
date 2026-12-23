@@ -256,6 +256,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
               formato="moeda-curta"
               estado="ok"
               tamanho="destaque"
+              className="sm:col-span-2"
               icone="dinheiro"
               comparacao={{ valor: 14, rotulo: 'contra o período anterior', sentido: 'maior-melhor' }}
               meta={{ alvo: 1500000, atingido: 86 }}

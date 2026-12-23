@@ -106,11 +106,11 @@ describe('Topo', () => {
     expect(localStorage.getItem('promo360.vidro')).toBe('desligado')
   })
 
-  it('traz saudação, estado da atualização, Sair e recolher; nenhum botão de saída de dado', () => {
+  it('traz estado da atualização, Sair e recolher; a saudação fica no cabeçalho do painel; nenhum botão de saída de dado', () => {
     const aoSair = vi.fn()
     const aoAlternarTrilho = vi.fn()
     const { container } = montar('/painel/gravacao', { aoSair, aoAlternarTrilho, agora: new Date('2026-12-23T17:00:00Z') })
-    expect(screen.getByText('Boa tarde')).toBeTruthy()
+    expect(screen.queryByText('Boa tarde')).toBeNull()
     expect(container.querySelector('[data-ultima-atualizacao]')?.textContent).toBe('dados: aguardando implantação')
     fireEvent.click(screen.getByRole('button', { name: 'Sair' }))
     fireEvent.click(screen.getByRole('button', { name: 'Recolher a barra lateral' }))

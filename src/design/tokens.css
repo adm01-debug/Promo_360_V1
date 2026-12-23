@@ -43,6 +43,8 @@
   --borda-controle: 128 135 145;
   --texto: 10 12 14;
   --suave: 92 98 108;
+  /* Barra lateral: um degrau entre o fundo e o cartão. */
+  --lateral: 247 248 250;
 
   /* Uma cor de destaque só (Q92). Sobre ela o texto é sempre escuro. */
   --destaque: 154 230 0;
@@ -65,17 +67,27 @@
   --erro-texto: 153 27 27;
 
   /* Cartão (os nomes "vidro" vêm do plano; o valor é o cartão sólido do Kinora, sem desfoque). */
-  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0) 100%);
+  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255) 0%, rgb(251 252 253) 100%);
   --vidro-borda: rgb(10 12 14 / 0.07);
-  --vidro-sombra: 0 1px 2px rgb(16 24 40 / 0.04);
+  /* Aresta do cartão: a borda de 1 px é um degradê (mais marcada embaixo no claro, mais clara no alto no escuro). */
+  --vidro-aresta: linear-gradient(180deg, rgb(10 12 14 / 0.05) 0%, rgb(10 12 14 / 0.1) 100%);
+  --vidro-sombra: 0 1px 2px rgb(16 24 40 / 0.04), 0 16px 32px -20px rgb(16 24 40 / 0.18);
   --vidro-desfoque: 0px;
+
+  /* Chip de ícone: fundo na cor de destaque translúcida e anel fino. */
+  --chip-fundo: rgb(154 230 0 / 0.16);
+  --chip-anel: 0 0 0 1px rgb(58 102 0 / 0.24);
+  /* Item ativo da barra lateral: pílula branca, como no Kinora claro. */
+  --ativo-fundo: linear-gradient(90deg, rgb(255 255 255) 0%, rgb(255 255 255) 100%);
+  --ativo-anel: 0 0 0 1px rgb(58 102 0 / 0.22), 0 6px 14px -8px rgb(16 24 40 / 0.25);
 
   --sombra-1: 0 1px 2px rgb(16 24 40 / 0.05);
   --sombra-2: 0 6px 16px -6px rgb(16 24 40 / 0.12);
   --sombra-3: 0 24px 48px -16px rgb(16 24 40 / 0.22);
 
-  --fundo-mancha-1: rgb(255 255 255 / 0.9);
-  --fundo-mancha-2: rgb(214 220 226 / 0.55);
+  --fundo-mancha-1: rgb(255 255 255 / 0.95);
+  --fundo-mancha-2: rgb(154 230 0 / 0.14);
+  --fundo-mancha-3: rgb(154 230 0 / 0.07);
   --veu: rgb(10 12 14 / 0.32);
 
   color-scheme: light;
@@ -90,6 +102,7 @@
   --borda-controle: 112 118 126;
   --texto: 244 245 246;
   --suave: 160 166 174;
+  --lateral: 9 10 11;
 
   --destaque: 154 230 0;
   --sobre-destaque: 18 24 4;
@@ -108,18 +121,25 @@
   --erro-fundo: 80 24 24;
   --erro-texto: 254 202 202;
 
-  /* Brilho muito sutil no topo do cartão. */
-  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0) 46%);
-  --vidro-borda: rgb(255 255 255 / 0.1);
-  --vidro-sombra: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  /* Degradê vertical leve, aresta mais clara no alto e sombra macia: o cartão sai do fundo. */
+  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.018) 42%, rgb(255 255 255 / 0) 100%);
+  --vidro-borda: rgb(255 255 255 / 0.09);
+  --vidro-aresta: linear-gradient(180deg, rgb(255 255 255 / 0.24) 0%, rgb(255 255 255 / 0.08) 18%, rgb(255 255 255 / 0.05) 100%);
+  --vidro-sombra: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.6), 0 22px 44px -22px rgb(0 0 0 / 0.95);
   --vidro-desfoque: 0px;
+
+  --chip-fundo: rgb(154 230 0 / 0.13);
+  --chip-anel: 0 0 0 1px rgb(154 230 0 / 0.3), 0 0 18px -5px rgb(154 230 0 / 0.55);
+  --ativo-fundo: linear-gradient(90deg, rgb(154 230 0 / 0.2) 0%, rgb(154 230 0 / 0.06) 100%);
+  --ativo-anel: 0 0 0 1px rgb(154 230 0 / 0.28), 0 0 22px -8px rgb(154 230 0 / 0.5);
 
   --sombra-1: 0 1px 2px rgb(0 0 0 / 0.5);
   --sombra-2: 0 8px 20px -8px rgb(0 0 0 / 0.7);
   --sombra-3: 0 28px 56px -16px rgb(0 0 0 / 0.85);
 
-  --fundo-mancha-1: rgb(255 255 255 / 0.035);
-  --fundo-mancha-2: rgb(154 230 0 / 0.025);
+  --fundo-mancha-1: rgb(255 255 255 / 0.05);
+  --fundo-mancha-2: rgb(154 230 0 / 0.11);
+  --fundo-mancha-3: rgb(154 230 0 / 0.045);
   --veu: rgb(0 0 0 / 0.62);
 
   color-scheme: dark;
@@ -127,7 +147,8 @@
 
 /* ---------- Fundo e superfícies (etapa 015) ---------- */
 
-/* Camada fixa atrás de tudo: profundidade discreta, neutra. Texto nunca fica direto sobre ela. */
+/* Camada fixa atrás de tudo: profundidade discreta, com um halo verde-limão no canto.
+   Texto sobre ela só o cabeçalho da página (os pares estão em scripts/conferir-contraste.ts). */
 .fundo-profundo {
   position: fixed;
   inset: 0;
@@ -135,16 +156,20 @@
   pointer-events: none;
   background-color: rgb(var(--fundo));
   background-image:
-    radial-gradient(60rem 36rem at 12% -8%, var(--fundo-mancha-1), transparent 70%),
-    radial-gradient(52rem 34rem at 96% 4%, var(--fundo-mancha-2), transparent 72%);
+    radial-gradient(46rem 30rem at 100% -6%, var(--fundo-mancha-2), transparent 68%),
+    radial-gradient(60rem 36rem at 14% -12%, var(--fundo-mancha-1), transparent 70%),
+    radial-gradient(44rem 30rem at -6% 108%, var(--fundo-mancha-3), transparent 70%);
 }
 
-/* O cartão da casa. O plano chama de "vidro"; o valor é o cartão sólido do Kinora (Q91). */
+/* O cartão da casa. O plano chama de "vidro"; o valor é o cartão sólido do Kinora (Q91):
+   degradê vertical leve, borda de 1 px em degradê (a aresta) e sombra macia. */
 .vidro {
-  background-color: rgb(var(--superficie));
-  background-image: var(--vidro-preenchimento);
-  border: 1px solid var(--vidro-borda);
+  border: 1px solid transparent;
   border-radius: var(--raio-cartao);
+  background:
+    var(--vidro-preenchimento) padding-box,
+    linear-gradient(rgb(var(--superficie)), rgb(var(--superficie))) padding-box,
+    var(--vidro-aresta) border-box;
   box-shadow: var(--vidro-sombra);
   -webkit-backdrop-filter: blur(var(--vidro-desfoque));
   backdrop-filter: blur(var(--vidro-desfoque));
@@ -164,9 +189,54 @@
   border-radius: var(--raio-cartao);
 }
 
+/* Chip de ícone: decoração na cor da casa (não diz estado). */
+.chip-icone {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--raio-pilula);
+  background: var(--chip-fundo);
+  color: rgb(var(--destaque-texto));
+  box-shadow: var(--chip-anel);
+}
+
+/* Item ativo da barra lateral. */
+.item-ativo {
+  background: var(--ativo-fundo);
+  color: rgb(var(--destaque-texto));
+  box-shadow: var(--ativo-anel);
+}
+
+/* Barra lateral e topo: mais leves que o cartão. */
+.lateral {
+  background-color: rgb(var(--lateral));
+  border-right: 1px solid var(--vidro-borda);
+}
+.topo {
+  background-color: rgb(var(--fundo) / 0.74);
+  border-bottom: 1px solid var(--vidro-borda);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  backdrop-filter: saturate(150%) blur(14px);
+}
+
+/* Lugar reservado: contorno pontilhado. É o desenho de quem ainda não tem dado. */
+.reservado {
+  border: 1px dashed rgb(var(--borda-controle) / 0.55);
+  border-radius: var(--raio-controle);
+  background-image: repeating-linear-gradient(135deg, rgb(var(--suave) / 0.07) 0 1px, transparent 1px 9px);
+}
+
+/* Faixa do modo de exemplo: listras, para não se confundir com nada da tela. */
+.faixa-exemplo {
+  background-color: rgb(var(--destaque));
+  background-image: repeating-linear-gradient(135deg, rgb(var(--sobre-destaque) / 0.1) 0 10px, transparent 10px 20px);
+  color: rgb(var(--sobre-destaque));
+}
+
 /* Preferência "desempenho" (src/design/tema.ts) e navegador sem suporte: tudo sólido. */
 [data-vidro='desligado'] .vidro {
-  background-image: none;
+  background: rgb(var(--superficie));
   border-color: rgb(var(--borda));
   box-shadow: none;
   -webkit-backdrop-filter: none;
@@ -175,17 +245,38 @@
 [data-vidro='desligado'] .fundo-profundo {
   background-image: none;
 }
+[data-vidro='desligado'] .topo {
+  background-color: rgb(var(--fundo));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-vidro='desligado'] .chip-icone,
+[data-vidro='desligado'] .item-ativo {
+  box-shadow: none;
+}
+[data-vidro='desligado'] .item-ativo {
+  background: rgb(var(--destaque-suave));
+}
+[data-vidro='desligado'] .reservado {
+  background-image: none;
+}
 
 /* Sem desfoque (Q91), não há o que trocar em navegador sem `backdrop-filter`: o cartão já é sólido. */
 
 @media (prefers-reduced-transparency: reduce) {
   .vidro {
-    background-image: none;
+    background: rgb(var(--superficie));
+    border-color: rgb(var(--borda));
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   .fundo-profundo {
     background-image: none;
+  }
+  .topo {
+    background-color: rgb(var(--fundo));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -194,12 +285,20 @@
   .vidro,
   .superficie-solida,
   .superficie-relevo {
-    background-image: none;
+    background: rgb(var(--superficie));
     border-color: rgb(var(--texto) / 0.6);
     box-shadow: none;
   }
   .fundo-profundo {
     background-image: none;
+  }
+  .topo {
+    background-color: rgb(var(--fundo));
+    border-bottom-color: rgb(var(--texto) / 0.6);
+  }
+  .chip-icone,
+  .item-ativo {
+    box-shadow: 0 0 0 1px rgb(var(--texto) / 0.6);
   }
 }
 
@@ -207,7 +306,7 @@
 
 /* No escuro, linha e anel ganham um brilho leve, como na referência. */
 [data-tema='escuro'] .grafico-brilho {
-  filter: drop-shadow(0 0 5px rgb(var(--destaque) / 0.45));
+  filter: drop-shadow(0 0 6px rgb(var(--destaque) / 0.5));
 }
 [data-vidro='desligado'] .grafico-brilho {
   filter: none;
@@ -302,4 +401,12 @@
 .padrao-espera {
   background-color: rgb(var(--cinza-fundo));
   background-image: repeating-linear-gradient(90deg, rgb(var(--cinza-texto) / 0.45) 0 3px, transparent 3px 7px);
+}
+
+/* ---------- Barra contra a meta ---------- */
+
+/* Parte prevista da barra: hachurada, para não se confundir com o que já aconteceu. */
+.faixa-prevista {
+  background-color: rgb(var(--destaque) / 0.22);
+  background-image: repeating-linear-gradient(135deg, rgb(var(--destaque) / 0.85) 0 2px, transparent 2px 6px);
 }
