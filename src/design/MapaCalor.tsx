@@ -7,7 +7,7 @@ interface Propriedades {
   rotulo: string
   linhas: readonly string[]
   colunas: readonly string[]
-  /** `celulas[linha][coluna]`; `null` = sem dado. */
+  /** `celulas[linha][coluna]`; `null` = sem valor. */
   celulas: readonly (readonly (number | null)[])[]
   formato?: Formato
 }
@@ -21,7 +21,7 @@ const DEGRAUS = [
   'bg-texto/[0.85] text-superficie',
 ] as const
 
-/** Mapa de calor. Célula sem dado é hachurada em cinza e nunca usa a cor do valor zero. */
+/** Mapa de calor. Célula sem valor é hachurada em cinza e nunca usa a cor do valor zero. */
 export function MapaCalor({ rotulo, linhas, colunas, celulas, formato = 'inteiro' }: Propriedades) {
   const valores = celulas.flat().filter((v): v is number => v !== null && Number.isFinite(v))
   if (linhas.length === 0 || colunas.length === 0) return <EstadoVazio tipo="sem-dado" tamanho="secao" />

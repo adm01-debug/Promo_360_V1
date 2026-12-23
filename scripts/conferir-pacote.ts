@@ -1,7 +1,9 @@
 // Confere o pacote público da tela (dist/):
 //   1. o texto das fichas (definições e regras de alerta) não foi parar nele: procura três frases
 //      tiradas das fichas e falha se achar alguma (docs/decisoes/0006-fichas-fora-do-pacote.md);
-//   2. não existe 404.html na raiz: no Cloudflare Pages ele desliga a regra "toda rota abre o
+//   2. o catálogo de componentes e a prévia da casca (só desenvolvimento) não foram parar nele:
+//      procura os avisos fixos das duas páginas;
+//   3. não existe 404.html na raiz: no Cloudflare Pages ele desliga a regra "toda rota abre o
 //      index.html" (docs/decisoes/0007-hospedagem.md).
 // Uso: npm run build && npx tsx scripts/conferir-pacote.ts
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -53,6 +55,12 @@ export function trechosNoPacote(pasta: string, frases: string[] = frasesDeContro
   return achados
 }
 
+/** Avisos fixos das páginas que só existem em desenvolvimento (catálogo e prévia da casca). */
+export const MARCAS_DE_DESENVOLVIMENTO = [
+  'demonstração de componentes — não são números da empresa',
+  'prévia da casca em desenvolvimento',
+]
+
 function principal(): void {
   const dist = fileURLToPath(new URL('../dist', import.meta.url))
   if (!existsSync(dist)) {
@@ -64,6 +72,13 @@ function principal(): void {
   console.log(`${achados.length} trechos de ficha em dist/`)
   if (achados.length > 0) {
     console.error('o texto das fichas está no pacote público (docs/decisoes/0006-fichas-fora-do-pacote.md)')
+    process.exit(1)
+  }
+  const deDesenvolvimento = trechosNoPacote(dist, MARCAS_DE_DESENVOLVIMENTO)
+  for (const achado of deDesenvolvimento) console.error(`- ${achado}`)
+  console.log(`${deDesenvolvimento.length} trechos de página de desenvolvimento em dist/`)
+  if (deDesenvolvimento.length > 0) {
+    console.error('o catálogo de componentes ou a prévia da casca entraram no pacote público (só existem em desenvolvimento)')
     process.exit(1)
   }
   if (existsSync(join(dist, '404.html'))) {

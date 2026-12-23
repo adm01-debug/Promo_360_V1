@@ -14,6 +14,13 @@ const SO_NO_DESIGN = {
   message: 'Só src/design/ importa a biblioteca de ícones. Use src/design/Icone.tsx.',
 }
 
+const SEM_DADOS_NO_DESIGN = { group: ['**/dados', '**/dados/**'], message: 'src/design/ não importa src/dados/.' }
+
+const SO_NO_CATALOGO = {
+  group: ['**/demonstracoes', '**/demonstracoes.*'],
+  message: 'Os valores de demonstração só são importados dentro de src/design/catalogo/.',
+}
+
 export default tseslint.config(
   { ignores: ['dist', 'coverage', 'docs'] },
   {
@@ -32,32 +39,35 @@ export default tseslint.config(
       'react-refresh/only-export-components': ['error', { allowConstantExport: true }],
     },
   },
-  // Fronteiras das pastas (docs/plano/ESTRUTURA.md). Só src/dados/ fala com o supabase-js.
+  // Fronteiras das pastas (docs/plano/ESTRUTURA.md):
+  //   - só src/dados/ fala com o supabase-js;
+  //   - só src/design/ importa a biblioteca de ícones;
+  //   - src/design/ é desenho puro: não conhece o banco nem a camada de dados;
+  //   - os valores de demonstração do catálogo só são importados dentro de src/design/catalogo/.
   {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/dados/**', 'src/design/**'],
     rules: {
-      'no-restricted-imports': ['error', { paths: [SO_EM_DADOS, SO_NO_DESIGN] }],
+      'no-restricted-imports': ['error', { paths: [SO_EM_DADOS, SO_NO_DESIGN], patterns: [SO_NO_CATALOGO] }],
     },
   },
-  // src/dados/ fala com o banco, mas não desenha ícone.
   {
     files: ['src/dados/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': ['error', { paths: [SO_NO_DESIGN] }],
+      'no-restricted-imports': ['error', { paths: [SO_NO_DESIGN], patterns: [SO_NO_CATALOGO] }],
     },
   },
-  // src/design/ é desenho puro: não conhece o banco nem a camada de dados.
   {
     files: ['src/design/**/*.{ts,tsx}'],
+    ignores: ['src/design/catalogo/**'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          paths: [SO_EM_DADOS],
-          patterns: [{ group: ['**/dados', '**/dados/**'], message: 'src/design/ não importa src/dados/.' }],
-        },
-      ],
+      'no-restricted-imports': ['error', { paths: [SO_EM_DADOS], patterns: [SEM_DADOS_NO_DESIGN, SO_NO_CATALOGO] }],
+    },
+  },
+  {
+    files: ['src/design/catalogo/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [SO_EM_DADOS], patterns: [SEM_DADOS_NO_DESIGN] }],
     },
   },
 )
