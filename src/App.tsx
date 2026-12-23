@@ -1,12 +1,12 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ProvedorDeAcesso } from './auth/ProvedorDeAcesso'
 import { RotaProtegida } from './auth/RotaProtegida'
 import { Casca } from './casca/Casca'
 import { Administracao } from './administracao/Administracao'
 import { Entrar } from './auth/Entrar'
+import { PaginaInicial } from './auth/PaginaInicial'
 import { EstadoVazio } from './design/EstadoVazio'
-import { PAINEIS } from './paineis/fichas'
 import { RotaDoPainel } from './paineis/registro'
 
 // Só em desenvolvimento, e fora do pacote principal: no pacote de produção `import.meta.env.DEV`
@@ -50,9 +50,11 @@ export function App() {
           />
           <Route element={<RotaProtegida />}>
             <Route element={<Casca />}>
-              <Route index element={<Navigate to={`/painel/${PAINEIS[0]?.slug}`} replace />} />
-              <Route path="painel/:slug" element={<RotaDoPainel />} />
-              <Route element={<RotaProtegida exigeMaster />}>
+              <Route index element={<PaginaInicial />} />
+              <Route path="painel/:slug" element={<RotaProtegida painel="da-rota" />}>
+                <Route index element={<RotaDoPainel />} />
+              </Route>
+              <Route element={<RotaProtegida exigeAdministracao />}>
                 <Route path="administracao" element={<Administracao />} />
               </Route>
               <Route path="*" element={<NaoEncontrada />} />

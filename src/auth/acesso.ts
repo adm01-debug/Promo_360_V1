@@ -1,3 +1,5 @@
+import type { Permissoes } from './permissoes'
+
 export type Etapa =
   | 'carregando'
   | 'sem_sessao'
@@ -9,6 +11,8 @@ export type Etapa =
 export interface Usuario {
   id: string
   email: string
+  /** O que o dono liberou (lido do banco). O ProvedorDeAcesso sempre preenche. */
+  permissoes?: Permissoes
 }
 
 export interface NivelDeConfirmacao {
