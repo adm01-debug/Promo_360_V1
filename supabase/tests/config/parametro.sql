@@ -1,7 +1,7 @@
 -- Etapas 051, 056 e 057: parâmetros, histórico de alteração e as cargas iniciais.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(24);
+select plan(25);
 
 select teste.criar_personagens();
 
@@ -57,7 +57,9 @@ select is((select count(*) from config.parametro where fonte = 'DD-159'), 7::big
 select cmp_ok((select count(*) from config.parametro where estado = 'a_confirmar'), '>=', 1::bigint, '057: há pelo menos 1 parâmetro a confirmar (lista na PR)');
 select is((select count(*) from config.parametro where chave like 'ponto.%'), 0::bigint, '057/Q83: nenhuma chave de tolerância de ponto');
 select is((select count(*) from config.parametro where valor is null and estado <> 'a_confirmar'), 0::bigint, 'nenhum parâmetro vigente sem valor');
-select is((select count(*) from config.parametro where chave !~ '^teste\.'), 62::bigint, 'ao todo, 62 parâmetros carregados (28 + 27 + 4 + 3)');
+-- Os parâmetros da ingestão (F3: chaves ingestao.* e edge.*) são contados nos testes de supabase/tests/ingestao/.
+select is((select count(*) from config.parametro where chave !~ '^(teste|ingestao|edge)\.'), 62::bigint, 'ao todo, 62 parâmetros carregados na F2 (28 + 27 + 4 + 3)');
+select is((select count(*) from config.parametro where chave ~ '^(ingestao|edge)\.'), 5::bigint, 'mais 5 da ingestão (F3)');
 select is(
   (select count(*) from config.historico_alteracao where tabela = 'config.parametro' and operacao = 'UPDATE' and registro = 'sistemas.fora_do_ar_min'),
   1::bigint, 'alteração fora da RPC (papel das migrations) também fica no histórico');
