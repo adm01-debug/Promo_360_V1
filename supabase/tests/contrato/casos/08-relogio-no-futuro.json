@@ -1,0 +1,42 @@
+{
+  "nome": "08-relogio-no-futuro",
+  "descricao": "gerado_em dez minutos à frente do relógio do painel: recusada. Dados de teste, sem sentido de negócio.",
+  "cargas": [
+    {
+      "contrato_versao": "1",
+      "fonte": "simulador",
+      "gerado_em": "@agora+10min",
+      "sinal_de_vida": "@agora-30s",
+      "itens": [
+        {
+          "codigo": "P07.F1.I01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "dia",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": 7,
+          "unidade": "ordens"
+        }
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "resultado": "contrato_invalido",
+      "aceitos": 0,
+      "rejeitados": 1,
+      "motivos": [
+        "relogio_no_futuro"
+      ]
+    }
+  ]
+}

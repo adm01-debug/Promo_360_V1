@@ -226,7 +226,7 @@
     },
     {
       "nome": "20261223201100_ingestao_saude.sql",
-      "md5": "ce1f2e9629fac8af25eb7921c026bcec",
+      "md5": "9bdcdc90310da31c58a36e1dfee66514",
       "lote": "F3-2",
       "etapa": "077",
       "aplicada_em_producao": null
@@ -236,6 +236,34 @@
       "md5": "93594bfec688b2fc6a1b6fdd36b2a243",
       "lote": "F3-2",
       "etapa": "078",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201300_ingestao_mapa_chave.sql",
+      "md5": "bc2dcb086fb396c38317e48fde1c7f6b",
+      "lote": "F3-2",
+      "etapa": "079",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201400_ingestao_uso.sql",
+      "md5": "cde529d3dc3905dd923cb76ceb337888",
+      "lote": "F3-3",
+      "etapa": "082",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201500_ingestao_limpeza.sql",
+      "md5": "eee83e60f9554adf1a00d31544debe35",
+      "lote": "F3-3",
+      "etapa": "083",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201600_api_saude_fontes.sql",
+      "md5": "3a2a73c0ee5f5806b98c938e7fd8f761",
+      "lote": "F3-3",
+      "etapa": "084",
       "aplicada_em_producao": null
     }
   ]

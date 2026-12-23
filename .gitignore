@@ -13,3 +13,7 @@ coverage
 # Estado local da CLI do Supabase
 supabase/.temp
 supabase/.branches
+
+# Trava da cópia do kit de eventos (gerada pelo vendor-sync; só local). Fica fora do repositório:
+# as linhas de hash de arquivo disparam o gitleaks (falso positivo de generic-api-key).
+.promo-tarefas.lock

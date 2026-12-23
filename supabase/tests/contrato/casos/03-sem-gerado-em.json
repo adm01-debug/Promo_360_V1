@@ -1,0 +1,41 @@
+{
+  "nome": "03-sem-gerado-em",
+  "descricao": "Sem gerado_em não dá para saber a hora do dado: a leitura inteira é recusada. Dados de teste, sem sentido de negócio.",
+  "cargas": [
+    {
+      "contrato_versao": "1",
+      "fonte": "simulador",
+      "sinal_de_vida": "@agora-30s",
+      "itens": [
+        {
+          "codigo": "P07.F1.I01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "dia",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": 7,
+          "unidade": "ordens"
+        }
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "resultado": "contrato_invalido",
+      "aceitos": 0,
+      "rejeitados": 1,
+      "motivos": [
+        "esquema_invalido"
+      ]
+    }
+  ]
+}
