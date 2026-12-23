@@ -27,6 +27,13 @@
       "lote": "F2-1",
       "etapa": "039",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190400_nucleo_escala.sql",
+      "md5": "b304e0924f0047f3f1af6111e84c8387",
+      "lote": "F2-1",
+      "etapa": "040",
+      "aplicada_em_producao": null
     }
   ]
 }
