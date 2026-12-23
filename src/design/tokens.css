@@ -121,3 +121,81 @@
 
   color-scheme: dark;
 }
+
+/* ---------- Fundo e superfícies (etapa 015) ---------- */
+
+/* Camada fixa atrás de tudo: profundidade discreta, neutra. Texto nunca fica direto sobre ela. */
+.fundo-profundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgb(var(--fundo));
+  background-image:
+    radial-gradient(60rem 36rem at 12% -8%, var(--fundo-mancha-1), transparent 70%),
+    radial-gradient(52rem 34rem at 96% 4%, var(--fundo-mancha-2), transparent 72%);
+}
+
+/* O cartão da casa. O plano chama de "vidro"; o valor é o cartão sólido do Kinora (Q91). */
+.vidro {
+  background-color: rgb(var(--superficie));
+  background-image: var(--vidro-preenchimento);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--vidro-sombra);
+  -webkit-backdrop-filter: blur(var(--vidro-desfoque));
+  backdrop-filter: blur(var(--vidro-desfoque));
+}
+
+/* Sem brilho nem sombra: máquina lenta, impressão de tela, preferência "desempenho". */
+.superficie-solida {
+  background-color: rgb(var(--superficie));
+  border: 1px solid rgb(var(--borda));
+  border-radius: var(--raio-cartao);
+}
+
+/* Um degrau acima do cartão: bloco dentro de bloco. */
+.superficie-relevo {
+  background-color: rgb(var(--relevo));
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio-cartao);
+}
+
+/* Preferência "desempenho" (src/design/tema.ts) e navegador sem suporte: tudo sólido. */
+[data-vidro='desligado'] .vidro {
+  background-image: none;
+  border-color: rgb(var(--borda));
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-vidro='desligado'] .fundo-profundo {
+  background-image: none;
+}
+
+/* Sem desfoque (Q91), não há o que trocar em navegador sem `backdrop-filter`: o cartão já é sólido. */
+
+@media (prefers-reduced-transparency: reduce) {
+  .vidro {
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .fundo-profundo {
+    background-image: none;
+  }
+}
+
+/* Quem pede mais contraste recebe borda forte e nenhum brilho. */
+@media (prefers-contrast: more) {
+  .vidro,
+  .superficie-solida,
+  .superficie-relevo {
+    background-image: none;
+    border-color: rgb(var(--texto) / 0.6);
+    box-shadow: none;
+  }
+  .fundo-profundo {
+    background-image: none;
+  }
+}
