@@ -35,7 +35,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 022 | Criar a `TabelaIndicadores` e a `ListaAtencao` | F1 | A | em curso | — | `npx vitest run src/design/listas.test.tsx` → 11 testes ok: 10 itens viram 7 e "mais 3 em Alertas"; mesma `causa` vira um; ordenar por valor deixa sem dado no fim; cabeçalhos e linhas por teclado; `grep -rniE "exportar\|baixar\|imprimir\|copiar tudo" src/design` vazio |
 | 023 | Criar a `Gaveta` de detalhe | F1 | A | em curso | — | `npx vitest run src/design/Gaveta.test.tsx` → 8 testes ok: Esc fecha e devolve o foco ao botão de origem; Tab não sai da gaveta; abrir leva o endereço a `?detalhe=P07.F1.I01` e voltar fecha; `sem-permissao` não renderiza `children` |
 | 024 | Criar `BarraEtapas`, `Cascata` e `MapaCalor` | F1 | A | em curso | — | `npx vitest run src/design/desenhos.test.tsx` → 9 testes ok: `BarraEtapas` mantém a ordem e marca um só gargalo; `Cascata` com passo nulo mostra "sem dado" e não desenha o total; `MapaCalor` com célula nula não usa a cor do zero; os três dizem o estado em texto |
-| 025 | Criar a `LinhaDoDia` e a `LinhaDoPedido` | F1 | A | a fazer | — | — |
+| 025 | Criar a `LinhaDoDia` e a `LinhaDoPedido` | F1 | A | em curso | — | `npx vitest run src/design/linhas.test.tsx` → 9 testes ok: quatro estados com rótulo e padrão distintos; trilha `indisponivel` sem trechos; sem escala aparece "escala não cadastrada"; `LinhaDoPedido` com etapa nula mostra "aguardando implantação" |
 | 026 | Criar a `ComparacaoLadoALado` | F1 | A | a fazer | — | — |
 | 027 | Trocar a barra lateral pelo trilho compacto | F1 | A | a fazer | — | — |
 | 028 | Montar o topo: empresa, período, nível, tema e saída | F1 | A | a fazer | — | — |

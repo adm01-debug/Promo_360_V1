@@ -83,3 +83,18 @@ export const TEXTO_DA_MARGEM: Record<EstadoDaMargem, string> = {
 }
 
 export const GARGALO = 'gargalo'
+
+/** Os quatro estados de `cruzamento.trecho_dia`. O componente descreve o sinal; não rotula conduta. */
+export type EstadoDoTrecho = 'ativo' | 'parado' | 'fora_previsto' | 'sem_dado'
+
+export const ESTADOS_DO_TRECHO: readonly EstadoDoTrecho[] = ['ativo', 'parado', 'fora_previsto', 'sem_dado']
+
+export const TEXTO_DO_TRECHO: Record<EstadoDoTrecho, string> = {
+  ativo: 'ativo',
+  parado: 'parado',
+  fora_previsto: 'fora do previsto',
+  sem_dado: SEM_DADO,
+}
+
+export const ESCALA_NAO_CADASTRADA = 'escala não cadastrada'
+export const TRILHA_INDISPONIVEL = 'indisponível'
