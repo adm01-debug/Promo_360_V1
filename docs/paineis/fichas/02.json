@@ -1,0 +1,188 @@
+{
+  "n": 2,
+  "nome": "Comercial",
+  "pergunta": "Estamos transformando pedidos de orçamento em pedidos fechados, rápido, no valor certo e com os clientes certos, e vamos bater a meta?",
+  "quem_ve": "O dono; outros colaboradores só se o dono liberar (Q8, Q14). Os números de margem, custo e piso deste painel ficam só para o dono e o Coordenador Comercial; o vendedor não vê custo (Q53). O comparativo entre pessoas só aparece para quem o dono liberar (Q41).",
+  "fontes": [
+    "Champions (pedidos fechados, metas, comissão, motivo de perda)",
+    "Gifts (orçamentos)",
+    "Promo Design (versões de layout)",
+    "Singu (cliente, ramo, histórico de contatos)",
+    "Zapp, Hello e Fuxico (momento em que o cliente pediu o orçamento)",
+    "Finance (faturado)",
+    "Fator X (previsões guardadas)"
+  ],
+  "estado": "aguardando implantação",
+  "estado_nota": "O atendimento real ainda está no sistema antigo e o Champions tem só dados de teste; o Promo 360 não recebe dado de nenhum sistema. Motivo de perda ainda é opcional no Champions e a data do evento não existe em sistema nenhum.",
+  "entrada": [
+    {"nome": "Realizado contra a meta do mês", "o_que_e": "Valor dos pedidos fechados no mês sobre a meta, com a marca de onde deveria estar hoje."},
+    {"nome": "Tempo do pedido do cliente até o orçamento enviado", "o_que_e": "Da primeira mensagem até a proposta completa, em mediana e pior quarto, em horas úteis."},
+    {"nome": "Conversão de orçamentos", "o_que_e": "Orçamentos que viraram pedido sobre os que já tiveram desfecho, em quantidade e em valor."},
+    {"nome": "Orçamentos em aberto e sem retorno", "o_que_e": "Quantidade e valor na mesa, e quanto disso está sem retorno ao cliente."},
+    {"nome": "Ticket médio", "o_que_e": "Valor médio do pedido contra o mês anterior, sempre com a mediana ao lado."},
+    {"nome": "Vendas nos próximos 30 dias e cobertura da meta", "o_que_e": "Previsão em faixa, ligada desde o dia 1 só com fatos, e se o que está na mesa cobre o que falta."}
+  ],
+  "familias": [
+    {
+      "pergunta": "De cada 100 pedidos de orçamento, quantos viram pedido, e onde os outros ficam?",
+      "indicadores": [
+        "Pedidos de orçamento recebidos — solicitações de clientes no período, por canal: WhatsApp, telefone e e-mail.",
+        "Orçamentos enviados — quantidade e valor das propostas enviadas; revisão do mesmo orçamento não conta como novo.",
+        "Pedidos de orçamento sem resposta — solicitações ainda sem orçamento enviado, em quantidade e horas paradas.",
+        "Conversão de orçamentos — fechados sobre fechados mais perdidos, por mês de envio, em quantidade e em valor.",
+        "Orçamentos sem decisão — venceram sem sim nem não do cliente; desfecho próprio, separado de perdido.",
+        "Onde o funil perde — percentual que passa de cada etapa para a seguinte, do pedido de orçamento à formalização.",
+        "Motivos de perda — perdidos por motivo, em quantidade e valor; motivo obrigatório, registrado no Champions."
+      ]
+    },
+    {
+      "pergunta": "Quanto tempo o cliente espera, e quem está segurando o relógio?",
+      "indicadores": [
+        "Tempo do pedido do cliente até o orçamento enviado — da primeira mensagem até a proposta completa com layout; meta do dono: 8 horas úteis.",
+        "Tempo de espera pela arte — parte desse tempo em que o orçamento ficou aguardando o layout.",
+        "Tempo de decisão do cliente — do orçamento enviado até aprovar ou recusar; é o relógio do cliente, mostrado à parte.",
+        "Tempo da aprovação até a formalização — do sim do cliente até o pedido registrado, incluindo a análise de crédito.",
+        "Ciclo completo da venda — do pedido de orçamento até o pedido fechado; meta do dono: 5 a 7 dias.",
+        "Folga até o evento — dias entre o pedido de orçamento e a data do evento; só liga quando o campo existir.",
+        "Ritmo de vendas — orçamentos em aberto vezes ticket vezes conversão, dividido pelo ciclo; serve para ver tendência."
+      ]
+    },
+    {
+      "pergunta": "Vamos bater a meta, e de onde vem o que falta?",
+      "indicadores": [
+        "Realizado contra a meta — pedidos fechados sobre a meta, por empresa, equipe e vendedor; meta do closer: R$ 400 mil e 30 pedidos por mês.",
+        "Falta para a meta e cobertura — valor que falta contra os orçamentos em aberto; no início a conversão usada é 30%, regra do dono.",
+        "Ticket médio e ticket típico — média e mediana do pedido, por vendedor, cliente e ramo de atividade.",
+        "Pedidos fechados por vendedor — quantidade e valor, com a posição no grupo, a média e o melhor do grupo.",
+        "Fechado e faturado — pedidos fechados no mês ao lado do faturado; a diferença é o que está em produção.",
+        "Previsão de vendas em 30, 60 e 90 dias — em faixa; liga no dia 1 com pedidos fechados e orçamentos com chance por etapa.",
+        "Acerto da previsão — diferença entre o previsto e o fechado, e em quantos meses o realizado caiu dentro da faixa."
+      ]
+    },
+    {
+      "pergunta": "A base de clientes está crescendo, voltando a comprar ou se concentrando?",
+      "indicadores": [
+        "Clientes ativos, novos e ex-clientes que voltaram — vocabulário do dono: ativo, ex-cliente e prospect; corte pela proteção de carteira de 180 dias.",
+        "Ex-clientes e clientes em risco — em risco é quem passou do próprio intervalo habitual de compra sem novo pedido.",
+        "Recompra em 12 meses — dos que compraram no mesmo período do ano anterior, quantos compraram de novo; histórico em formação.",
+        "Recompra do mesmo evento — comprou para a data no ano passado e ainda não tem orçamento este ano; depende da data do evento.",
+        "Concentração da receita — fatia do maior cliente, dos 5 e dos 10 maiores, e o mesmo por ramo.",
+        "Classificação da carteira — quatro grupos pela data do último pedido, número de pedidos e valor comprado.",
+        "Categorias por cliente — quantas categorias cada cliente compra, com a lista dos maiores que compram uma só."
+      ]
+    },
+    {
+      "pergunta": "A carteira está sendo trabalhada antes das datas que importam?",
+      "indicadores": [
+        "Cobertura da carteira — clientes ativos de cada vendedor com contato registrado nos últimos 60 dias (proposta inicial, ajustável).",
+        "Orçamentos sem retorno ao cliente — enviados há mais de 3 dias úteis sem contato de acompanhamento, em quantidade e valor.",
+        "Clientes da carteira sem contato — ativos sem interação há mais de 90 dias, ordenados pelo valor comprado (proposta inicial, ajustável).",
+        "Carga por vendedor — orçamentos em aberto e clientes ativos por vendedor, para ver sobrecarga ou carteira ociosa.",
+        "Calendário de datas e eventos — valor em orçamento e em pedido para cada data dos próximos 90 dias; no primeiro ano, preenchido à mão.",
+        "Antecedência dos pedidos — quantos dias antes do evento os clientes pedem orçamento, por ramo; depende da data do evento.",
+        "Peso de cada mês no ano — percentual da receita anual de cada mês; histórico em formação."
+      ]
+    },
+    {
+      "pergunta": "Quanto custa fechar cada venda?",
+      "indicadores": [
+        "Desconto concedido — diferença entre preço de tabela e preço fechado, por vendedor, cliente e ramo; alçada do vendedor: 10%.",
+        "Vendas abaixo do piso — pedidos fechados abaixo de 2 vezes o custo, que geram aviso e não bloqueio, e quem autorizou.",
+        "Revisões de layout por orçamento — versões de arte até a aprovação, vindas do Promo Design; fechados e não fechados.",
+        "Trabalho de arte em orçamento perdido — layouts feitos para orçamentos que não viraram pedido, por cliente e vendedor.",
+        "Orçamentos por pedido fechado — quantos orçamentos o cliente pede para cada pedido que fecha.",
+        "Comissão — valor do mês por vendedor e quanto representa da margem; provisionada na formalização e firme 15 dias depois."
+      ]
+    }
+  ],
+  "alertas": [
+    {"nome": "Pedido de orçamento sem resposta", "regra": "Sem orçamento enviado há mais de 1 dia útil (proposta inicial, ajustável; a meta do dono é 8 horas úteis).", "quando": "na hora"},
+    {"nome": "Orçamento urgente parado", "regra": "Evento em menos de 10 dias e sem orçamento enviado há mais de 4 horas úteis (proposta inicial, ajustável; depende da data do evento).", "quando": "na hora"},
+    {"nome": "Orçamento grande sem acompanhamento", "regra": "Entre os 10% de maior valor do trimestre, sem contato há 3 dias úteis (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Venda abaixo do piso sem autorização", "regra": "Pedido prestes a fechar abaixo de 2 vezes o custo sem autorização registrada.", "quando": "na hora"},
+    {"nome": "Grande cliente sumindo", "regra": "Cliente entre os 10 maiores passou de 1,5 vez o intervalo habitual de compra sem novo orçamento (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Meta do mês em risco", "regra": "O topo da faixa da previsão do mês fica abaixo da meta, por duas atualizações seguidas.", "quando": "na hora"},
+    {"nome": "Meta do mês em atenção", "regra": "Só o centro da faixa da previsão fica abaixo da meta.", "quando": "resumo das 8h"},
+    {"nome": "Pedidos de orçamento parados", "regra": "Sem orçamento enviado há mais de 4 horas úteis (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Orçamentos vencendo", "regra": "Vencem nos próximos 3 dias sem resposta do cliente (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Vendedor abaixo do ritmo", "regra": "Mais de 15 pontos percentuais abaixo de onde a meta deveria estar no dia útil (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Conversão em queda", "regra": "Conversão do mês 10 pontos percentuais abaixo da média dos 3 meses anteriores (proposta inicial, ajustável; precisa de 3 meses de dado).", "quando": "resumo das 8h"},
+    {"nome": "Recompra de evento sem orçamento", "regra": "Cliente comprou para um evento no ano passado, o evento está a menos de 60 dias e não há orçamento aberto (depende da data do evento e de 12 meses de dado).", "quando": "resumo das 8h"},
+    {"nome": "Concentração de receita", "regra": "Um cliente passando de 10% da receita de 12 meses, ou os 5 maiores passando de 25% (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Motivo de perda mal preenchido", "regra": "'Outros' ou sem motivo acima de 15% dos orçamentos perdidos.", "quando": "resumo das 8h"},
+    {"nome": "Arte sem fim", "regra": "Orçamento com mais de 3 revisões de layout ainda sem aprovação (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Previsão precisa de revisão", "regra": "Realizado do mês fora da faixa prevista por 2 meses seguidos.", "quando": "resumo das 8h"},
+    {"nome": "Cobertura da meta insuficiente", "regra": "O que está em aberto não cobre o que falta para a meta no 5º dia útil do mês (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Previsão de 30 dias em queda", "regra": "Caiu mais de 15% em uma semana sem perda registrada (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Data comemorativa fraca", "regra": "Data a menos de 60 dias com valor em orçamento abaixo do esperado (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Mês dependente de um negócio", "regra": "Um único orçamento responde por mais de 25% do que falta para a meta (proposta inicial, ajustável; canal não definido).", "quando": "só no painel"}
+  ],
+  "previsoes": [
+    {"nome": "Fechamento do mês", "como": "No dia 1 soma faturado, pedidos fechados e orçamentos com chance-padrão por etapa, em faixa; aos 3 meses usa a taxa real da casa e aos 12 entra o mesmo mês do ano anterior."},
+    {"nome": "Cobertura da meta pela carteira", "como": "No dia 1 compara o valor em aberto com o que falta, exigindo 3,3 vezes (conversão de 30%, regra do dono); aos 3 meses usa quanto da carteira do início do mês virou pedido."},
+    {"nome": "Vendas em 30, 60 e 90 dias", "como": "No dia 1 é a carteira ponderada; aos 3 meses taxa real por etapa; aos 12 soma o mesmo mês do ano anterior; aos 24, modelo com sazonalidade."},
+    {"nome": "Chance de fechar de cada orçamento", "como": "Começa na chance da etapa e cai quando o orçamento envelhece além do ciclo de 5 a 7 dias ou a data é empurrada; a curva da casa aparece com 3 a 6 meses."},
+    {"nome": "Orçamentos grandes: sim ou não", "como": "Os 5 maiores orçamentos em lista, com valor, etapa, idade e palpite do vendedor, fora da soma; a barra do mês mostra dois cenários."},
+    {"nome": "Clientes que deveriam ter recomprado", "como": "Lista vazia com aviso no dia 1; aos 6 meses mostra o próximo pedido esperado de quem tem 4 ou mais pedidos; aos 12, quem comprou para a data no ano passado."},
+    {"nome": "Calendário de datas", "como": "No primeiro ano o dono e o Coordenador Comercial preenchem as datas e o peso esperado; com 12 meses o painel mostra o que cada data rendeu."},
+    {"nome": "Divisão por empresa emissora", "como": "A previsão sobre orçamentos sai só no total; a divisão entre as três empresas é estimada pelo histórico de cada cliente e marcada como estimativa."},
+    {"nome": "Cartão padrão e página 'posso confiar?'", "como": "Número mais provável, faixa, fato contra estimado, acerto e selo de maturidade; um clique abre erro médio, viés e ganho sobre a conta simples."}
+  ],
+  "okrs": [
+    "Responder antes do concorrente: tempo do pedido do cliente até o orçamento enviado, em mediana, em 8 horas úteis (meta já escrita pelo dono); pior quarto desse tempo em [SUA META] horas úteis; zerar pedidos de orçamento sem resposta há mais de [SUA META] dia útil.",
+    "Fechar mais do que já é orçado: conversão de orçamentos acima de 30% (meta já escrita pelo dono); orçamentos sem decisão em [SUA META]% dos enviados; motivo de perda preenchido em [SUA META]% dos perdidos.",
+    "Fazer a carteira comprar de novo: recompra em 12 meses em [SUA META]%; trazer de volta [SUA META] ex-clientes no trimestre; cobertura da carteira em [SUA META]%.",
+    "Crescer sem depender de poucos: bater [SUA META]% da meta de vendas do trimestre; receita do maior cliente abaixo de [SUA META]% do total; [SUA META] categorias compradas em média pelos 50 maiores clientes."
+  ],
+  "decisoes": [
+    "Q20 — Lista inicial do Comercial aprovada e ampliada pelos pedidos do dono e pela pesquisa.",
+    "Q7/Q31 — Três níveis em tudo: empresa, equipe e vendedor, com recortes por cliente, ramo e produto.",
+    "Q41 — Cada indicador da pessoa mostra o valor dela, a posição no grupo, a média e o melhor do grupo; substitui o 'sem placar'.",
+    "Q29/Q30 — Metas comerciais continuam vindo do Champions; limites dos alertas ajustáveis na área de administração.",
+    "Q53 — Margem e custo só para o dono e o Coordenador Comercial.",
+    "Q54 — Seletor no topo: todas as empresas ou uma das três, em todo número de vendas.",
+    "Q65 — A empresa emissora só é definida no fechamento do pedido; previsão por empresa sobre orçamentos é estimativa pelo histórico do cliente.",
+    "Q58 — Pedir ao Champions o campo data do evento, obrigatório no pedido; até existir, mede só contra a data prometida.",
+    "Q36 — Previsões de vendas ligam no dia 1 só com fatos; a conta é por regra ou estatística e a IA só explica em texto.",
+    "Q64/Q66 — Uma previsão só para a empresa toda, guardada no Fator X; o Champions passa a ler de lá.",
+    "Q55 — Sem carga do passado; recompra, sazonalidade e comparações com o ano anterior mostram 'histórico em formação'.",
+    "Q51 — O painel lê só os sistemas novos; mostra 'aguardando implantação' até a área comercial migrar.",
+    "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel; só os confiáveis passam ao WhatsApp."
+  ],
+  "depende_de": [
+    "Todos os sistemas: cadastrar o Promo 360 como destino dos dados e liberar a leitura dos indicadores.",
+    "Champions: tornar obrigatórios o motivo de perda e o desfecho (ganho, perdido ou sem decisão) de cada orçamento.",
+    "Champions: criar o campo data do evento do cliente no pedido.",
+    "Champions: publicar orçamento e pedido com valor, etapa, vendedor, datas e empresa emissora, e guardar o histórico de mudança de etapa e de data provável.",
+    "Champions: registrar o palpite do vendedor nos orçamentos grandes e passar a ler a previsão única do Fator X no lugar das telas próprias.",
+    "Gifts: publicar orçamento em aberto com valor, validade, data de envio e data do último contato.",
+    "Promo Design: informar rodadas e versões de layout por orçamento.",
+    "Singu: informar ramo e grupo econômico do cliente e a data do último contato por orçamento.",
+    "Zapp: informar o momento do pedido de orçamento e o tempo de resposta por conversa.",
+    "Fuxico: construir a leitura do e-mail e o registro no Singu.",
+    "Fator X: guardar a previsão de cada dia, medir acerto e viés e escrever a explicação a partir dos números recebidos."
+  ],
+  "atencao": [
+    "Não existe referência pública confiável de conversão de orçamento nem de tempo de orçamento para distribuidores de brindes; a linha de base tem de ser a da própria empresa.",
+    "A data do evento não existe em sistema nenhum: folga até o evento, recompra do mesmo evento, antecedência dos pedidos e dois alertas só ligam depois que o Champions criar o campo.",
+    "A previsão só enxerga sazonalidade (fim de ano) com 12 a 18 meses de dados; até lá a tela diz isso junto do número.",
+    "A previsão de vendas por empresa emissora é estimativa, porque o orçamento não tem empresa.",
+    "As telas de previsão que já existem no Champions rodam sobre dados de teste; não servem de fonte.",
+    "Comparação entre vendedores: posição só em grupo de 5 ou mais pessoas e com amostra mínima de 20; nunca em tela coletiva.",
+    "O motivo de perda marcado pelo vendedor tende a proteger o vendedor; conferir por amostra os orçamentos grandes perdidos.",
+    "Os limites dos alertas são propostas iniciais, sem fonte de mercado, ajustáveis na área de administração."
+  ],
+  "divergencias": [
+    "Clientes: o corpo usava 'inativo' e 12 meses; a correção manda ativo, ex-cliente e prospect, com proteção de carteira de 180 dias. Troquei o vocabulário e o prazo; a definição exata de 'ex-cliente' precisa ser confirmada na regra do dono.",
+    "Origem do dado: o corpo atribuía motivo de perda e revisões de layout ao Gifts; valem Champions e Promo Design.",
+    "Previsão de vendas: o corpo só ligava com 3 meses de histórico; o complemento aprovado liga no dia 1 com fatos. Usei o complemento e troquei o sexto número da entrada.",
+    "Comparação entre pessoas: o corpo dizia 'não há placar entre vendedores'; a Q41 aprovou o comparativo. Usei a Q41.",
+    "Metas: o corpo deixava tudo como [SUA META]; a correção traz metas já escritas pelo dono (8 horas úteis, conversão acima de 30%, ciclo de 5 a 7 dias, closer R$ 400 mil e 30 pedidos). Usei as metas escritas onde existem.",
+    "Piso de margem: o corpo dizia 'piso definido pela direção'; a regra do dono é venda abaixo de 2 vezes o custo, com aviso e sem bloqueio. Usei a regra.",
+    "Dúvida: a meta do dono para o orçamento é 8 horas úteis, mas o alerta crítico do corpo só toca com 1 dia útil. Mantive o limite como proposta; sugiro alinhar ao prazo de 8 horas.",
+    "Dúvida: o alerta de orçamento grande parado usa 3 dias úteis no corpo e '2 vezes o ciclo normal' no complemento. Mantive 3 dias úteis.",
+    "Dúvida: a regra do dono 'conversão acima de 30%' não diz se é em quantidade ou em valor.",
+    "Alerta 'mês dependente de um negócio' veio do complemento sem canal definido; ficou 'só no painel'.",
+    "Comissão sobre a margem e vendas abaixo do piso estão neste painel, mas a Q53 restringe margem e custo; marquei esses números como visíveis só ao dono e ao Coordenador Comercial."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+ "n": 7,
+ "nome": "Gravação",
+ "pergunta": "O que está na gravação vai sair certo, de primeira e a tempo da data prometida ao cliente, e onde está travando?",
+ "quem_ve": "O dono (usuário master). Outros colaboradores só enxergam este painel se o dono liberar; todo usuário nasce no cadastro do Departamento Pessoal, entra com confirmação em duas etapas e tem o acesso registrado.",
+ "fontes": ["Fast (ordens, fila, máquinas, gravação e manuseio)", "Champions (pedido e data prometida ao cliente)", "Promo Design (layout, rodadas e aprovação da arte)", "Gifts (valor de gravação do orçamento e tempo padrão por técnica)", "Estoki (liberação da triagem e conferência de retorno)", "Supply (gravadora externa e compra de reposição)", "Finance (custos)", "Singu (reclamação de cliente)", "Departamento Pessoal (escala, férias, atestados, horas extras)", "Loggi e Lalamove (transporte de ida e volta da gravadora)", "Zapp e Fuxico (data da resposta do cliente)"],
+ "estado": "liga em parte",
+ "estado_nota": "O Fast é o único sistema com dado real e leitura pronta hoje. Mas ele não tem tempo padrão por técnica, capacidade nem causa do erro, e guarda a técnica misturada num campo só; por isso 'vai caber?', desempenho e causa do erro ficam esperando.",
+ "entrada": [
+  {"nome": "Ordens em risco de atraso", "o_que_e": "Ordens cujo término previsto cai depois da data em que precisam sair para a expedição: quantidade e valor."},
+  {"nome": "Vai caber? Carga contra capacidade dos próximos 5 dias úteis", "o_que_e": "Horas de trabalho já comprometidas contra horas disponíveis, por técnica. Acima de 100% não cabe."},
+  {"nome": "Ordens paradas aguardando arte ou material", "o_que_e": "Ordens que não podem começar porque falta arte aprovada ou produto liberado: quantidade e dias."},
+  {"nome": "Aprovação na primeira vez no mês", "o_que_e": "Peças aprovadas na conferência sem nenhum retoque, sobre as peças gravadas."},
+  {"nome": "Ordens em gravadora externa atrasadas", "o_que_e": "Ordens fora de casa que passaram da data combinada de retorno."},
+  {"nome": "Custo de retrabalho e perdas no mês", "o_que_e": "Reais gastos com horas refeitas, peças repostas e fretes de urgência causados por erro na gravação."}
+ ],
+ "familias": [
+  {"pergunta": "Prazo — o que está na gravação vai sair a tempo?", "indicadores": [
+   "Ordens em risco de atraso — término previsto depois da data de saída para a expedição; em quantidade, valor e dias de estouro.",
+   "Saída no prazo — ordens concluídas que saíram até a data combinada, contada sobre a data original; reprogramar não apaga o atraso.",
+   "Fila por técnica e por máquina — ordens e peças aguardando, convertidas em horas de trabalho.",
+   "Idade da fila — dias desde que a ordem ficou pronta para gravar (material liberado e arte aprovada), com a mais antiga em destaque.",
+   "Tempo de ciclo da ordem — em quatro pedaços: esperando liberação, fila, gravando, manuseio. Prazos da regra: laser 24 h, manuseio 8 h.",
+   "Vai caber? Carga contra capacidade — por dia dos próximos 10 dias úteis e por técnica: horas comprometidas sobre horas disponíveis.",
+   "Pedidos urgentes encaixados — ordens que furaram a fila e quantas ordens normais atrasaram por causa disso."
+  ]},
+  {"pergunta": "Qualidade — sai certo de primeira?", "indicadores": [
+   "Aprovação na primeira vez — peças aprovadas sem nenhum retoque sobre peças gravadas; peça consertada conta como falha.",
+   "Retrabalho — peças e ordens regravadas ou retocadas sobre o total, com as horas gastas refazendo.",
+   "Perda de peças e custo de reposição — peças inutilizadas sobre gravadas e o valor para repor. Limite da regra do dono: 2%.",
+   "Causa do erro — cada retrabalho e perda classificado em: arte, operação, produto, gravadora externa ou informação do pedido.",
+   "Erros pegos na primeira peça — falhas barradas na conferência da primeira peça contra as que só apareceram no fim ou no cliente.",
+   "Reclamação do cliente por gravação — pedidos entregues com reclamação da personalização sobre pedidos entregues, com o custo de cada caso.",
+   "Sobra de segurança usada — peças compradas a mais como margem de perda contra as de fato consumidas, por técnica e produto."
+  ]},
+  {"pergunta": "Eficiência — as máquinas rendem o que podem?", "indicadores": [
+   "Disponibilidade — das horas programadas, quantas a máquina esteve em condição de gravar.",
+   "Desempenho — peças por hora produzidas contra o padrão daquela técnica naquele tipo de produto.",
+   "Qualidade por máquina — a mesma aprovação na primeira vez, vista por máquina. Os três ficam separados, nunca multiplicados.",
+   "Tempo de preparo (troca de serviço) — minutos entre a última peça boa de um serviço e a primeira do seguinte, contra o padrão.",
+   "Peças por hora por técnica — peças boas por hora de gravação, por técnica e tamanho de lote.",
+   "Paradas de máquina — número de paradas, horas e motivo: quebra, falta de insumo, de operador, de arte ou de material.",
+   "Manutenção em dia — preventivas feitas sobre programadas e dias desde a última quebra de cada máquina."
+  ]},
+  {"pergunta": "Arte e aprovação — o que está parado esperando alguém?", "indicadores": [
+   "Tempo de aprovação da arte pelo cliente — horas do envio do layout à aprovação, por cliente e vendedor; mediana e 10% piores.",
+   "Rodadas de ajuste por arte — quantas versões do layout foram enviadas até aprovar.",
+   "Ordens paradas aguardando arte — ordens com material recebido e sem arte final aprovada: quantidade, valor e dias.",
+   "Ordens paradas aguardando material — ordens com arte aprovada e produto ainda não liberado pela triagem: quantidade, valor e dias.",
+   "Arte devolvida pela produção — artes aprovadas que a gravação devolveu por não serem executáveis, sobre artes recebidas.",
+   "Amostra ou prova física — ordens com prova física, tempo até o cliente aprovar e percentual aprovado na primeira prova."
+  ]},
+  {"pergunta": "Gravação externa — quando terceirizo, quem entrega e quem falha?", "indicadores": [
+   "Volume terceirizado — fatia das peças e do valor gravada fora, por técnica e por motivo.",
+   "Ordens fora de casa agora — quantidade, valor, gravadora, data combinada de retorno e dias de atraso.",
+   "Entrega no prazo e completa, por gravadora — ordens devolvidas na data combinada e com a quantidade certa.",
+   "Qualidade por gravadora — peças reprovadas na conferência de retorno e ordens que voltaram para refazer.",
+   "Tempo total fora de casa — dias da saída do produto ao retorno aprovado, com o transporte de ida e volta.",
+   "Custo interno contra externo — custo por peça na gravadora contra o da mesma técnica em casa; só vale com capacidade interna livre.",
+   "Perdas cobradas da gravadora — valor das peças estragadas fora contra o valor ressarcido ou abatido."
+  ]},
+  {"pergunta": "Custo e equipe — a gravação cabe no orçado, e como cada um rende?", "indicadores": [
+   "Custo de gravação por peça, real contra orçado — custo real por peça boa contra o valor de gravação posto no orçamento.",
+   "Pedidos em que a gravação estourou o orçado — custo real acima do orçado em mais de 10%, com o motivo.",
+   "Consumo de insumos — gasto com tinta, clichê, tela, fita, linha e solvente por peça, por técnica, contra o mês anterior.",
+   "Custo do retrabalho e das perdas no mês — reais em horas refeitas, peças repostas e fretes de urgência causados por erro.",
+   "Horas extras da gravação — horas extras sobre horas normais do setor e os dias em que ocorreram.",
+   "Produção por operador — peças boas e ordens concluídas por operador, contra a meta e o mês anterior dele, por técnica.",
+   "Qualidade por operador — aprovação na primeira vez de cada operador; lida sempre junto com a produção."
+  ]}
+ ],
+ "alertas": [
+  {"nome": "Ordem que vai estourar a data", "regra": "Qualquer ordem com término previsto depois da data de saída para a expedição, com estouro de 1 dia ou mais (proposta inicial, ajustável).", "quando": "na hora"},
+  {"nome": "Máquina parada com ordens em risco", "regra": "Máquina parada sem previsão há mais de 2 horas, com ordens em risco na fila dela (proposta inicial, ajustável).", "quando": "na hora"},
+  {"nome": "Perda de peças que obriga a recomprar", "regra": "Perda acima de 2% do lote (regra do dono) ou qualquer perda que deixe a entrega incompleta.", "quando": "na hora"},
+  {"nome": "Gravadora externa não devolveu", "regra": "1 dia de atraso sobre a data combinada de retorno (proposta inicial, ajustável).", "quando": "na hora"},
+  {"nome": "Carga acima da capacidade", "regra": "Mais de 100% em alguma técnica em qualquer dos próximos 5 dias úteis.", "quando": "resumo das 8h"},
+  {"nome": "Ordem parada aguardando arte do cliente", "regra": "Parada há mais de 2 dias úteis; sai com o vendedor responsável (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Ordem parada aguardando material", "regra": "Parada há mais de 2 dias úteis (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Aprovação na primeira vez abaixo do piso", "regra": "Abaixo de 95% no setor na semana, ou queda de 3 pontos em uma técnica (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Reclamação de cliente por gravação", "regra": "Qualquer caso.", "quando": "resumo das 8h"},
+  {"nome": "Custo de gravação acima do orçado", "regra": "Mais de 10% acima do orçado no pedido (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Manutenção preventiva vencida", "regra": "Mais de 7 dias de atraso (proposta inicial, ajustável).", "quando": "resumo das 8h"}
+ ],
+ "previsoes": [
+  "Ordens em risco de atraso — data de término prevista de cada ordem (fila + preparo + gravação + manuseio) contra a data de saída. Projeção por regra, não por IA.",
+  "Vai caber? — carga contra capacidade dos próximos 10 dias úteis, por técnica. Só liga quando houver tempo padrão e capacidade cadastrados."
+ ],
+ "okrs": [
+  "Nenhum pedido perde a data por causa da gravação: saída no prazo, contra a data original, de [SUA META]%.",
+  "Nenhum pedido perde a data por causa da gravação: [SUA META]% das ordens em risco identificadas com pelo menos [SUA META] dias de antecedência.",
+  "Nenhum pedido perde a data por causa da gravação: tempo de ciclo da ordem reduzido para [SUA META] dias.",
+  "Gravar certo de primeira: aprovação na primeira vez de [SUA META]%.",
+  "Gravar certo de primeira: perda de peças abaixo de [SUA META]% das peças gravadas (a regra do dono hoje aceita até 2%).",
+  "Gravar certo de primeira: custo mensal de retrabalho e perdas abaixo de R$ [SUA META].",
+  "Parar de esperar: tempo de aprovação da arte pelo cliente (mediana) de [SUA META] horas.",
+  "Parar de esperar: dias de ordem parada aguardando arte ou material reduzidos em [SUA META]%.",
+  "Parar de esperar: artes devolvidas pela produção abaixo de [SUA META]%.",
+  "Terceirizar por decisão, não por aperto: entrega no prazo e completa das gravadoras de [SUA META]%.",
+  "Terceirizar por decisão, não por aperto: terceirização por falta de capacidade abaixo de [SUA META]% das peças."
+ ],
+ "decisoes": [
+  "Q5 — A operação é separada em quatro painéis; Gravação cobre toda a personalização, interna e externa, mais manuseio e embalagem.",
+  "Q24 (respondida pelo manual, falta o 'de acordo' do dono) — Prazos da DD-159: laser 24 h e manuseio 8 h.",
+  "Q40 (respondida pelo manual, falta o 'de acordo' do dono) — Perda de gravação aceita: até 2%.",
+  "Q58 — A data do evento do cliente será pedida ao Champions; até existir, o painel mede só contra a data prometida de entrega.",
+  "Q60 — Turnos por setor virão do Departamento Pessoal; até lá a capacidade usa 08h–18h e sai marcada 'escala não cadastrada'.",
+  "Q41 — O dono quer cada pessoa comparada com as outras; substitui o 'nunca em lista ordenada' do texto original para operadores.",
+  "Q67 — Alertas ficam só no painel por 2 a 4 semanas; exceção: segurança física, como máquina de gravação ligada sem operador, vai ao WhatsApp desde o primeiro dia.",
+  "Q4 e Q57 — O painel só mostra; cada item abre no sistema dono, e o painel não grava nada.",
+  "Q6 e Q51 — Lê só os sistemas novos; o que não migrou aparece como 'aguardando implantação'.",
+  "Q55 — Sem carga do passado; gráficos e comparações mostram 'histórico em formação'.",
+  "Q7 e Q31 — Níveis: empresa, setor de gravação e manuseio, técnica, máquina e operador; recortes por cliente, ramo, produto, vendedor e pedido.",
+  "Q8, Q14 e Q52 — O dono é o master; outros usuários nascem no Departamento Pessoal e veem só o que o dono liberar.",
+  "Q29 e Q30 — Limites, tolerâncias e metas são ajustados pelo dono na área de administração.",
+  "Q15 — Aviso na hora só do crítico; o resto no resumo diário das 8h."
+ ],
+ "depende_de": [
+  "Fast: registrar a causa do erro em categorias (arte, operação, produto, gravadora externa, informação do pedido); hoje não existe.",
+  "Fast: registrar a capacidade (máquinas, horas disponíveis) e separar a técnica, hoje misturada num campo só.",
+  "Fast: corrigir a perda aceita que ele grava hoje (5%) para a regra do dono (2%).",
+  "Gifts: construir o tempo padrão por técnica; sem ele não há 'vai caber?', desempenho nem tempo de preparo contra o padrão.",
+  "Promo Design: registrar versões e rodadas do layout, fila de arte e os horários de envio e aprovação; hoje não registra.",
+  "Champions: entregar a data prometida de cada pedido e criar o campo 'data do evento do cliente' (Q58).",
+  "Estoki: entregar a data de liberação da triagem e a conferência do que volta da gravadora externa.",
+  "Departamento Pessoal: cadastrar a escala do setor (Q60) e abrir a saída de férias, atestados e horas extras.",
+  "Supply e Finance: entregar compras de reposição, custos de gravadora, insumos e valores ressarcidos.",
+  "Singu: entregar as reclamações de cliente ligadas à personalização.",
+  "Todos os sistemas: cadastrar o Promo 360 como destino dos avisos, liberar a leitura e adotar um número de pedido comum.",
+  "Zapp: abrir a porta de envio de alertas."
+ ],
+ "atencao": [
+  "Não existe um percentual único de eficiência de máquina: disponibilidade, desempenho e qualidade aparecem separados, por regra do painel.",
+  "O relógio da gravação começa quando a ordem fica pronta para gravar (arte aprovada e material liberado); a espera anterior é medida à parte, com dono próprio.",
+  "'Aprovado no final' esconde retrabalho; o painel mede só 'aprovado de primeira'.",
+  "Percentual de perda em lote pequeno engana (1 peça em 24 é 4%): ver sempre junto com quantidade e valor.",
+  "Comparação entre operadores (Q41): a regra aprovada só mostra posição em grupo de 5 ou mais pessoas e amostra mínima de 20, e nunca em tela coletiva; técnicas diferentes não se comparam.",
+  "Produção e qualidade por operador são dados de desempenho individual; o painel não gera advertência automática.",
+  "O alerta de máquina ligada sem operador depende de câmera e está descrito no bloco de ausência do setor (Sentinela e Visão), não na lista de alertas deste painel.",
+  "As referências de mercado do estudo vêm quase todas de estamparia de camisetas e gráficas nos Estados Unidos; não são meta.",
+  "Fora a perda de 2% e os prazos da DD-159, os limites dos alertas são propostas iniciais, sem fonte."
+ ],
+ "divergencias": [
+  "Perda de peças: o corpo trazia 3% no alerta; a regra do dono (RN-13) é 2%. Corrigido para 2%.",
+  "A pergunta do corpo fala em 'a tempo do evento do cliente'; a data do evento não existe em sistema nenhum (Q58), então a pergunta e os indicadores ficaram contra a data prometida.",
+  "O corpo atribuía layout, rodadas e aprovação da arte ao Gifts; pela correção, isso nasce no Promo Design. O Gifts ficou só com o valor orçado e o tempo padrão por técnica.",
+  "O corpo dizia 'nunca em lista ordenada' para operadores; a decisão Q41 manda comparar as pessoas. Vale a Q41, com as travas de grupo mínimo.",
+  "A entrada usa 'vai caber?' em 5 dias úteis e a família detalha 10 dias úteis; mantive os dois, como no corpo.",
+  "O exemplo da Q67 (máquina de gravação ligada sem operador, WhatsApp desde o primeiro dia) não está na lista de alertas deste painel; não criei o alerta aqui. Dúvida: se o dono quer vê-lo também na Gravação.",
+  "O corpo traz 6 números na entrada e o molde geral fala em 5; mantive os 6, dentro do máximo.",
+  "O relatório do ecossistema diz que o Fast grava perda aceita de 5%; incluí o pedido de correção ao Fast, mas isso não foi conferido em banco.",
+  "O prazo 'laser 24 h' vale para uma técnica; o corpo cobre sete técnicas e não há prazo de regra para as outras. Dúvida que fica para o dono."
+ ]
+}

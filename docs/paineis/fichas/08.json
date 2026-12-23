@@ -1,0 +1,161 @@
+{
+ "n": 8,
+ "nome": "Logística",
+ "pergunta": "O que saiu vai chegar ao cliente na data prometida, e quanto isso está custando?",
+ "quem_ve": "O dono (usuário master). Outros colaboradores só enxergam este painel se o dono liberar; todo usuário nasce no cadastro do Departamento Pessoal, entra com confirmação em duas etapas e tem o acesso registrado.",
+ "fontes": ["Loggi (transportadoras, coleta, rastreio, ocorrências, cotação de frete)", "Lalamove (corridas urbanas em São Paulo)", "Estoki (expedição e saída do volume)", "Champions (pedido, data prometida e, no futuro, data do evento)", "Finance (frete pago, faturas, receita, indenizações)", "Fast (volume pronto e embalagem)", "Gifts (frete estimado no orçamento)", "Singu (endereço, cadastro de transportadora, registro do cliente)", "Zapp, Hello e Fuxico (avisos e conversas com cliente e transportadora)", "Supply (etapa de compra no tempo total do pedido)"],
+ "estado": "aguardando implantação",
+ "estado_nota": "O frete e as entregas de verdade ainda estão no sistema antigo, que o painel não lê; o Loggi novo está sem movimento e o '92% no prazo' da tela dele é número fixo. Faltam ainda a data-limite de despacho e a data do evento, que não existem em sistema nenhum.",
+ "entrada": [
+  {"nome": "Entregas em risco", "o_que_e": "Pedidos em transporte cuja previsão da transportadora cai depois da data prometida ao cliente."},
+  {"nome": "Aguardando coleta", "o_que_e": "Volumes prontos que ainda não saíram, com o mais antigo em horas. Prazo da regra para expedir: 24 horas."},
+  {"nome": "Em transporte", "o_que_e": "Total de volumes a caminho, com quantos estão parados sem movimentação."},
+  {"nome": "Entregue no prazo e completo (mês)", "o_que_e": "Pedidos entregues até a primeira data prometida e com tudo. Vira 'entregue antes do evento' quando a data do evento existir."},
+  {"nome": "Frete do mês", "o_que_e": "Valor gasto com frete e quanto isso representa da receita, com a fatia de frete urgente em destaque."},
+  {"nome": "Entregas sem comprovante", "o_que_e": "Entregas dadas como feitas há mais dias que o limite e ainda sem comprovante assinado."}
+ ],
+ "familias": [
+  {"pergunta": "Prazo — o cliente recebeu quando precisava?", "indicadores": [
+   "Entregue no prazo e completo — entregue até a primeira data prometida e com a quantidade toda; data renegociada aparece como 'renegociado'.",
+   "Entregue antes do evento — pedidos entregues até a data do evento. Fica 'aguardando' até o Champions ter esse campo.",
+   "Dias de folga na entrega — dias entre a entrega e a data do evento (hoje, a data prometida); destaca 0 ou 1 dia.",
+   "Expedido no prazo — pedidos que saíram da empresa até a data-limite de despacho; separa atraso nosso de atraso da transportadora.",
+   "Tempo de expedição — horas entre 'pronto e embalado' e 'entregue à transportadora ou ao motoboy'. Prazo da regra: 24 horas.",
+   "Tempo de coleta — horas entre pedir a coleta e ela acontecer, e percentual de coletas feitas no dia marcado.",
+   "Tempo total do pedido — dias do pedido fechado à entrega, aberto por etapa, para ver onde o prazo foi gasto."
+  ]},
+  {"pergunta": "Risco — o que vai dar problema antes de dar?", "indicadores": [
+   "Entregas em risco — previsão da transportadora depois da data prometida; em destaque, depois do evento, quando esse dado existir.",
+   "Parado sem movimentação — volumes sem atualização de rastreio além do limite (regra do manual: 48 horas), com a cidade onde pararam.",
+   "Aguardando coleta — volumes prontos que não saíram, com horas paradas e a hora-limite para sair hoje.",
+   "Tentativa de entrega sem sucesso — por motivo, separando erro de cadastro nosso de falha da transportadora.",
+   "Entrega na primeira tentativa — entregas concluídas na primeira tentativa sobre o total.",
+   "Reentregas em andamento — pedidos em segunda ou terceira tentativa e os dias de folga que restam.",
+   "Pedidos que só chegam com frete urgente — pedidos ainda em casa em que o transporte normal já não alcança a data prometida."
+  ]},
+  {"pergunta": "Transportadora — quem entrega e quem falha?", "indicadores": [
+   "Entrega no prazo por transportadora — dentro do prazo que ela mesma informou, por estado e região, com a quantidade ao lado.",
+   "Variação do prazo de transporte — dias reais menos dias prometidos pela transportadora, por rota.",
+   "Coleta no dia marcado, por transportadora — coletas feitas na data combinada e pedidos de coleta recusados.",
+   "Avaria — entregas com avaria sobre o total, separando avaria de transporte de avaria por embalagem nossa.",
+   "Extravio — entregas com extravio total ou parcial sobre o total.",
+   "Sinistro e indenização — valor reclamado, valor recebido, dias até o pagamento e quanto ainda está em aberto.",
+   "Resposta a ocorrência — tempo até o primeiro retorno da transportadora e vezes em que ela avisou antes de nós."
+  ]},
+  {"pergunta": "Custo — o frete está comendo a margem?", "indicadores": [
+   "Frete sobre a receita — total de frete de entrega no mês dividido pela receita dos pedidos entregues.",
+   "Custo por pedido e por quilo — por transportadora e região; rateio por peso, e por valor só quando cobrado do cliente como percentual.",
+   "Frete cotado × frete cobrado — diferença entre a cotação e a fatura da transportadora, em reais e percentual, por motivo.",
+   "Frete absorvido × frete repassado — do frete pago, quanto o cliente pagou e quanto ficou com a empresa; e estimado contra real.",
+   "Frete urgente — envios aéreos ou expressos, o custo a mais e quem causou a urgência.",
+   "Custo de reentrega e devolução — valor pago em reentregas, devoluções e armazenagem na transportadora, por motivo.",
+   "Recuperado na conferência de fretes — cobranças indevidas contestadas e valor devolvido ou abatido."
+  ]},
+  {"pergunta": "Comprovação — dá para provar que entregou, e o cliente confirma?", "indicadores": [
+   "Comprovante de entrega recebido — entregas com comprovante assinado disponível e dias até ele chegar.",
+   "Entregas sem comprovante — entregas concluídas além do limite de dias e ainda sem comprovante.",
+   "Comprovante com ressalva — entregas em que o recebedor anotou avaria, falta ou volume violado.",
+   "Confirmação de recebimento pelo cliente — respostas à mensagem 'chegou tudo certo?' e quantas apontaram problema.",
+   "Entrega marcada como feita e contestada — a transportadora deu baixa e o cliente diz que não recebeu.",
+   "Aviso de envio ao cliente — pedidos em que o cliente recebeu rastreio e previsão em até 1 hora após a saída."
+  ]},
+  {"pergunta": "Corrida urbana (frete interno, Lalamove em São Paulo) — resolve rápido e a preço justo?", "indicadores": [
+   "Tempo da corrida — minutos da solicitação à entrega, separando espera pelo entregador e deslocamento.",
+   "Custo por corrida e por quilômetro — valor pago dividido pelo número de corridas e pela distância.",
+   "Corridas por motivo — quantidade e custo por finalidade: cliente, gravadora externa, fornecedor, amostra, correção de erro.",
+   "Corridas de correção — corridas que só existiram por falha: item esquecido, endereço errado, retrabalho.",
+   "Corridas canceladas ou sem entregador — solicitações não atendidas ou canceladas e o atraso gerado.",
+   "Corridas em horário de tarifa alta — corridas pedidas em pico ou em cima da hora, com o custo a mais."
+  ]}
+ ],
+ "alertas": [
+  {"nome": "Previsão de entrega depois do prazo crítico", "regra": "Pedido com previsão de entrega depois da data do evento do cliente; enquanto o campo não existir, depois da data prometida de pedido a 2 dias do prazo.", "quando": "na hora"},
+  {"nome": "Volume sem movimentação em pedido com prazo curto", "regra": "Sem movimentação há mais de 24 horas úteis em pedido com data prometida (ou evento, quando existir) em até 5 dias (proposta inicial, ajustável).", "quando": "na hora"},
+  {"nome": "Tentativa de entrega sem sucesso", "regra": "Tentativa frustrada em pedido com data prometida (ou evento, quando existir) em até 3 dias (proposta inicial, ajustável).", "quando": "na hora"},
+  {"nome": "Extravio ou avaria", "regra": "Qualquer extravio ou avaria registrados; abre também a contagem do prazo para reclamar com a transportadora.", "quando": "na hora"},
+  {"nome": "Volume pronto não coletado", "regra": "Volume não coletado até o horário-limite do dia quando a data prometida depende dessa saída.", "quando": "na hora"},
+  {"nome": "Corrida urbana sem entregador", "regra": "Corrida de entrega a cliente sem entregador após 20 minutos, ou cancelada (proposta inicial, ajustável).", "quando": "na hora"},
+  {"nome": "Entregas em risco contra a data prometida", "regra": "Previsão da transportadora depois da data prometida, mesmo sem risco para o evento.", "quando": "resumo das 8h"},
+  {"nome": "Volumes parados", "regra": "Sem movimentação há mais de 48 horas (igual à regra do manual para envio parado).", "quando": "resumo das 8h"},
+  {"nome": "Entregas sem comprovante", "regra": "Entregas concluídas há mais de 5 dias sem comprovante (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Fatura de frete diferente do cotado", "regra": "Diferença acima de 5% ou de R$ 30 sobre o cotado, o que for maior (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Sinistro e ocorrência sem resposta", "regra": "Sinistro aberto há mais de 30 dias sem pagamento; ocorrência sem retorno da transportadora há mais de 1 dia útil (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Transportadora abaixo do piso", "regra": "Entrega no prazo abaixo de 90% no mês, com pelo menos 15 entregas (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Frete urgente e corridas de correção altos", "regra": "Frete urgente acima de 10% do frete do mês; corridas de correção acima de 10% das corridas da semana (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Entregas por pouco", "regra": "Pedidos entregues ontem com 0 ou 1 dia de folga antes do evento (hoje, antes da data prometida).", "quando": "resumo das 8h"}
+ ],
+ "previsoes": [
+  "Entregas em risco — previsão de chegada informada pela transportadora contra a data prometida. É projeção por regra, não por IA.",
+  "Pedidos que só chegam com frete urgente — prazo de transporte por destino contra a data prometida, para decidir hoje."
+ ],
+ "okrs": [
+  "Nenhum cliente fica sem o brinde no evento: [SUA META]% de pedidos entregues antes do evento (quando a data do evento existir).",
+  "Nenhum cliente fica sem o brinde no evento: [SUA META]% de pedidos entregues no prazo e completos contra a primeira data prometida.",
+  "Nenhum cliente fica sem o brinde no evento: no máximo [SUA META] pedidos por mês entregues com 0 ou 1 dia de folga.",
+  "O que ficou pronto sai no mesmo dia: tempo de expedição de [SUA META] horas (a regra do dono hoje dá até 24 horas).",
+  "O que ficou pronto sai no mesmo dia: [SUA META]% de coletas feitas no dia marcado.",
+  "Frete sob controle: frete em [SUA META]% da receita.",
+  "Frete sob controle: frete urgente em [SUA META]% do frete total.",
+  "Frete sob controle: conferir 100% das faturas de frete contra a cotação e recuperar R$ [SUA META] em cobranças indevidas no trimestre.",
+  "Transportadoras que cumprem: [SUA META]% dos envios em transportadoras com entrega no prazo acima de [SUA META]% na rota.",
+  "Transportadoras que cumprem: avaria e extravio em [SUA META]% das entregas.",
+  "Transportadoras que cumprem: comprovante de entrega em até [SUA META] dias em [SUA META]% das entregas."
+ ],
+ "decisoes": [
+  "Q5 — A operação é separada em quatro painéis; Logística cobre expedição, transportadoras, corrida urbana e entrega.",
+  "Q46 — A empresa não tem veículo próprio: frete interno é corrida Lalamove em São Paulo e frete externo é transportadora. Indicador de veículo próprio sai do painel.",
+  "Q58 — A data do evento do cliente será pedida ao Champions como campo obrigatório; até existir, o painel mede só contra a data prometida.",
+  "Q25 (respondida pelo manual, falta o 'de acordo' do dono) — Prazo de expedição da DD-159: 24 horas.",
+  "Q48 (respondida pelo manual, falta o 'de acordo' do dono) — Rateio do frete da DD-112: por peso; por valor só quando o frete é cobrado do cliente como percentual.",
+  "Q29 e Q30 — Valor inicial: entrega em risco a 2 dias do prazo. Limites e metas são ajustados pelo dono na área de administração.",
+  "Q41 — O dono quer cada pessoa comparada com as outras; substitui o 'sem placar entre pessoas' do texto original.",
+  "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel; depois, só os confiáveis vão ao WhatsApp.",
+  "Q15 — Aviso na hora só do crítico; o resto no resumo diário das 8h.",
+  "Q4 e Q57 — O painel só mostra; cada item abre no sistema dono, e o painel não grava nada.",
+  "Q6 e Q51 — Lê só os sistemas novos; sem ponte para o sistema antigo, onde o frete está hoje.",
+  "Q55 — Sem carga do passado; percentuais do mês e comparações mostram 'histórico em formação'.",
+  "Q7 e Q31 — Níveis: empresa, setor (expedição) e colaborador; recortes por transportadora, destino, cliente, ramo, vendedor e pedido.",
+  "Q8, Q14 e Q52 — O dono é o master; outros usuários nascem no Departamento Pessoal e veem só o que o dono liberar.",
+  "Q60 — Horas úteis seguem a escala do setor no Departamento Pessoal; sem escala, 08h–18h marcado 'escala não cadastrada'.",
+  "Q54 — Valores de frete podem ser vistos com as três empresas juntas ou uma a uma."
+ ],
+ "depende_de": [
+  "Champions: criar o campo 'data do evento do cliente', obrigatório no pedido (Q58), e entregar a primeira data prometida e as renegociações.",
+  "Loggi: guardar a data-limite de despacho de cada pedido; hoje ela não existe no Loggi nem no Estoki.",
+  "Loggi: passar a ter as entregas reais (hoje sem movimento) e entregar coleta, rastreio, previsão, ocorrências, comprovante e cotação de frete.",
+  "Loggi: registrar o frete interno ligado ao pedido, com quilometragem e custo.",
+  "Lalamove: entregar as corridas com pedido, motivo, tempos, distância e custo; hoje não publica nenhum aviso para os outros sistemas.",
+  "Estoki: entregar a saída do volume na expedição, que é dele.",
+  "Fast: entregar o momento em que gravação e embalagem ficam prontas.",
+  "Finance: entregar frete pago, faturas das transportadoras, receita e indenizações recebidas.",
+  "Zapp: abrir a porta de envio de alertas e entregar o aviso de envio e a confirmação de recebimento do cliente.",
+  "Departamento Pessoal: cadastrar a escala do setor (Q60).",
+  "Todos os sistemas: cadastrar o Promo 360 como destino dos avisos, liberar a leitura e adotar um número de pedido comum."
+ ],
+ "atencao": [
+  "Jurídico: o prazo para reclamar de avaria e a prescrição do direito de cobrar a transportadora não foram lidos no texto da lei. Confirmar antes de o alerta de avaria contar prazo.",
+  "A data do evento não existe hoje. Até o Champions criar o campo, 'entregue antes do evento' e 'dias de folga' saem contra a data prometida ou ficam 'aguardando'.",
+  "Data renegociada não conta como 'no prazo'; a régua é a primeira data prometida, e a conta é por pedido (pedido incompleto é pedido que falhou).",
+  "Não existe índice único de 'pedido perfeito': prazo, quantidade, avaria e documento aparecem separados.",
+  "Transportadora com poucas entregas gera percentual enganoso; por isso o alerta exige mínimo de entregas e a leitura é por rota.",
+  "Avaria por embalagem nossa não pesa na transportadora; diferença de fatura pode ser reentrega causada por endereço errado nosso.",
+  "Contábil: o rateio do frete por pedido e por produto segue uma regra só (por peso; por valor quando cobrado como percentual), para o número não mudar conforme a conta.",
+  "O '92% no prazo' que aparece hoje na tela do Loggi é número fixo e não é usado.",
+  "As referências de mercado do estudo vêm de operações maiores ou de outros países; não são meta.",
+  "Fora a expedição em 24 horas e o envio parado em 48 horas, os limites dos alertas são propostas iniciais, sem fonte."
+ ],
+ "divergencias": [
+  "O corpo mede 'antes do evento' em indicadores, entrada e alertas; a data do evento não existe (Q58). Tudo passou a valer contra a data prometida até o campo existir, e o 4º número da entrada virou 'entregue no prazo e completo'.",
+  "Q46: não encontrei no corpo nenhum indicador de veículo próprio para retirar; a família 'corrida urbana' já é Lalamove. Só deixei explícito que ela é o frete interno.",
+  "O corpo punha a saída da expedição com dado do Loggi; o bloco de correções do Estoque diz que a expedição é do Estoki. Coloquei o Estoki como fonte da saída e o Loggi do transporte.",
+  "O corpo dizia 'sem placar entre pessoas'; a decisão Q41 manda comparar as pessoas. Vale a Q41.",
+  "Envio parado: o relatório do ecossistema registra a regra do manual de 48 horas sem evento; o alerta crítico de 24 horas úteis do corpo ficou como proposta inicial para pedidos de prazo curto.",
+  "Prazo de reclamação: o corpo cita 10 dias e 1 ano como não verificados; o relatório do ecossistema registra no manual 15 dias corridos para avaria ou entrega e 90 dias para extravio. Não fixei número; fica para o jurídico.",
+  "O bloco de correções diz que 'atrasado', 'em risco' e 'parado' já estão definidos num anexo do manual que não li direto; usei o que o relatório do ecossistema resume dele (risco = previsão depois da data prometida; parado = 48 h).",
+  "O dono pediu frete 'por produto e por pedido'; o corpo deste painel só tem custo por pedido e por quilo. Registrei a regra de rateio, mas o frete por produto não tem indicador próprio aqui. Dúvida: fica na Rentabilidade ou entra aqui.",
+  "O pedido ao Loggi de 'frete interno com pedido, quilometragem e custo' (seção 7.6) convive com a Lalamove como executora da corrida; listei os dois pedidos. Dúvida: qual sistema é o dono do registro da corrida.",
+  "Estado: o manual cita o aviso de status do Loggi como leitura pronta, mas sem movimento real; classifiquei como 'aguardando implantação' e não 'liga em parte'.",
+  "O alerta crítico de previsão depois do evento ficou, na falta do campo, restrito a pedidos a 2 dias do prazo (valor inicial da Q29/Q30), para não duplicar o item do resumo das 8h. É interpretação minha.",
+  "O corpo traz 6 números na entrada e o molde geral fala em 5; mantive os 6, dentro do máximo."
+ ]
+}

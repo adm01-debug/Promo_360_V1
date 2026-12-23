@@ -1,0 +1,162 @@
+{
+  "n": 3,
+  "nome": "Rentabilidade",
+  "pergunta": "De cada real vendido, quanto sobra de verdade, por vendedor, cliente, ramo, produto e pedido, e onde a margem está escorrendo?",
+  "quem_ve": "Só o dono e o Coordenador Comercial, sem liberação para outros usuários (Q53). O vendedor não vê custo nem margem.",
+  "fontes": [
+    "Finance (receita líquida, impostos da venda, custos lançados)",
+    "Champions (pedidos, desconto, comissão, frete cobrado)",
+    "Gifts (preço de tabela e margem prevista no orçamento)",
+    "Supply (custo de compra e frete de compra)",
+    "Fast (gravação, manuseio e retrabalho)",
+    "Estoki (perdas na triagem)",
+    "Loggi e Lalamove (frete de entrega e corridas)",
+    "Singu (cliente e ramo de atividade)"
+  ],
+  "estado": "aguardando implantação",
+  "estado_nota": "Nenhum sistema publica margem hoje, e compras e frete reais ainda estão no sistema antigo. Falta também uma chave comum de pedido para juntar venda, compra, gravação e frete do mesmo pedido.",
+  "entrada": [
+    {"nome": "Margem de contribuição do mês", "o_que_e": "O que sobra da venda depois de tudo o que só existe por causa do pedido, em reais e percentual, contra o mês anterior."},
+    {"nome": "Perda de margem", "o_que_e": "Margem prevista no orçamento menos a margem fechada dos pedidos entregues no mês."},
+    {"nome": "Pedidos com margem negativa", "o_que_e": "Quantidade e prejuízo somado dos pedidos que fecharam abaixo de zero; cada item abre o pedido."},
+    {"nome": "Frete total sobre a receita e recuperação de frete", "o_que_e": "Quanto o frete come da venda e quanto disso o cliente paga."},
+    {"nome": "Desconto médio concedido", "o_que_e": "Diferença média entre o preço de tabela e o preço fechado com o cliente."},
+    {"nome": "Custo de urgência e retrabalho", "o_que_e": "Gasto com frete expresso, compra urgente, regravação e reenvio, somado, sobre a receita."}
+  ],
+  "familias": [
+    {
+      "pergunta": "Quanto sobra, e com quem sobra?",
+      "indicadores": [
+        "Margem de contribuição da empresa — soma das margens dos pedidos do período, em reais e como percentual da receita líquida.",
+        "Margem por vendedor — margem dos pedidos de cada vendedor, com a posição no grupo, a média e o melhor do grupo.",
+        "Margem por cliente e por ramo — margem acumulada em 12 meses, em reais e percentual; histórico em formação.",
+        "Margem por produto vendido — receita do produto menos compra, frete rateado e gravação, em todos os pedidos.",
+        "Margem por item do pedido — a mesma conta por linha, para achar a linha deficitária dentro de pedido positivo.",
+        "Margem típica por pedido — mediana ao lado da média; a diferença mostra o peso dos pedidos grandes.",
+        "Distribuição por faixa de margem — pedidos e receita em cada faixa: negativa, até o piso, do piso à meta e acima da meta."
+      ]
+    },
+    {
+      "pergunta": "Entre o preço de tabela e o que sobra, onde vai cada pedaço?",
+      "indicadores": [
+        "Preço de tabela e desconto concedido — pedido pelo preço cheio e a diferença até o preço fechado; preço padrão: custo vezes 2,15.",
+        "Impostos sobre a venda — tributos da nota do pedido; o que sobra depois deles é a receita líquida.",
+        "Custo do produto e frete de compra — valor pago ao fornecedor mais o frete para trazer, rateado entre os itens.",
+        "Gravação e manuseio — custo da personalização, interna ou em gravadora externa, e de montagem e embalagem.",
+        "Frete de entrega — frete pago para levar ao cliente menos o frete cobrado dele; o valor assumido nunca fica negativo.",
+        "Comissão e custo financeiro — comissão do pedido mais o custo do prazo dado ao cliente e das tarifas de cobrança.",
+        "Retrabalho e perdas — regravar, repor peça reprovada ou reenviar; o que sobra depois é a margem de contribuição."
+      ]
+    },
+    {
+      "pergunta": "A margem prometida no orçamento chegou ao fim do pedido?",
+      "indicadores": [
+        "Perda de margem — margem prevista menos margem fechada, só em pedido entregue e com custos lançados.",
+        "Causas da perda — compra mais cara que o cotado, frete maior, frete urgente, retrabalho, desconto posterior e custo não previsto.",
+        "Variação do custo de compra — preço pago ao fornecedor menos o considerado no orçamento, por produto e fornecedor.",
+        "Custo de urgência — gasto a mais com frete expresso e compra urgente para cumprir o prazo, e em quantos pedidos.",
+        "Custo de retrabalho — regravação, reposição e reenvio, como percentual da receita, com o motivo.",
+        "Pedidos com margem negativa — quantidade, receita e prejuízo somado, com a causa principal de cada um.",
+        "Pedidos abaixo do piso — fecharam abaixo de 2 vezes o custo; separa os que nasceram assim dos que caíram no caminho."
+      ]
+    },
+    {
+      "pergunta": "Quanto o frete come da venda, e quanto disso o cliente paga?",
+      "indicadores": [
+        "Frete total sobre a receita — frete de compra, de entrega e interno, dividido pela receita líquida.",
+        "Frete externo — valor pago a transportadoras, separado em compra, entre etapas e entrega.",
+        "Frete interno por pedido e por produto — corridas Lalamove em São Paulo, atribuídas ao pedido e aos produtos dele.",
+        "Frete por pedido e por produto — estimado, real, cobrado e assumido; rateio por peso quando é transportadora.",
+        "Recuperação de frete — frete cobrado dos clientes dividido pelo frete de entrega pago; abaixo de 100% a empresa banca a diferença.",
+        "Frete urgente — parte do gasto de frete com modalidade expressa ou corrida de última hora, e os pedidos que a causaram.",
+        "Frete cotado contra frete pago — diferença entre o previsto no orçamento e a fatura, por transportadora e por rota."
+      ]
+    },
+    {
+      "pergunta": "Quais clientes e pedidos dão mais trabalho do que margem?",
+      "indicadores": [
+        "Custo de servir por cliente — layouts, orçamentos não fechados, entregas fracionadas, retrabalho, urgências e atraso de pagamento, em 12 meses.",
+        "Margem do cliente depois do custo de servir — margem de contribuição do cliente menos o custo de servir.",
+        "Curva de lucro acumulado — clientes do mais ao menos lucrativo; mostra quantos constroem o lucro e quantos devolvem parte dele.",
+        "Pedidos pequenos — pedidos cuja margem em reais fica abaixo do custo médio de processar um pedido, e de quais clientes são.",
+        "Margem por faixa de valor do pedido — margem em reais e percentual por tamanho do pedido.",
+        "Clientes grandes e magros — entre os 20 maiores em receita, com margem abaixo da média da empresa."
+      ]
+    },
+    {
+      "pergunta": "Que produto, fornecedor e gravação constroem ou destroem a margem?",
+      "indicadores": [
+        "Margem por categoria de produto — margem em reais e percentual, e a participação de cada categoria na receita.",
+        "Margem por fornecedor — margem dos produtos de cada fornecedor, descontados frete de compra, variação de preço e perdas de triagem.",
+        "Margem por tipo de gravação — por técnica de personalização, separando gravação interna de gravadora externa.",
+        "Efeito de mix — quanto da variação da margem veio de vender mais ou menos de categorias de margem alta.",
+        "Produtos que vendem muito e deixam pouco — entre os 20 mais vendidos em receita, com margem abaixo do piso.",
+        "Compra pelo fornecedor mais caro — pedidos em que outro fornecedor homologado tinha preço menor, e a diferença em reais."
+      ]
+    }
+  ],
+  "alertas": [
+    {"nome": "Pedido nascendo com prejuízo", "regra": "Pedido prestes a ser fechado com margem prevista negativa.", "quando": "na hora"},
+    {"nome": "Margem caindo no caminho", "regra": "Pedido em andamento cuja margem provisória caiu mais de 10 pontos percentuais em relação à prevista (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Compra mais cara que o orçado", "regra": "Custo de compra de um item mais de 10% acima do considerado no orçamento, em pedido já fechado com o cliente (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Retrabalho em pedido grande", "regra": "Retrabalho lançado em pedido acima de um valor a definir pelo dono; sugestão inicial: os 10% maiores pedidos do trimestre.", "quando": "na hora"},
+    {"nome": "Entregue com prejuízo ou abaixo do piso", "regra": "Pedidos entregues ontem com margem fechada negativa ou abaixo de 2 vezes o custo.", "quando": "resumo das 8h"},
+    {"nome": "Frete pesado no pedido", "regra": "Pedido com frete total acima de 10% da receita do pedido (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Recuperação de frete baixa", "regra": "Recuperação de frete do mês abaixo de 70% (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Frete pago acima do cotado", "regra": "Frete pago mais de 15% acima do frete cotado, por transportadora (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Cliente grande e magro", "regra": "Cliente entre os 20 maiores com margem de 12 meses abaixo do piso (precisa de 12 meses de dado).", "quando": "resumo das 8h"},
+    {"nome": "Desconto subindo", "regra": "Vendedor com desconto médio do mês 5 pontos percentuais acima da própria média dos 3 meses anteriores (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Perda de margem alta", "regra": "Perda de margem do mês acima de 3 pontos percentuais (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Margem sem fechar", "regra": "Pedidos entregues há mais de 10 dias ainda sem margem fechada, porque falta lançar algum custo (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Custo subindo sem reajuste", "regra": "Produto com custo de compra mais de 5% acima da compra anterior e preço de tabela sem reajuste (proposta inicial, ajustável).", "quando": "resumo das 8h"}
+  ],
+  "previsoes": [],
+  "okrs": [
+    "Entregar a margem que foi vendida: perda de margem em [SUA META] pontos percentuais; custo de urgência e retrabalho em [SUA META]% da receita; margem fechada lançada em até [SUA META] dias após a entrega em 100% dos pedidos.",
+    "Parar de vender com prejuízo: pedidos com margem negativa em [SUA META] por mês; pedidos abaixo do piso em [SUA META]% da receita.",
+    "Fazer o frete deixar de comer a margem: frete total em [SUA META]% da receita líquida; recuperação de frete em [SUA META]%; frete urgente em [SUA META]% do gasto de frete.",
+    "Elevar a margem da carteira: margem de contribuição da empresa em [SUA META]%; desconto médio sobre o preço de tabela em [SUA META]%; [SUA META] clientes 'grandes e magros' levados à margem média ou acima."
+  ],
+  "decisoes": [
+    "Q33 — Rentabilidade é painel próprio.",
+    "Q53 — Painel restrito ao dono e ao Coordenador Comercial, sem liberação para outros.",
+    "Q46 — A empresa não tem veículo próprio; frete interno é corrida Lalamove em São Paulo e frete externo é transportadora.",
+    "Q7/Q31 — Margem em três níveis (empresa, equipe, vendedor) e nos recortes cliente, ramo, produto e item do pedido.",
+    "Q41 — No nível da pessoa, o painel mostra o valor dela, a posição no grupo, a média e o melhor do grupo.",
+    "Q54 — Seletor no topo: todas as empresas ou uma das três.",
+    "Q65 — A empresa emissora só é definida no fechamento do pedido; margem por empresa vale para pedido formalizado, não para orçamento.",
+    "Q55 — Sem carga do passado; margens de 12 meses mostram 'histórico em formação'.",
+    "Q51 — O painel lê só os sistemas novos; mostra 'aguardando implantação' até compras, frete e financeiro migrarem.",
+    "Q56 — Venda abaixo de 2 vezes o custo e desconto acima da alçada também aparecem no bloco Controles do Financeiro.",
+    "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel; só os confiáveis passam ao WhatsApp."
+  ],
+  "depende_de": [
+    "Todos os sistemas: cadastrar o Promo 360 como destino dos dados e liberar a leitura dos indicadores.",
+    "Sem dono definido: chave comum de pedido entre os sistemas, para juntar venda, compra, gravação e frete do mesmo pedido.",
+    "Finance: publicar a margem por pedido com receita líquida, impostos da venda e custos lançados.",
+    "Supply: publicar o custo real de compra e o frete de compra por pedido e por item.",
+    "Loggi: informar o frete interno com pedido, quilometragem e custo, e o frete final de cada pedido.",
+    "Fast: informar o custo de gravação e a causa do erro em cada retrabalho, e separar a técnica de gravação em campo próprio.",
+    "Gifts: informar o preço de tabela e a margem prevista de cada orçamento.",
+    "Champions: informar desconto concedido, frete cobrado do cliente e comissão de cada pedido."
+  ],
+  "atencao": [
+    "Piso de margem (2 vezes o custo, com aviso e sem bloqueio) e critério de rateio do frete (por peso) já estão no manual, mas ainda aguardam o 'de acordo' do dono (Q47 e Q48).",
+    "A margem em tempo real é provisória: a nota do fornecedor, a fatura do frete e o retrabalho chegam depois da venda. A tela sempre diz se a margem é prevista, provisória ou fechada.",
+    "Não há referência pública de margem de contribuição por pedido, de frete sobre a receita ou de margem por tipo de gravação para distribuidores de brindes; os números de mercado são de margem bruta, sempre maior.",
+    "O 'custo médio de processar um pedido', usado em pedidos pequenos, ainda não tem valor nem fonte definidos.",
+    "O frete de entrega entra pelo valor líquido (pago menos cobrado); se o cobrado for somado à receita, a margem percentual cai sem nada ter piorado.",
+    "Os limites dos alertas são propostas iniciais, ajustáveis na área de administração."
+  ],
+  "divergencias": [
+    "Frete interno: o corpo definia como 'veículo e pessoal próprios'; a Q46 diz que não há veículo próprio. Redefini como corrida Lalamove em São Paulo e tirei o indicador de custo de veículo próprio.",
+    "Dúvida: a Q46 diz que 'o indicador sai do painel', mas o dono pediu frete interno e externo por produto e por pedido. Mantive o frete interno com a definição nova.",
+    "Frete externo: o corpo incluía motoboys e corridas urbanas; pela definição do dono, corridas vão para o frete interno e o externo fica só com transportadora.",
+    "Rateio do frete: o corpo sugeria 'peso ou volume' a escolher; a regra do dono é por peso para transportadora e por valor só quando o frete é cobrado do cliente como percentual.",
+    "Piso de margem: o corpo dizia 'definido pelo dono'; já está definido em 2 vezes o custo.",
+    "Quem vê: o corpo descia a margem até o vendedor sem restrição; a Q53 restringe o painel ao dono e ao Coordenador Comercial.",
+    "Comparação entre pessoas: o corpo usava só 'média da equipe'; a Q41 aprovou posição no grupo e melhor do grupo. Usei a Q41.",
+    "Nome do indicador: o corpo chama de 'erosão de margem' e o registro de decisões de 'perda de margem'. Usei 'perda de margem'.",
+    "Previsões: o complemento aprovado não coloca nenhuma previsão neste painel; ficou vazio."
+  ]
+}

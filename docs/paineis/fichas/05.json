@@ -1,0 +1,96 @@
+{
+ "n": 5,
+ "nome": "Compras",
+ "pergunta": "A compra está protegendo a margem e o prazo do cliente?",
+ "quem_ve": "O dono (usuário master). Outros colaboradores só enxergam este painel se o dono liberar; todo usuário nasce no cadastro do Departamento Pessoal, entra com confirmação em duas etapas e tem o acesso registrado.",
+ "fontes": ["Supply (compras, cotações, aprovações)", "Estoki (chegada e triagem)", "Champions (pedido fechado e data prometida ao cliente)", "Finance (nota fiscal, valor pago, faturamento)", "Gifts (preço cotado no orçamento)"],
+ "estado": "aguardando implantação",
+ "estado_nota": "As compras de verdade ainda acontecem no sistema antigo (cerca de 3.350 itens lá contra 34 pedidos no Supply), e o painel não lê o sistema antigo. Além disso o Supply hoje marca pagamento como pago sozinho, o que falsearia os números.",
+ "entrada": [
+  {"nome": "Tempo do pedido fechado até a compra emitida", "o_que_e": "Dias úteis entre o cliente fechar o pedido e a compra sair para o fornecedor. Cada dia aqui sai do prazo do cliente."},
+  {"nome": "Fila aguardando compra", "o_que_e": "Pedidos fechados que ainda não viraram compra: quantidade, valor e dias parados."},
+  {"nome": "Entrega no prazo e completa", "o_que_e": "Percentual das compras que chegaram na data prometida pelo fornecedor e com a quantidade toda."},
+  {"nome": "Economia realizada", "o_que_e": "Diferença entre o preço cotado no orçamento e o preço efetivamente pago, em reais e em percentual."},
+  {"nome": "Reprovação na triagem", "o_que_e": "Quanto do material de cada fornecedor chega com defeito ou diferente do pedido."}
+ ],
+ "familias": [
+  {"pergunta": "Custo — a compra está protegendo a margem?", "indicadores": [
+   "Economia realizada — preço cotado no orçamento menos preço efetivamente pago, em valor e percentual; só conta o que foi pago.",
+   "Variação de preço — quanto o custo de cada produto subiu ou caiu em relação à última compra.",
+   "Custo comprado sobre o faturamento — quanto de cada real vendido vai para o fornecedor.",
+   "Compras de urgência — quantas foram feitas fora do prazo normal e o custo extra de frete e de preço."
+  ]},
+  {"pergunta": "Prazo — a compra está atrasando o pedido?", "indicadores": [
+   "Tempo do pedido fechado até a compra emitida — dias úteis parados antes de comprar; é o principal número do painel.",
+   "Fila aguardando compra — pedidos fechados sem compra emitida, em quantidade, valor e dias parados.",
+   "Compras aguardando aprovação — quantas esperam aprovação e o tempo de aprovação, em mediana e pior caso.",
+   "Tempo de resposta das cotações — tempo até a cotação pedida ficar pronta; prazo de cotação pela regra: 8 horas úteis."
+  ]},
+  {"pergunta": "Fornecedor — quem entrega e quem falha?", "indicadores": [
+   "Entrega no prazo e completa, por fornecedor — chegou na data que o fornecedor prometeu na compra e com a quantidade toda.",
+   "Prazo prometido contra prazo real, por fornecedor — dias prometidos na compra contra dias que realmente levou.",
+   "Reprovação na triagem, por fornecedor — quanto chega com defeito ou divergência, com a quantidade conferida ao lado.",
+   "Divergência entre pedido, recebimento e nota — fora da tolerância: quantidade ±3%, preço unitário ±R$ 0,50, total ±R$ 50.",
+   "Concentração — quanto da compra depende dos 3 maiores fornecedores."
+  ]},
+  {"pergunta": "Controle — a compra segue as regras?", "indicadores": [
+   "Compras com cotação comparada — compras com pelo menos 2 fornecedores cotados contra compras diretas.",
+   "Compras fora do fluxo — compras feitas sem pedido de compra registrado no sistema.",
+   "Quem pediu e quem aprovou — confere a regra de que quem pede não aprova a própria compra."
+  ]}
+ ],
+ "alertas": [
+  {"nome": "Compra aguardando aprovação", "regra": "Compra parada esperando aprovação há mais de 1 dia útil (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Pedido fechado sem compra emitida", "regra": "Pedido fechado há mais de 2 dias úteis sem compra emitida (proposta inicial, ajustável). Sobe para aviso na hora se o prazo do cliente estiver em risco (a 2 dias do prazo).", "quando": "resumo das 8h"},
+  {"nome": "Atraso de fornecedor que ameaça o cliente", "regra": "Entrega de fornecedor atrasada que compromete a data prometida ao cliente. Atraso de até 2 dias sem risco para o cliente é só registrado (regra DD-136).", "quando": "na hora"},
+  {"nome": "Divergência fora da tolerância", "regra": "Pedido, recebimento e nota não batem além da tolerância: quantidade ±3%, preço unitário ±R$ 0,50 ou total ±R$ 50 (regra DD-136).", "quando": "resumo das 8h"}
+ ],
+ "previsoes": [],
+ "okrs": [
+  "Comprar mais rápido: reduzir o tempo do pedido fechado até a compra emitida para [SUA META] dias.",
+  "Fornecedores confiáveis: levar a entrega no prazo e completa a [SUA META]% e a reprovação na triagem abaixo de [SUA META]%.",
+  "Proteger a margem: atingir [SUA META]% de economia realizada sobre o custo cotado."
+ ],
+ "decisoes": [
+  "Q22 — Compras aprovado no formato novo: quatro famílias, cinco números na entrada e OKRs.",
+  "Q5 — A operação é separada em quatro painéis: Compras, Estoque, Gravação e Logística.",
+  "Q4 e Q57 — O painel só mostra; não aprova nem grava nada. O botão de cada item abre o sistema dono.",
+  "Q6 e Q51 — O painel lê só os sistemas novos; sem ponte para o sistema antigo. Mostra 'aguardando implantação' até a área migrar.",
+  "Q55 — Sem carga do passado: comparações e gráficos mostram 'histórico em formação' até juntar dados.",
+  "Q7 e Q31 — Três níveis em tudo: empresa, departamento e colaborador (aqui, o comprador), com recortes por fornecedor, produto e pedido.",
+  "Q8, Q14 e Q52 — O dono é o master; outros usuários nascem no Departamento Pessoal e veem só o que o dono liberar.",
+  "Q29 e Q30 — Metas, limites de alerta e tolerâncias são ajustados pelo dono na área de administração.",
+  "Q15 — Aviso na hora só do crítico (WhatsApp); o resto vai no resumo diário das 8h.",
+  "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel; só os que se provarem confiáveis passam a ir ao WhatsApp.",
+  "Q41 — O dono quer comparar pessoas entre si; vale para os compradores quando o grupo tiver tamanho para isso.",
+  "Q54 — Números financeiros podem ser vistos com as três empresas juntas ou uma a uma, por um seletor no topo.",
+  "DD-136 (regra do manual) — Tolerância de recebimento: quantidade ±3%, unitário ±R$ 0,50, total ±R$ 50; atraso de até 2 dias só é registrado."
+ ],
+ "depende_de": [
+  "Supply: passar a ser o lugar onde as compras realmente acontecem; hoje quase tudo está no sistema antigo.",
+  "Supply: parar de marcar pagamento como pago sozinho.",
+  "Supply: entregar ao painel compras, cotações, aprovações, quem pediu e quem aprovou, e a data prometida pelo fornecedor.",
+  "Estoki: entregar a data real de chegada e as quantidades aprovadas e reprovadas na triagem (hoje a triagem não grava essas quantidades).",
+  "Champions: entregar a data do pedido fechado e a data prometida ao cliente.",
+  "Finance: entregar nota fiscal, valor pago e faturamento.",
+  "Todos os sistemas: cadastrar o Promo 360 como destino dos avisos e liberar a leitura dos indicadores; hoje ele não recebe nada de nenhum.",
+  "Todos os sistemas: adotar um número de pedido comum, para ligar o pedido do cliente à compra e ao recebimento.",
+  "Zapp: abrir a porta de envio de alertas; sem ela o WhatsApp do painel não sai."
+ ],
+ "atencao": [
+  "Economia sozinha engana: desconto de fornecedor que atrasa custa mais do que economiza. Por isso ela aparece sempre ao lado do prazo e da reprovação.",
+  "'No prazo' é medido contra a data que o fornecedor prometeu na compra, não contra a data que a empresa pediu.",
+  "Economia prevista não conta; só a que foi efetivamente paga.",
+  "Este painel mostra custo de compra. Custo e margem são dados restritos (regra DD-150 e Q53); avaliar antes de liberar a outros usuários.",
+  "Nenhum número do painel foi conferido em banco: os campos pedidos ao Supply e ao Estoki ainda precisam ser confirmados com os sistemas.",
+  "As metas dos OKRs ficam em branco até haver 3 meses de medição real.",
+  "Os limites de 1 e 2 dias úteis dos alertas são propostas iniciais, sem fonte; o dono ajusta depois de ver os alertas reais."
+ ],
+ "divergencias": [
+  "O corpo dizia 'tempo médio de aprovação'; pela regra geral do painel (tempos em mediana e pior caso, nunca em média) ficou mediana e pior caso.",
+  "O bloco de correções fixa 'prazo de cotação: 8 h úteis', mas o indicador do corpo mede a resposta do fornecedor à cotação; apliquei as 8 h ao indicador. Dúvida: confirmar se as 8 h valem para a cotação interna, para a resposta do fornecedor ou para as duas.",
+  "O atraso de até 2 dias 'só registrado' (DD-136) convive com o alerta de atraso de fornecedor: mantive o alerta apenas quando o atraso ameaça a data prometida ao cliente.",
+  "O corpo traz níveis 'empresa → comprador'; a decisão Q7 pede empresa → departamento → colaborador. Tratei o comprador como o nível colaborador.",
+  "O alerta de pedido sem compra tinha dois canais no corpo (resumo das 8h e, com risco ao cliente, WhatsApp na hora); registrei como 'resumo das 8h' com a subida descrita na regra."
+ ]
+}

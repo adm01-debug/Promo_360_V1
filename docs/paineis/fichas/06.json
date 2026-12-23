@@ -1,0 +1,145 @@
+{
+ "n": 6,
+ "nome": "Estoque",
+ "pergunta": "O material de cada pedido já chegou, está conferido e está andando, ou está parado em algum canto, com defeito, sem dono ou sumido?",
+ "quem_ve": "O dono (usuário master). Outros colaboradores só enxergam este painel se o dono liberar; todo usuário nasce no cadastro do Departamento Pessoal, entra com confirmação em duas etapas e tem o acesso registrado.",
+ "fontes": ["Estoki (recebimento, triagem, saldo, posições, amostras, expedição)", "Supply (pedido de compra, data prevista, tratativa com fornecedor)", "Finance (nota fiscal e valores)", "Fast (gravação e manuseio)", "Champions (pedido e data prometida ao cliente)", "Singu (fornecedor, cliente, reclamações)", "Loggi e Lalamove (frete de amostras)", "Visão (apoio opcional de câmera na área de recebimento)"],
+ "estado": "aguardando implantação",
+ "estado_nota": "O Estoki ainda não registra tempo parado por setor nem as quantidades aprovadas e reprovadas na triagem, e não controla amostra, sobra e saída para gravação. A operação real segue fora dos sistemas novos, que o painel não lê.",
+ "entrada": [
+  {"nome": "Recebimentos aguardando conferência", "o_que_e": "Quantos volumes chegaram e ainda não foram conferidos, e o mais antigo em horas. Prazo da regra: 4 horas."},
+  {"nome": "Tempo da chegada até liberado", "o_que_e": "Horas entre o volume chegar e ficar liberado para a próxima etapa (mediana da semana)."},
+  {"nome": "Material em quarentena", "o_que_e": "Material reprovado esperando decisão: volumes, valor e quantos pedidos de cliente estão travados por isso."},
+  {"nome": "Pedidos com material parado além do prazo da etapa", "o_que_e": "Pedidos cujo material passou do prazo da etapa em que está, com a etapa onde parou."},
+  {"nome": "Valor imobilizado dentro de casa", "o_que_e": "Custo de tudo o que está fisicamente na empresa, com a fatia sem pedido em destaque."},
+  {"nome": "Amostras com devolução vencida", "o_que_e": "Amostras emprestadas que passaram da data de retorno: quantidade e valor."}
+ ],
+ "familias": [
+  {"pergunta": "Recebimento — o que chegou já está liberado para o pedido andar?", "indicadores": [
+   "Tempo da chegada até liberado — horas do registro da chegada até o material liberado; mediana e pior caso de cada dez. Prazos: recebimento 4 h, triagem 8 h.",
+   "Recebimentos aguardando conferência — volumes e pedidos que chegaram e não foram conferidos, com horas paradas e dias até a data prometida.",
+   "Recebido no dia, conferido no dia — do que chegou até o horário de corte, quanto terminou o dia conferido.",
+   "Divergência pedido de compra × nota × contagem — recebimentos em que algo não bate: faltou, sobrou, veio trocado ou nota errada.",
+   "Recebimento com documento correto — entregas que chegaram com nota e dados que permitem dar entrada sem correção.",
+   "Chegada no dia combinado — compras que chegaram na data prevista pelo fornecedor e dias de atraso das demais.",
+   "Chegadas previstas para hoje e amanhã — compras esperadas, para o setor se preparar, e as de ontem que não vieram."
+  ]},
+  {"pergunta": "Qualidade na entrada — o que chega presta para gravar?", "indicadores": [
+   "Reprovação na triagem — unidades reprovadas sobre conferidas e lotes com reprovação sobre lotes conferidos; os dois números juntos.",
+   "Reprovação por fornecedor e por produto — a mesma conta aberta por fornecedor e produto, com a quantidade conferida ao lado.",
+   "Motivo da reprovação — risco ou amassado, cor ou modelo errado, defeito, sujeira, embalagem violada, quantidade a menor.",
+   "Material em quarentena — volumes, unidades e valor do reprovado que aguarda decisão, com dias parados e pedido afetado.",
+   "Tempo de tratativa da não conformidade — dias da reprovação à solução, separando o tempo até o primeiro retorno do fornecedor.",
+   "Devolução ao fornecedor pendente — material reprovado que já deveria ter voltado, e crédito ou reposição ainda não recebidos.",
+   "Defeito que passou pela triagem — problemas achados depois, na gravação, na embalagem ou pelo cliente, em material aprovado."
+  ]},
+  {"pergunta": "Material parado — onde o pedido está encalhado dentro de casa?", "indicadores": [
+   "Material por etapa — pedidos, unidades e valor em cada parada: conferência, quarentena, aguardando gravação, gravação externa, embalagem, expedição.",
+   "Tempo parado por etapa — tempo na etapa atual contra o prazo da regra: aceite 15 min, recebimento 4 h, triagem 8 h, manuseio 8 h, expedição 24 h.",
+   "Pedido completo × pedido esperando item — pedidos com parte do material parada esperando o restante, e há quantos dias.",
+   "Material em casa de pedido atrasado — valor do material de pedidos com data prometida vencida ou a vencer em até 2 dias úteis.",
+   "Valor imobilizado dentro de casa — custo de tudo o que está na empresa, dividido em 'de pedido em andamento' e 'sem pedido'.",
+   "Idade do material sem pedido — valor e quantidade por faixa de dias; a regra do dono dá 30 dias como limite.",
+   "Sobra sem dono — material sem pedido, cliente ou responsável: sobra de compra, de gravação ou devolução sem destino."
+  ]},
+  {"pergunta": "Acuracidade — o que o sistema diz bate com o que está na prateleira?", "indicadores": [
+   "Acuracidade por contagem — dos itens contados, quantos tinham no físico exatamente o saldo do sistema; por item, não por valor.",
+   "Tamanho do desvio — quando não bate, a diferença em unidades e em valor, separando falta de sobra.",
+   "Cobertura da contagem — itens e posições contados no mês contra o planejado, e data da última contagem de cada área.",
+   "Ajustes de saldo — quantidade e valor dos acertos manuais de estoque, com quem fez e o motivo.",
+   "Perdas por avaria interna — material danificado dentro da empresa, em unidades e valor, por etapa onde ocorreu.",
+   "Extravio interno — volumes não encontrados quando procurados, tempo até achar e quantos viraram recompra.",
+   "Perda total sobre o que passou — avarias, extravios e ajustes negativos divididos pelo valor de material recebido no período."
+  ]},
+  {"pergunta": "Espaço e organização — dá para achar e dá para receber mais?", "indicadores": [
+   "Ocupação do espaço — posições ocupadas sobre posições utilizáveis, por área.",
+   "Material sem endereço — volumes que estão na empresa sem posição registrada.",
+   "Área de recebimento travada — horas do dia em que a área de chegada ficou acima do limite, impedindo novas conferências.",
+   "Espaço ocupado por material sem pedido — fatia das posições tomada por sobras, devoluções e reprovados antigos.",
+   "Material de embalagem, cobertura — dias de consumo que o saldo de cada item de embalagem cobre, e itens abaixo do mínimo."
+  ]},
+  {"pergunta": "Amostras e mostruário — o que saiu vai voltar?", "indicadores": [
+   "Amostras fora da empresa — quantidade e valor de amostras emprestadas, por cliente, vendedor e fornecedor de origem.",
+   "Amostras com devolução vencida — as que passaram da data combinada de retorno, e há quantos dias.",
+   "Amostra que virou pedido — das amostras enviadas, quantas foram seguidas de pedido fechado daquele cliente para aquele produto.",
+   "Amostra a devolver ao fornecedor — amostras recebidas com obrigação de devolver ou pagar, e o prazo de cada uma.",
+   "Custo de amostras no mês — amostras compradas, não devolvidas e baixadas como perda, mais o frete de ida e volta."
+  ]}
+ ],
+ "alertas": [
+  {"nome": "Volume recebido e não conferido", "regra": "Volume parado sem conferência há mais de 4 horas úteis (prazo da regra) em pedido com data prometida em até 5 dias úteis.", "quando": "na hora"},
+  {"nome": "Reprovação em pedido com prazo curto", "regra": "Qualquer reprovação na triagem de material de pedido com data prometida em até 7 dias úteis; já sai com a lista de quem precisa agir (proposta inicial, ajustável).", "quando": "na hora"},
+  {"nome": "Volume de pedido não localizado", "regra": "Volume não encontrado depois de 2 horas de procura (proposta inicial, ajustável; o manual dá 24 horas para achar um volume sumido).", "quando": "na hora"},
+  {"nome": "Compra que não chegou", "regra": "Chegada prevista vencida há 1 dia útil em pedido com data prometida em até 7 dias úteis (proposta inicial, ajustável).", "quando": "na hora"},
+  {"nome": "Recebimentos de ontem sem conferir", "regra": "Tudo o que chegou ontem e não terminou o dia conferido.", "quando": "resumo das 8h"},
+  {"nome": "Quarentena e devolução paradas", "regra": "Quarentena há mais de 3 dias úteis sem retorno do fornecedor; devolução ao fornecedor pendente há mais de 10 dias (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Material parado além do prazo da etapa", "regra": "Material parado em qualquer etapa acima de 2 vezes o prazo da regra (recebimento 4 h, triagem 8 h, manuseio 8 h, expedição 24 h). O multiplicador é proposta inicial.", "quando": "resumo das 8h"},
+  {"nome": "Divergência em aberto", "regra": "Divergência entre pedido, nota e contagem aberta há mais de 2 dias úteis (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Fornecedor com reprovação alta", "regra": "Reprovação acima de 5% das unidades no mês, com pelo menos 5 entregas conferidas (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Amostra vencida e sobra sem dono", "regra": "Amostra com devolução vencida há mais de 7 dias (proposta inicial); material sem pedido há mais de 30 dias (regra do dono).", "quando": "resumo das 8h"},
+  {"nome": "Espaço e embalagem", "regra": "Ocupação de qualquer área acima de 85%; item de embalagem com menos de 7 dias de cobertura (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+  {"nome": "Ajuste manual de saldo alto", "regra": "Ajuste manual acima de R$ 500 em um único lançamento (proposta inicial; o manual usa o mesmo valor como teto de baixa por perda).", "quando": "resumo das 8h"}
+ ],
+ "previsoes": [],
+ "okrs": [
+  "Nenhum pedido espera na porta: tempo da chegada até liberado em [SUA META] horas na mediana e [SUA META] horas no pior caso de cada dez.",
+  "Nenhum pedido espera na porta: fechar [SUA META]% dos dias com tudo o que chegou até o horário de corte já conferido.",
+  "Defeito de fornecedor não chega ao cliente: tratativa da não conformidade em [SUA META] dias.",
+  "Defeito de fornecedor não chega ao cliente: defeitos que passam pela triagem em no máximo [SUA META] casos por mês.",
+  "Defeito de fornecedor não chega ao cliente: reprovação dos fornecedores acima do limite baixando para [SUA META]%.",
+  "O sistema diz a verdade: [SUA META]% de itens com saldo exato na contagem rotativa.",
+  "O sistema diz a verdade: no máximo [SUA META] volumes sem endereço ao fim de cada dia.",
+  "O sistema diz a verdade: extravios internos em no máximo [SUA META] ocorrências por mês.",
+  "Nada fica parado sem dono: valor de material sem pedido além de 30 dias reduzido para R$ [SUA META].",
+  "Nada fica parado sem dono: amostras com devolução vencida reduzidas para [SUA META] unidades."
+ ],
+ "decisoes": [
+  "Q5 — A operação é separada em quatro painéis; Estoque cobre recebimento, triagem e material em casa.",
+  "Q23 (respondida pelo manual, falta o 'de acordo' do dono) — Prazos por etapa da DD-159: aceite 15 min, recebimento 4 h, triagem 8 h, manuseio 8 h, expedição 24 h; estoque sem pedido 30 dias.",
+  "Q4 e Q57 — O painel só mostra; cada item abre no sistema dono, e o painel não grava nada.",
+  "Q6 e Q51 — Lê só os sistemas novos; mostra 'aguardando implantação' até a área migrar.",
+  "Q55 — Sem carga do passado: comparação com o mês anterior mostra 'histórico em formação' até juntar dados.",
+  "Q7 e Q31 — Três níveis: empresa, setor (recebimento e triagem, almoxarifado, amostras) e colaborador; recortes por fornecedor, produto, pedido e cliente.",
+  "Q41 — O dono quer cada pessoa comparada com as outras; substitui o 'sem placar entre pessoas' do texto original.",
+  "Q8, Q14 e Q52 — O dono é o master; outros usuários nascem no Departamento Pessoal e veem só o que o dono liberar.",
+  "Q29 e Q30 — Limites, tolerâncias e metas são ajustados pelo dono na área de administração.",
+  "Q15 — Aviso na hora só do crítico; o resto no resumo diário das 8h.",
+  "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel; depois, só os confiáveis vão ao WhatsApp.",
+  "Q60 — Horas úteis seguem a escala do setor cadastrada no Departamento Pessoal; sem escala, o painel usa 08h–18h e marca 'escala não cadastrada'.",
+  "Q54 — Valores em reais podem ser vistos com as três empresas juntas ou uma a uma."
+ ],
+ "depende_de": [
+  "Estoki: registrar o tempo parado por setor e por etapa; hoje não registra.",
+  "Estoki: gravar na triagem as quantidades aprovadas e reprovadas, com o motivo; sem isso 'reprovação na triagem' não tem dado.",
+  "Estoki: registrar amostra, sobra, saída para gravação e reconferência; hoje não registra.",
+  "Estoki: entregar chegada, conferência, quarentena, posições, contagens, ajustes de saldo e a etapa de expedição, que é dele.",
+  "Supply: entregar pedido de compra, data prevista de chegada e a tratativa com o fornecedor.",
+  "Fast: entregar os defeitos de produto achados na gravação e no manuseio, e o consumo de embalagem.",
+  "Champions: entregar a data prometida ao cliente de cada pedido.",
+  "Singu: entregar as reclamações de cliente ligadas a defeito de produto.",
+  "Departamento Pessoal: cadastrar a escala do setor (Q60), para as horas úteis baterem com o turno real.",
+  "Todos os sistemas: cadastrar o Promo 360 como destino dos avisos, liberar a leitura e adotar um número de pedido comum.",
+  "Zapp: abrir a porta de envio de alertas."
+ ],
+ "atencao": [
+  "Giro de estoque e dias de estoque não aparecem de propósito: a empresa compra depois de vender, e o número certo é tempo parado por etapa.",
+  "Reprovação baixa pode ser triagem frouxa: o número só vale ao lado de 'defeito que passou pela triagem'. Conferência por amostra não mede o lote inteiro.",
+  "Percentual por fornecedor com poucas entregas engana; por isso há mínimo de entregas para alertar.",
+  "Acuracidade usa duas medidas juntas (quantos itens divergem e o tamanho do desvio) e a conta não muda no meio do caminho.",
+  "Produto indisponível no fornecedor não entra como nota ruim (regra do dono): o painel mede o que chegou.",
+  "Ocupação alta não é eficiência: espaço cheio de sobra e reprovado antigo é sintoma.",
+  "Vários indicadores (amostras, sobras, tempo parado, reprovação) dependem de registros que o Estoki ainda não faz; nenhum banco foi consultado para confirmar.",
+  "As referências de mercado citadas no estudo são de armazéns grandes, a maioria dos Estados Unidos; servem de norte, não de meta.",
+  "Fora os prazos da DD-159 e os 30 dias sem pedido, os limites dos alertas são propostas iniciais, sem fonte."
+ ],
+ "divergencias": [
+  "O corpo falava em 'tempo normal da etapa' sem número; troquei pelos prazos da DD-159 (recebimento 4 h, triagem 8 h, manuseio 8 h, expedição 24 h).",
+  "O OKR do corpo mirava material sem pedido 'com mais de 90 dias'; a regra do dono é 30 dias, então o objetivo passou a contar a partir de 30 dias.",
+  "O corpo dizia 'sem placar entre pessoas'; a decisão Q41 manda comparar as pessoas entre si. Vale a Q41.",
+  "O corpo punha 'aguardando expedição' com dado do Loggi; o bloco de correções diz que a expedição é do Estoki. Vale o Estoki.",
+  "Volume não localizado: o painel alerta com 2 horas de procura e o manual (relatório do ecossistema) dá 24 horas para achar. Mantive 2 horas como proposta inicial; o dono decide qual vale.",
+  "O prazo 'aceite 15 min' da DD-159 não tem indicador nem alerta próprio no corpo do painel; ficou só como referência no tempo parado por etapa. Dúvida: criar ou não um número para ele.",
+  "As faixas de idade do material sem pedido (até 30, 31–60, 61–90, 91–180, mais de 180) foram mantidas; só o limite de ação passou a ser 30 dias.",
+  "O corpo traz 6 números na entrada e o molde geral fala em 5; mantive os 6, dentro do máximo."
+ ]
+}

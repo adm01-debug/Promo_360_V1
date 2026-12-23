@@ -1,0 +1,399 @@
+{
+  "n": 10,
+  "nome": "Pessoas",
+  "pergunta": "Quem veio, quem faltou e por quê, quanto a equipe custa, o que cada pessoa entregou no setor dela, e o que está para vencer e virar multa?",
+  "quem_ve": "O dono (master). Outros usuários só se o dono liberar. Salário, advertências e motivo médico ficam só para o master. Lista com nomes, lado a lado, linha do dia individual e indícios por pessoa: só o master. Coordenador liberado vê só o próprio time, em faixa, sem posição. Nunca em tela coletiva.",
+  "fontes": [
+    "DP V3 (pessoas, ponto, escala, faltas, afastamentos, custo, obrigações, posto de cada um)",
+    "Quadro de tarefas de cada sistema (tarefas delegadas)",
+    "Sentinela (computador ativo ou parado, programa em uso)",
+    "Visão (posto ocupado e pessoas na zona do setor, sem identificar rosto)",
+    "Zapp e Hello (conversa e ligação em curso)",
+    "Champions, Gifts, Promo Design, Supply, Estoki, Fast, Loggi e Finance (entrega de cada setor e etapas do pedido)",
+    "Fator X (resumos por IA)"
+  ],
+  "estado": "aguardando implantação",
+  "estado_nota": "O DP está com dados de demonstração e sem porta de saída; o quadro de tarefas não publica criação nem quem delegou; não há chave única da pessoa entre os sistemas. O Visão não tem posto individual nem a regra dos 5 minutos, e a trava do termo de ciência ainda está a construir no Sentinela e no Visão.",
+  "entrada": [
+    {"nome": "Presença de hoje", "o_que_e": "Escalados × presentes, com os nomes de quem faltou, de quem está de atestado e de quem atrasou."},
+    {"nome": "Afastados hoje e previsão de retorno", "o_que_e": "Quem está afastado, por tipo de afastamento, e até quando precisa ser coberto."},
+    {"nome": "Obrigações vencendo em 30 dias", "o_que_e": "Férias, exames, contratos de experiência e banco de horas perto do prazo; evita multa e pagamento em dobro."},
+    {"nome": "Tarefas atrasadas", "o_que_e": "Total e por setor; é a medida de entrega que vale para todo mundo."},
+    {"nome": "Dia explicado e indícios para olhar", "o_que_e": "Percentual da jornada com alguma fonte dizendo o que aconteceu, e os indícios confirmados por duas fontes (no máximo 7)."},
+    {"nome": "Folha sobre o faturamento", "o_que_e": "Custo total de pessoal do mês dividido pelo faturamento, contra os últimos 12 meses."}
+  ],
+  "familias": [
+    {
+      "pergunta": "Presença e pontualidade — quem veio, quem faltou, quem atrasou?",
+      "indicadores": [
+        "Presença do dia — dos escalados, quantos bateram ponto, estão de férias, atestado, folga ou sem registro; lista 30 minutos após o início do expediente.",
+        "Faltas — dias de falta no período, justificada × não justificada, por pessoa e por setor.",
+        "Atestados e afastamentos — quem está afastado, tipo, início e retorno previsto; no mês, quantidade e dias por duração. Motivo médico só para o master.",
+        "Pontualidade — percentual de entradas batidas dentro da tolerância do DP, e quem atrasou hoje, com os minutos.",
+        "Reincidência de atraso — pessoas com 3 ou mais atrasos no mês, com as datas.",
+        "Taxa de absenteísmo — horas não trabalhadas por falta, atraso e saída antecipada sobre as horas da escala; com e sem atestado.",
+        "Padrão das faltas — faltas e atestados de 1 dia por dia da semana e colados a feriado; episódios e dias em contas separadas."
+      ]
+    },
+    {
+      "pergunta": "Quadro, custo e movimentação — quanto custa a equipe e quem entra e sai?",
+      "indicadores": [
+        "Quadro de pessoal — colaboradores ativos hoje, por setor e tipo de vínculo, com admissões e desligamentos do mês.",
+        "Custo total por pessoa e por setor — salário, encargos, provisões, benefícios, horas extras e comissão somados no mês.",
+        "Folha sobre o faturamento — custo de pessoal do mês dividido pelo faturamento, com a linha dos últimos 12 meses.",
+        "Receita e margem por colaborador — faturamento e margem bruta de 12 meses divididos pelo número médio de colaboradores.",
+        "Horas extras e banco de horas — horas extras do mês e custo; saldo de banco de horas e quanto vence em 30 e 60 dias.",
+        "Rotatividade — desligamentos de 12 meses sobre o quadro médio, a pedido × por decisão da empresa; saídas antes de 90 dias e de 1 ano.",
+        "Tempo para preencher vaga — dias entre abrir a vaga e o aceite da proposta; vagas abertas hoje e há quantos dias."
+      ]
+    },
+    {
+      "pergunta": "Obrigações e risco trabalhista — o que vence e vira multa ou processo?",
+      "indicadores": [
+        "Férias a vencer — dias até o fim do prazo de concessão; quem está a menos de 90, 60 e 30 dias e quem já passou.",
+        "Exames ocupacionais a vencer — periódicos, de retorno e de mudança de função vencendo em 30 e 60 dias, e os vencidos.",
+        "Contratos de experiência a vencer — quem completa o período nos próximos 15 dias, com a data-limite para decidir.",
+        "Documentos pendentes — colaboradores com documento obrigatório faltando ou vencido, em quantidade e por pessoa.",
+        "Envios ao governo pendentes — eventos do eSocial não enviados ou rejeitados, com o prazo de cada um.",
+        "Jornada fora da regra — mais de 2 horas extras no dia, almoço menor que 1 hora, menos de 11 horas de descanso.",
+        "Termo de ciência do monitoramento — quantos assinaram e quantos faltam; quem não assinou não aparece na linha do dia.",
+        "Canal de aviso anônimo — contagem de avisos recebidos e desfecho; nunca a identidade de quem avisou."
+      ]
+    },
+    {
+      "pergunta": "Ficha e desenvolvimento — quem é cada pessoa na empresa?",
+      "indicadores": [
+        "Resumo do colaborador — cargo, setor, gestor, tempo de casa, custo, histórico, férias, faltas e atrasos, advertências e treinamentos.",
+        "Parágrafo mensal por IA — texto curto com o que mudou para a pessoa, sempre com os números ao lado e o link para a origem.",
+        "Advertências e suspensões — quantidade e motivo por pessoa em 12 meses, com data e quem aplicou; só para o master.",
+        "Treinamentos — obrigatórios em dia × vencidos, e horas de treinamento no ano, por pessoa e setor.",
+        "Conversas de retorno com o gestor — data da última conversa formal e quantos estão há mais de 90 dias sem nenhuma."
+      ]
+    },
+    {
+      "pergunta": "Produtividade e tarefas — cada um entrega o que o setor precisa?",
+      "indicadores": [
+        "Tarefas concluídas — tarefas delegadas que a pessoa concluiu no período; tarefa criada para si não conta.",
+        "Tarefas no prazo — das concluídas, o percentual até a data combinada, em horas úteis.",
+        "Tarefas abertas e atrasadas — quantas estão com a pessoa hoje, quantas passaram da data e a mais antiga.",
+        "Tempo de conclusão — mediana de dias entre a tarefa ser delegada e concluída, por tipo de tarefa.",
+        "Retrabalho — percentual de tarefas concluídas que foram reabertas ou devolvidas por quem pediu.",
+        "Quem delega para quem — tarefas delegadas por gestor, para quem, e quantas cada pessoa tem em aberto.",
+        "Pontualidade e tempo ativo no computador — aparecem só como contexto ao lado das entregas, sem meta própria.",
+        "Entrega real por setor — entrega, qualidade e prazo de cada departamento do manual, lado a lado, sem somar em nota (ver produtividade por função)."
+      ]
+    },
+    {
+      "pergunta": "Linha do dia — ponto, câmera, computador, tarefa e conversa contam a mesma história?",
+      "indicadores": [
+        "Linha do dia — uma faixa por pessoa, em blocos de 5 minutos, com as trilhas da função alinhadas pelo relógio.",
+        "Tempo ativo no computador — horas com uso e períodos parados; o painel mostra só ativo, parado e programa em uso.",
+        "Posto ocupado — horas em que o posto atribuído à pessoa esteve com alguém; posto vazio = dono ausente, sem reconhecer rosto.",
+        "Tempo fora do posto no dia — soma das saídas acima de 5 minutos, sem intervalo, pausas e zonas previstas; em faixa, sem destino.",
+        "Ausências longas — períodos únicos acima de 30 minutos, com hora de início e de fim.",
+        "Dias com ausência longa — quantos dias com ausência longa nos últimos 10 dias úteis.",
+        "Padrões de ausência — mesmo horário, em dupla, antes do fim, depois da batida; cada um com as datas.",
+        "Ausência contra o próprio histórico e a mediana do setor — sem lista ordenada de pessoas.",
+        "Explicação registrada — indícios com a explicação da pessoa anotada, e quantos ficaram sem conversa."
+      ]
+    },
+    {
+      "pergunta": "Presença × computador — quem está no posto está trabalhando, e vice-versa?",
+      "indicadores": [
+        "No posto, computador parado — posto ocupado e computador sem uso por mais de 30 minutos; ligação ou conversa no período descarta.",
+        "Computador ativo, posto vazio — atividade no computador e posto vazio por mais de 15 minutos.",
+        "Primeiro uso × entrada no ponto — mais de 20 minutos entre a batida e o primeiro uso do computador, em 3 dias da semana.",
+        "Atividade regular demais — teclado e mouse ativos por mais de 2 horas sem troca de programa e sem registro de trabalho."
+      ]
+    },
+    {
+      "pergunta": "Ponto × o resto — o ponto retrata o dia?",
+      "indicadores": [
+        "Ponto batido sem sinal de trabalho — batida de entrada e nenhuma outra fonte viva registrando na primeira hora.",
+        "Trabalho sem ponto — atividade em duas fontes em dia sem batida, ou antes da entrada e depois da saída.",
+        "Atividade fora do expediente — atividade fora da escala por mais de 30 minutos, em 3 dias da semana.",
+        "Almoço trabalhado — atividade contínua por mais de 20 minutos dentro do intervalo, 3 vezes na semana.",
+        "Ponto sempre igual — batidas no mesmo minuto em mais de 80% dos dias do mês, enquanto as outras fontes variam."
+      ]
+    },
+    {
+      "pergunta": "Tarefa × atividade × entrega — o que foi marcado aconteceu?",
+      "indicadores": [
+        "Tarefa concluída sem rastro — conclusão marcada em bloco sem presença, atividade ou registro no sistema ligado.",
+        "Tarefa aberta e esquecida — em andamento há mais de 1 dia útil sem nenhum movimento.",
+        "Registro em lote — mais de 5 lançamentos em 10 minutos, ou mais de 2 horas entre o fato e o registro.",
+        "Muito tempo ativo, pouca entrega — tempo ativo na metade de cima do grupo e entrega no quarto de baixo, por 3 semanas.",
+        "Muita entrega, pouco tempo ativo — entrega no quarto de cima e tempo ativo no quarto de baixo, por 3 semanas.",
+        "Rápido e devolvido — velocidade no quarto de cima do grupo e devolução ou erro também no quarto de cima."
+      ]
+    },
+    {
+      "pergunta": "Conversa × sistemas — o que se falou virou registro?",
+      "indicadores": [
+        "Pedido de preço sem orçamento — conversa de cliente pedindo preço sem orçamento criado no prazo (4, 24 ou 48 horas por prioridade).",
+        "Orçamento ou pedido sem conversa no canal da empresa — sem conversa ou ligação corporativa nos 7 dias anteriores; mede adoção.",
+        "Ligação sem registro — ligação de mais de 3 minutos com cliente sem anotação, tarefa ou mudança no cadastro em 1 dia útil.",
+        "Promessa sem ação — promessa detectada na conversa sem tarefa, orçamento ou mensagem que a cumpra até a data.",
+        "Cliente esperando com gente disponível — cliente sem resposta há mais de 15 minutos e o responsável ativo em outro programa."
+      ]
+    },
+    {
+      "pergunta": "Uso de programas — o computador é usado no trabalho da função?",
+      "indicadores": [
+        "Fora da lista da função — horas em programas e sites fora da lista do cargo acima da faixa do grupo, por 2 semanas.",
+        "Sem classificação — mais de 20% das horas em itens sem lista; enquanto alto, o indicador anterior não vale.",
+        "Sistema da função pouco usado — menos de 1 hora por dia no sistema que a função deveria operar; mede adoção."
+      ]
+    },
+    {
+      "pergunta": "Linha do pedido — onde o pedido espera, e por quê?",
+      "indicadores": [
+        "Setor parado — metade ou mais do setor sem atividade ao mesmo tempo por mais de 20 minutos, fora de pausa prevista.",
+        "Fila aqui, folga ali — etapa com fila acima do prazo enquanto a etapa vizinha está sem trabalho há mais de 1 hora.",
+        "Pedido parado entre etapas — pedido pronto para uma etapa e sem início além do prazo da etapa.",
+        "Toque × espera — por etapa, tempo trabalhado dividido pelo tempo total na etapa, na mediana do mês.",
+        "Voltas no pedido — etapa repetida no mesmo pedido: 3 ou mais ciclos de arte, ordem devolvida, refeita ou reprovada.",
+        "Bastão no chão — etapa concluída e a seguinte sem aceite em 15 minutos ou no prazo próprio."
+      ]
+    },
+    {
+      "pergunta": "Carga e dado — alguém está sobrecarregado, e o dado presta?",
+      "indicadores": [
+        "Carga acima do grupo — tarefas abertas, conversas simultâneas ou pedidos em mãos acima da faixa do grupo por 3 semanas.",
+        "Sinais somados de desgaste — dois ou mais sinais por 3 semanas (horas fora do expediente, carga, queda de entrega, faltas curtas); só master.",
+        "Atividade de quem não está — atividade no usuário, ramal ou máquina de pessoa de férias, afastada ou desligada.",
+        "Escalado sem trilha nenhuma — pessoa escalada e presente no ponto sem nenhuma outra trilha funcionando.",
+        "Relógios que não batem — diferença sistemática maior que 2 minutos entre a hora do mesmo fato em dois sistemas."
+      ]
+    },
+    {
+      "pergunta": "Qualidade do cruzamento — dá para confiar no que a tela mostra?",
+      "indicadores": [
+        "Dia explicado — minutos de jornada com pelo menos uma trilha ativa, parada ou fora previsto, sobre os minutos de jornada.",
+        "Cobertura por pessoa — das trilhas que a função deveria ter, quantas funcionaram hoje (ex.: 3 de 4).",
+        "Pessoas com chave única — colaboradores com a chave do DP ligada em cada sistema, sobre o total.",
+        "Postos com dono — postos, máquinas, bancadas e ramais com pessoa atribuída na data, sobre o total.",
+        "Idade do dado — minutos desde o último registro de cada fonte, por pessoa e por sistema.",
+        "Taxa de indício descartado — indícios marcados explicado ou erro de dado sobre os olhados, por regra.",
+        "Indícios sem destino — indícios que ninguém marcou; enquanto alto, a taxa de descarte não vale.",
+        "Registro tardio — percentual de lançamentos com mais de 2 horas entre o fato e o registro, por setor.",
+        "Diferença de relógio — diferença mediana entre a hora do mesmo fato em dois sistemas.",
+        "Itens sem classificação — horas em programas e sites fora de qualquer lista."
+      ]
+    }
+  ],
+  "alertas": [
+    {"nome": "Lista diária de presença", "regra": "Quem faltou, quem está de atestado e quem atrasou, pela tolerância do DP (10 minutos no RH atual, a confirmar). Sai 30 minutos após o início do expediente do setor.", "quando": "resumo das 8h"},
+    {"nome": "Férias perto do prazo sem data", "regra": "Férias a menos de 30 dias do fim do prazo de concessão sem data marcada; depois do prazo, paga-se em dobro.", "quando": "na hora"},
+    {"nome": "Experiência vencendo sem decisão", "regra": "Contrato de experiência vencendo em 5 dias sem decisão registrada (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Exame ocupacional vencido", "regra": "Exame vencido de colaborador em atividade.", "quando": "na hora"},
+    {"nome": "Acidente de trabalho", "regra": "Afastamento por acidente de trabalho registrado; a comunicação tem prazo de 1 dia útil.", "quando": "na hora"},
+    {"nome": "Descanso entre jornadas", "regra": "Menos de 11 horas de descanso entre jornadas para alguém escalado amanhã.", "quando": "na hora"},
+    {"nome": "Setor parado com pedido em risco", "regra": "Metade ou mais do setor sem atividade por mais de 20 minutos, fora de pausa prevista, com pedido em risco de prazo. Sem pedido em risco, fica só no painel.", "quando": "na hora"},
+    {"nome": "Pedido parado entre etapas", "regra": "Pedido sem início além do prazo da etapa, quando a espera consome a folga até a data prometida. Nos demais casos, vai no resumo.", "quando": "na hora"},
+    {"nome": "Atividade de quem não está", "regra": "Atividade no usuário, ramal ou máquina de pessoa de férias, afastada ou desligada; tratado como segurança.", "quando": "na hora"},
+    {"nome": "Reincidência de atraso", "regra": "3 atrasos no mês, acima da tolerância do DP.", "quando": "resumo das 8h"},
+    {"nome": "Ausência do posto por pessoa", "regra": "Indício do dia anterior, com limite por cargo e setor definido na administração; regras e limites no catálogo de ausência do painel Visão. Nunca crítico, nunca disciplinar.", "quando": "resumo das 8h"},
+    {"nome": "Indícios do cruzamento", "regra": "Contagem dos indícios do dia anterior com duas fontes concordando, repetição e explicação inocente já descartada.", "quando": "resumo das 8h"},
+    {"nome": "Falta sem justificativa", "regra": "Falta sem justificativa há mais de 2 dias (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Atestados curtos repetidos", "regra": "Terceiro atestado de 1 dia em 90 dias da mesma pessoa (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Obrigações perto do prazo", "regra": "Férias a menos de 60 dias do fim do prazo; exames, experiências e banco de horas vencendo em 30 dias.", "quando": "resumo das 8h"},
+    {"nome": "Jornada fora da regra", "regra": "Mais de 2 horas extras no dia ou intervalo de almoço menor que 1 hora.", "quando": "resumo das 8h"},
+    {"nome": "Tarefa atrasada", "regra": "Tarefa atrasada há mais de 2 dias chega à direção; risco iminente com +3 (regra do dono). Pessoa com mais de 10 tarefas abertas (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Monitoramento sem dado", "regra": "Câmera ou computador sem dado por mais de 20% da jornada (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Termo de ciência pendente", "regra": "Colaborador novo sem termo de ciência assinado após 5 dias da admissão (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Ponto batido sem sinal de trabalho", "regra": "Batida de entrada e nenhuma outra fonte viva na primeira hora; vai só a contagem (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Trabalho sem ponto", "regra": "Atividade em duas fontes em dia sem batida, ou antes da entrada e depois da saída; pede regularização no DP.", "quando": "resumo das 8h"},
+    {"nome": "Atividade fora do expediente", "regra": "Atividade fora da escala por mais de 30 minutos, em 3 dias da semana, sem hora extra lançada no DP (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Almoço trabalhado", "regra": "Atividade contínua por mais de 20 minutos dentro do intervalo, 3 vezes na semana (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Pedido de preço sem orçamento", "regra": "Conversa nova de cliente pedindo preço sem orçamento criado no prazo da prioridade: 4, 24 ou 48 horas.", "quando": "resumo das 8h"},
+    {"nome": "Promessa sem ação", "regra": "Promessa detectada na conversa sem tarefa, orçamento ou mensagem que a cumpra até a data; abrir a conversa antes de cobrar.", "quando": "resumo das 8h"},
+    {"nome": "Programas sem classificação", "regra": "Mais de 20% das horas de computador em itens sem lista (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Fila aqui, folga ali", "regra": "Etapa com fila acima do prazo enquanto a etapa vizinha está sem trabalho por mais de 1 hora (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Voltas no pedido", "regra": "Etapa repetida no mesmo pedido: 3 ou mais ciclos de arte, ordem devolvida, refeita ou reprovada na triagem.", "quando": "resumo das 8h"},
+    {"nome": "Bastão no chão", "regra": "Etapa concluída e a seguinte sem aceite em 15 minutos (regra de aceite do recebimento) ou no prazo próprio.", "quando": "resumo das 8h"},
+    {"nome": "Carga acima do grupo", "regra": "Tarefas abertas, conversas simultâneas ou pedidos em mãos acima da faixa do grupo por 3 semanas (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Escalado sem trilha nenhuma", "regra": "Pessoa escalada e presente no ponto sem nenhuma outra trilha funcionando; corrige-se a cobertura, sem concluir nada sobre a pessoa.", "quando": "resumo das 8h"},
+    {"nome": "Relógios que não batem", "regra": "Diferença sistemática maior que 2 minutos entre a hora do mesmo fato em dois sistemas (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Demais cruzamentos por pessoa e por setor", "regra": "Os outros 18 cruzamentos (presença × computador, ponto sempre igual, tarefa × entrega, ligação sem registro, uso de programas, toque × espera, sinais de desgaste) não geram mensagem.", "quando": "só no painel"}
+  ],
+  "previsoes": [],
+  "okrs": [
+    "Equipe presente e pontual — reduzir a taxa de absenteísmo sem atestado para [SUA META]%.",
+    "Equipe presente e pontual — elevar as entradas no horário para [SUA META]%.",
+    "Equipe presente e pontual — reduzir para [SUA META] o número de pessoas com 3 ou mais atrasos no mês.",
+    "Zero passivo trabalhista evitável — nenhuma férias fora do prazo; todas marcadas com pelo menos [SUA META] dias de antecedência.",
+    "Zero passivo trabalhista evitável — zero exame ocupacional vencido e zero envio ao governo fora do prazo.",
+    "Zero passivo trabalhista evitável — reduzir as ocorrências de jornada fora da regra para [SUA META] por mês.",
+    "Cada setor entrega no prazo — elevar as tarefas concluídas no prazo para [SUA META]%.",
+    "Cada setor entrega no prazo — reduzir o retrabalho para [SUA META]% das tarefas.",
+    "Cada setor entrega no prazo — cada setor atinge a meta da sua medida principal (gravação: perda de [SUA META]%; expedição: [SUA META]% no dia planejado; arte: [SUA META]% aprovadas na primeira versão).",
+    "Equipe estável e que se paga — reduzir as saídas a pedido para [SUA META] no trimestre e as saídas antes de 90 dias para [SUA META].",
+    "Equipe estável e que se paga — manter a folha sobre o faturamento em até [SUA META]%.",
+    "Equipe estável e que se paga — preencher vagas em até [SUA META] dias.",
+    "Dado em que se pode confiar — elevar o dia explicado para [SUA META]% da jornada.",
+    "Dado em que se pode confiar — 100% dos colaboradores com chave única em todos os sistemas e [SUA META]% dos postos com dono.",
+    "Dado em que se pode confiar — manter a idade do dado abaixo de [SUA META] minutos em todas as fontes.",
+    "Pedido que não espera — reduzir os pedidos parados além do prazo da etapa para [SUA META] por dia.",
+    "Pedido que não espera — elevar a parcela de tempo de toque na etapa mais lenta para [SUA META]%.",
+    "Pedido que não espera — reduzir os pedidos com volta de etapa para [SUA META]%.",
+    "Indício que vale a pena olhar — dar destino a [SUA META]% dos indícios em até 2 dias úteis.",
+    "Indício que vale a pena olhar — reduzir a taxa de indício descartado para [SUA META]%.",
+    "Indício que vale a pena olhar — manter no máximo 7 indícios abertos na tela de entrada.",
+    "Jornada dentro da regra — reduzir as horas de atividade fora do expediente sem lançamento para [SUA META] por semana.",
+    "Jornada dentro da regra — zerar os dias de trabalho sem ponto.",
+    "Jornada dentro da regra — reduzir para [SUA META] as pessoas com carga acima do grupo por 3 semanas."
+  ],
+  "decisoes": [
+    "Q32 — Pessoas e Comunicação são dois painéis separados.",
+    "Q37/Q38/Q39 — Faltas, atestados, pontualidade e resumo do colaborador vêm do DP e seguem as regras do DP; salário, advertências e motivo médico só para o master.",
+    "Q41 — O dono quer comparação entre pessoas: valor, posição no grupo, média, melhor, lista ordenável e lado a lado. Substitui o antigo sem placar.",
+    "Q42 — Cruzamento aprovado: linha do dia e linha do pedido, quatro estados, % do dia explicado, indício só com duas fontes e repetição.",
+    "Q43 — Tempo fora: ignora saídas de até 5 minutos, desconta almoço, pausas e zonas previstas; sem câmera em banheiro; sem advertência automática.",
+    "Q49 — Tempo fora em todos os níveis (pessoa, posto, departamento); por pessoa nasce do posto atribuído; rosto só depois do advogado.",
+    "Q59 — Regras do tempo fora gerenciadas na administração, por cargo e setor: sinal que conta como em posto, tolerância, pausas, zonas, quando vira alerta, quem vê.",
+    "Q59 — O detalhe onde esteve, por pessoa, nasce desligado até o parecer do advogado (proposta, a confirmar).",
+    "Q60 — Turnos por setor cadastrados no DP; enquanto não houver, o painel usa 08h–18h e marca escala não cadastrada.",
+    "Q61 — O posto de cada pessoa e quem cobre quem ficam no DP; o painel só lê.",
+    "Q62 — Canal de aviso simples e anônimo aprovado (sugerido no DP); o painel lê só contagem e desfecho.",
+    "Q63 — O alerta de posto crítico descoberto vai ao dono, ao coordenador do setor e ao coordenador de RH; os nomes vêm do DP.",
+    "Q35 — Resumo diário por colaborador gerado pelo Fator X.",
+    "Q52 — Todo usuário do painel nasce no DP, pela Central de Acessos; no painel o dono só define o que cada um vê.",
+    "Q50 — Área de administração só para o dono e o desenvolvedor; toda alteração fica registrada.",
+    "Q57 — O botão delegar só abre o quadro de tarefas do sistema dono; o painel não grava nada.",
+    "Q53 — Margem só para o dono e o Coordenador Comercial; vale para a margem que aparece na ficha e por colaborador.",
+    "Q67 — Alertas em silêncio por 2 a 4 semanas, só no painel; segurança física é a exceção.",
+    "Q55 — Sem carga do passado: base da pessoa, faixa do grupo e comparação mostram histórico em formação até haver dado.",
+    "Q51 — O painel lê só os sistemas novos; mostra aguardando implantação até cada área migrar.",
+    "Q29/Q30 — Limites, tolerâncias, dono de cada posto e trilhas de cada função são ajustados na administração do painel.",
+    "Q7/Q31 — Três níveis em tudo: empresa → setor → colaborador.",
+    "Q40 — Régua do manual, aguardando o de acordo do dono: closer R$ 400 mil e 30 pedidos por mês; perda de gravação até 2%; crédito em 2 horas úteis."
+  ],
+  "depende_de": [
+    "DP V3: sair dos dados de demonstração e abrir porta de saída para ponto, escala com intervalo, faltas, férias e afastamentos (sem motivo de saúde).",
+    "DP V3: publicar a chave única do colaborador, para todos os sistemas usarem a mesma.",
+    "DP V3: cadastrar o posto de cada pessoa (mesa, bancada, máquina, computador, ramal) e quem cobre quem.",
+    "DP V3: tela de escalas com turno por setor, cargo e pessoa.",
+    "DP V3: dar dono ao fora previsto (reunião, treinamento, visita externa) e criar o canal de aviso anônimo.",
+    "DP V3: informar quem é o coordenador de cada setor e o de RH; usuários do painel na Central de Acessos.",
+    "Kit de tarefas: publicar criação e cada mudança da tarefa, com quem delegou, quem reabriu, hora do fato e hora do registro.",
+    "Kit de eventos: incluir o Promo 360 como destino e padronizar hora, chave da pessoa, chave do posto e objetos ligados.",
+    "Sentinela: ligar seu cadastro ao DP; publicar só ativo ou parado, programa por categoria e sinal de vida, sem tela e sem teclas; construir a trava do termo.",
+    "Sentinela e DP: decidir quem é o dono do ponto (hoje o ponto aparece em três sistemas).",
+    "Visão: posto individual por zona com a regra dos 5 minutos; posto ocupado ou vazio sem identificar rosto; sinal de vida das câmeras; trava do termo.",
+    "Hello: identificar o atendente pela chave do DP e ligar o ramal ao posto.",
+    "Zapp: gravar quem respondeu cada mensagem e publicar a 1ª resposta com hora e chave do DP, sem texto.",
+    "Fast: evento de início e parada da ordem com operador e máquina; iniciar e parar do manuseio; causa do erro.",
+    "Estoki: início de conferência e de triagem; aceite de passagem em todas as etapas; leitura de coletor com crachá e posto.",
+    "Promo Design: marcos de horário do layout e fila de arte.",
+    "Champions: status por etapa do pedido e motivo de espera.",
+    "Supply, Loggi, Lalamove e Finance: eventos de início e fim com responsável.",
+    "Gifts: registrar o pedido de orçamento recebido, com hora e canal.",
+    "Fator X: resumo diário no molde aprovado, guardando os dados de origem; ligação com Zapp e Hello.",
+    "Promo 360: registro de quem viu cada linha do dia e cada indício; marcação de destino; administração com regras por cargo e setor."
+  ],
+  "atencao": [
+    "Termo de ciência: o manual (RN-36) só permite ligar monitoramento depois de todos assinarem. O termo precisa listar as fontes cruzadas; termo genérico não cobre o cruzamento.",
+    "O Sentinela REGISTRA telas e teclas (a frase antiga do painel estava errada). A ANPD dá esse tipo de captura como não admitida. O painel usa só ativo, parado e programa em uso; validar com o advogado.",
+    "Reconhecimento facial é dado sensível: fica desligado até o parecer do advogado. Presença nasce do posto atribuído, sem rosto.",
+    "Tempo fora por pessoa: há condenações no TST por controle de ida ao banheiro, mesmo indireto. Só duração em faixa, sem destino, fora de prêmio ou advertência; onde esteve nasce desligado.",
+    "Motivo do atestado é dado de saúde: só aparece se o colaborador informou, só para o master, e não entra em resumo de IA.",
+    "Comparação entre pessoas: há precedente do TST em que ranking de metas bastou para condenação. Só para o master, nunca em tela coletiva nem em grupo de mensagem; validar com o advogado.",
+    "Atividade fora do expediente, almoço trabalhado e trabalho sem ponto são prova de hora extra: o painel não pode saber e a empresa não agir. Destino obrigatório no DP.",
+    "Nenhuma advertência, desconto ou prêmio nasce do painel. Indício abre a linha do dia e pede a explicação da pessoa; o colaborador pode pedir revisão (LGPD, art. 20).",
+    "Cruzar três fontes por pessoa é tratamento de risco alto: teste de legítimo interesse e relatório de impacto antes de ligar. Consentimento de empregado é base fraca.",
+    "A empresa tem 6 câmeras: mede-se por setor. Por pessoa só é viável em posto fixo de escritório; bancada que roda, função circulante, externa ou remota não se mede por câmera.",
+    "Comparação com posição só fecha hoje em dois grupos (closers e manuseio); nos demais o grupo tem de 1 a 3 pessoas. Contagens vêm do manual, a confirmar no DP.",
+    "Em empresa de dezenas de pessoas o percentual engana: mostrar sempre o número absoluto e o nome ao lado.",
+    "O painel não calcula risco de saída nem previsão sobre pessoa. Não usa fator de Bradford nem nota única de produtividade.",
+    "Tolerância de atraso: 10 minutos no RH atual, a confirmar com o DP (o painel antigo dizia 5). Turnos 05h30–14h e 14h–22h30 não confirmados.",
+    "Escritório em Rio Verde e operação em São Paulo: o painel precisa do recorte por unidade.",
+    "Propostas do Claude ainda a confirmar pelo dono: onde esteve desligado (Q59), escalas no DP (Q60) e canal de aviso no DP (Q62).",
+    "Folha, custo e faturamento seguem o seletor das três empresas emissoras (Q54).",
+    "As decisões do TST citadas vêm de notícias; os textos originais não foram conferidos. Multas e prazos de exame: conferir com a contabilidade."
+  ],
+  "divergencias": [
+    "Sem placar: o corpo dizia que não existe lista do melhor ao pior. Vale a Q41, com as regras do complemento 42.",
+    "Q41 fala em posição para cada indicador da ficha; o complemento 42 tira tempo ativo, presença, mensagens e ligações de lista ordenada e exige grupo de 5 e amostra de 20. Segui o complemento; confirmar com o dono.",
+    "Q41 diz visível a quem o dono liberar; o complemento 42 restringe lista com nomes e lado a lado ao master e dá ao coordenador só faixa do próprio time. Registrei a versão mais restrita.",
+    "Sentinela: o corpo dizia que não registra digitação nem tela. Corrigido: registra telas e teclas; o painel mostra só ativo e parado. Ponto jurídico aberto.",
+    "Setores: o corpo tinha 9 (com Atendimento e Expedição pelo Fast). Troquei pela lista do manual no complemento 42 (15 linhas). As medidas de Atendimento ficam no painel Comunicação.",
+    "Tecnologia: o complemento 42 junta DP, RH, TI, Manutenção e Limpeza numa linha só. Separei Tecnologia e Sistemas em linha própria, com o mesmo conteúdo.",
+    "Medidas por setor: as 4 a 6 medidas do corpo foram trocadas pela tabela do complemento 42 (entrega, qualidade, prazo); mantive as do corpo que cabem no mesmo setor.",
+    "Tolerância de atraso: o corpo usava 5 minutos (e citava a CLT). Vale a regra do DP: 10 minutos no RH atual, a confirmar.",
+    "Tarefa atrasada: o corpo dizia 5 dias. Vale +2 dias para chegar à direção, risco iminente com +3. O sentido exato de +3 não está explicado nos arquivos.",
+    "Revogação de acesso no mesmo dia: está no bloco de correções, mas o painel 10 não tem indicador sobre isso. Não criei um.",
+    "Tela de entrada: o item 5 do corpo (sinais de divergência e pessoas acima de 60 minutos fora) foi trocado por dia explicado e indícios, do complemento 42. Os outros números do bloco (pedidos esperando, setores parados, trabalho fora do expediente) abrem com a linha do dia.",
+    "Presença no posto: o corpo dizia câmera detectando a pessoa. Vale o posto atribuído sem rosto (Q49) e, no complemento 27b, tempo fora em faixa e sem minuto exato.",
+    "Linha do dia: o corpo tinha 4 trilhas iguais para todos; o complemento 42 traz 9 trilhas por tipo de função. Usei as 9.",
+    "Lista diária de presença: é um terceiro canal, com horário próprio (30 minutos após o início do expediente). No campo quando ficou como resumo das 8h por falta de opção.",
+    "Ausência do posto: os alertas individuais (grupo C do complemento 27b) ficam no catálogo do painel Visão; aqui há só uma linha que aponta para lá. O limite de 60 minutos do corpo passou a ser definido por cargo e setor (Q59).",
+    "Indicadores de cobertura de posto, efetivo × escala, qualidade do alerta e resposta (complemento 27b, seções 4.1, 4.2, 4.4 e 4.5) são de setor: deixei para o painel Visão.",
+    "Canal de aviso anônimo (Q62): os arquivos não dizem em qual painel a contagem aparece. Coloquei em Pessoas, por ser sugerido no DP.",
+    "Margem na ficha: a seção 2 e o corpo põem margem por pessoa na ficha; a Q53 restringe margem ao dono e ao Coordenador Comercial. Mantive o dado, com essa restrição.",
+    "Fontes do corpo: promo-tarefas virou o quadro de tarefas de cada sistema; revisões de layout são do Promo Design, não do Gifts (seção 7.2).",
+    "Previsões: nenhuma para este painel; o complemento 42 diz que previsão sobre pessoa não entra em nenhuma fase."
+  ],
+  "ficha_colaborador": [
+    "Cadastro — cargo, setor, gestor, data de admissão e tempo de casa, histórico de cargos e reajustes (DP).",
+    "Custo — salário e custo total da pessoa; só para o master.",
+    "Presença — férias (tiradas, saldo, próximas), faltas e atrasos dos últimos 12 meses, afastamentos por tipo e duração.",
+    "Advertências e treinamentos — advertências só para o master; treinamentos em dia × vencidos.",
+    "Comunicação — ligações, WhatsApp e e-mails da pessoa, com os resumos (detalhe no painel Comunicação).",
+    "Entrega — orçamentos, pedidos e as medidas do setor dela (entrega, qualidade, prazo); margem só para o dono e o Coordenador Comercial.",
+    "Tarefas — concluídas, no prazo, abertas e atrasadas, retrabalho.",
+    "Comparação — para cada medida: valor, a própria base, faixa do grupo, melhor do grupo e posição quando a regra permitir; abaixo, os 3 últimos meses.",
+    "Linha do dia — ponto, posto, computador, tarefa e conversa em blocos, com os indícios e a explicação anotada; só master e só de quem assinou o termo.",
+    "Resumos por IA — resumo diário (até 5 frases, só fatos) e parágrafo mensal, com os números ao lado e o link para a origem; sem saúde e sem comparação com colegas.",
+    "Cada bloco abre no sistema dono; o painel não guarda cópia de dado sensível."
+  ],
+  "linha_do_dia": {
+    "trilhas": [
+      "Jornada (ponto, escala, férias, atestado, feriado) — DP",
+      "Entrega (o que saiu pronto, com hora) — Gifts, Champions, Promo Design, Supply, Finance, Estoki, Fast, Loggi",
+      "Tarefa (iniciada, em andamento, concluída, devolvida) — quadro de tarefas de cada sistema e Fast",
+      "Computador (ativo, parado, programa em uso) — Sentinela",
+      "Posto ocupado (posto com alguém ou vazio) — Visão, pelo posto atribuído no DP",
+      "Setor (pessoas na zona do setor) — Visão",
+      "Conversa (em ligação, em atendimento) — Hello e Zapp",
+      "Leitura de coletor (bipe com crachá) — Estoki",
+      "Fora previsto (almoço, pausa, reunião, treinamento, externo) — escala do DP e agenda, ainda sem dono"
+    ],
+    "estados": ["ativo", "parado", "fora previsto", "sem dado"],
+    "primeiro_numero": "% do dia explicado",
+    "linha_do_pedido": "O mesmo registro lido pelo pedido: uma faixa por pedido, com cada etapa dividida em tempo trabalhado e tempo de espera, as voltas de etapa e a passagem entre setores. Mostra onde o pedido espera e aponta processo, não pessoa; depende de eventos de início que hoje não existem."
+  },
+  "produtividade_por_funcao": [
+    {"setor": "Inteligência de Dados", "entrega": "Empresas no perfil cadastradas, com contato e origem", "qualidade": "Duplicatas; cadastros só com nome; % ativados em 6 meses", "prazo": "Lead distribuído em 1 dia útil"},
+    {"setor": "SDR", "entrega": "Leads aquecidos passados ao closer", "qualidade": "Lead aceito pelo closer; descarte com motivo", "prazo": "1º contato em 1 hora útil"},
+    {"setor": "Closer (Comercial)", "entrega": "Pedidos formalizados e valor (régua do manual: R$ 400 mil e 30 pedidos por mês); orçamentos enviados", "qualidade": "Margem; cancelamento; ciclos de layout por vendedor; pedido formalizado com pendência", "prazo": "Retorno do orçamento em 4, 24 ou 48 horas por prioridade; follow-up em até 2 dias úteis"},
+    {"setor": "Artes – Criação", "entrega": "Layouts entregues", "qualidade": "Aprovado na 1ª versão; ciclos de correção com motivo", "prazo": "8 horas úteis"},
+    {"setor": "Artes – Fechamento", "entrega": "Ordens de serviço fechadas", "qualidade": "Ordem devolvida pelo Fast; primeira peça aprovada", "prazo": "Mesmo dia útil"},
+    {"setor": "Compras", "entrega": "Compras emitidas, casadas ao pedido", "qualidade": "Divergência no recebimento; pedido em dobro; economia sobre o cotado", "prazo": "Cotação em 8 horas úteis"},
+    {"setor": "Logística", "entrega": "Coletas e entregas contratadas", "qualidade": "Entrega no prazo; divergência de peso; nota do frete", "prazo": "Data-limite de despacho"},
+    {"setor": "Expedição – Recebimento", "entrega": "Volumes conferidos e etiquetados", "qualidade": "Divergência achada depois na triagem", "prazo": "Aceite em 15 minutos; conferência em 4 horas"},
+    {"setor": "Estoque e Triagem", "entrega": "Lotes triados e liberados", "qualidade": "Defeito que passou e foi achado na gravação ou pelo cliente; divergência até 2% ao mês", "prazo": "8 horas"},
+    {"setor": "Gravação", "entrega": "Peças gravadas conforme a ordem de serviço", "qualidade": "Perda até 2%; primeira peça aprovada; ordem refeita", "prazo": "Laser em 24 horas; agenda"},
+    {"setor": "Manuseio e Embalagem", "entrega": "Kits embalados", "qualidade": "Checklist; primeiro kit aprovado; erro achado na expedição", "prazo": "8 horas"},
+    {"setor": "Expedição – Saída", "entrega": "Pedidos completos despachados", "qualidade": "Erro de item, quantidade ou endereço; contagem menor", "prazo": "24 horas"},
+    {"setor": "Faturamento e Contas a Receber", "entrega": "Crédito decidido; nota emitida; título cobrado", "qualidade": "Nota rejeitada; remessa sem venda", "prazo": "Crédito em 2 horas úteis; nota em até 3 dias"},
+    {"setor": "Contas a Pagar e Controladoria", "entrega": "Parcelas pagas e conciliadas", "qualidade": "Duplicidade; pagamento sem comprovante", "prazo": "Aprovação em 2 horas úteis"},
+    {"setor": "Tecnologia e Sistemas", "entrega": "Rotinas na data; solicitações atendidas", "qualidade": "Retrabalho; reabertura", "prazo": "Prazo da tarefa"},
+    {"setor": "DP, RH, Manutenção e Limpeza", "entrega": "Rotinas na data; solicitações atendidas", "qualidade": "Retrabalho; reabertura", "prazo": "Prazo da tarefa"}
+  ],
+  "comparacao": [
+    "Cada medida mostra o valor da pessoa, a posição no grupo, a média e o melhor do grupo; há lista ordenável e lado a lado de duas a quatro pessoas (Q41).",
+    "Grupo padrão: mesma função e mesmo tipo de trabalho (técnica, tipo de kit, carteira), com opção de comparar com a empresa toda.",
+    "Posição só em grupo de 5 ou mais pessoas e com amostra mínima de 20 casos; hoje isso fecha em closers e manuseio (proposta inicial, ajustável).",
+    "Nos demais grupos: pessoa × prazo da etapa e pessoa × ela mesma.",
+    "Faixa em vez de posição (dentro, acima, abaixo do grupo) quando a diferença para o vizinho é menor que a variação normal da pessoa.",
+    "Ao lado de cada número, o que a pessoa teve em mãos (pedidos, porte, técnica, dias trabalhados); comparação por dia trabalhado, para férias e atestado não rebaixarem ninguém.",
+    "Nenhuma lista por volume ou velocidade sem a coluna de erro ao lado.",
+    "Tempo ativo, presença, mensagens e ligações não entram em lista ordenada; só pessoa × ela mesma.",
+    "Pessoa com menos de 90 dias de casa aparece marcada e fora da média do grupo.",
+    "Sempre 3 meses ao lado do mês: quem teve o melhor mês tende a cair no seguinte sem que nada tenha mudado.",
+    "Lista com nomes, lado a lado e posição: só para o master. Coordenador liberado vê só o próprio time, em faixa, sem posição.",
+    "Nunca em tela coletiva nem em grupo de mensagem.",
+    "Faixa do grupo só a partir de 3 meses de dado e lado a lado com evolução a partir de 6 meses; até lá, histórico em formação."
+  ]
+}
