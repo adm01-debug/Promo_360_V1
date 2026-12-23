@@ -115,6 +115,7 @@ A única superfície que a tela enxerga.
 | Objeto | Sonda | Sem sessão | Só a senha | Leitor sem painel | Leitor com painel | Coordenador Comercial | Dono | Desenvolvedor | Conta desativada |
 |---|---|---|---|---|---|---|---|---|---|
 | `api.parametros` | `select 1 from api.parametros` (linhas) | negado | vazio | responde | responde | responde | responde | responde | vazio |
+| `api.saude_fontes` | `select 1 from api.saude_fontes` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `api.minhas_permissoes()` | `select 1 from api.minhas_permissoes()` (linhas) | negado | vazio | responde | responde | responde | responde | responde | responde |
 | `api.minhas_permissoes()` | `select pode_administrar from api.minhas_permissoes()` (bool) | negado | vazio | não | não | não | sim | sim | não |
 | `api.registrar_acesso(text,integer,uuid)` | `select api.registrar_acesso('painel_aberto', 7, null)` (exec) | negado | negado | responde | responde | responde | responde | responde | responde |
@@ -142,5 +143,6 @@ A única superfície que a tela enxerga.
 | `api.admin_historico(integer,integer,text)` | `select 1 from api.admin_historico(100, 0, 'config.meta')` (linhas) | negado | negado | negado | negado | negado | responde | vazio | negado |
 | `api.admin_registro_acesso(integer,integer,uuid)` | `select 1 from api.admin_registro_acesso()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_pedidos_recuperacao(integer,integer)` | `select 1 from api.admin_pedidos_recuperacao()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 88 sondas × 8 personagens.
+Total: 90 sondas × 8 personagens.

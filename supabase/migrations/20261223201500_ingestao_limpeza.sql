@@ -11,7 +11,7 @@ insert into config.politica_retencao (objeto, manter_dias, compactar_apos_dias, 
   ('ingestao.evento_recebido_corpo', 30, null, null, 'proposta inicial (etapa 083): o evento_id fica, sai só o corpo', 'proposta_inicial'),
   ('ingestao.coleta_diaria', 400, null, null, 'proposta inicial (etapa 083): resumo por dia e fonte', 'proposta_inicial'),
   ('ingestao.uso_diario', 400, null, null, 'proposta inicial (etapa 083)', 'proposta_inicial'),
-  ('ingestao.ultimo_aplicado', 400, null, null, 'proposta inicial (etapa 083): pelo fim do período do item', 'proposta_inicial'),
+  ('ingestao.ultimo_aplicado', 35, null, null, 'proposta inicial (etapa 083): dias depois do fim do período do item', 'proposta_inicial'),
   ('net._http_response', 1, null, null, 'proposta inicial (etapa 083): respostas do pg_net já recolhidas', 'proposta_inicial'),
   ('cron.job_run_details', 7, null, null, 'proposta inicial (etapa 083): histórico de execução das rotinas', 'proposta_inicial')
 on conflict (objeto) do nothing;
