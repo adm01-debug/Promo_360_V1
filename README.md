@@ -9,8 +9,12 @@ Painel de gestão da diretoria da Promo Brindes. Sistema separado, que **só lê
 | Caminho | Conteúdo |
 |---|---|
 | `AGENTS.md` | Instruções para agentes: banco oficial, comandos, regras do sistema e pendências abertas |
-| `src/` | A tela (Vite + React + TypeScript). `src/paineis/` lê as fichas; `src/auth/` cuida da entrada e de quem vê o quê |
-| `supabase/` | Configuração do projeto e pasta das migrations (vazia) |
+| `src/` | A tela (Vite + React + TypeScript). `src/design/` tema e componentes base; `src/dados/` cliente do banco e fonte das fichas; `src/auth/` entrada e quem vê o quê; `src/casca/` navegação; `src/paineis/` os 13 painéis; `src/administracao/`. Mapa completo: `docs/plano/ESTRUTURA.md` |
+| `scripts/` | Verificação antes da PR (`npm run verificar`), gerador do catálogo de códigos, banco descartável |
+| `docs/paineis/catalogo/` | Catálogo gerado das fichas: código estável de cada indicador, número de entrada e alerta |
+| `docs/decisoes/` | Registro de decisões de arquitetura e do que cada portão do dono liberou |
+| `docs/plano/PROGRESSO.md` | Quadro de progresso: uma linha por etapa do plano |
+| `supabase/` | Configuração do projeto, migrations (vazia), testes de banco (`tests/`) e cargas geradas (`carga/`) |
 | `docs/MELHORIAS-E-DECISOES.md` | Decisões do dono (Q1 a Q69), melhorias por painel, pontos legais, análise do ecossistema |
 | `docs/paineis/fichas/NN.json` | Versão corrigida e vigente de cada um dos 13 painéis |
 | `docs/paineis/NN-*.md` | Pesquisa original de cada painel. O corpo traz limites antigos; vale a ficha |

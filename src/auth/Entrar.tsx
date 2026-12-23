@@ -1,8 +1,8 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
-import { supabase } from '../lib/supabase'
-import { mensagemDeErroDeAcesso } from '../auth/acesso'
-import { useAcesso } from '../auth/contexto'
+import { supabase } from '../dados/cliente'
+import { mensagemDeErroDeAcesso } from './acesso'
+import { useAcesso } from './contexto'
 import { Marca } from '../casca/Marca'
 
 function Aviso({ tom = 'erro', children }: { tom?: 'erro' | 'neutro'; children: ReactNode }) {

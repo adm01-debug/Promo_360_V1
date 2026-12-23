@@ -4,7 +4,7 @@
 //   - 'banco': fora dele, pede a `api.painel(n)`, que só responde a quem entrou com as duas etapas;
 //   - 'desligada': fora do desenvolvimento e sem a porta do banco publicada → "aguardando implantação".
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { supabase } from '../lib/supabase'
+import { supabase } from './cliente'
 import { validarFicha, type Ficha } from '../paineis/fichas'
 
 export type OrigemDasFichas = 'local' | 'banco' | 'desligada'
