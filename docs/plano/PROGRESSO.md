@@ -268,10 +268,10 @@ Uma linha por lote aplicado no banco oficial. Roteiro, lista de migrations e md5
 
 | Lote | Etapas | Data | Quem liberou | Quem aplicou | Evidência |
 |---|---|---|---|---|---|
-| F2-1 | 035, 037 a 042 (aplicação: 043) | — | aguardando o dono | — | não aplicado |
-| F2-2 | 044 a 048 (aplicação: 049) | — | aguardando o dono | — | não aplicado |
-| F2-3 | 051 a 057, 059 e 060 (aplicação: 062) | — | aguardando o dono | — | não aplicado |
-| F2-4 | 010 (fichas pelo banco) | — | aguardando o dono | — | não aplicado |
-| F3-1 | 064 a 073 (porta `indicadores-360`, coleta e agenda) | — | aguardando o dono | — | não aplicado |
-| F3-2 | 074, 077, 078 e 079 (avisos, saúde, mapa de chaves) e a publicação da edge `receber-aviso` (075) | — | aguardando o dono | — | não aplicado; edge não publicada |
-| F3-3 | 082, 083 e 084 (uso do plano, limpeza, saúde na tela) | — | aguardando o dono | — | não aplicado |
+| F2-1 | 035, 037 a 042 (aplicação: 043) | 23/12/2026 | dono (no chat) | agente coordenador | aplicado em ordem, com a verificação de cada migration; `docs/operacao/PUBLICACAO.md` |
+| F2-2 | 044 a 048 (aplicação: 049) | 23/12/2026 | dono (no chat) | agente coordenador | aplicado em ordem, com a verificação de cada migration; `docs/operacao/PUBLICACAO.md` |
+| F2-3 | 051 a 057, 059 e 060 (aplicação: 062) | 23/12/2026 | dono (no chat) | agente coordenador | aplicado em ordem, com a verificação de cada migration; `docs/operacao/PUBLICACAO.md` |
+| F2-4 | 010 (fichas pelo banco) | 23/12/2026 | dono (no chat) | agente coordenador | aplicado em ordem, com a verificação de cada migration; `docs/operacao/PUBLICACAO.md` |
+| F3-1 | 064 a 073 (porta `indicadores-360`, coleta e agenda) | 23/12/2026 | dono (no chat) | agente coordenador | aplicado em ordem, com a verificação de cada migration; `docs/operacao/PUBLICACAO.md` |
+| F3-2 | 074, 077, 078 e 079 (avisos, saúde, mapa de chaves) e a publicação da edge `receber-aviso` (075) | 23/12/2026 | dono (no chat) | agente coordenador | aplicado em ordem, com a verificação de cada migration; edge `receber-aviso` publicada; `docs/operacao/PUBLICACAO.md` |
+| F3-3 | 082, 083 e 084 (uso do plano, limpeza, saúde na tela) | 23/12/2026 | dono (no chat) | agente coordenador | aplicado em ordem, com a verificação de cada migration; `docs/operacao/PUBLICACAO.md` |

@@ -1,8 +1,8 @@
 # Aplicação de migrations em produção
 
 Banco oficial do Promo 360: projeto Supabase `kpekxndkmnrpectktpbz`. Nenhuma migration chega lá fora
-deste roteiro. **Estado em 23/12/2026: nenhum lote aplicado; os três lotes da F2 estão prontos e
-aguardando o dono.**
+deste roteiro. **Estado em 23/12/2026: lotes F2-1 a F2-4 e F3-1 a F3-3 aplicados (40 migrations, liberadas pelo dono
+no chat; registro em `docs/operacao/PUBLICACAO.md`); os lotes F4-1 a F4-4 estão prontos e aguardando o dono.**
 
 ## Quem aplica
 
@@ -52,7 +52,7 @@ tudo, confere que não sobrou objeto, reaplica e verifica.
 
 ---
 
-## Lote F2-1 — fundação e núcleo (etapa 043) · **aguardando o dono**
+## Lote F2-1 — fundação e núcleo (etapa 043) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F2-1`.
 
@@ -80,7 +80,7 @@ Liberação esperada: `APROVADO lote F2-1`.
 **Desfaz:** as sete reversões, da última para a primeira, e voltar "Esquemas expostos" ao que era.
 A reversão não remove as extensões (podem servir a outros objetos do projeto).
 
-## Lote F2-2 — acesso (etapa 049) · **aguardando o dono**
+## Lote F2-2 — acesso (etapa 049) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F2-2`, com o dono dizendo **quem é o desenvolvedor**.
 
@@ -117,7 +117,7 @@ acesso, pedido de troca do autenticador e `api.minhas_permissoes()`.
 **Desfaz:** as cinco reversões, da última para a primeira. **Perde** as linhas de `acesso.*` (permissões
 e registro de acesso): só com cópia externa feita.
 
-## Lote F2-3 — configuração (etapa 062) · **aguardando o dono**
+## Lote F2-3 — configuração (etapa 062) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F2-3`.
 
@@ -151,7 +151,7 @@ chave do colaborador, quando a pessoa tiver usuário no painel. O nome não entr
 **Desfaz:** as nove reversões, da última para a primeira. **Perde** o que o dono já tiver ajustado em
 `config.*` (o histórico também sai com a tabela): só com cópia externa feita.
 
-## Lote F2-4 — fichas pelo banco (etapa 010) · **aguardando o dono**
+## Lote F2-4 — fichas pelo banco (etapa 010) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F2-4`. Depende dos lotes F2-1, F2-2 e F2-3 já aplicados.
 
@@ -187,7 +187,7 @@ painel agora" em todo painel, porque a função ainda não existe.
 cujo arquivo mudou) e aplicar como lote próprio. `npm run fichas:conferir` reprova a PR que mudar uma
 ficha sem a carga correspondente.
 
-## Lote F3-1 — entrada de dados pela porta `indicadores-360` (etapas 064 a 073) · **aguardando o dono**
+## Lote F3-1 — entrada de dados pela porta `indicadores-360` (etapas 064 a 073) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F3-1`. Depende dos lotes F2-1, F2-2 e F2-3 já aplicados.
 As migrations deste lote têm data anterior às do lote F2-4 (`20261224…`), que já pode estar aplicado:
@@ -229,7 +229,7 @@ primeira (etapas 109 a 111).
 tabelas de passagem (coletas, recusados, fila de itens, memória de repetição). Os números já
 aplicados pelo motor não moram aqui.
 
-## Lote F3-2 — avisos, saúde das fontes e mapa de chaves (etapas 074 a 079) · **aguardando o dono**
+## Lote F3-2 — avisos, saúde das fontes e mapa de chaves (etapas 074 a 079) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F3-2`. Depende do lote F3-1.
 
@@ -266,7 +266,7 @@ implantação".
 **Desfaz:** as quatro reversões, da última para a primeira (e despublicar a função, se publicada).
 **Perde** os avisos recebidos e ainda não processados e as ligações de chave informadas.
 
-## Lote F3-3 — uso do plano, limpeza e saúde na tela (etapas 082 a 084) · **aguardando o dono**
+## Lote F3-3 — uso do plano, limpeza e saúde na tela (etapas 082 a 084) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F3-3`. Depende dos lotes F3-1 e F3-2. O dono aprova junto os
 prazos de retenção abaixo (propostas iniciais, ajustáveis depois em `config.politica_retencao`).

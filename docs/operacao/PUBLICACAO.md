@@ -28,11 +28,13 @@ npm run build && npx tsx scripts/conferir-pacote.ts && npx wrangler deploy
 - **Autenticação:** cadastro público desligado; autenticador (TOTP) ligado; endereço do site = o da tela publicada; redirecionamentos permitidos: `/entrar` e `/entrar/definir-senha`.
 - **Etapa 007 (troca das credenciais expostas em 23/12):** o dono decidiu não trocar. A trava que ela impunha à aplicação em produção foi retirada por decisão dele.
 
-## O que foi aplicado em 24/12/2026 (liberado pelo dono no chat)
+## O que mais foi aplicado em 23/12/2026 (liberado pelo dono no chat)
 
 - **Lote F2-4 (fichas dos painéis pelo banco):** `20261224000000_config_ficha_painel` e `20261224000100_carga_fichas_painel`, nessa ordem, com a verificação de cada uma. Depois: 13 fichas em `config.ficha_painel`; `api.painel(p_painel)` recusa quem não entrou (401 pela API pública, conferido). Tela republicada em seguida.
 - O dono entrou com senha e autenticador em 23/12 (usuário master único). O convite enviado antes a outro endereço foi cancelado.
-- **Registro a pôr em dia:** `supabase/migrations/REGISTRO.json` (`aplicada_em_producao`), `docs/plano/APLICACAO-EM-PRODUCAO.md` e a tabela de lotes do `PROGRESSO.md` ainda dizem "nenhum lote aplicado". Vale este arquivo até serem atualizados (depois da PR da F3, para não gerar conflito).
+- **Lotes F3-1, F3-2 e F3-3 (entrada de dados):** as 17 migrations `2026122320*`, em ordem, com a verificação de cada uma. Depois: 40 migrations no projeto; 11 tabelas em `ingestao`, todas com RLS; 18 fontes em `aguardando_implantacao`; rotinas `saude-fontes` e `limpeza-ingestao` ativas; nenhuma rotina de coleta ligada. Informado pelo agente coordenador; este registro não foi conferido no banco por quem o escreveu.
+- **Edge `receber-aviso`:** publicada, sem segredos de produtor configurados: responde 405 a GET e 401 `assinatura_invalida` a POST sem assinatura.
+- **Registro em dia:** `supabase/migrations/REGISTRO.json` (`aplicada_em_producao` = 2026-12-23 nas 40 migrations), `docs/plano/APLICACAO-EM-PRODUCAO.md` e a tabela de lotes do `PROGRESSO.md` foram atualizados na PR da F4.
 
 ## Não verificado
 
