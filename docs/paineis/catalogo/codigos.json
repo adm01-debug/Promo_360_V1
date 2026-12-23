@@ -1,0 +1,6953 @@
+[
+  {
+    "codigo": "A-P01-G0-01",
+    "tipo": "alerta",
+    "painel": 1,
+    "nome": "Pedido que não chega no prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P01-G0-02",
+    "tipo": "alerta",
+    "painel": 1,
+    "nome": "Caixa abaixo do mínimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P01-G0-03",
+    "tipo": "alerta",
+    "painel": 1,
+    "nome": "Área em vermelho sem dono",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P01-G0-04",
+    "tipo": "alerta",
+    "painel": 1,
+    "nome": "Sistema-fonte fora do ar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P01-G0-05",
+    "tipo": "alerta",
+    "painel": 1,
+    "nome": "Item envelhecendo na lista de atenção",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-01",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Pedido de orçamento sem resposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-02",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Orçamento urgente parado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-03",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Orçamento grande sem acompanhamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-04",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Venda abaixo do piso sem autorização",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-05",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Grande cliente sumindo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-06",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Meta do mês em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-07",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Meta do mês em atenção",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-08",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Pedidos de orçamento parados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-09",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Orçamentos vencendo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-10",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Vendedor abaixo do ritmo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-11",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Conversão em queda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-12",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Recompra de evento sem orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-13",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Concentração de receita",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-14",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Motivo de perda mal preenchido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-15",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Arte sem fim",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-16",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Previsão precisa de revisão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-17",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Cobertura da meta insuficiente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-18",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Previsão de 30 dias em queda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-19",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Data comemorativa fraca",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P02-G0-20",
+    "tipo": "alerta",
+    "painel": 2,
+    "nome": "Mês dependente de um negócio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-01",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Pedido nascendo com prejuízo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-02",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Margem caindo no caminho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-03",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Compra mais cara que o orçado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-04",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Retrabalho em pedido grande",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-05",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Entregue com prejuízo ou abaixo do piso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-06",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Frete pesado no pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-07",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Recuperação de frete baixa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-08",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Frete pago acima do cotado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-09",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Cliente grande e magro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-10",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Desconto subindo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-11",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Perda de margem alta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-12",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Margem sem fechar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P03-G0-13",
+    "tipo": "alerta",
+    "painel": 3,
+    "nome": "Custo subindo sem reajuste",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-01",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Caixa abaixo do mínimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-02",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Data em que o caixa cruza o mínimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-03",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Dias de caixa abaixo do piso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-04",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Imposto ou folha sem saldo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-05",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Guia de imposto vencida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-06",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Grande cliente em atraso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-07",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Pedido novo para cliente em atraso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-08",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Crédito parado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-09",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Imposto acima do provisionado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-10",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Boletos vencidos ontem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-11",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "A pagar hoje e amanhã",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-12",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Inadimplência acima do limite",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-13",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Concentração do a receber",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-14",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Conciliação atrasada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-15",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Pedido entregue sem nota",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-16",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Centro de custo estourando",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-17",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Previsão de caixa errando muito",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-18",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Multa ou juros de imposto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-19",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Compra sem título",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-20",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Recebimento da semana fraco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-21",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Saídas concentradas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-22",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Caixa não aguenta atraso geral",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-23",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Cliente que costuma atrasar com pedido alto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-24",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Perda esperada alta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-25",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Pico de dinheiro empatado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P04-G0-26",
+    "tipo": "alerta",
+    "painel": 4,
+    "nome": "Perto de mudar de faixa de imposto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P05-G0-01",
+    "tipo": "alerta",
+    "painel": 5,
+    "nome": "Compra aguardando aprovação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P05-G0-02",
+    "tipo": "alerta",
+    "painel": 5,
+    "nome": "Pedido fechado sem compra emitida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P05-G0-03",
+    "tipo": "alerta",
+    "painel": 5,
+    "nome": "Atraso de fornecedor que ameaça o cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P05-G0-04",
+    "tipo": "alerta",
+    "painel": 5,
+    "nome": "Divergência fora da tolerância",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-01",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Volume recebido e não conferido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-02",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Reprovação em pedido com prazo curto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-03",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Volume de pedido não localizado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-04",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Compra que não chegou",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-05",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Recebimentos de ontem sem conferir",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-06",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Quarentena e devolução paradas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-07",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Material parado além do prazo da etapa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-08",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Divergência em aberto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-09",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Fornecedor com reprovação alta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-10",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Amostra vencida e sobra sem dono",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-11",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Espaço e embalagem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P06-G0-12",
+    "tipo": "alerta",
+    "painel": 6,
+    "nome": "Ajuste manual de saldo alto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-01",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Ordem que vai estourar a data",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-02",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Máquina parada com ordens em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-03",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Perda de peças que obriga a recomprar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-04",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Gravadora externa não devolveu",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-05",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Carga acima da capacidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-06",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Ordem parada aguardando arte do cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-07",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Ordem parada aguardando material",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-08",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Aprovação na primeira vez abaixo do piso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-09",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Reclamação de cliente por gravação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-10",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Custo de gravação acima do orçado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P07-G0-11",
+    "tipo": "alerta",
+    "painel": 7,
+    "nome": "Manutenção preventiva vencida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-01",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Previsão de entrega depois do prazo crítico",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-02",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Volume sem movimentação em pedido com prazo curto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-03",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Tentativa de entrega sem sucesso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-04",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Extravio ou avaria",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-05",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Volume pronto não coletado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-06",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Corrida urbana sem entregador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-07",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Entregas em risco contra a data prometida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-08",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Volumes parados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-09",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Entregas sem comprovante",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-10",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Fatura de frete diferente do cotado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-11",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Sinistro e ocorrência sem resposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-12",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Transportadora abaixo do piso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-13",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Frete urgente e corridas de correção altos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P08-G0-14",
+    "tipo": "alerta",
+    "painel": 8,
+    "nome": "Entregas por pouco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-01",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Cliente aguardando 1ª resposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-02",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Ligação perdida sem retorno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-03",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Reclamação em pedido em andamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-04",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Promessa vencida ligada a prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-05",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "E-mails parados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-06",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Orçamento sem follow-up",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-07",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Carteira sem contato",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-08",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Fornecedor sem responder",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-09",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Sobrecarga de conversas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-10",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Mensagens fora do expediente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P09-G0-11",
+    "tipo": "alerta",
+    "painel": 9,
+    "nome": "Contatos sem cadastro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-01",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Lista diária de presença",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-02",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Férias perto do prazo sem data",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-03",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Experiência vencendo sem decisão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-04",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Exame ocupacional vencido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-05",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Acidente de trabalho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-06",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Descanso entre jornadas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-07",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Setor parado com pedido em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-08",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Pedido parado entre etapas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-09",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Atividade de quem não está",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-10",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Reincidência de atraso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-11",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Ausência do posto por pessoa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-12",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Indícios do cruzamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-13",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Falta sem justificativa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-14",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Atestados curtos repetidos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-15",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Obrigações perto do prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-16",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Jornada fora da regra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-17",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Tarefa atrasada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-18",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Monitoramento sem dado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-19",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Termo de ciência pendente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-20",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Ponto batido sem sinal de trabalho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-21",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Trabalho sem ponto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-22",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Atividade fora do expediente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-23",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Almoço trabalhado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-24",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Pedido de preço sem orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-25",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Promessa sem ação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-26",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Programas sem classificação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-27",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Fila aqui, folga ali",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-28",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Voltas no pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-29",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Bastão no chão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-30",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Carga acima do grupo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-31",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Escalado sem trilha nenhuma",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-32",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Relógios que não batem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P10-G0-33",
+    "tipo": "alerta",
+    "painel": 10,
+    "nome": "Demais cruzamentos por pessoa e por setor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-01",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Cópia em massa para pendrive ou HD externo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-02",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Envio para nuvem pessoal",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-03",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "E-mail com anexo para endereço pessoal",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-04",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Exportação de carteira de clientes ou tabela de preços",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-05",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Consulta em massa fora da própria carteira",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-06",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Impressão em volume de lista de clientes ou preços",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-07",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Tentativas repetidas de capturar a tela",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-08",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Acesso de quem não devia estar trabalhando",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-09",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Conta de desligado ainda ativa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-10",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Janela de saída: aviso prévio ou desligamento marcado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-11",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Agente de monitoramento desligado ou removido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-12",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Dispositivo desconhecido seguido de cópia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-13",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Juntou e mandou",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-14",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Senha emprestada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-15",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Venda que não anda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-16",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Pedido sem rastro do cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-17",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Cancelamento depois da comissão firme",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G1-18",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Cadastro mexido antes de pagar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G2-01",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Lançamento no estoque por quem não está presente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G3-01",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Agente ativo em equipamento de pessoa sem termo assinado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G3-02",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Cobertura do agente abaixo do mínimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G3-03",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Agente parado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G3-04",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Registro guardado além do prazo da política",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G4-01",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Violação crítica sem primeira análise",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G4-02",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Violação alta sem tratamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G4-03",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Contestação sem resposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G4-04",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Regra errando demais",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G4-05",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Reincidência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P11-G4-06",
+    "tipo": "alerta",
+    "painel": 11,
+    "nome": "Dispositivo desconhecido conectado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Gente no estoque fora do horário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Doca ou portão aberto sem operação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Veículo na doca sem coleta nem recebimento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-04",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Placa desconhecida que volta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-05",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Motorista ou terceiro dentro do estoque",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-06",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Pedido conferido mexido antes da coleta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-07",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Permanência parada junto à doca, portão ou descarte",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-08",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Saída com volume pela porta de pedestres",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-09",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Câmera de área-chave tapada, virada ou desligada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-10",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Várias câmeras ou a gravação fora ao mesmo tempo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-11",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Material indo para o descarte fora da rotina",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-12",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Área de alto valor acessada por quem não tem permissão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-13",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Mercadoria sozinha na doca",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G1-14",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Carro de colaborador encostado na doca",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Diferença de inventário concentrada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Baixa de estoque sem saída física",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Carregamento sem romaneio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-04",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Romaneio sem vídeo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-05",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Volumes carregados diferentes do romaneio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-06",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Reprovado na triagem que some",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-07",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Sobra que some",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-08",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Amostra sem retorno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-09",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Divergência de recebimento sempre com os mesmos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-10",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Conferência sem ninguém na doca",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-11",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Presença sem ponto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-12",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Perda na gravação sem peça para mostrar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-13",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Passagem entre setores não confirmada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-14",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Saiu sem nota",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-15",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Corrida paga sem pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-16",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Ponto cego com perda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G2-17",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Acúmulo na mesma zona e turno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Doca ou portão aberto sem ninguém",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Veículo na doca sem conferente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Coleta na doca e expedição vazia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-04",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Máquina de gravação em uso sem operador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-05",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Setor-chave não abriu",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-06",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Setor de operação vazio no expediente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-07",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Setor de escritório vazio no expediente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-08",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Dois setores-chave descobertos ao mesmo tempo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-09",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Setor zerado no almoço",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G3-10",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Setor esvazia antes do fim do expediente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G4-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Efetivo abaixo do mínimo agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G4-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Escala de amanhã abaixo do mínimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G4-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Função de uma pessoa só, descoberta hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G4-04",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Aderência do setor à escala",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G4-05",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Pausas sobrepostas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G4-06",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Fila crescendo com efetivo no mínimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G5-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Ausência longa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G5-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Tempo fora somado no dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G5-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Ausência repetida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G5-04",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Sempre no mesmo horário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G5-05",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Saídas em dupla",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G5-06",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Saída antes do fim",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G5-07",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Demora para chegar ao posto depois da batida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G6-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Pessoa em zona restrita",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G6-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Presença fora do expediente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G6-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Mais gente na zona que o previsto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G6-04",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Pessoa de outro setor em zona de operação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G6-05",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Permanência prolongada em zona de passagem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G6-06",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Pessoa sozinha em área de risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Bateu o ponto e não chegou ao posto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Posto vazio e computador ativo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "No posto e computador parado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-04",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "No posto sem ponto, ou depois da batida de saída",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-05",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Intervalo não tirado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-06",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Ordem em andamento e bancada vazia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-07",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Cliente esperando e comercial vazio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-08",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Escalado sem nenhum sinal",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-09",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Pessoa de férias, afastada ou desligada com sinal de presença",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G7-10",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Alerta de ausência suspenso por falta de dado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G8-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Incidente crítico sem reconhecimento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G8-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Câmera comum fora do ar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G8-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Dias de gravação abaixo do exigido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G8-04",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Disco enchendo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G8-05",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Câmera barulhenta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G8-06",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Câmera muda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G8-07",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Alertas sem classificação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G9-01",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Acionamento de pânico",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G9-02",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Uso de equipamento de proteção caindo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P12-G9-03",
+    "tipo": "alerta",
+    "painel": 12,
+    "nome": "Botão de pânico sem teste",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-01",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Sistema já em uso fora do ar em horário comercial",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-02",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Ligação entre sistemas parada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-03",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Credencial exposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-04",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Backup de banco em uso real sem sucesso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-05",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Login suspeito em conta de administrador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-06",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Gasto fora do padrão em um fornecedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-07",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Publicação com falha que não voltou ao normal",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-08",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Sistema mudo para o painel",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-09",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Rotina automática com falha",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-10",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Teste de restauração vencido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-11",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Falha grave de segurança em componente de terceiro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-12",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Mudança aguardando aprovação do dono",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-13",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Verificações automáticas quebradas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-14",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Divergência entre o dono do dado e a cópia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-15",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Banco perto do limite do plano",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "A-P13-G0-16",
+    "tipo": "alerta",
+    "painel": 13,
+    "nome": "Projeção de gasto acima do orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.E.01",
+    "tipo": "entrada",
+    "painel": 1,
+    "nome": "Faturamento do mês contra a meta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.E.02",
+    "tipo": "entrada",
+    "painel": 1,
+    "nome": "Caixa disponível e dias de despesa cobertos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.E.03",
+    "tipo": "entrada",
+    "painel": 1,
+    "nome": "Margem do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.E.04",
+    "tipo": "entrada",
+    "painel": 1,
+    "nome": "Orçamentos abertos em valor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.E.05",
+    "tipo": "entrada",
+    "painel": 1,
+    "nome": "Pedidos com entrega em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.E.06",
+    "tipo": "entrada",
+    "painel": 1,
+    "nome": "Semana mais apertada do caixa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I01",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Lista 'Precisa da sua atenção'",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I02",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Linha de cada item",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I03",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Tarefas delegadas vencidas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I04",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Avisos herdados do resumo antigo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I05",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Em acompanhamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I06",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Itens abertos agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I07",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Tempo médio até sair da lista",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I08",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Alertas que tocaram sem ação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F1.I09",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Avisos críticos por WhatsApp na semana",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F2.I01",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Faturado até hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F2.I02",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Já garantido para o mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F2.I03",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Previsão de fechamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F2.I04",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Meta do mês e onde deveria estar hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F2.I05",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Diferença para a meta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F2.I06",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Ritmo necessário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F2.I07",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "O que mudou desde ontem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F3.I01",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Caixa disponível e dias de despesa cobertos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F3.I02",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Margem do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F3.I03",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Orçamentos abertos em valor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F3.I04",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Pedidos com entrega em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F3.I05",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Semana mais apertada do caixa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I01",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Etapas da jornada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I02",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Quantidade na etapa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I03",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Valor na etapa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I04",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Dias na etapa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I05",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Fora do tempo esperado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I06",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Com prazo em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I07",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Entrou e saiu hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I08",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Gargalo do dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I09",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Tempo total do pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F4.I10",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Entregas no prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I01",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Regra de cor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I02",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Comercial",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I03",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Rentabilidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I04",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Financeiro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I05",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Compras",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I06",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Estoque",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I07",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Gravação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I08",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Logística",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I09",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Comunicação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I10",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Pessoas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I11",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Sentinela",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I12",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Visão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F5.I13",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Sistemas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F6.I01",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Faturamento mensal contra a meta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F6.I02",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Mesmo mês do ano anterior",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F6.I03",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Acumulado do ano contra a meta acumulada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F6.I04",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Média móvel de 3 meses",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F6.I05",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Meses que bateram a meta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I01",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "A linha mais importante do dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I02",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Precisa da sua decisão hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I03",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "O mês até aqui",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I04",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Os números de entrada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I05",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Ontem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I06",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I07",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Semáforo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I08",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Gargalo da jornada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P01.F7.I09",
+    "tipo": "indicador",
+    "painel": 1,
+    "nome": "Em acompanhamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.E.01",
+    "tipo": "entrada",
+    "painel": 2,
+    "nome": "Realizado contra a meta do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.E.02",
+    "tipo": "entrada",
+    "painel": 2,
+    "nome": "Tempo do pedido do cliente até o orçamento enviado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.E.03",
+    "tipo": "entrada",
+    "painel": 2,
+    "nome": "Conversão de orçamentos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.E.04",
+    "tipo": "entrada",
+    "painel": 2,
+    "nome": "Orçamentos em aberto e sem retorno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.E.05",
+    "tipo": "entrada",
+    "painel": 2,
+    "nome": "Ticket médio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.E.06",
+    "tipo": "entrada",
+    "painel": 2,
+    "nome": "Vendas nos próximos 30 dias e cobertura da meta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F1.I01",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Pedidos de orçamento recebidos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F1.I02",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Orçamentos enviados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F1.I03",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Pedidos de orçamento sem resposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F1.I04",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Conversão de orçamentos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F1.I05",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Orçamentos sem decisão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F1.I06",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Onde o funil perde",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F1.I07",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Motivos de perda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F2.I01",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Tempo do pedido do cliente até o orçamento enviado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F2.I02",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Tempo de espera pela arte",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F2.I03",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Tempo de decisão do cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F2.I04",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Tempo da aprovação até a formalização",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F2.I05",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Ciclo completo da venda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F2.I06",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Folga até o evento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F2.I07",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Ritmo de vendas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F3.I01",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Realizado contra a meta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F3.I02",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Falta para a meta e cobertura",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F3.I03",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Ticket médio e ticket típico",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F3.I04",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Pedidos fechados por vendedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F3.I05",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Fechado e faturado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F3.I06",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Previsão de vendas em 30, 60 e 90 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F3.I07",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Acerto da previsão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F4.I01",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Clientes ativos, novos e ex-clientes que voltaram",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F4.I02",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Ex-clientes e clientes em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F4.I03",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Recompra em 12 meses",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F4.I04",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Recompra do mesmo evento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F4.I05",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Concentração da receita",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F4.I06",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Classificação da carteira",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F4.I07",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Categorias por cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F5.I01",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Cobertura da carteira",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F5.I02",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Orçamentos sem retorno ao cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F5.I03",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Clientes da carteira sem contato",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F5.I04",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Carga por vendedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F5.I05",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Calendário de datas e eventos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F5.I06",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Antecedência dos pedidos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F5.I07",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Peso de cada mês no ano",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F6.I01",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Desconto concedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F6.I02",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Vendas abaixo do piso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F6.I03",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Revisões de layout por orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F6.I04",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Trabalho de arte em orçamento perdido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F6.I05",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Orçamentos por pedido fechado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P02.F6.I06",
+    "tipo": "indicador",
+    "painel": 2,
+    "nome": "Comissão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.E.01",
+    "tipo": "entrada",
+    "painel": 3,
+    "nome": "Margem de contribuição do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.E.02",
+    "tipo": "entrada",
+    "painel": 3,
+    "nome": "Perda de margem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.E.03",
+    "tipo": "entrada",
+    "painel": 3,
+    "nome": "Pedidos com margem negativa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.E.04",
+    "tipo": "entrada",
+    "painel": 3,
+    "nome": "Frete total sobre a receita e recuperação de frete",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.E.05",
+    "tipo": "entrada",
+    "painel": 3,
+    "nome": "Desconto médio concedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.E.06",
+    "tipo": "entrada",
+    "painel": 3,
+    "nome": "Custo de urgência e retrabalho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F1.I01",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem de contribuição da empresa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F1.I02",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem por vendedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F1.I03",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem por cliente e por ramo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F1.I04",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem por produto vendido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F1.I05",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem por item do pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F1.I06",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem típica por pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F1.I07",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Distribuição por faixa de margem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F2.I01",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Preço de tabela e desconto concedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F2.I02",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Impostos sobre a venda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F2.I03",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Custo do produto e frete de compra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F2.I04",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Gravação e manuseio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F2.I05",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Frete de entrega",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F2.I06",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Comissão e custo financeiro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F2.I07",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Retrabalho e perdas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F3.I01",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Perda de margem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F3.I02",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Causas da perda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F3.I03",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Variação do custo de compra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F3.I04",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Custo de urgência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F3.I05",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Custo de retrabalho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F3.I06",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Pedidos com margem negativa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F3.I07",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Pedidos abaixo do piso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F4.I01",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Frete total sobre a receita",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F4.I02",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Frete externo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F4.I03",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Frete interno por pedido e por produto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F4.I04",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Frete por pedido e por produto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F4.I05",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Recuperação de frete",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F4.I06",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Frete urgente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F4.I07",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Frete cotado contra frete pago",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F5.I01",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Custo de servir por cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F5.I02",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem do cliente depois do custo de servir",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F5.I03",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Curva de lucro acumulado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F5.I04",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Pedidos pequenos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F5.I05",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem por faixa de valor do pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F5.I06",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Clientes grandes e magros",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F6.I01",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem por categoria de produto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F6.I02",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem por fornecedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F6.I03",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Margem por tipo de gravação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F6.I04",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Efeito de mix",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F6.I05",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Produtos que vendem muito e deixam pouco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P03.F6.I06",
+    "tipo": "indicador",
+    "painel": 3,
+    "nome": "Compra pelo fornecedor mais caro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.E.01",
+    "tipo": "entrada",
+    "painel": 4,
+    "nome": "Caixa disponível e dias de caixa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.E.02",
+    "tipo": "entrada",
+    "painel": 4,
+    "nome": "Semana mais apertada das próximas 13",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.E.03",
+    "tipo": "entrada",
+    "painel": 4,
+    "nome": "A receber: total e vencido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.E.04",
+    "tipo": "entrada",
+    "painel": 4,
+    "nome": "A pagar em 7 e em 30 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.E.05",
+    "tipo": "entrada",
+    "painel": 4,
+    "nome": "Faturamento e margem do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.E.06",
+    "tipo": "entrada",
+    "painel": 4,
+    "nome": "Impostos: pagos no mês e a pagar em 30 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F1.I01",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Caixa disponível",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F1.I02",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Caixa livre",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F1.I03",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Dias de caixa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F1.I04",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Fluxo de caixa das próximas 13 semanas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F1.I05",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Semana mais apertada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F1.I06",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Acerto da previsão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F1.I07",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Endividamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F2.I01",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "A receber total e vencido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F2.I02",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Vencidos por idade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F2.I03",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Inadimplência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F2.I04",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Atraso médio além do prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F2.I05",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Prazo médio de recebimento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F2.I06",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Cobrança do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F2.I07",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Concentração dos recebíveis",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F3.I01",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Tempo da análise de crédito",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F3.I02",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Fila de análise de crédito",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F3.I03",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Limite de crédito usado por cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F3.I04",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Clientes acima do limite ou em atraso com pedido novo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F3.I05",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Vendas liberadas por exceção",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F3.I06",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Perda por cliente novo e antigo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F4.I01",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "A pagar em 7 e em 30 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F4.I02",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "A pagar vencido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F4.I03",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Previsão de contas a pagar em 30, 60 e 90 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F4.I04",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Compras comprometidas ainda sem título",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F4.I05",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Comissões a pagar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F4.I06",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Prazo médio de pagamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F4.I07",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Dias de dinheiro empatado por pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F5.I01",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Faturamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F5.I02",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Resultado do mês em uma coluna",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F5.I03",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Margem do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F5.I04",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Ponto de equilíbrio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F5.I05",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Despesas e custos por categoria",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F5.I06",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Despesas por centro de custo contra o orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F5.I07",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Despesas fixas sobre o faturamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F6.I01",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Impostos pagos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F6.I02",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Carga tributária sobre o faturamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F6.I03",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Impostos a pagar em três estados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F6.I04",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Previsão de impostos em 30, 60 e 90 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F6.I05",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Calendário de vencimentos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F6.I06",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Imposto de venda para outros estados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F6.I07",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Multas e juros de impostos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F7.I01",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Conciliação bancária pendente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F7.I02",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Data da última conciliação por conta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F7.I03",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Pedidos entregues sem nota emitida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F7.I04",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Notas sem boleto e boletos sem nota",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F7.I05",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Lançamentos sem categoria ou centro de custo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F7.I06",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Dia do fechamento do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F8.I01",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Pedido formalizado sem pagamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F8.I02",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Comissão sobre pedido cancelado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F8.I03",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Desconto acima da alçada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P04.F8.I04",
+    "tipo": "indicador",
+    "painel": 4,
+    "nome": "Venda abaixo de 2 vezes o custo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.E.01",
+    "tipo": "entrada",
+    "painel": 5,
+    "nome": "Tempo do pedido fechado até a compra emitida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.E.02",
+    "tipo": "entrada",
+    "painel": 5,
+    "nome": "Fila aguardando compra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.E.03",
+    "tipo": "entrada",
+    "painel": 5,
+    "nome": "Entrega no prazo e completa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.E.04",
+    "tipo": "entrada",
+    "painel": 5,
+    "nome": "Economia realizada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.E.05",
+    "tipo": "entrada",
+    "painel": 5,
+    "nome": "Reprovação na triagem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F1.I01",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Economia realizada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F1.I02",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Variação de preço",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F1.I03",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Custo comprado sobre o faturamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F1.I04",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Compras de urgência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F2.I01",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Tempo do pedido fechado até a compra emitida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F2.I02",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Fila aguardando compra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F2.I03",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Compras aguardando aprovação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F2.I04",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Tempo de resposta das cotações",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F3.I01",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Entrega no prazo e completa, por fornecedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F3.I02",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Prazo prometido contra prazo real, por fornecedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F3.I03",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Reprovação na triagem, por fornecedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F3.I04",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Divergência entre pedido, recebimento e nota",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F3.I05",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Concentração",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F4.I01",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Compras com cotação comparada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F4.I02",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Compras fora do fluxo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P05.F4.I03",
+    "tipo": "indicador",
+    "painel": 5,
+    "nome": "Quem pediu e quem aprovou",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.E.01",
+    "tipo": "entrada",
+    "painel": 6,
+    "nome": "Recebimentos aguardando conferência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.E.02",
+    "tipo": "entrada",
+    "painel": 6,
+    "nome": "Tempo da chegada até liberado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.E.03",
+    "tipo": "entrada",
+    "painel": 6,
+    "nome": "Material em quarentena",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.E.04",
+    "tipo": "entrada",
+    "painel": 6,
+    "nome": "Pedidos com material parado além do prazo da etapa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.E.05",
+    "tipo": "entrada",
+    "painel": 6,
+    "nome": "Valor imobilizado dentro de casa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.E.06",
+    "tipo": "entrada",
+    "painel": 6,
+    "nome": "Amostras com devolução vencida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F1.I01",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Tempo da chegada até liberado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F1.I02",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Recebimentos aguardando conferência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F1.I03",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Recebido no dia, conferido no dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F1.I04",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Divergência pedido de compra × nota × contagem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F1.I05",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Recebimento com documento correto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F1.I06",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Chegada no dia combinado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F1.I07",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Chegadas previstas para hoje e amanhã",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F2.I01",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Reprovação na triagem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F2.I02",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Reprovação por fornecedor e por produto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F2.I03",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Motivo da reprovação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F2.I04",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Material em quarentena",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F2.I05",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Tempo de tratativa da não conformidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F2.I06",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Devolução ao fornecedor pendente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F2.I07",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Defeito que passou pela triagem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F3.I01",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Material por etapa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F3.I02",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Tempo parado por etapa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F3.I03",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Pedido completo × pedido esperando item",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F3.I04",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Material em casa de pedido atrasado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F3.I05",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Valor imobilizado dentro de casa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F3.I06",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Idade do material sem pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F3.I07",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Sobra sem dono",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F4.I01",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Acuracidade por contagem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F4.I02",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Tamanho do desvio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F4.I03",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Cobertura da contagem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F4.I04",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Ajustes de saldo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F4.I05",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Perdas por avaria interna",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F4.I06",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Extravio interno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F4.I07",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Perda total sobre o que passou",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F5.I01",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Ocupação do espaço",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F5.I02",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Material sem endereço",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F5.I03",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Área de recebimento travada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F5.I04",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Espaço ocupado por material sem pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F5.I05",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Material de embalagem, cobertura",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F6.I01",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Amostras fora da empresa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F6.I02",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Amostras com devolução vencida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F6.I03",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Amostra que virou pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F6.I04",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Amostra a devolver ao fornecedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P06.F6.I05",
+    "tipo": "indicador",
+    "painel": 6,
+    "nome": "Custo de amostras no mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.E.01",
+    "tipo": "entrada",
+    "painel": 7,
+    "nome": "Ordens em risco de atraso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.E.02",
+    "tipo": "entrada",
+    "painel": 7,
+    "nome": "Vai caber? Carga contra capacidade dos próximos 5 dias úteis",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.E.03",
+    "tipo": "entrada",
+    "painel": 7,
+    "nome": "Ordens paradas aguardando arte ou material",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.E.04",
+    "tipo": "entrada",
+    "painel": 7,
+    "nome": "Aprovação na primeira vez no mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.E.05",
+    "tipo": "entrada",
+    "painel": 7,
+    "nome": "Ordens em gravadora externa atrasadas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.E.06",
+    "tipo": "entrada",
+    "painel": 7,
+    "nome": "Custo de retrabalho e perdas no mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F1.I01",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Ordens em risco de atraso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F1.I02",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Saída no prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F1.I03",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Fila por técnica e por máquina",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F1.I04",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Idade da fila",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F1.I05",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Tempo de ciclo da ordem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F1.I06",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Vai caber? Carga contra capacidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F1.I07",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Pedidos urgentes encaixados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F2.I01",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Aprovação na primeira vez",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F2.I02",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Retrabalho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F2.I03",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Perda de peças e custo de reposição",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F2.I04",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Causa do erro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F2.I05",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Erros pegos na primeira peça",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F2.I06",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Reclamação do cliente por gravação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F2.I07",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Sobra de segurança usada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F3.I01",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Disponibilidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F3.I02",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Desempenho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F3.I03",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Qualidade por máquina",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F3.I04",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Tempo de preparo (troca de serviço)",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F3.I05",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Peças por hora por técnica",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F3.I06",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Paradas de máquina",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F3.I07",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Manutenção em dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F4.I01",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Tempo de aprovação da arte pelo cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F4.I02",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Rodadas de ajuste por arte",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F4.I03",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Ordens paradas aguardando arte",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F4.I04",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Ordens paradas aguardando material",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F4.I05",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Arte devolvida pela produção",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F4.I06",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Amostra ou prova física",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F5.I01",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Volume terceirizado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F5.I02",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Ordens fora de casa agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F5.I03",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Entrega no prazo e completa, por gravadora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F5.I04",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Qualidade por gravadora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F5.I05",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Tempo total fora de casa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F5.I06",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Custo interno contra externo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F5.I07",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Perdas cobradas da gravadora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F6.I01",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Custo de gravação por peça, real contra orçado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F6.I02",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Pedidos em que a gravação estourou o orçado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F6.I03",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Consumo de insumos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F6.I04",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Custo do retrabalho e das perdas no mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F6.I05",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Horas extras da gravação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F6.I06",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Produção por operador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P07.F6.I07",
+    "tipo": "indicador",
+    "painel": 7,
+    "nome": "Qualidade por operador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.E.01",
+    "tipo": "entrada",
+    "painel": 8,
+    "nome": "Entregas em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.E.02",
+    "tipo": "entrada",
+    "painel": 8,
+    "nome": "Aguardando coleta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.E.03",
+    "tipo": "entrada",
+    "painel": 8,
+    "nome": "Em transporte",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.E.04",
+    "tipo": "entrada",
+    "painel": 8,
+    "nome": "Entregue no prazo e completo (mês)",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.E.05",
+    "tipo": "entrada",
+    "painel": 8,
+    "nome": "Frete do mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.E.06",
+    "tipo": "entrada",
+    "painel": 8,
+    "nome": "Entregas sem comprovante",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F1.I01",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Entregue no prazo e completo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F1.I02",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Entregue antes do evento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F1.I03",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Dias de folga na entrega",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F1.I04",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Expedido no prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F1.I05",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Tempo de expedição",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F1.I06",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Tempo de coleta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F1.I07",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Tempo total do pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F2.I01",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Entregas em risco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F2.I02",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Parado sem movimentação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F2.I03",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Aguardando coleta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F2.I04",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Tentativa de entrega sem sucesso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F2.I05",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Entrega na primeira tentativa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F2.I06",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Reentregas em andamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F2.I07",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Pedidos que só chegam com frete urgente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F3.I01",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Entrega no prazo por transportadora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F3.I02",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Variação do prazo de transporte",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F3.I03",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Coleta no dia marcado, por transportadora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F3.I04",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Avaria",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F3.I05",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Extravio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F3.I06",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Sinistro e indenização",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F3.I07",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Resposta a ocorrência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F4.I01",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Frete sobre a receita",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F4.I02",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Custo por pedido e por quilo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F4.I03",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Frete cotado × frete cobrado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F4.I04",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Frete absorvido × frete repassado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F4.I05",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Frete urgente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F4.I06",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Custo de reentrega e devolução",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F4.I07",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Recuperado na conferência de fretes",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F5.I01",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Comprovante de entrega recebido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F5.I02",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Entregas sem comprovante",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F5.I03",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Comprovante com ressalva",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F5.I04",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Confirmação de recebimento pelo cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F5.I05",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Entrega marcada como feita e contestada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F5.I06",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Aviso de envio ao cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F6.I01",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Tempo da corrida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F6.I02",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Custo por corrida e por quilômetro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F6.I03",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Corridas por motivo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F6.I04",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Corridas de correção",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F6.I05",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Corridas canceladas ou sem entregador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P08.F6.I06",
+    "tipo": "indicador",
+    "painel": 8,
+    "nome": "Corridas em horário de tarifa alta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.E.01",
+    "tipo": "entrada",
+    "painel": 9,
+    "nome": "Clientes aguardando agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.E.02",
+    "tipo": "entrada",
+    "painel": 9,
+    "nome": "Tempo de 1ª resposta de hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.E.03",
+    "tipo": "entrada",
+    "painel": 9,
+    "nome": "Ligações perdidas sem retorno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.E.04",
+    "tipo": "entrada",
+    "painel": 9,
+    "nome": "E-mails de clientes sem resposta há mais de 24 horas úteis",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.E.05",
+    "tipo": "entrada",
+    "painel": 9,
+    "nome": "Promessas vencidas e reclamações de hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.E.06",
+    "tipo": "entrada",
+    "painel": 9,
+    "nome": "Clientes da carteira sem contato há mais de 60 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F1.I01",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Clientes aguardando agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F1.I02",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Tempo de 1ª resposta no WhatsApp",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F1.I03",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Tempo de resposta durante a conversa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F1.I04",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "1ª resposta por horário e dia da semana",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F1.I05",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Ligações perdidas e tempo de retorno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F1.I06",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Tempo de resposta de e-mail",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F1.I07",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "E-mails sem resposta há mais de 24 horas úteis",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F2.I01",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Ligações feitas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F2.I02",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Ligações recebidas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F2.I03",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Conversas ativas × passivas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F2.I04",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "E-mails enviados e recebidos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F2.I05",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Conversas simultâneas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F2.I06",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Ligações tentadas sem sucesso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F2.I07",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Mensagens fora do expediente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F3.I01",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Clientes sem contato há X dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F3.I02",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Dias desde o último contato",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F3.I03",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Contatos por cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F3.I04",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Canal preferido do cliente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F3.I05",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Clientes atendidos por uma pessoa só",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F3.I06",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Contatos sem cadastro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F4.I01",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Resumo diário por colaborador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F4.I02",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Resumo sob demanda por cliente ou conversa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F4.I03",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Promessas e pendências abertas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F4.I04",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Reclamações detectadas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F4.I05",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Temas do período",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F4.I06",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Objeções na venda",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F4.I07",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Tom da conversa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F5.I01",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Contato → orçamento → pedido, por canal",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F5.I02",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Tempo do primeiro contato ao orçamento enviado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F5.I03",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Follow-up de orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F5.I04",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Orçamentos parados sem retorno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F5.I05",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Conversão por velocidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F5.I06",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Proposta aberta por link",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F6.I01",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Tempo de resposta do fornecedor a cotação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F6.I02",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Pedidos de posição sem resposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F6.I03",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Nosso tempo de resposta ao fornecedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F6.I04",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Contatos por pedido de compra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P09.F6.I05",
+    "tipo": "indicador",
+    "painel": 9,
+    "nome": "Reclamações nossas ao fornecedor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.E.01",
+    "tipo": "entrada",
+    "painel": 10,
+    "nome": "Presença de hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.E.02",
+    "tipo": "entrada",
+    "painel": 10,
+    "nome": "Afastados hoje e previsão de retorno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.E.03",
+    "tipo": "entrada",
+    "painel": 10,
+    "nome": "Obrigações vencendo em 30 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.E.04",
+    "tipo": "entrada",
+    "painel": 10,
+    "nome": "Tarefas atrasadas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.E.05",
+    "tipo": "entrada",
+    "painel": 10,
+    "nome": "Dia explicado e indícios para olhar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.E.06",
+    "tipo": "entrada",
+    "painel": 10,
+    "nome": "Folha sobre o faturamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F1.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Presença do dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F1.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Faltas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F1.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Atestados e afastamentos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F1.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Pontualidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F1.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Reincidência de atraso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F1.I06",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Taxa de absenteísmo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F1.I07",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Padrão das faltas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F2.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Quadro de pessoal",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F2.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Custo total por pessoa e por setor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F2.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Folha sobre o faturamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F2.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Receita e margem por colaborador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F2.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Horas extras e banco de horas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F2.I06",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Rotatividade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F2.I07",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tempo para preencher vaga",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F3.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Férias a vencer",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F3.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Exames ocupacionais a vencer",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F3.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Contratos de experiência a vencer",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F3.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Documentos pendentes",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F3.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Envios ao governo pendentes",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F3.I06",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Jornada fora da regra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F3.I07",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Termo de ciência do monitoramento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F3.I08",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Canal de aviso anônimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F4.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Resumo do colaborador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F4.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Parágrafo mensal por IA",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F4.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Advertências e suspensões",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F4.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Treinamentos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F4.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Conversas de retorno com o gestor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F5.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tarefas concluídas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F5.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tarefas no prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F5.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tarefas abertas e atrasadas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F5.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tempo de conclusão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F5.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Retrabalho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F5.I06",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Quem delega para quem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F5.I07",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Pontualidade e tempo ativo no computador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F5.I08",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Entrega real por setor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Linha do dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tempo ativo no computador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Posto ocupado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tempo fora do posto no dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Ausências longas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I06",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Dias com ausência longa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I07",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Padrões de ausência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I08",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Ausência contra o próprio histórico e a mediana do setor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F6.I09",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Explicação registrada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F7.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "No posto, computador parado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F7.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Computador ativo, posto vazio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F7.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Primeiro uso × entrada no ponto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F7.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Atividade regular demais",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F8.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Ponto batido sem sinal de trabalho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F8.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Trabalho sem ponto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F8.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Atividade fora do expediente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F8.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Almoço trabalhado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F8.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Ponto sempre igual",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F9.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tarefa concluída sem rastro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F9.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Tarefa aberta e esquecida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F9.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Registro em lote",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F9.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Muito tempo ativo, pouca entrega",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F9.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Muita entrega, pouco tempo ativo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F9.I06",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Rápido e devolvido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F10.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Pedido de preço sem orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F10.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Orçamento ou pedido sem conversa no canal da empresa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F10.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Ligação sem registro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F10.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Promessa sem ação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F10.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Cliente esperando com gente disponível",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F11.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Fora da lista da função",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F11.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Sem classificação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F11.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Sistema da função pouco usado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F12.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Setor parado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F12.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Fila aqui, folga ali",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F12.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Pedido parado entre etapas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F12.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Toque × espera",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F12.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Voltas no pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F12.I06",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Bastão no chão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F13.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Carga acima do grupo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F13.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Sinais somados de desgaste",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F13.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Atividade de quem não está",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F13.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Escalado sem trilha nenhuma",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F13.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Relógios que não batem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I01",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Dia explicado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I02",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Cobertura por pessoa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I03",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Pessoas com chave única",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I04",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Postos com dono",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I05",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Idade do dado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I06",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Taxa de indício descartado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I07",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Indícios sem destino",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I08",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Registro tardio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I09",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Diferença de relógio",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P10.F14.I10",
+    "tipo": "indicador",
+    "painel": 10,
+    "nome": "Itens sem classificação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.E.01",
+    "tipo": "entrada",
+    "painel": 11,
+    "nome": "Agentes ativos: X de Y",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.E.02",
+    "tipo": "entrada",
+    "painel": 11,
+    "nome": "Violações e alertas de furto abertos, críticos e altos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.E.03",
+    "tipo": "entrada",
+    "painel": 11,
+    "nome": "Alertas confirmados por dois sinais nos últimos 7 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.E.04",
+    "tipo": "entrada",
+    "painel": 11,
+    "nome": "Saídas de arquivo para fora hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.E.05",
+    "tipo": "entrada",
+    "painel": 11,
+    "nome": "Violações não lidas e tempo até alguém olhar o crítico",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.E.06",
+    "tipo": "entrada",
+    "painel": 11,
+    "nome": "Contestações pendentes",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F1.I01",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Computadores com agente ativo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F1.I02",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Agentes parados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F1.I03",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Agentes com versão desatualizada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F1.I04",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Pessoas sem equipamento monitorado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F1.I05",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Agente desligado ou removido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F1.I06",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Buracos de registro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F2.I01",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Violações abertas por gravidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F2.I02",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Violações por tipo de regra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F2.I03",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Saída de arquivos para fora da empresa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F2.I04",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Saídas bloqueadas × apenas registradas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F2.I05",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Acessos fora do horário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F2.I06",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Dispositivos desconhecidos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F2.I07",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Equipamento fora da área permitida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F3.I01",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Tempo até a primeira análise",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F3.I02",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Tempo até o tratamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F3.I03",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Violações não lidas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F3.I04",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Contestações abertas e prazo de resposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F3.I05",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Taxa de violações derrubadas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F3.I06",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Regras que mais erram",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F3.I07",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Reincidência e desfecho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F4.I01",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Tempo ativo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F4.I02",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Tempo ocioso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F4.I03",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Hora do primeiro e do último uso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F4.I04",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Aplicativos e sites de trabalho × fora do trabalho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F4.I05",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Aplicativos e sites sem classificação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F4.I06",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Pessoas online agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F5.I01",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Violações e alertas procedentes nos últimos 30 dias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F5.I02",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Saída de arquivos acima do próprio padrão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F5.I03",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Acessos fora do horário no mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F5.I04",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Dispositivos desconhecidos conectados no mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F5.I05",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Situação de atenção",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F5.I06",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Ajustes de perda e divergências de recebimento ligados à pessoa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F5.I07",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Pontuação aberta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F6.I01",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Termo de ciência assinado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F6.I02",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Monitorados sem termo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F6.I03",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Política publicada e atualizada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F6.I04",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Retenção dos registros",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F6.I05",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Quem consultou os registros",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F6.I06",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Pedidos de colaboradores sobre seus dados",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I01",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Alertas de furto de informação por tipo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I02",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Alertas com segundo sinal",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I03",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Pessoas em janela de saída com acesso sensível",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I04",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Pedidos sem lastro",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I05",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Tempo até olhar e até o desfecho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I06",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Críticos sem dono",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I07",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Prova preservada no prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I08",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Procedência por regra e inconclusivos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I09",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Como cada perda foi descoberta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I10",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Avisos pelo canal anônimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P11.F7.I11",
+    "tipo": "indicador",
+    "painel": 11,
+    "nome": "Avisos críticos por dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.E.01",
+    "tipo": "entrada",
+    "painel": 12,
+    "nome": "Câmeras no ar e gravando: X de Y",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.E.02",
+    "tipo": "entrada",
+    "painel": 12,
+    "nome": "Postos críticos descobertos agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.E.03",
+    "tipo": "entrada",
+    "painel": 12,
+    "nome": "Setores abaixo do efetivo mínimo agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.E.04",
+    "tipo": "entrada",
+    "painel": 12,
+    "nome": "Alertas e incidentes abertos, por gravidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.E.05",
+    "tipo": "entrada",
+    "painel": 12,
+    "nome": "Perda sem explicação no mês, em reais",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.E.06",
+    "tipo": "entrada",
+    "painel": 12,
+    "nome": "Acionamentos de pânico hoje",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F1.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Câmeras no ar, degradadas e fora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F1.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo fora do ar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F1.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Gravação funcionando",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F1.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Dias de gravação disponíveis × exigidos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F1.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Espaço em disco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F1.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Áreas sem cobertura",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F1.I07",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo até consertar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F2.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alertas por tipo e gravidade",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F2.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alertas não lidos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F2.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo até reconhecer",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F2.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo até resolver",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F2.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Incidentes abertos por situação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F2.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alertas sem tratamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F2.I07",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Incidentes por local e horário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F3.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Pessoas não reconhecidas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F3.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Entradas fora do horário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F3.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Veículos e placas desconhecidos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F3.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Permanência em área restrita",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F3.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Movimento em estoque e expedição fora do horário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F3.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Doca ou portão aberto sem operação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F3.I07",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Cargas com conferência em vídeo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F4.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Uso de equipamento de proteção por área",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F4.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Minutos sem equipamento de proteção",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F4.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Acionamentos de pânico",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F4.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Pânico de teste × real",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F4.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Quedas e aglomeração",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F4.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Saída de emergência obstruída",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F5.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Pessoas por zona agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F5.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Presença no posto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F5.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo fora do posto ou do setor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F5.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Onde o setor esteve",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F5.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Posto descoberto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F5.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Fluxo por horário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F5.I07",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Primeira e última detecção do dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F6.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Taxa de alarme falso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F6.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alarmes falsos por câmera por dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F6.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Taxa de reconhecimento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F6.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Identificações corrigidas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F6.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Câmeras sem detecção há muito tempo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F6.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alertas sem classificação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F6.I07",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Cobertura da medição",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F7.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Estoque sem pedido",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F7.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Pedidos conferidos esperando coleta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F7.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Horas de área-chave sem câmera gravando",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F7.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Pessoas que pedem e aprovam ajuste",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F7.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Cargas reconferidas de surpresa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F7.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Inventário cíclico em dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F8.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alertas de furto por tipo, zona e turno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F8.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Como cada perda foi descoberta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F8.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo do fato até a descoberta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F8.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Perdas que nenhum alerta pegou",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F8.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alertas com segundo sinal",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F8.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Avisos pelo canal anônimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F9.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo até olhar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F9.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo até o desfecho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F9.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Críticos sem dono",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F9.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Prova preservada no prazo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F9.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Apurações abertas e dias paradas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F10.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Perda sem explicação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F10.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Perda por motivo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F10.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Perda confirmada como furto ou fraude",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F10.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Valor recuperado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F10.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Perda na gravação sem peça",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F11.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Procedência por regra",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F11.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Inconclusivos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F11.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Avisos críticos por dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F11.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Risco por zona",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F11.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Risco por turno",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F12.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Postos críticos descobertos agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F12.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Minutos de posto crítico descoberto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F12.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Cobertura de posto crítico",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F12.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Maior período descoberto do dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F12.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Descoberto com risco real",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F12.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Horário em que mais descobre",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F13.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Presentes × escalados × mínimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F13.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Horas abaixo do mínimo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F13.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Aderência do setor à escala",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F13.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Ausência prevista × imprevista",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F13.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Funções de uma pessoa só",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F13.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Fila × efetivo",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F14.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo fora do posto no dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F14.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Ausências longas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F14.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Dias com ausência longa",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F14.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Padrões",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F14.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Contra o próprio histórico e a mediana do setor",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F14.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Explicação registrada",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F15.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alertas disparados, suprimidos e sem dado",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F15.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Taxa de alerta procedente",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F15.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alertas de ausência sem classificação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F15.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Críticos por dia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F15.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Zonas que mais disparam",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F15.I06",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Conferência manual",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F16.I01",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo até alguém assumir",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F16.I02",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Tempo até o posto voltar a ficar coberto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F16.I03",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Críticos sem resposta",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F16.I04",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Alerta que não chegou a ninguém",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P12.F16.I05",
+    "tipo": "indicador",
+    "painel": 12,
+    "nome": "Desfecho",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.E.01",
+    "tipo": "entrada",
+    "painel": 13,
+    "nome": "Sistemas fora do ar agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.E.02",
+    "tipo": "entrada",
+    "painel": 13,
+    "nome": "Ligações paradas e idade do dado mais antigo não entregue",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.E.03",
+    "tipo": "entrada",
+    "painel": 13,
+    "nome": "Backup",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.E.04",
+    "tipo": "entrada",
+    "painel": 13,
+    "nome": "Segurança",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.E.05",
+    "tipo": "entrada",
+    "painel": 13,
+    "nome": "Aguardando sua aprovação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.E.06",
+    "tipo": "entrada",
+    "painel": 13,
+    "nome": "Custo do mês contra o orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F1.I01",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Sistemas fora do ar agora",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F1.I02",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Minutos de interrupção em horário comercial, no mês",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F1.I03",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Tempo para perceber e tempo para voltar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F1.I04",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Ocorrências repetidas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F1.I05",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Erros vistos pelo usuário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F1.I06",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Lentidão",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F1.I07",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Chamados abertos",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I01",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Ligações paradas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I02",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Mensagens enviadas contra entregues",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I03",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Idade do dado mais antigo não entregue",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I04",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Mensagens rejeitadas aguardando conserto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I05",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Divergência entre o dono do dado e as cópias",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I06",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Há quanto tempo cada sistema não manda indicador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I07",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Rotinas automáticas com falha",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I08",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Alerta que não chegou a ninguém",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F2.I09",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Último envio do resumo diário",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F3.I01",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Frequência de publicação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F3.I02",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Tempo até publicar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F3.I03",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Publicações com falha",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F3.I04",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Tempo de recuperação de publicação com falha",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F3.I05",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Publicações de emergência",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F3.I06",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Verificações automáticas quebradas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F3.I07",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Aguardando sua aprovação",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F4.I01",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Último backup de cada banco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F4.I02",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Quanto de trabalho eu perderia",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F4.I03",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Último teste de restauração",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F4.I04",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Tempo para restaurar",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F4.I05",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "O que fica fora do backup",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F4.I06",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Crescimento do banco",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F4.I07",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Backups com falha",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F5.I01",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Credenciais expostas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F5.I02",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Idade da pior falha conhecida",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F5.I03",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Acessos de administrador",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F5.I04",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Contas de ex-colaboradores ativas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F5.I05",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Tentativas de login suspeitas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F5.I06",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Contas sem verificação em duas etapas",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F5.I07",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Tabelas com dado exposto",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F6.I01",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Custo mensal por sistema",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F6.I02",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Custo mensal por fornecedor de nuvem",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F6.I03",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Custo de IA",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F6.I04",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Estouro contra o orçamento",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F6.I05",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Gasto sem uso",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F6.I06",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Usuários ativos por sistema",
+    "estado": "ativo"
+  },
+  {
+    "codigo": "P13.F6.I07",
+    "tipo": "indicador",
+    "painel": 13,
+    "nome": "Estágio e uso de cada sistema",
+    "estado": "ativo"
+  }
+]

@@ -30,12 +30,14 @@ Vite + React + TypeScript (strict) + Tailwind + React Router + `@supabase/supaba
 | `npm run test` | testes unitários (Vitest) |
 | `npm run verificar` | **verificação completa antes de toda PR** (ver abaixo) |
 | `npm run verificar:migrations` | confere as migrations: regras estáticas e aplicação do zero no banco descartável |
+| `npm run catalogo:gerar` | regenera o catálogo de códigos (`docs/paineis/catalogo/`) e as cargas (`supabase/carga/`) a partir das fichas |
+| `npm run catalogo:conferir` | falha se o catálogo no repositório diferir do que as fichas geram |
 
 ## Verificação antes da PR
 
 Não há CI: o comando único é `npm run verificar`, e a saída (a tabela passo × resultado × duração) vai colada na PR.
 
-- Passos, em ordem, parando no primeiro erro: `typecheck`, `lint`, `test`, `build`, `gitleaks detect --config .gitleaks.toml`, `verificar:migrations`, verificação das fichas e `conferir-progresso`.
+- Passos, em ordem, parando no primeiro erro: `typecheck`, `lint`, `test`, `build`, `gitleaks detect --config .gitleaks.toml`, `verificar:migrations`, verificação das fichas, `catalogo:conferir` e `conferir-progresso`.
 - `verificar:migrations` confere cada arquivo de `supabase/migrations/`: nome `AAAAMMDDHHMMSS_slug.sql`; toda tabela com `enable row level security`, `grant` e `create policy` no mesmo arquivo; toda função `security definer` com `set search_path = ''`; nenhum objeto em `public`. Depois aplica tudo do zero no banco descartável (`scripts/db/subir.sh`) e roda `supabase/tests/`.
 - Ferramenta ausente (gitleaks, Docker) é **erro**, com a instrução de instalação. Passo nunca é "pulado".
 - Ambiente local e banco descartável: `docs/plano/AMBIENTE.md`.
@@ -43,6 +45,7 @@ Não há CI: o comando único é `npm run verificar`, e a saída (a tabela passo
 ## Regras deste sistema
 
 - **As fichas são a especificação vigente**: `docs/paineis/fichas/NN.json`. A tela de cada painel é desenhada a partir da ficha (`src/paineis/fichas.ts` importa direto de `docs/`, uma ficha por rota). Mudou o painel → mude a ficha; o teste confere as 13.
+- **Código de indicador e de alerta vem do catálogo gerado**, nunca escrito à mão: indicador `Pnn.Fx.Iyy`, número de entrada `Pnn.E.yy`, alerta `A-Pnn-Gg-yy` (`G0` = lista `alertas`). Mudou a ficha → `npm run catalogo:gerar` e os arquivos gerados entram na mesma PR. `docs/paineis/catalogo/codigos.json` é a trava: código atribuído nunca muda nem é reaproveitado; item retirado fica `aposentado`. Renomear um item aposenta o código antigo e cria outro.
 - **Sem mock, sem número inventado, sem dado de negócio fixo no código.** Onde não há dado, a tela mostra "sem dado" em cinza. Cinza nunca vira verde.
 - Cada número mostra de onde veio e a hora da atualização. Indicador ganha dado real em PR própria, lendo do sistema dono.
 - **Nenhuma informação sai do sistema**: não crie exportar, baixar, copiar tudo ou imprimir.
