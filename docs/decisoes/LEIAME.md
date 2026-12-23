@@ -18,3 +18,4 @@ Lugar único das decisões de arquitetura e de governança do Promo 360. As deci
 | 0003 | Proteção da `main` e modelo de PR | aguardando o dono |
 | 0004 | Troca das credenciais expostas em 23/12/2026 | aguardando o dono |
 | 0005 | Cópia de segurança externa do banco | aguardando o dono |
+| 0006 | Texto das fichas fora do pacote público da tela | aguardando o dono (código já no lado seguro) |

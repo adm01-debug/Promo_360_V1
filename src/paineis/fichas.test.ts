@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { PAINEIS, carregarFicha, gruposDeAlerta, painelPorSlug, separarIndicador, validarFicha } from './fichas'
+import { obterFicha } from '../dados/fonteDasFichas'
+import { PAINEIS, gruposDeAlerta, painelPorSlug, separarIndicador, validarFicha } from './fichas'
 
 const fichaMinima = () => ({
   n: 1,
@@ -23,7 +24,9 @@ describe('fichas dos painéis', () => {
   })
 
   it.each(PAINEIS)('a ficha $n ($nome) carrega, é válida e bate com o catálogo', async (painel) => {
-    const ficha = await carregarFicha(painel)
+    const obtida = await obterFicha(painel.n, 'local')
+    if (obtida.estado !== 'pronta') throw new Error(`a ficha ${painel.n} não veio pronta`)
+    const { ficha } = obtida
     expect(ficha.n).toBe(painel.n)
     expect(ficha.nome).toBe(painel.nome)
     expect(ficha.entrada.length).toBeGreaterThan(0)
