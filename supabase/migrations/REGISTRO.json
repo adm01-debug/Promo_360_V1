@@ -104,6 +104,13 @@
       "lote": "F2-3",
       "etapa": "053",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192300_config_regra_posto.sql",
+      "md5": "ec6c784f868735b594f72e8d39ac8402",
+      "lote": "F2-3",
+      "etapa": "054",
+      "aplicada_em_producao": null
     }
   ]
 }
