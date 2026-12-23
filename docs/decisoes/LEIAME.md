@@ -1,0 +1,16 @@
+# Registro de decisões
+
+Lugar único das decisões de arquitetura e de governança do Promo 360. As decisões de negócio do dono (Q1 em diante) continuam em `docs/MELHORIAS-E-DECISOES.md`, seção 1; aqui fica **como** o sistema é construído e o que cada portão do dono liberou.
+
+## Como registrar
+
+1. Copie `0000-modelo.md` para `NNNN-assunto-curto.md`, com o próximo número livre.
+2. Preencha todos os campos. Decisão que cabe ao dono fica `aguardando o dono` até ele responder; a resposta entra com a data e, quando houver, o código da decisão (Qnn).
+3. Decisão não se apaga nem se reescreve: quando muda, nasce um registro novo que cita o anterior, e o anterior ganha a linha "substituída por NNNN".
+4. O registro entra na mesma PR da etapa que o criou. O andamento das etapas fica em `docs/plano/PROGRESSO.md`.
+
+## Índice
+
+| Nº | Assunto | Estado |
+|---|---|---|
+| 0001 | Espinha do plano: esquemas, rotinas e edge functions de nomes fixos | decidida |
