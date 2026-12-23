@@ -45,7 +45,8 @@ async function fichaDoBanco(n: number, cliente: SupabaseClient | null): Promise<
 export async function obterFicha(
   n: number,
   origem: OrigemDasFichas = origemDasFichas(),
-  cliente: SupabaseClient | null = supabase,
+  // `api.painel(n)` nasce nas etapas de painel (F6); até lá o cliente tipado não a conhece.
+  cliente: SupabaseClient | null = supabase as unknown as SupabaseClient | null,
 ): Promise<FichaObtida> {
   if (origem === 'desligada') return { estado: 'aguardando implantação' }
   const ficha = validarFicha(origem === 'local' ? await fichaLocal(n) : await fichaDoBanco(n, cliente))
