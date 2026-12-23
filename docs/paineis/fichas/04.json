@@ -1,0 +1,219 @@
+{
+  "n": 4,
+  "nome": "Financeiro",
+  "pergunta": "Tenho dinheiro para atravessar as próximas semanas, estou recebendo o que vendi e a empresa dá lucro depois de pagar tudo, inclusive o governo?",
+  "quem_ve": "O dono; outros colaboradores só se o dono liberar, com confirmação em duas etapas e registro de acesso (Q8, Q14). A margem do mês que aparece aqui precisa seguir a restrição da Q53 (ver divergências).",
+  "fontes": [
+    "Finance (caixa, títulos a receber e a pagar, notas, impostos, conciliação)",
+    "Champions (pedidos em carteira, comissão)",
+    "Supply (compras emitidas)",
+    "Departamento Pessoal (folha e encargos)",
+    "Loggi e Lalamove (data da entrega)",
+    "Singu (cliente e ramo)",
+    "Fator X (previsões guardadas)",
+    "Contador (regime e ficha tributária de cada empresa)"
+  ],
+  "estado": "aguardando implantação",
+  "estado_nota": "O financeiro real ainda está no sistema antigo (cerca de 5.256 parcelas contra cerca de 20 títulos de teste no Finance) e o Finance não publica contas a receber nem caixa. O regime tributário das três empresas não está escrito e a consulta ao contador não foi enviada.",
+  "entrada": [
+    {"nome": "Caixa disponível e dias de caixa", "o_que_e": "Saldo conferido das contas e por quantos dias ele paga as contas se nada entrar."},
+    {"nome": "Semana mais apertada das próximas 13", "o_que_e": "Menor saldo previsto, a distância até o caixa mínimo e a data em que o caixa cruza o mínimo."},
+    {"nome": "A receber: total e vencido", "o_que_e": "Boletos em aberto, quanto já venceu e o percentual de inadimplência."},
+    {"nome": "A pagar em 7 e em 30 dias", "o_que_e": "O que já está lançado mais o que ainda vai ser lançado, com os impostos em destaque."},
+    {"nome": "Faturamento e margem do mês", "o_que_e": "Notas emitidas e margem de contribuição, com o marcador do ponto de equilíbrio."},
+    {"nome": "Impostos: pagos no mês e a pagar em 30 dias", "o_que_e": "Guias pagas e o que vem, separado em guia emitida, apurado e estimado."}
+  ],
+  "familias": [
+    {
+      "pergunta": "Tenho dinheiro para atravessar as próximas semanas?",
+      "indicadores": [
+        "Caixa disponível — saldos das contas e aplicações de resgate imediato, conferidos com o extrato; sem limite de crédito.",
+        "Caixa livre — caixa disponível menos imposto apurado, folha, comissão e compras comprometidas dos próximos 30 dias.",
+        "Dias de caixa — caixa disponível dividido pela saída média diária dos últimos 90 dias.",
+        "Fluxo de caixa das próximas 13 semanas — saldo semana a semana, título a título, pela data provável de pagamento de cada cliente.",
+        "Semana mais apertada — a de menor saldo previsto entre as 13, com a distância até o caixa mínimo do dono.",
+        "Acerto da previsão — previsto contra realizado por categoria, em janela de 4 semanas, com entradas e saídas separadas.",
+        "Endividamento — saldo de empréstimos, antecipações e limite usado, com a parcela mensal e os juros do mês."
+      ]
+    },
+    {
+      "pergunta": "O cliente está pagando o que comprou?",
+      "indicadores": [
+        "A receber total e vencido — boletos em aberto, separados em a vencer e vencidos, em valor e quantidade.",
+        "Vencidos por idade — valor vencido em faixas de atraso: 1 a 15, 16 a 30, 31 a 60, 61 a 90 e mais de 90 dias.",
+        "Inadimplência — valor vencido há mais de 15 dias sobre o faturado a prazo em 12 meses; ao lado, as perdas do ano.",
+        "Atraso médio além do prazo — dias entre o vencimento e o pagamento real dos títulos pagos no período.",
+        "Prazo médio de recebimento — dias entre emitir a nota e o dinheiro entrar; fica como referência, lido com o atraso médio.",
+        "Cobrança do mês — do que venceu no mês, quanto foi recebido; o que não entrou vira lista de cobrança.",
+        "Concentração dos recebíveis — quanto do a receber está nos 5 maiores clientes e a fatia do maior deles."
+      ]
+    },
+    {
+      "pergunta": "Para quem estou vendendo a prazo, e com que risco?",
+      "indicadores": [
+        "Tempo da análise de crédito — horas até a decisão de crédito, que vem antes da formalização; prazo do dono: 2 horas úteis.",
+        "Fila de análise de crédito — pedidos aguardando decisão, em quantidade, valor e horas paradas.",
+        "Limite de crédito usado por cliente — boletos em aberto mais pedidos em produção, sobre o limite aprovado.",
+        "Clientes acima do limite ou em atraso com pedido novo — lista com o valor exposto.",
+        "Vendas liberadas por exceção — pedidos aprovados fora da regra de crédito, em quantidade e valor, com quem autorizou.",
+        "Perda por cliente novo e antigo — vencido há mais de 90 dias separado entre primeiro pedido e clientes recorrentes."
+      ]
+    },
+    {
+      "pergunta": "O que vai sair, quando, e o que ainda não está lançado?",
+      "indicadores": [
+        "A pagar em 7 e em 30 dias — títulos lançados por tipo: fornecedor, folha, imposto, frete, gravadora externa, comissão e fixas.",
+        "A pagar vencido — o que a empresa deixou passar do vencimento, em valor e dias, com juros e multa estimados.",
+        "Previsão de contas a pagar em 30, 60 e 90 dias — lançado mais a lançar, sempre separados; a parte a lançar vai em faixa.",
+        "Compras comprometidas ainda sem título — compras já emitidas ao fornecedor cujo boleto ainda não chegou ao financeiro.",
+        "Comissões a pagar — por vendedor; provisionada na formalização, firme 15 dias depois; único estorno é cancelamento.",
+        "Prazo médio de pagamento — dias, em média, entre receber a nota do fornecedor e pagar.",
+        "Dias de dinheiro empatado por pedido — dias entre pagar o fornecedor e receber do cliente; média do mês e os 10 piores."
+      ]
+    },
+    {
+      "pergunta": "A empresa está dando lucro?",
+      "indicadores": [
+        "Faturamento — notas emitidas, sem canceladas e devoluções; por dia, mês e acumulado do ano.",
+        "Resultado do mês em uma coluna — do faturamento ao lucro líquido, passando por receita líquida, margem de contribuição e resultado operacional.",
+        "Margem do mês — margem de contribuição sobre a receita líquida; o detalhe fica no painel Rentabilidade.",
+        "Ponto de equilíbrio — faturamento que paga todas as contas, e em que dia do mês ele foi atingido.",
+        "Despesas e custos por categoria — o que saiu no mês em poucas categorias, em valor, percentual e variação.",
+        "Despesas por centro de custo contra o orçamento — gasto de cada área contra o orçado; destaque só para quem estourou.",
+        "Despesas fixas sobre o faturamento — mês a mês; subir sem o faturamento subir é o sinal mais cedo de aperto."
+      ]
+    },
+    {
+      "pergunta": "Quanto o governo leva e o que vence?",
+      "indicadores": [
+        "Impostos pagos — guias pagas no mês e no ano, por tributo e por empresa emissora.",
+        "Carga tributária sobre o faturamento — impostos do mês sobre o faturamento, abertos em venda e em lucro e folha.",
+        "Impostos a pagar em três estados — guia emitida, apurado sem guia e estimado; nunca somados sem rótulo.",
+        "Previsão de impostos em 30, 60 e 90 dias — estimada por tributo com a ficha de cada empresa; sem ficha, fica 'aguardando contador'.",
+        "Calendário de vencimentos — próximos 45 dias com cada guia, valor e situação; as datas vêm do cadastro do Finance.",
+        "Imposto de venda para outros estados — diferença de alíquota e substituição tributária, por estado de destino.",
+        "Multas e juros de impostos — o que foi pago a mais por atraso ou erro, no mês e no ano; o objetivo é zero."
+      ]
+    },
+    {
+      "pergunta": "Posso confiar nesses números?",
+      "indicadores": [
+        "Conciliação bancária pendente — lançamentos do extrato sem par no sistema, em quantidade, valor e dias do mais antigo.",
+        "Data da última conciliação por conta — selo que acompanha o número de caixa.",
+        "Pedidos entregues sem nota emitida — quantidade, valor e dias desde a entrega.",
+        "Notas sem boleto e boletos sem nota — quantidade e valor.",
+        "Lançamentos sem categoria ou centro de custo — quantidade e valor; acima do limite, o resumo de despesas perde valor.",
+        "Dia do fechamento do mês — dia útil em que o mês anterior ficou todo lançado e conciliado."
+      ]
+    },
+    {
+      "pergunta": "Bloco Controles: alguma venda, comissão ou desconto saiu da regra?",
+      "indicadores": [
+        "Pedido formalizado sem pagamento — pedidos formalizados para os quais não há pagamento correspondente.",
+        "Comissão sobre pedido cancelado — comissão contada em pedido que foi cancelado.",
+        "Desconto acima da alçada — desconto maior que a alçada do vendedor, de 10%.",
+        "Venda abaixo de 2 vezes o custo — pedidos fechados abaixo do piso do dono, que gera aviso e não bloqueio."
+      ]
+    }
+  ],
+  "alertas": [
+    {"nome": "Caixa abaixo do mínimo", "regra": "Alguma das próximas 4 semanas com saldo previsto abaixo do caixa mínimo. Mínimo = [SUA META]; sugestão inicial: 1 folha mais os impostos do mês.", "quando": "na hora"},
+    {"nome": "Data em que o caixa cruza o mínimo", "regra": "Aviso 'caixa abaixo do mínimo em N dias', com a data, por duas atualizações seguidas.", "quando": "na hora"},
+    {"nome": "Dias de caixa abaixo do piso", "regra": "Menos de 15 dias de caixa (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Imposto ou folha sem saldo", "regra": "Vencimento em até 3 dias úteis sem saldo previsto para pagar.", "quando": "na hora"},
+    {"nome": "Guia de imposto vencida", "regra": "Guia vencida e não paga há 1 dia.", "quando": "na hora"},
+    {"nome": "Grande cliente em atraso", "regra": "Cliente entre os 5 maiores saldos com boleto vencido há mais de 7 dias (valor inicial da decisão Q29).", "quando": "na hora"},
+    {"nome": "Pedido novo para cliente em atraso", "regra": "Pedido liberado para cliente com boleto vencido ou acima do limite, sem autorização registrada: qualquer ocorrência.", "quando": "na hora"},
+    {"nome": "Crédito parado", "regra": "Pedido com prazo próximo parado na análise de crédito há mais de 2 horas úteis (regra do dono).", "quando": "na hora"},
+    {"nome": "Imposto acima do provisionado", "regra": "Valor apurado do mês passa do estimado em mais de 10% (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Boletos vencidos ontem", "regra": "Todos os boletos que venceram ontem sem pagamento, somados em uma linha, com os 3 maiores.", "quando": "resumo das 8h"},
+    {"nome": "A pagar hoje e amanhã", "regra": "Todos os títulos a pagar hoje e amanhã, somados.", "quando": "resumo das 8h"},
+    {"nome": "Inadimplência acima do limite", "regra": "Mais de 3% do faturado a prazo em 12 meses, contando vencidos há mais de 15 dias (percentual é proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Concentração do a receber", "regra": "Um cliente com mais de 20% do a receber (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Conciliação atrasada", "regra": "Pendência de conciliação bancária com mais de 3 dias úteis (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Pedido entregue sem nota", "regra": "Entregue há mais de 2 dias úteis sem nota emitida (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Centro de custo estourando", "regra": "Mais de 10% acima do orçado no acumulado do mês (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Previsão de caixa errando muito", "regra": "Erro acima de 15% em recebimentos por 2 semanas seguidas (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Multa ou juros de imposto", "regra": "Qualquer valor pago de multa ou juros de imposto.", "quando": "resumo das 8h"},
+    {"nome": "Compra sem título", "regra": "Compra emitida há mais de 5 dias sem título lançado (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Recebimento da semana fraco", "regra": "Recebimento esperado da semana abaixo de 80% do lançado (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Saídas concentradas", "regra": "Uma semana com mais de 40% das saídas do mês (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Caixa não aguenta atraso geral", "regra": "Se todos os clientes atrasarem 15 dias a mais, o caixa cruza o mínimo em até 8 semanas (proposta inicial, ajustável; canal não definido).", "quando": "só no painel"},
+    {"nome": "Cliente que costuma atrasar com pedido alto", "regra": "Pedido novo acima do limite aprovado para cliente do grupo 'costuma atrasar' (canal não definido).", "quando": "só no painel"},
+    {"nome": "Perda esperada alta", "regra": "Perda esperada dos vencidos acima de [SUA META]% do faturado a prazo; só liga com 12 meses de títulos (canal não definido).", "quando": "só no painel"},
+    {"nome": "Pico de dinheiro empatado", "regra": "Caixa exigido pelos pedidos já fechados maior que o caixa livre (canal não definido).", "quando": "só no painel"},
+    {"nome": "Perto de mudar de faixa de imposto", "regra": "Faturamento de 12 meses projetado cruza um limite do regime nos próximos 3 meses; só liga depois da resposta do contador (canal não definido).", "quando": "só no painel"}
+  ],
+  "previsoes": [
+    {"nome": "A receber pela data provável", "como": "No dia 1 usa o vencimento mais um atraso-padrão declarado na tela; aos 3 meses usa o atraso típico de cada cliente; aos 12, a taxa de perda por faixa de atraso."},
+    {"nome": "A pagar em 30, 60 e 90 dias", "como": "No dia 1 soma títulos lançados, folha, recorrentes e compras emitidas sem título; aos 3 meses estima o que falta lançar pela carteira de pedidos."},
+    {"nome": "Caixa em 13 semanas e semana mais apertada", "como": "No dia 1 usa saldo conciliado e lançamentos; semanas 1 a 4 são quase só fato e 9 a 13 quase só premissa; aos 6 meses a faixa é calibrada pelos erros passados."},
+    {"nome": "Cenários de caixa", "como": "Três choques, um por vez: todos os clientes atrasam mais, o maior cliente não paga, as vendas novas caem pela metade; a resposta é a semana em que o caixa cruza o mínimo."},
+    {"nome": "Risco de atraso de pagamento por cliente", "como": "Três grupos: costuma pagar em dia, costuma atrasar e sem histórico; componentes abertos, sem nota única; pontuação com modelo só aos 24 meses."},
+    {"nome": "Perda esperada por idade do vencido", "como": "No início mostra só as faixas de atraso e o valor; a taxa de perda de cada faixa só liga com 12 meses de títulos da casa."},
+    {"nome": "Comissões a pagar", "como": "Quase fato desde o dia 1: basta a data de formalização, porque a comissão fica firme 15 dias depois e só estorna em cancelamento."},
+    {"nome": "Dinheiro empatado pela carteira de pedidos", "como": "Para cada pedido fechado lança pagamentos e recebimento na data provável; mostra o ponto mais baixo, semana a semana."},
+    {"nome": "Impostos a pagar em 30, 60 e 90 dias", "como": "No dia 1 mostra guias emitidas e valores apurados; o estimado só liga com a ficha tributária da empresa, senão cartão cinza 'aguardando contador'."},
+    {"nome": "Distância até a próxima faixa ou limite do regime", "como": "Soma o faturamento dos últimos 12 meses com as vendas previstas; só liga depois de o contador confirmar o regime e se as três empresas somam."},
+    {"nome": "Cartão padrão e página 'posso confiar?'", "como": "Número mais provável, faixa, fato contra estimado, acerto e selo de maturidade; um clique abre erro médio, viés e ganho sobre a conta simples."}
+  ],
+  "okrs": [
+    "Nunca ser surpreendido pelo caixa: dias de caixa acima de [SUA META] em todas as semanas do trimestre; erro da previsão de recebimentos abaixo de [SUA META]% toda semana; [SUA META] semanas com saldo real abaixo do caixa mínimo.",
+    "Receber mais rápido o que já foi vendido: atraso médio além do prazo em [SUA META] dias; valor vencido há mais de 15 dias em [SUA META]% do faturado a prazo; tempo entre a entrega e a nota em [SUA META] dia(s).",
+    "Decidir crédito sem atrasar o pedido: análise de crédito em 2 horas úteis (prazo já escrito pelo dono); vendas liberadas por exceção em [SUA META] por mês.",
+    "Fechar o mês cedo e pagar ao governo só o devido: fechar o mês até o [SUA META]º dia útil, com conciliação em dia; zerar multas e juros de impostos no trimestre; simulação de caixa de 2027 com a nova regra de impostos revisada pela contabilidade até [SUA META].",
+    "Ter previsão em que dá para confiar: ficha tributária das três empresas preenchida e validada pelo contador até [SUA META]; diferença entre imposto estimado e apurado em [SUA META]%; erro das entradas de caixa em janela de 4 semanas em [SUA META]%."
+  ],
+  "decisoes": [
+    "Q54 — Três empresas emissoras, juntas e separadas: seletor no topo para todo número financeiro, fiscal e de vendas.",
+    "Q56 — Bloco Controles: pedido formalizado sem pagamento, comissão sobre pedido cancelado, desconto acima da alçada e venda abaixo de 2 vezes o custo.",
+    "Q36 — Caixa em 13 semanas pela data provável de pagamento; impostos em três estados com ficha por empresa; conta por regra, a IA só explica.",
+    "Q64/Q66 — Uma previsão só, guardada no Fator X; o Finance mantém as telas e passa a ler de lá.",
+    "Q65 — A empresa emissora só é definida no fechamento do pedido; realizado e pedidos formalizados saem por empresa.",
+    "Q29/Q30 — Conta vencida há mais de 7 dias é valor inicial de alerta; limites ajustáveis na área de administração.",
+    "Q51 — O painel lê só os sistemas novos, sem ponte para o sistema antigo; mostra 'aguardando implantação' até o financeiro migrar.",
+    "Q55 — Sem carga do passado; comparações com o ano anterior e previsões mostram 'histórico em formação'.",
+    "Q53 — Margem e custo restritos ao dono e ao Coordenador Comercial.",
+    "Q7/Q31 — Três níveis: empresa, centro de custo e colaborador, com recortes por cliente, ramo, pedido, fornecedor e tributo.",
+    "Q4/Q57 — O painel só lê; cada item abre no Finance ou no sistema dono.",
+    "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel; só os confiáveis passam ao WhatsApp."
+  ],
+  "depende_de": [
+    "Todos os sistemas: cadastrar o Promo 360 como destino dos dados e liberar a leitura dos indicadores.",
+    "Finance: fazer a conta a receber nascer do pedido formalizado, com vencimento, cliente, empresa emissora e data de pagamento.",
+    "Finance: publicar títulos a pagar, despesas recorrentes e saldo por conta com a data da última conciliação.",
+    "Finance: cadastrar as três empresas emissoras e a ficha tributária de cada uma, com validade por parâmetro, e publicar guias emitidas e valores apurados.",
+    "Finance: guardar o caixa mínimo como parâmetro do dono e receber a comissão apurada pelo Champions.",
+    "Supply: publicar compra emitida com valor, fornecedor, datas e condição de pagamento, e parar de marcar pagamento como pago sozinho.",
+    "Champions: publicar a comissão com data de formalização e data em que fica firme, e corrigir a venda aprovada pelo botão que não gera comissão.",
+    "Departamento Pessoal: informar valor e data da folha e dos encargos do mês seguinte, e os feriados.",
+    "Fator X: guardar a previsão de cada dia, medir acerto e viés, e ligar-se ao Finance e ao Champions, com que hoje não tem ligação.",
+    "Contador: responder regime, limites e datas de cada uma das três empresas (25 perguntas prontas)."
+  ],
+  "atencao": [
+    "O regime tributário das três empresas não está escrito. Enquanto o contador não responder as perguntas principais, a previsão de impostos roda só em modo de reserva (carga dos últimos meses vezes o faturamento previsto) ou fica cinza.",
+    "Pergunta mais importante ao contador: se as receitas das três empresas se somam para o limite do Simples. O detalhe da lei não foi conferido no texto original.",
+    "Reforma tributária em 2027: a nova contribuição substitui PIS e Cofins. A alíquota de 10,5% vem de fonte secundária, não verificada; ela substitui os 11,3% citados antes.",
+    "Pagamento dividido (o imposto é separado quando o cliente paga): previsto para o 2º semestre de 2027, opcional e entre empresas; a data de obrigatoriedade é incerta. Parte do recebimento deixará de passar pelo caixa.",
+    "O painel não traz dias fixos de vencimento de imposto: as datas vêm do cadastro do Finance e do contador, porque não foram todas conferidas em fonte oficial.",
+    "O Finance tem hoje uma empresa cadastrada; as outras duas mostram 'aguardando implantação' no seletor.",
+    "Saldo de banco sem conciliação é palpite: o selo 'conciliado até' fica ao lado do caixa.",
+    "O caixa mínimo é um valor que o dono precisa definir; a sugestão inicial é 1 folha mais os impostos do mês.",
+    "O custo de construir o registro diário de previsões no Fator X será apresentado ao dono antes de construir (Q64).",
+    "Transferências entre as três empresas aparecem em linha própria no consolidado, para não inflar entrada e saída; é proposta e depende de como o Finance registra."
+  ],
+  "divergencias": [
+    "Análise de crédito: o corpo usava 4 horas úteis no alerta; a regra do dono é 2 horas úteis. Usei 2.",
+    "Inadimplência: o corpo contava vencido há mais de 30 dias; a regra do dono é 15 dias. Usei 15 no indicador, no alerta e no OKR.",
+    "Ordem da jornada: o corpo media o crédito a partir do 'pedido formalizado'; a correção diz que o crédito vem antes da formalização. Ajustei a definição.",
+    "Comissão a pagar: o corpo dizia 'devida quando faturado e, se for a regra, recebido'; a regra do dono é provisionada na formalização e firme 15 dias depois.",
+    "Fluxo de 13 semanas: o corpo dizia 'semanas 1 a 4 fato, 5 a 13 previsão'; o complemento aprovado diz 1 a 4 quase só fato e 9 a 13 quase só premissa, título a título. Usei o complemento.",
+    "Impostos a pagar: o corpo separava 'apurado' e 'previsto'; o complemento aprovado usa três estados (guia emitida, apurado sem guia, estimado). Usei o complemento.",
+    "Alíquota da nova contribuição em 2027: o corpo citava 11,3%; o complemento cita 10,5%, de fonte secundária. Nenhuma das duas foi verificada no texto oficial.",
+    "Bloco Controles (Q56): a decisão só dá os nomes dos quatro controles, sem definição nem limite. Entrou como bloco à parte, além das sete famílias; as definições detalhadas ainda precisam ser escritas.",
+    "Alertas vindos do complemento sem canal definido (cenário de atraso geral, cliente que costuma atrasar, perda esperada, pico de dinheiro empatado, faixa de imposto) ficaram 'só no painel'. 'Caixa cruza o mínimo' e 'imposto acima do provisionado' ficaram 'na hora' porque estão sob o título de alerta crítico; confirmar.",
+    "Dúvida: 'pedido entregue sem nota' continua no painel, embora a correção diga que a nota sai antes do despacho. Mantive como controle de exceção, porque o legado já avisava 'entregue sem faturamento'.",
+    "Dúvida: a correção do painel diz que 'a migração só leva títulos em aberto', e a Q55 diz 'sem carga do passado'. Entendi que títulos em aberto entram como obrigação atual, não como histórico; confirmar.",
+    "Dúvida: margem do mês e resultado completo aparecem neste painel, mas a Q53 restringe margem ao dono e ao Coordenador Comercial. Se outro usuário receber o Financeiro, esses números devem ficar ocultos para ele."
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "n": 9,
+  "nome": "Comunicação",
+  "pergunta": "Algum cliente ou fornecedor está esperando resposta agora, quem está falando com quem, e o que foi dito e prometido nessas conversas?",
+  "quem_ve": "O dono (master). Outros usuários só se o dono liberar este painel; todo usuário nasce no DP e entra com confirmação em duas etapas. Números por colaborador e comparação entre pessoas só para quem o dono liberar, nunca em tela coletiva.",
+  "fontes": [
+    "Zapp (WhatsApp da empresa)",
+    "Hello (telefone da empresa)",
+    "Fuxico → Singu (e-mail corporativo; integração a construir)",
+    "Singu (clientes, fornecedores e transportadoras)",
+    "Fator X (resumos e leituras por IA)",
+    "Gifts e Champions (orçamentos e pedidos)",
+    "Supply e Loggi (compras e transporte)",
+    "DP V3 (escala de trabalho de cada colaborador)"
+  ],
+  "estado": "aguardando implantação",
+  "estado_nota": "O atendimento real ainda corre no Whaticket e no celular, e a telefonia no Bitrix; o painel só lê os sistemas novos. Faltam ainda a leitura do Gmail pelo Fuxico, a ligação do Fator X com Zapp, Hello e e-mail, e a porta de envio de alertas do Zapp.",
+  "entrada": [
+    {"nome": "Clientes aguardando agora", "o_que_e": "Conversas de WhatsApp com a última mensagem do cliente sem resposta de uma pessoa, e a maior espera."},
+    {"nome": "Tempo de 1ª resposta de hoje", "o_que_e": "Mediana e percentual respondido dentro do alvo, comparado à semana passada; conta só o horário de trabalho."},
+    {"nome": "Ligações perdidas sem retorno", "o_que_e": "Ligações de clientes que ninguém atendeu e que ainda não foram retornadas."},
+    {"nome": "E-mails de clientes sem resposta há mais de 24 horas úteis", "o_que_e": "E-mails de clientes e fornecedores parados, com dono e dias sem resposta."},
+    {"nome": "Promessas vencidas e reclamações de hoje", "o_que_e": "Compromissos assumidos na conversa que passaram da data e conversas em que o cliente reclama, lidos por IA."},
+    {"nome": "Clientes da carteira sem contato há mais de 60 dias", "o_que_e": "Clientes ativos sem contato real, com o valor que compraram nos últimos 12 meses."}
+  ],
+  "familias": [
+    {
+      "pergunta": "Velocidade — tem cliente esperando?",
+      "indicadores": [
+        "Clientes aguardando agora — conversas de WhatsApp sem resposta humana, com o tempo de espera de cada uma, da mais antiga à mais nova.",
+        "Tempo de 1ª resposta no WhatsApp — da primeira mensagem do cliente à primeira resposta de uma pessoa; mediana e percentual dentro do alvo.",
+        "Tempo de resposta durante a conversa — mediana entre cada mensagem do cliente e a resposta seguinte, depois da primeira resposta.",
+        "1ª resposta por horário e dia da semana — a mesma medida por hora e dia, para achar os buracos (almoço, início da manhã).",
+        "Ligações perdidas e tempo de retorno — recebidas não atendidas, quantas foram retornadas, em quanto tempo, e quantas seguem sem retorno.",
+        "Tempo de resposta de e-mail — do e-mail recebido à resposta; mediana e percentual em até 4 e até 24 horas úteis.",
+        "E-mails sem resposta há mais de 24 horas úteis — lista de e-mails de clientes e fornecedores parados, com dono e dias."
+      ]
+    },
+    {
+      "pergunta": "Volume e esforço — quem fala com quem, e quanto?",
+      "indicadores": [
+        "Ligações feitas — quantidade por colaborador, para quem, duração de cada uma e tempo total falado no dia.",
+        "Ligações recebidas — quantidade por colaborador, de quem, duração, e atendidas × perdidas.",
+        "Conversas ativas × passivas — quantas conversas o colaborador iniciou e quantas respondeu, e a proporção entre as duas.",
+        "E-mails enviados e recebidos — por colaborador, separando clientes, fornecedores e internos; e-mail interno só é contado, nunca lido.",
+        "Conversas simultâneas — maior número de conversas abertas ao mesmo tempo por pessoa, por hora; mostra sobrecarga, não cobrança.",
+        "Ligações tentadas sem sucesso — ligações feitas não atendidas pelo outro lado ou com menos de 20 segundos, por colaborador.",
+        "Mensagens fora do expediente — mensagens, ligações e e-mails fora da escala, por pessoa e semana; sinal de sobrecarga, não mérito."
+      ]
+    },
+    {
+      "pergunta": "Carteira — algum cliente ficou sem contato?",
+      "indicadores": [
+        "Clientes sem contato há X dias — clientes ativos sem contato real em 30, 60 e 90 dias, com o valor comprado em 12 meses.",
+        "Dias desde o último contato — para cada cliente, quantos dias desde o último contato real, e quem fez.",
+        "Contatos por cliente — contatos reais de cada cliente no mês, por canal, contra o mês anterior.",
+        "Canal preferido do cliente — por qual canal o cliente mais inicia conversa e mais responde.",
+        "Clientes atendidos por uma pessoa só — clientes relevantes que só falaram com um colaborador em 6 meses.",
+        "Contatos sem cadastro — conversas e ligações com números ou e-mails não ligados a cliente ou fornecedor cadastrado."
+      ]
+    },
+    {
+      "pergunta": "Conteúdo — o que foi dito e prometido?",
+      "indicadores": [
+        "Resumo diário por colaborador — até 5 frases, só fatos, sobre o que a pessoa tratou com clientes e fornecedores no dia.",
+        "Resumo sob demanda por cliente ou conversa — histórico resumido do que foi combinado, por ordem de data.",
+        "Promessas e pendências abertas — compromissos assumidos na conversa, com responsável e data, e quantos venceram sem cumprimento.",
+        "Reclamações detectadas — conversas em que o cliente reclama de prazo, qualidade, preço ou atendimento, com o trecho e o pedido.",
+        "Temas do período — do que os clientes mais falaram, em quantidade de conversas por tema.",
+        "Objeções na venda — motivos citados pelo cliente para não fechar (preço, prazo, produto, concorrente), por quantidade de conversas.",
+        "Tom da conversa — marca conversas com sinal de irritação ou urgência; é indício para abrir a conversa, não nota."
+      ]
+    },
+    {
+      "pergunta": "Conversão — conversa vira orçamento e pedido?",
+      "indicadores": [
+        "Contato → orçamento → pedido, por canal — de cada 100 conversas novas, quantas viraram orçamento e pedido, em quantidade e valor.",
+        "Tempo do primeiro contato ao orçamento enviado — horas úteis entre o pedido de preço e o envio do orçamento.",
+        "Follow-up de orçamento — orçamentos com pelo menos um contato do vendedor em até 2 dias úteis após o envio, e os sem nenhum.",
+        "Orçamentos parados sem retorno — abertos em que o último contato foi nosso e o cliente não respondeu, em quantidade e valor.",
+        "Conversão por velocidade — taxa de orçamento que vira pedido, por faixa de tempo de 1ª resposta.",
+        "Proposta aberta por link — propostas com link rastreável que foram clicadas, e quantas vezes; nunca por e-mail aberto."
+      ]
+    },
+    {
+      "pergunta": "Fornecedores e transportadoras — eles respondem a tempo?",
+      "indicadores": [
+        "Tempo de resposta do fornecedor a cotação — horas úteis entre o pedido de preço e a resposta, em mediana por fornecedor.",
+        "Pedidos de posição sem resposta — perguntas nossas a fornecedor, gravadora ou transportadora sem resposta há mais de 4 horas úteis.",
+        "Nosso tempo de resposta ao fornecedor — mediana do tempo que a nossa equipe leva para responder fornecedor e transportadora.",
+        "Contatos por pedido de compra — mensagens e ligações necessárias por pedido de compra, por fornecedor.",
+        "Reclamações nossas ao fornecedor — conversas em que a nossa equipe reclama de atraso, erro ou falta, por fornecedor."
+      ]
+    }
+  ],
+  "alertas": [
+    {"nome": "Cliente aguardando 1ª resposta", "regra": "Cliente sem 1ª resposta há mais de 15 minutos em horário comercial; segundo marco aos 30 minutos (regra do Zapp). A RN-16 fala em 1 hora útil: confirmar qual vale.", "quando": "na hora"},
+    {"nome": "Ligação perdida sem retorno", "regra": "Ligação perdida de cliente sem retorno há mais de 2 horas úteis (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Reclamação em pedido em andamento", "regra": "Qualquer reclamação detectada em cliente com pedido em andamento (proposta inicial, ajustável).", "quando": "na hora"},
+    {"nome": "Promessa vencida ligada a prazo", "regra": "Promessa com data vencida ligada a prazo de entrega ou a orçamento com evento marcado, sem mensagem posterior que a cumpra.", "quando": "na hora"},
+    {"nome": "E-mails parados", "regra": "E-mails de clientes e fornecedores sem resposta há mais de 24 horas úteis (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Orçamento sem follow-up", "regra": "Orçamentos enviados sem nenhum contato do vendedor em 2 dias úteis (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Carteira sem contato", "regra": "Clientes ativos sem contato real há mais de 60 dias, em lista ordenada pelo valor comprado (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Fornecedor sem responder", "regra": "Fornecedor sem responder cotação ou posição há mais de 24 horas úteis (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Sobrecarga de conversas", "regra": "Colaborador com mais de 8 conversas simultâneas por mais de 1 hora (proposta inicial, ajustável).", "quando": "resumo das 8h"},
+    {"nome": "Mensagens fora do expediente", "regra": "Colaborador com mensagens fora do expediente em 3 ou mais dias da semana; sinal de sobrecarga e de risco trabalhista, com destino no DP.", "quando": "resumo das 8h"},
+    {"nome": "Contatos sem cadastro", "regra": "Mais de 10% das conversas do dia com contatos sem cadastro (proposta inicial, ajustável).", "quando": "resumo das 8h"}
+  ],
+  "previsoes": [],
+  "okrs": [
+    "Nenhum cliente esperando — responder [SUA META]% das conversas novas de WhatsApp em até [SUA META] minutos, dentro do expediente.",
+    "Nenhum cliente esperando — retornar [SUA META]% das ligações perdidas em até [SUA META] minutos.",
+    "Nenhum cliente esperando — reduzir os e-mails de clientes sem resposta há mais de 24 horas para [SUA META] por dia.",
+    "Orçamento rápido e acompanhado — reduzir o tempo do primeiro contato ao orçamento enviado para [SUA META] horas úteis.",
+    "Orçamento rápido e acompanhado — fazer follow-up em [SUA META]% dos orçamentos em até 2 dias úteis.",
+    "Carteira inteira em contato — reduzir os clientes ativos sem contato há mais de 60 dias para [SUA META]% da carteira.",
+    "Carteira inteira em contato — reduzir os contatos sem cadastro para [SUA META]% das conversas.",
+    "O que se promete, se cumpre — reduzir as promessas vencidas para [SUA META] por semana.",
+    "O que se promete, se cumpre — reduzir as reclamações detectadas por 100 pedidos para [SUA META]."
+  ],
+  "decisoes": [
+    "Q32 — Comunicação e Pessoas são dois painéis separados.",
+    "Q34 — O painel não liga caixa de e-mail: o Fuxico lê o Gmail e registra no Singu; o painel só consome os indicadores. Integração a construir.",
+    "Q35 — Resumos por IA: diário por colaborador e sob demanda por cliente ou conversa, gerados pelo Fator X.",
+    "Q29/Q30 — Limite inicial do dono: cliente sem resposta há mais de 15 minutos; limites, alvos e destinatários ajustáveis na administração.",
+    "Q15 — Aviso imediato só do crítico (WhatsApp); o restante no resumo diário das 8h (WhatsApp e e-mail).",
+    "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel; só os que se provarem confiáveis passam a chegar no WhatsApp.",
+    "Q41 — O dono quer comparação entre pessoas: valor, posição no grupo, média, melhor, lista ordenável e lado a lado; substitui o antigo sem ranking.",
+    "Q42 — Ligação e WhatsApp entram como trilhas da linha do dia (painel Pessoas); atividade fora do expediente tem destino obrigatório no DP.",
+    "Q7/Q31 — Três níveis em tudo: empresa → departamento → colaborador, com recortes por cliente, ramo e canal.",
+    "Q51 — Sem ponte para o legado: Whaticket e Bitrix não são lidos; o painel mostra aguardando implantação até a área migrar.",
+    "Q55 — Sem carga do passado: comparações e médias mostram histórico em formação até haver dado.",
+    "Q4/Q57 — O painel só mostra; cada item abre no sistema dono e nada é gravado em outro sistema.",
+    "Pedido direto do dono — ligações feitas e recebidas por colaborador, tempo de resposta, mensagens ativas e passivas, e-mails e resumos.",
+    "Regra do dono — mede velocidade, volume, cobertura e conteúdo; nunca resolução nem encerramento."
+  ],
+  "depende_de": [
+    "Migração: o atendimento precisa sair do Whaticket e do celular para o Zapp, e a telefonia do Bitrix para o Hello.",
+    "Zapp: publicar a 1ª resposta e o tempo de resposta por conversa, com hora e chave do colaborador, sem o texto.",
+    "Zapp: gravar quem respondeu cada mensagem, inclusive as respondidas pelo celular e espelhadas.",
+    "Zapp: construir a porta de envio de alertas (o painel pede o envio; não envia direto).",
+    "Hello: identificar o atendente pela chave do DP em cada ligação e ligar o ramal ao posto.",
+    "Fuxico: construir a leitura do Gmail e o registro no Singu (hoje só rastreia e-mail enviado).",
+    "Fator X: ligar-se ao Zapp, ao Hello e ao e-mail e gerar os resumos no molde aprovado, guardando os dados de origem.",
+    "Singu: responsável de cada empresa com a chave do DP, para medir carteira e contatos sem cadastro.",
+    "Gifts: registrar o pedido de orçamento recebido (hora e canal), além do orçamento criado.",
+    "Supply: evento de início de cotação e de compra e motivo de espera do fornecedor.",
+    "DP V3: publicar a escala individual com intervalo e a chave única do colaborador, para contar só o tempo de expediente.",
+    "Todos os sistemas produtores: cadastrar o Promo 360 como destino de evento e liberar a leitura dos indicadores."
+  ],
+  "atencao": [
+    "1ª resposta: valem 15 e 30 minutos em horário comercial; a RN-16 fala em 1 hora útil. Ponto a confirmar pelo dono.",
+    "Só canal da empresa: WhatsApp, ramal e e-mail corporativos. WhatsApp ou e-mail pessoal não é lido, mesmo aberto no computador da empresa (o TST anulou justa causa por isso em 2026).",
+    "E-mail: só caixas @promobrindes.com.br; resumo só de conversas com clientes e fornecedores; e-mail interno só é contado. Validar com o advogado.",
+    "Gravação e resumo de ligações por IA: exige aviso prévio aos dois lados; não há orientação da ANPD encontrada. Validar com o advogado antes de ligar.",
+    "Termo de ciência: o manual (RN-36) só permite ligar monitoramento depois de todos assinarem. O termo informa; a base legal precisa ser outra (advogado).",
+    "Fora do expediente: há condenações por cobrança via WhatsApp fora do horário. O indicador serve para ver sobrecarga e passivo, nunca para cobrar resposta à noite (DP).",
+    "Resumo, promessa, reclamação e tom vêm de IA: são indício, não fato. Cada item mostra o trecho e abre a conversa original; nenhuma cobrança sai só do resumo.",
+    "Antes de confiar nos resumos, comparar uma amostra com as conversas reais por duas semanas.",
+    "Volume de ligações e mensagens fica fora da tela de entrada, sem meta e sem lista ordenada: número cobrado vira número fabricado.",
+    "Vocabulário: a palavra inativo saiu. Usa-se ativo, ex-cliente e prospect, com a proteção de 180 dias (DD-41).",
+    "Alertas nascem em silêncio por 2 a 4 semanas (Q67) e dependem da porta de envio do Zapp, ainda a construir.",
+    "Sem histórico inicial: comparação com a semana passada e médias só aparecem depois de o sistema ser ligado.",
+    "As decisões do TST citadas vêm de notícias jurídicas; os textos originais não foram conferidos."
+  ],
+  "divergencias": [
+    "Alerta de 1ª resposta: o corpo dizia 60 min. Troquei por 15 min (valor do dono na Q29/Q30) com o marco de 30 min do Zapp; a RN-16 (1 h útil) ficou como ponto a confirmar.",
+    "Os arquivos não explicam o papel de cada um dos dois números (15 e 30 min). Tratei 15 como o disparo e 30 como segundo marco; confirmar.",
+    "Nível colaborador: o corpo dizia sem lista ordenada do melhor ao pior. Vale a Q41 (comparação aprovada), com as regras do complemento 42.",
+    "Q41 fala em comparar cada indicador; o complemento 42 tira volume de mensagens e ligações de qualquer lista ordenada. Segui o complemento (só pessoa × ela mesma); confirmar com o dono.",
+    "Promessa vencida: o corpo põe como crítico quando ligada a prazo ou evento; o complemento 42 (cruzamento 19) põe promessa sem ação no resumo. Mantive crítico só no caso ligado a prazo, por ser risco do pedido.",
+    "Objeções na venda: o corpo cita o Gifts como apoio; a seção 7.2 diz que motivo de perda é do Champions. Mantive a leitura por IA (Fator X); o motivo registrado vem do Champions.",
+    "Carteira: o corpo usa clientes ativos com 30, 60 e 90 dias sem contato; a regra de 180 dias (DD-41) trata de proteção de carteira. Mantive as duas, sem usar a palavra inativo.",
+    "Conversão por velocidade: o corpo fixava faixas (até 10 min, 1 h, 4 h). Deixei sem números; alinhar as faixas aos alvos de 15 e 30 min.",
+    "Previsões: nenhum dos arquivos lidos traz previsão para este painel; a lista ficou vazia."
+  ]
+}

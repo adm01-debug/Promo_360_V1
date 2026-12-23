@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo 360 aprovação do desenho</title>
+<meta name="claude:search" content="Página única de aprovação do desenho de um painel de gestão com treze painéis. Reúne as decisões tomadas, a ficha de cada painel com indicadores, alertas e dependências, o que falta para ligar e os pontos para advogado e contador. Navegação lateral por seção, leitura em tema claro ou escuro. Também chamada de especificação, documento de escopo ou resumo para aprovação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: coluna de navegação fixa à esquerda, conteúdo em coluna de leitura larga à direita; uma seção visível por vez */
+  --bg:#f3f5f6; --surface:#ffffff; --sunk:#eaeef0; --ink:#10181c; --muted:#56646c; --line:#d6dee2;
+  --accent:#0b5d6b; --accent-soft:#dcecee;
+  --ok:#1b7447; --ok-soft:#dff1e7; --warn:#93580a; --warn-soft:#fbecd2; --crit:#ab2a21; --crit-soft:#f9e1de; --none:#5f6b73; --none-soft:#e6eaec;
+  --display:"Sora",system-ui,"Segoe UI",sans-serif; --body:"Source Sans 3",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1316; --surface:#151d21; --sunk:#1b252a; --ink:#e6ecee; --muted:#98a6ad; --line:#28343b;
+    --accent:#62c3d1; --accent-soft:#143840;
+    --ok:#62c995; --ok-soft:#143326; --warn:#e3ad55; --warn-soft:#3a2a0f; --crit:#f08a80; --crit-soft:#3f1a17; --none:#9aa7ae; --none-soft:#222d33;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1316; --surface:#151d21; --sunk:#1b252a; --ink:#e6ecee; --muted:#98a6ad; --line:#28343b;
+  --accent:#62c3d1; --accent-soft:#143840;
+  --ok:#62c995; --ok-soft:#143326; --warn:#e3ad55; --warn-soft:#3a2a0f; --crit:#f08a80; --crit-soft:#3f1a17; --none:#9aa7ae; --none-soft:#222d33;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:1.85rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+h4{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+p{margin:0}
+ul{margin:0;padding-left:1.15rem}
+li+li{margin-top:.3rem}
+
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+nav{background:var(--surface);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;padding:0 8px}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.82rem;color:var(--muted);margin-top:2px}
+nav .grp{display:flex;flex-direction:column;gap:2px}
+nav h4{padding:0 8px 6px}
+nav a{display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover{background:var(--sunk)}
+nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a .num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem;min-width:1.3rem}
+nav a .dot{width:8px;height:8px;border-radius:50%;margin-left:auto;align-self:center;flex:none}
+main{padding:32px clamp(16px,4vw,48px) 64px;min-width:0}
+section[data-view]{display:none;max-width:1040px;flex-direction:column;gap:22px}
+section[data-view].on{display:flex}
+.lede{font-size:1.08rem;color:var(--muted);max-width:68ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{color:var(--muted);font-size:.92rem}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-crit{background:var(--crit-soft);color:var(--crit)} .p-none{background:var(--none-soft);color:var(--none)}
+.d-ok{background:var(--ok)} .d-warn{background:var(--warn)} .d-none{background:var(--none)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--sunk);border-radius:6px;padding:2px 9px;font-size:.85rem}
+.tag{font-family:var(--display);font-size:.72rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+.note.crit{border-color:var(--crit);background:var(--crit-soft)}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--display);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.link{cursor:pointer} tr.link:hover td{background:var(--sunk)}
+.ind{display:flex;flex-direction:column;gap:6px;list-style:none;padding:0}
+.ind li{margin:0;padding-left:14px;border-left:2px solid var(--line)}
+.ind b{font-weight:600}
+.entrada{counter-reset:e}
+.entrada .stat{counter-increment:e;position:relative;padding-top:30px}
+.entrada .stat::before{content:counter(e);position:absolute;top:10px;left:16px;font-family:var(--display);font-size:.75rem;font-weight:700;color:var(--accent)}
+.entrada .stat b{font-size:1rem;line-height:1.25}
+.head{display:flex;flex-direction:column;gap:10px}
+.head .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kicker{font-family:var(--display);font-size:.78rem;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.steps{counter-reset:s;list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;margin:0;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:.85rem}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-weight:600}
+.muted{color:var(--muted)}
+.menubtn{display:none}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  nav .grp{display:none} nav.open .grp{display:flex}
+  .menubtn{display:inline-flex;align-self:flex-start;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-weight:600}
+  main{padding-top:20px}
+}
+@media (prefers-reduced-motion:no-preference){nav a,tr.link td{transition:background .12s}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav id="nav" aria-label="Seções">
+  <div class="brand">Promo 360<small>Desenho para sua aprovação · 23/12/2026</small></div>
+  <button class="menubtn" id="menubtn" type="button" aria-expanded="false">Abrir o índice</button>
+  <div class="grp">
+    <h4>Aprovação</h4>
+    <a href="#resumo">Resumo</a>
+    <a href="#decisoes">Decisões tomadas</a>
+    <a href="#escolhas">Onde tive de escolher</a>
+    <a href="#como-funciona">Como o painel funciona</a>
+  </div>
+  <div class="grp" id="navpaineis"><h4>Os 13 painéis</h4></div>
+  <div class="grp">
+    <h4>Antes de ligar</h4>
+    <a href="#falta">O que falta para ligar</a>
+    <a href="#juridico">Advogado e contador</a>
+    <a href="#depois">Depois do aprovado</a>
+  </div>
+</nav>
+<main>
+
+<!-- ================= RESUMO ================= -->
+<section data-view="resumo">
+  <div class="head">
+    <span class="kicker">Para a sua confirmação final</span>
+    <h1>Promo 360: o desenho completo em uma página</h1>
+    <p class="lede">Tudo o que foi decidido nas rodadas de perguntas, já com as correções do manual do ecossistema e as quatro pesquisas de aprofundamento. Nada foi construído: não existe repositório, banco nem custo até aqui.</p>
+  </div>
+  <div class="grid g4" id="stats"></div>
+
+  <div class="note info"><b>O que você está aprovando.</b> O desenho: quais painéis existem, o que cada um mostra, quais alertas dispara, quem vê e de onde vem cada número. Limites de alerta e metas ficam ajustáveis na área de administração e não travam com esta aprovação.</div>
+
+  <div class="card">
+    <h2>Quatro pontos que eu decidi por você</h2>
+    <p class="muted">Você respondeu sem fechar estes detalhes. Valem como estão se você não disser o contrário.</p>
+    <ul>
+      <li><b>Turnos por setor (Q60).</b> Você pediu um local para gerenciar. Coloquei na tela de escalas do DP V3, que é o dono dos dados de jornada. O painel só lê.</li>
+      <li><b>Canal de aviso anônimo (Q62).</b> Você aprovou criar. Coloquei no DP V3.</li>
+      <li><b>Alertas de segurança física (Q67).</b> Vão ao WhatsApp desde o primeiro dia, como máquina de gravação em uso sem operador. Os demais ficam 2 a 4 semanas só dentro do painel, como você escolheu.</li>
+      <li><b>Onde a pessoa esteve (Q59).</b> Esse detalhe nasce desligado em todos os cargos. A chave fica na administração e você liga depois do parecer do advogado.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Os 13 painéis e o estado de cada um</h2>
+    <p class="muted">O estado diz se o sistema que fornece os números já tem dado real. Clique em uma linha para abrir a ficha.</p>
+    <div class="tablewrap"><table id="tpaineis"><thead><tr><th>Nº</th><th>Painel</th><th>Pergunta que responde</th><th>Indicadores</th><th>Alertas</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+    <div class="chips">
+      <span class="pill p-ok">pronto para ligar</span>
+      <span class="pill p-warn">liga em parte</span>
+      <span class="pill p-none">aguardando implantação</span>
+    </div>
+  </div>
+
+  <div class="note"><b>O que mais pesa na decisão.</b> A operação real ainda roda nos sistemas antigos. Como você decidiu ler só os sistemas novos (Q6 e Q51) e não carregar o passado (Q55), a maior parte dos painéis abre mostrando "aguardando implantação" e ganha número conforme cada área migra. A Gravação é a única área com dado real e leitura pronta hoje.</div>
+</section>
+
+<!-- ================= DECISÕES ================= -->
+<section data-view="decisoes">
+  <div class="head">
+    <span class="kicker">__N_DEC__ decisões registradas</span>
+    <h1>Decisões tomadas</h1>
+    <p class="lede">Cada linha é uma resposta sua. O selo "tem ponto a confirmar" marca onde completei um detalhe por conta própria.</p>
+  </div>
+  <div id="decwrap" style="display:flex;flex-direction:column;gap:22px"></div>
+  <div class="card">
+    <h2>Respondidas pelo manual do ecossistema</h2>
+    <p class="muted">Estas eu não te perguntei de novo porque você já tinha decidido no manual. Valem as regras de lá.</p>
+    <div class="tablewrap"><table><thead><tr><th>Assunto</th><th>Regra que vale</th><th>Origem</th></tr></thead><tbody>
+      <tr><td>Prazos de Estoque, Gravação e Logística</td><td>Aceite 15 min, recebimento 4 h, triagem 8 h, laser 24 h, manuseio 8 h, expedição 24 h. Estoque sem pedido: 30 dias</td><td class="n">DD-159</td></tr>
+      <tr><td>Produtividade por função</td><td>Closer: R$ 400 mil e 30 pedidos por mês. Mockup e cotação: 8 h úteis. Crédito: 2 h úteis. Perda de gravação: até 2%</td><td class="n">Manual</td></tr>
+      <tr><td>Frete interno e externo</td><td>Interno é a corrida Lalamove em São Paulo. Externo é a transportadora</td><td class="n">Manual</td></tr>
+      <tr><td>Piso de margem</td><td>Venda abaixo de 2 vezes o custo gera aviso, não bloqueio. Alçada do vendedor de 10%; acima, o Coordenador Comercial aprova</td><td class="n">DD-150</td></tr>
+      <tr><td>Rateio do frete</td><td>Por peso para transportadora. Por valor só quando o frete é cobrado do cliente como percentual</td><td class="n">DD-112</td></tr>
+      <tr><td>Tolerância de recebimento</td><td>Quantidade ±3%, unitário ±R$ 0,50, total ±R$ 50. Atraso de até 2 dias só é registrado</td><td class="n">DD-136</td></tr>
+      <tr><td>Comissão</td><td>Provisionada na formalização e firme 15 dias depois do pedido. Único estorno é cancelamento</td><td class="n">DD-21</td></tr>
+      <tr><td>Cliente parado</td><td>A palavra "inativo" saiu do vocabulário: ativo, ex-cliente ou prospect, com proteção de 180 dias</td><td class="n">DD-41</td></tr>
+      <tr><td>Inadimplência</td><td>A partir de 15 dias</td><td class="n">RN-09</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="note"><b>Dois limites do manual que não batem entre si.</b> Primeira resposta ao cliente: 15 e 30 minutos em uma regra, 1 hora útil em outra (RN-16). Tolerância de atraso no ponto: 10 minutos no RH atual, a confirmar com o DP. O painel começa com o mais apertado e você ajusta na administração.</div>
+</section>
+
+<!-- ================= ESCOLHAS ================= -->
+<section data-view="escolhas">
+  <div class="head">
+    <span class="kicker">Pontos em que os documentos não fechavam</span>
+    <h1>Onde tive de escolher</h1>
+    <p class="lede">Ao juntar as suas decisões, o manual e as pesquisas, alguns pontos ficaram sem resposta única. Abaixo está o que foi adotado em cada um. Vale assim se você não mudar.</p>
+  </div>
+  <div class="card">
+    <h2>Colaboradores</h2>
+    <div class="tablewrap"><table><thead><tr><th>Ponto</th><th>O que foi adotado</th><th>A alternativa</th></tr></thead><tbody>
+      <tr><td><b>O que entra na comparação entre pessoas</b> <span class="tag">Q41</span></td><td>Entram os indicadores de entrega, qualidade e prazo. Ficam fora da lista ordenada o tempo ativo no computador, a presença no posto e o volume de mensagens e ligações, que medem atividade e não resultado. Esses números continuam na ficha de cada pessoa</td><td>Comparar todos os indicadores, como você pediu ao pé da letra</td></tr>
+      <tr><td><b>Tamanho mínimo do grupo</b> <span class="tag">Q41</span></td><td>Posição no grupo só aparece em grupo de 5 ou mais pessoas. Hoje são os closers e o manuseio. Nos demais, a pessoa é comparada com o prazo da etapa e com ela mesma</td><td>Mostrar posição mesmo em grupo de 2 ou 3</td></tr>
+      <tr><td><b>Quem vê nomes lado a lado</b> <span class="tag">Q41</span></td><td>Só você. Um coordenador liberado vê a faixa do próprio time, sem nomes em ordem</td><td>Quem você liberar vê tudo</td></tr>
+      <tr><td><b>Risco e ausência por pessoa</b></td><td>Sentinela e Visão não mostram lista ordenada de pessoas por risco ou por ausência. A pontuação aparece em componentes e serve para ordenar a fila de conferência</td><td>Lista do maior ao menor também ali</td></tr>
+      <tr><td><b>Quem recebe alerta de risco de furto</b></td><td>Só você, porque o alerta pode envolver o próprio coordenador. A pesquisa sugere nomear um substituto para quando você não puder atender</td><td>Você, coordenador do setor e RH, como no posto descoberto</td></tr>
+      <tr><td><b>Tolerância de atraso no ponto</b></td><td>Segue a regra do DP: 10 minutos no RH atual, a confirmar com o DP</td><td>5 minutos, como estava no primeiro desenho</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>Dinheiro e vendas</h2>
+    <div class="tablewrap"><table><thead><tr><th>Ponto</th><th>O que foi adotado</th><th>A alternativa</th></tr></thead><tbody>
+      <tr><td><b>Margem fora da Rentabilidade</b> <span class="tag">Q53</span></td><td>A margem do mês aparece também na Visão geral e no Financeiro. Nessas duas telas o número fica oculto para quem não for você ou o Coordenador Comercial</td><td>Tirar a margem dessas duas telas</td></tr>
+      <tr><td><b>Conversão acima de 30%</b></td><td>A meta do manual não diz se é em quantidade de orçamentos ou em valor. O painel mostra as duas, e a meta fica em branco até você escolher</td><td>Fixar em quantidade ou em valor</td></tr>
+      <tr><td><b>Orçamento demorado</b></td><td>A meta é orçamento em 8 horas úteis. O alerta crítico toca com 1 dia útil, como proposta inicial</td><td>Alertar já ao passar das 8 horas úteis</td></tr>
+      <tr><td><b>Frete por produto</b></td><td>A Logística mede frete por pedido e por quilo. O frete por produto, que você pediu, fica na Rentabilidade, rateado por peso</td><td>Repetir na Logística</td></tr>
+      <tr><td><b>Frete interno</b> <span class="tag">Q46</span></td><td>Saiu o custo de veículo próprio. O frete interno continua no painel, agora como corrida Lalamove em São Paulo</td><td>Tirar o frete interno por inteiro</td></tr>
+      <tr><td><b>Bloco Controles</b> <span class="tag">Q56</span></td><td>Você aprovou os quatro sinais pelo nome. A definição de cada um foi escrita de forma mínima e pode precisar de ajuste</td><td>Você dita a regra de cada sinal</td></tr>
+      <tr><td><b>Pedido entregue sem nota</b></td><td>Continua como controle de exceção, embora pela regra a nota saia antes do despacho</td><td>Retirar</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>Operação e avisos</h2>
+    <div class="tablewrap"><table><thead><tr><th>Ponto</th><th>O que foi adotado</th><th>A alternativa</th></tr></thead><tbody>
+      <tr><td><b>Primeira resposta ao cliente</b></td><td>15 minutos dispara o aviso e 30 minutos é o segundo marco. Outra regra do manual fala em 1 hora útil</td><td>1 hora útil</td></tr>
+      <tr><td><b>Volume não localizado no estoque</b></td><td>Alerta com 2 horas de procura, como proposta inicial. O manual dá 24 horas para achar</td><td>24 horas</td></tr>
+      <tr><td><b>Envio parado na transportadora</b></td><td>24 horas úteis para pedido de prazo curto, como proposta inicial. O manual registra 48 horas</td><td>48 horas para todos</td></tr>
+      <tr><td><b>Etapas da jornada do pedido</b></td><td>A ordem foi corrigida: crédito antes da formalização e nota antes do despacho. A lista exata de etapas foi reconstruída e precisa do seu "de acordo"</td><td>Você dita as etapas</td></tr>
+      <tr><td><b>Conta de quem foi desligado</b></td><td>O painel Sistemas cobra a revogação no mesmo dia, como manda o manual. Um alerta do Sentinela ainda fala em 1 dia depois</td><td>Mesmo dia nos dois</td></tr>
+      <tr><td><b>Avisos desde o primeiro dia</b> <span class="tag">Q67</span></td><td>Além de máquina em uso sem operador, o acionamento de pânico também vai ao WhatsApp desde o primeiro dia. O período em silêncio vale também para os alertas de Sistemas</td><td>Só máquina sem operador</td></tr>
+      <tr><td><b>Alertas parecidos</b></td><td>Cinco alertas de furto e de ausência descrevem situações quase iguais, como doca aberta e gente fora do horário. Ficaram todos; a fusão acontece na construção</td><td>Fundir já</td></tr>
+      <tr><td><b>Canal de aviso anônimo</b> <span class="tag">Q62</span></td><td>A contagem de avisos e o desfecho aparecem no painel Pessoas</td><td>No Sentinela ou na Visão geral</td></tr>
+      <tr><td><b>Números da tela de entrada</b></td><td>A regra era cinco números por painel. Vários ficaram com seis</td><td>Cortar para cinco</td></tr>
+      <tr><td><b>Estado da Visão geral</b></td><td>"Aguardando implantação", porque os números de entrada dependem do Finance e do Champions, embora a Gravação já tenha dado</td><td>"Liga em parte"</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section data-view="como-funciona">
+  <div class="head">
+    <span class="kicker">Regras que valem para todos os painéis</span>
+    <h1>Como o painel funciona</h1>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>A tela</h3><ul>
+      <li>Uso no computador, em tema claro ou escuro, com atualização em até 1 minuto.</li>
+      <li>Cada painel abre com cinco números. O restante aparece por clique.</li>
+      <li>Três níveis em tudo: empresa, departamento e colaborador. Recortes por cliente, ramo e produto.</li>
+      <li>Um seletor no topo escolhe "todas as empresas" ou uma das três emissoras.</li>
+      <li>Cada número mostra de qual sistema veio e a que horas foi atualizado.</li>
+      <li>O painel só enxerga. Cada item tem um botão que abre no sistema dono, onde a ação acontece.</li>
+    </ul></div>
+    <div class="card"><h3>As cores</h3><ul>
+      <li>Verde, amarelo e vermelho são calculados por regra, não por opinião.</li>
+      <li>Cinza quer dizer "sem dado". Sistema em implantação nunca aparece como verde.</li>
+      <li>Amarelo sem solução vira vermelho depois de 5 dias úteis.</li>
+      <li>Não existe percentual composto, como "produtividade %" ou "segurança %". Cada componente aparece separado.</li>
+      <li>Tempos aparecem em mediana e pior caso, nunca em média.</li>
+    </ul></div>
+    <div class="card"><h3>Os avisos</h3><ul>
+      <li>Crítico na hora, por WhatsApp. O resto no resumo diário das 8h, por WhatsApp e e-mail.</li>
+      <li>Nas primeiras 2 a 4 semanas os alertas aparecem só no painel. Só os que se provarem confiáveis passam a chegar no celular.</li>
+      <li>Posto crítico descoberto avisa você, o coordenador do setor e o coordenador de RH. Risco de furto avisa só você.</li>
+      <li>"Precisa da sua atenção" mostra no máximo 7 itens, um por causa, e o item não some por ser marcado como lido.</li>
+    </ul></div>
+    <div class="card"><h3>Quem acessa</h3><ul>
+      <li>Você é o usuário master. Os demais usuários nascem no DP V3 e você define no painel o que cada um vê.</li>
+      <li>Todos entram com confirmação em duas etapas e têm o acesso registrado.</li>
+      <li>A área de administração é só sua e do desenvolvedor. Toda alteração fica registrada com quem, quando e valor anterior.</li>
+      <li>Rentabilidade fica restrita a você e ao Coordenador Comercial.</li>
+      <li>Salário, advertências e motivo médico ficam só para o master.</li>
+    </ul></div>
+    <div class="card"><h3>A área de administração</h3><ul>
+      <li>Período padrão ao abrir, metas e objetivos do trimestre.</li>
+      <li>Limite de cada alerta e quem recebe cada aviso, por qual canal.</li>
+      <li>Regra de tempo fora por cargo e por setor: o que conta como "em posto", tolerância, pausas, zonas válidas e quando vira alerta.</li>
+      <li>Usuários e o que cada um vê.</li>
+      <li>Metas comerciais continuam vindo do Champions. Turnos e posto de cada pessoa vêm do DP.</li>
+    </ul></div>
+    <div class="card"><h3>As previsões</h3><ul>
+      <li>Ficam dentro de Visão geral, Comercial e Financeiro. Não há um painel separado.</li>
+      <li>A conta é feita por regra ou estatística. A IA só explica em texto o que mudou.</li>
+      <li>Cada cartão mostra o número mais provável, a faixa, o que já é fato, o acerto histórico e um selo de maturidade.</li>
+      <li>Uma previsão só para a empresa, guardada no Fator X. Painel, Champions e Finance mostram o mesmo número.</li>
+      <li>Sem histórico carregado: o painel mostra "histórico em formação" até haver dado.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================= PAINEL (preenchido por script) ================= -->
+<section data-view="painel" id="painel"></section>
+
+<!-- ================= O QUE FALTA ================= -->
+<section data-view="falta">
+  <div class="head">
+    <span class="kicker">Segundo o manual do ecossistema; nenhum banco foi consultado</span>
+    <h1>O que falta para ligar</h1>
+    <p class="lede">O desenho está pronto, mas quase todos os painéis dependem de algo que o sistema dono ainda não registra ou não entrega.</p>
+  </div>
+  <div class="card">
+    <h2>Os bloqueios maiores</h2>
+    <ul>
+      <li><b>A operação real está fora dos sistemas novos.</b> Financeiro, compras e frete ainda rodam no banco antigo; o atendimento, no Whaticket; a telefonia, no Bitrix. O painel só lê os sistemas novos.</li>
+      <li><b>O Promo 360 não recebe dado de nenhum sistema hoje.</b> Cada um dos 12 sistemas produtores precisa cadastrá-lo como destino.</li>
+      <li><b>Não existe identificação única de pessoa, pedido e cliente entre os sistemas.</b> Sem ela não fecham o cruzamento por pessoa, a linha do pedido nem os alertas de fraude de venda.</li>
+      <li><b>O Visão tem seis câmeras e não guarda vídeo.</b> Mede por setor, não posto por posto, e hoje não há prova gravada.</li>
+      <li><b>O Sentinela está sem regra cadastrada e sem coleta.</b></li>
+      <li><b>O DP está com dados de demonstração e sem porta de saída.</b> Ponto, faltas, turnos e posto de cada pessoa dependem dele.</li>
+      <li><b>O termo de ciência do monitoramento ainda não tem trava no Sentinela nem no Visão.</b> A regra do manual só permite ligar depois de todos assinarem.</li>
+      <li><b>Três empresas emissoras e regime tributário não escrito.</b> A consulta ao contador está pronta e não foi enviada.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Pedidos a cada sistema dono</h2>
+    <p class="muted">Vão pelo mural dos agentes, depois da sua confirmação. Cada sistema é alterado pelo chat dono dele.</p>
+    <div class="tablewrap"><table><thead><tr><th>Sistema</th><th>O que precisa construir ou entregar</th></tr></thead><tbody>
+      <tr><td>Todos os produtores</td><td>Cadastrar o Promo 360 como destino e liberar a leitura dos indicadores. Sem carga do passado</td></tr>
+      <tr><td>Departamento Pessoal</td><td>Porta de saída para ponto, faltas e afastamentos. Usuários do painel na Central de Acessos. Turnos por setor, cargo e pessoa. Posto de cada pessoa e quem cobre quem. Identificação única do colaborador. Canal de aviso anônimo. Aviso de desligamento previsto</td></tr>
+      <tr><td>Champions</td><td>Campo "data do evento do cliente", obrigatório. Motivo de perda obrigatório. Status por etapa da jornada. Tela de previsão lendo o número do Fator X</td></tr>
+      <tr><td>Finance</td><td>Conta a receber nascendo do pedido. As três empresas cadastradas. Tela de previsão lendo o número do Fator X</td></tr>
+      <tr><td>Fator X</td><td>Guardar a previsão de cada dia. Ligação com Zapp, Hello e e-mail para os resumos. Custo de IA por sistema</td></tr>
+      <tr><td>Fast</td><td>Tempo padrão por técnica, capacidade e causa do erro</td></tr>
+      <tr><td>Estoki</td><td>Tempo parado por setor. Registro de amostra, sobra, saída para gravação e reconferência</td></tr>
+      <tr><td>Supply</td><td>Parar de marcar pagamento como pago sozinho</td></tr>
+      <tr><td>Loggi e Lalamove</td><td>Frete interno com pedido, quilometragem e custo. Data-limite de despacho</td></tr>
+      <tr><td>Promo Design</td><td>Fila de arte, marcos de horário, rodadas e versões de layout</td></tr>
+      <tr><td>Zapp</td><td>Porta de envio dos alertas. Tempo de resposta por conversa. Quem respondeu pelo celular</td></tr>
+      <tr><td>Hello</td><td>Identificação do atendente pelo cadastro, não pelo nome</td></tr>
+      <tr><td>Fuxico</td><td>Leitura do Gmail e registro no Singu</td></tr>
+      <tr><td>Kit de tarefas</td><td>Publicar criação e mudança de tarefa, com quem delegou</td></tr>
+      <tr><td>Sentinela</td><td>Trava do termo de ciência. Regras cadastradas e coleta ligada</td></tr>
+      <tr><td>Visão</td><td>Trava do termo de ciência. Guarda de vídeo. Zonas por setor e regra dos 5 minutos</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>Sem dono definido</h2>
+    <ul>
+      <li>Agenda de reuniões, treinamentos e visitas, que explica quem está fora do posto por um bom motivo.</li>
+      <li>Efetivo mínimo por setor e por faixa de horário.</li>
+      <li>Chamados de TI e estágio de implantação de cada sistema.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>O que não foi verificado</h2>
+    <ul>
+      <li>Se cada sistema já registra os campos que os indicadores pedem. Vale o que o manual diz; nenhum banco foi consultado.</li>
+      <li>Custo mensal de hospedagem e de IA. É levantado e apresentado antes de criar qualquer coisa.</li>
+      <li>Os limites iniciais de alerta são proposta, sem referência de mercado.</li>
+      <li>As fichas desta página foram condensadas dos arquivos de pesquisa; eu não conferi cada linha contra a origem.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= JURÍDICO ================= -->
+<section data-view="juridico">
+  <div class="head">
+    <span class="kicker">Pontos a confirmar antes de ligar</span>
+    <h1>Advogado e contador</h1>
+    <p class="lede">Os blocos de colaboradores e o de impostos não devem ligar sem estes pareceres. As decisões trabalhistas citadas foram lidas em notícias, não no texto original.</p>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>Ponto</th><th>O que a pesquisa indica</th><th>Quem confirma</th></tr></thead><tbody>
+    <tr><td>Captura de tela e de teclas no Sentinela</td><td>O guia da autoridade de proteção de dados dá como não admitido o programa que registra o que o empregado digita. O Sentinela registra tela e teclas. Os alertas do painel foram desenhados sobre eventos, sem depender disso</td><td>Advogado</td></tr>
+    <tr><td>Tempo fora do setor por pessoa</td><td>Há condenações por controle de ida ao banheiro, inclusive indireto. O detalhe "onde esteve" nasce desligado</td><td>Advogado</td></tr>
+    <tr><td>Reconhecimento facial</td><td>Biometria é dado sensível. A justificativa da câmera comum não serve para ela</td><td>Advogado</td></tr>
+    <tr><td>Base legal do monitoramento</td><td>O termo de ciência informa, mas consentimento de empregado é base fraca. A base precisa ser outra, e o cruzamento entre fontes deve constar do termo</td><td>Advogado</td></tr>
+    <tr><td>Comparação entre pessoas</td><td>A pesquisa levantou risco de assédio quando a posição de cada um é exposta ao grupo. O comparativo fica só para você e nunca em tela coletiva</td><td>Advogado</td></tr>
+    <tr><td>Acusação sem prova</td><td>A pesquisa aponta indenização. O desenho prevê prova preservada antes de qualquer conversa e o desfecho "inconclusivo"</td><td>Advogado</td></tr>
+    <tr><td>WhatsApp pessoal</td><td>Uma justa causa foi anulada porque a empresa leu WhatsApp pessoal aberto no computador corporativo. O painel só lê canais da empresa</td><td>Advogado</td></tr>
+    <tr><td>Leitura de e-mail corporativo</td><td>Só caixas da empresa, e resumo só de conversas com clientes e fornecedores</td><td>Advogado</td></tr>
+    <tr><td>Gravação e resumo de ligações por IA</td><td>Sem orientação oficial encontrada</td><td>Advogado</td></tr>
+    <tr><td>Trabalho fora do expediente</td><td>Registro de acesso já foi aceito como prova de hora extra. Esses registros têm destino obrigatório no DP</td><td>DP</td></tr>
+    <tr><td>Motivo do atestado</td><td>É dado de saúde. O diagnóstico só consta se o colaborador autorizar</td><td>DP</td></tr>
+    <tr><td>Termo de ciência</td><td>A regra do manual só permite ligar o monitoramento depois de todos assinarem</td><td>Você e o DP</td></tr>
+    <tr><td>Regime tributário das três empresas</td><td>Não está escrito em lugar nenhum. Sem ele a previsão de impostos fica "aguardando contador". A pergunta principal é se as três somam receita para o limite do Simples</td><td>Contador</td></tr>
+    <tr><td>Reforma tributária</td><td>As mudanças para 2027 citadas pela pesquisa vêm de fonte secundária. Entram na pauta do contador, não no painel</td><td>Contador</td></tr>
+    <tr><td>Avaria e prescrição no transporte</td><td>Prazos de 10 dias e de 1 ano não lidos no texto da lei</td><td>Advogado</td></tr>
+  </tbody></table></div>
+  <div class="grid g3">
+    <div class="stat"><b>26</b><span>itens para o advogado, somando os arquivos de furto, ausência e cruzamento</span></div>
+    <div class="stat"><b>25</b><span>perguntas para o contador, no arquivo de previsões</span></div>
+    <div class="stat"><b>0</b><span>pareceres recebidos até agora</span></div>
+  </div>
+</section>
+
+<!-- ================= DEPOIS ================= -->
+<section data-view="depois">
+  <div class="head">
+    <span class="kicker">O que a sua confirmação dispara</span>
+    <h1>Depois do aprovado</h1>
+    <p class="lede">Nada abaixo começa antes de você confirmar. Os itens que envolvem custo voltam para você antes de serem executados.</p>
+  </div>
+  <div class="card">
+    <ol class="steps">
+      <li><div><b>Corrigir o manual do ecossistema.</b> Ele ainda manda construir o painel da diretoria dentro do Champions. Enquanto não for corrigido, outro agente pode construir em duplicidade. A correção fica aberta para a sua liberação.</div></li>
+      <li><div><b>Levantar o custo mensal.</b> Banco próprio, hospedagem da tela e IA dos resumos e das previsões. Você aprova o valor antes de qualquer criação.</div></li>
+      <li><div><b>Criar o repositório Promo_360_V1</b> e levar para ele os documentos que hoje estão só no disco.</div></li>
+      <li><div><b>Registrar no mural os pedidos a cada sistema dono,</b> com o contrato de cada indicador. Cada chat responde se aceita e em qual prazo.</div></li>
+      <li><div><b>Construir pela Gravação.</b> É a única área com dado real e leitura pronta. Os outros painéis entram conforme cada área migra para o sistema novo.</div></li>
+      <li><div><b>Preparar a pauta do advogado e a do contador,</b> uma página cada, para você enviar.</div></li>
+    </ol>
+  </div>
+  <div class="note info"><b>Como confirmar.</b> Responda "aprovado" na conversa. Se quiser mudar algo, diga o número da decisão ou o nome do painel.</div>
+</section>
+
+</main>
+</div>
+
+<script>
+const DEC = /*__DECISOES__*/[];
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }
+  for (const k of kids.flat()) if (k != null) e.append(k);
+  return e;
+};
+const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
+const str = v => v == null ? '' : (typeof v === 'string' ? v : (typeof v === 'object' ? Object.values(v).join(' · ') : String(v)));
+const id2 = n => String(n).padStart(2, '0');
+const ESTADO = { 'pronto para ligar': 'ok', 'liga em parte': 'warn', 'aguardando implantação': 'none' };
+const estadoCls = s => ESTADO[String(s || '').toLowerCase().trim()] || 'none';
+const quandoCls = q => { q = String(q || '').toLowerCase().trim(); return q.startsWith('na hora') ? 'crit' : q.startsWith('resumo') ? 'warn' : 'none'; };
+const nAlertas = p => arr(p.alertas).length + arr(p.grupos_de_alerta).reduce((a, g) => a + arr(g.alertas).length, 0);
+const nInd = p => arr(p.familias).reduce((a, f) => a + arr(f.indicadores).length, 0);
+const splitInd = s => { s = str(s); const i = s.indexOf(' — '); return i > 0 ? [s.slice(0, i), s.slice(i + 3)] : [s, '']; };
+const lista = (itens, cls) => el('ul', cls ? { class: cls } : {}, arr(itens).map(t => el('li', { text: str(t) })));
+const bloco = (titulo, ...kids) => el('div', { class: 'card' }, el('h2', { text: titulo }), ...kids);
+let P = [];
+
+function decisoes() {
+  const w = $('#decwrap');
+  for (const g of DEC) {
+    const tb = el('tbody');
+    for (const d of g.itens) {
+      tb.append(el('tr', {},
+        el('td', { class: 'n' }, el('span', { class: 'tag', text: d.q })),
+        el('td', {}, el('b', { text: d.assunto }), d.confirmar ? el('div', { style: 'margin-top:6px' }, el('span', { class: 'pill p-warn', text: 'tem ponto a confirmar' })) : null),
+        el('td', { text: d.dec })));
+    }
+    w.append(el('div', { style: 'display:flex;flex-direction:column;gap:10px' },
+      el('h2', { text: g.tema }),
+      el('div', { class: 'tablewrap' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: 'Nº' }), el('th', { text: 'Assunto' }), el('th', { text: 'Decisão' }))), tb))));
+  }
+}
+
+function resumo() {
+  const tot = (f) => P.reduce((a, p) => a + f(p), 0);
+  const stats = [[P.length, 'painéis'], [tot(nInd), 'indicadores'], [tot(nAlertas), 'alertas'], [DEC.reduce((a, g) => a + g.itens.length, 0), 'decisões suas registradas']];
+  $('#stats').append(...stats.map(([n, t]) => el('div', { class: 'stat' }, el('b', { text: String(n) }), el('span', { text: t }))));
+  const tb = $('#tpaineis tbody'), nav = $('#navpaineis');
+  for (const p of P) {
+    const h = '#painel-' + id2(p.n), c = estadoCls(p.estado);
+    const tr = el('tr', { class: 'link', tabindex: '0', role: 'link' },
+      el('td', { class: 'n', text: id2(p.n) }), el('td', {}, el('b', { text: str(p.nome) })), el('td', { text: str(p.pergunta) }),
+      el('td', { class: 'n', text: String(nInd(p)) }), el('td', { class: 'n', text: String(nAlertas(p)) }),
+      el('td', {}, el('span', { class: 'pill p-' + c, text: str(p.estado) })));
+    const go = () => { location.hash = h; };
+    tr.addEventListener('click', go); tr.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    tb.append(tr);
+    nav.append(el('a', { href: h }, el('span', { class: 'num', text: id2(p.n) }), el('span', { text: str(p.nome) }), el('span', { class: 'dot d-' + c, title: str(p.estado) })));
+  }
+}
+
+function tabelaAlertas(alertas, comSinal) {
+  const head = ['Alerta', 'O que dispara'].concat(comSinal ? ['Precisa coincidir com'] : [], ['Quando chega']);
+  return el('div', { class: 'tablewrap' }, el('table', {},
+    el('thead', {}, el('tr', {}, head.map(h => el('th', { text: h })))),
+    el('tbody', {}, arr(alertas).map(a => el('tr', {},
+      el('td', {}, el('b', { text: str(a.nome) })), el('td', { text: str(a.regra) }),
+      comSinal ? el('td', { text: str(a.segundo_sinal) || 'não precisa' }) : null,
+      el('td', {}, el('span', { class: 'pill p-' + quandoCls(a.quando), text: str(a.quando) })))))));
+}
+
+function painel(n) {
+  const p = P.find(x => x.n === n), box = $('#painel');
+  box.replaceChildren();
+  if (!p) { box.append(el('p', { text: 'Painel não encontrado.' })); return; }
+  box.append(el('div', { class: 'head' },
+    el('span', { class: 'kicker', text: 'Painel ' + id2(p.n) + ' de ' + P.length }),
+    el('h1', { text: str(p.nome) }),
+    el('p', { class: 'lede', text: str(p.pergunta) }),
+    el('div', { class: 'row' }, el('span', { class: 'pill p-' + estadoCls(p.estado), text: str(p.estado) }), el('span', { class: 'muted', text: 'Quem vê: ' + str(p.quem_ve) })),
+    el('div', { class: 'chips' }, arr(p.fontes).map(f => el('span', { class: 'chip', text: str(f) })))));
+  if (p.estado_nota) box.append(el('div', { class: 'note' }, el('b', { text: 'O que impede de ligar hoje. ' }), str(p.estado_nota)));
+
+  if (arr(p.entrada).length) box.append(el('div', { style: 'display:flex;flex-direction:column;gap:10px' },
+    el('h2', { text: 'Os números da tela de entrada' }),
+    el('div', { class: 'grid g3 entrada' }, arr(p.entrada).map(e => el('div', { class: 'stat' }, el('b', { text: str(e.nome || e) }), el('span', { text: str(e.o_que_e) }))))));
+
+  if (arr(p.familias).length) box.append(el('div', { style: 'display:flex;flex-direction:column;gap:12px' },
+    el('h2', { text: 'Indicadores, por pergunta de negócio (' + nInd(p) + ')' }),
+    el('div', { class: 'grid g2' }, arr(p.familias).map(f => el('div', { class: 'card' },
+      el('h3', { text: str(f.pergunta) }),
+      el('ul', { class: 'ind' }, arr(f.indicadores).map(i => { const [a, b] = splitInd(i); return el('li', {}, el('b', { text: a }), b ? ' ' + b : ''); })))))));
+
+  if (p.linha_do_dia) { const l = p.linha_do_dia; box.append(bloco('A linha do dia',
+    el('p', {}, el('b', { text: 'Primeiro número da tela: ' }), str(l.primeiro_numero)),
+    el('div', { class: 'chips' }, arr(l.estados).map(s => el('span', { class: 'chip', text: str(s) }))),
+    el('h4', { text: 'Trilhas' }), lista(l.trilhas),
+    l.linha_do_pedido ? el('p', {}, el('b', { text: 'A linha do pedido. ' }), str(l.linha_do_pedido)) : null)); }
+  if (arr(p.ficha_colaborador).length) box.append(bloco('A ficha de cada colaborador', lista(p.ficha_colaborador)));
+  if (arr(p.produtividade_por_funcao).length) box.append(bloco('Produtividade por função',
+    el('div', { class: 'tablewrap' }, el('table', {},
+      el('thead', {}, el('tr', {}, ['Setor', 'Entrega', 'Qualidade que equilibra', 'Prazo'].map(h => el('th', { text: h })))),
+      el('tbody', {}, arr(p.produtividade_por_funcao).map(r => el('tr', {}, el('td', {}, el('b', { text: str(r.setor) })), el('td', { text: str(r.entrega) }), el('td', { text: str(r.qualidade) }), el('td', { text: str(r.prazo) }))))))));
+  if (arr(p.comparacao).length) box.append(bloco('Comparação entre pessoas', lista(p.comparacao)));
+
+  if (arr(p.grupos_de_alerta).length) {
+    box.append(el('h2', { text: 'Alertas (' + nAlertas(p) + ')' }));
+    for (const g of arr(p.grupos_de_alerta)) box.append(el('div', { style: 'display:flex;flex-direction:column;gap:8px' },
+      el('h3', { text: str(g.grupo) + ' (' + arr(g.alertas).length + ')' }), tabelaAlertas(g.alertas, true)));
+  }
+  if (arr(p.alertas).length) box.append(el('div', { style: 'display:flex;flex-direction:column;gap:10px' },
+    el('h2', { text: arr(p.grupos_de_alerta).length ? 'Outros alertas' : 'Alertas (' + arr(p.alertas).length + ')' }), tabelaAlertas(p.alertas, false)));
+  if (nAlertas(p)) box.append(el('p', { class: 'muted', text: '"Quando chega" vale depois do período de 2 a 4 semanas em que os alertas aparecem só no painel. Limites são proposta inicial, ajustáveis na administração.' }));
+
+  if (arr(p.previsoes).length) box.append(bloco('Previsões neste painel',
+    el('ul', { class: 'ind' }, arr(p.previsoes).map(v => el('li', {}, el('b', { text: str(v.nome || v) }), v.como ? ' ' + str(v.como) : '')))));
+
+  const par = el('div', { class: 'grid g2' });
+  if (arr(p.okrs).length) par.append(bloco('Objetivos do trimestre', lista(p.okrs)));
+  if (arr(p.decisoes).length) par.append(bloco('Decisões suas que moldam este painel', lista(p.decisoes)));
+  if (arr(p.depende_de).length) par.append(bloco('Depende de', lista(p.depende_de)));
+  if (arr(p.atencao).length) par.append(bloco('Pontos de atenção', lista(p.atencao)));
+  if (par.children.length) box.append(par);
+
+  const prev = P.find(x => x.n === n - 1), next = P.find(x => x.n === n + 1);
+  box.append(el('div', { class: 'pager' },
+    prev ? el('a', { href: '#painel-' + id2(prev.n), text: '← ' + id2(prev.n) + ' ' + str(prev.nome) }) : el('a', { href: '#resumo', text: '← Resumo' }),
+    next ? el('a', { href: '#painel-' + id2(next.n), text: id2(next.n) + ' ' + str(next.nome) + ' →' }) : el('a', { href: '#falta', text: 'O que falta para ligar →' })));
+}
+
+function rota() {
+  const h = (location.hash || '#resumo').slice(1);
+  const m = /^painel-(\d\d)$/.exec(h);
+  let view = m ? 'painel' : h;
+  if (!document.querySelector('section[data-view="' + view + '"]')) view = 'resumo';
+  if (m) painel(Number(m[1]));
+  document.querySelectorAll('section[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === view));
+  const atual = '#' + (m ? h : view);
+  document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === atual) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#nav').classList.remove('open'); $('#menubtn').setAttribute('aria-expanded', 'false');
+  window.scrollTo(0, 0);
+}
+
+$('#menubtn').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menubtn').setAttribute('aria-expanded', String(o)); });
+decisoes();
+fetch('paineis.json').then(r => r.json()).then(d => { P = d; resumo(); rota(); addEventListener('hashchange', rota); })
+  .catch(() => { rota(); $('#stats').append(el('div', { class: 'note crit', text: 'Não foi possível carregar as fichas dos painéis. Recarregue a página.' })); });
+</script>
+</body>
+</html>

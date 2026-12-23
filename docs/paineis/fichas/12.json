@@ -1,0 +1,836 @@
+{
+ "n": 12,
+ "nome": "Visão",
+ "pergunta": "As câmeras estão enxergando e gravando, os alertas são atendidos, o patrimônio e as pessoas estão protegidos — e há algum posto que não pode ficar vazio e está vazio agora?",
+ "quem_ve": "O dono (usuário master). Coordenador que o dono liberar vê só o próprio setor, sem nenhum dado por pessoa. Tudo que é por pessoa fica só com o dono, e só depois do termo de ciência e do parecer do advogado. O aviso de posto crítico descoberto chega por WhatsApp e e-mail ao dono, ao coordenador do setor e ao coordenador de RH, sem dar acesso ao painel. Alertas de risco de furto vão só ao dono.",
+ "fontes": [
+  "Visão (câmeras, zonas, placas, alertas)",
+  "Departamento Pessoal V3 (escala e turnos por setor, ponto, férias, afastamentos, posto de cada pessoa, quem cobre quem)",
+  "Estoki (romaneio, recebimento, inventário, ajustes)",
+  "Loggi e Lalamove (coletas e corridas)",
+  "Fast (ordens de gravação)",
+  "Sentinela (computador ativo ou parado)",
+  "Zapp (conversa de cliente sem resposta)",
+  "Finance (nota fiscal, frete pago, valor recuperado)",
+  "Singu (placas de transportadoras e fornecedores)",
+  "Administração do Promo 360 (efetivo mínimo, postos críticos, regras por cargo e setor)"
+ ],
+ "estado": "aguardando implantação",
+ "estado_nota": "O Visão tem 6 câmeras no total, não guarda vídeo, não tem posto individual nem a regra dos 5 minutos, não lê a escala do DP e não envia nada a outro sistema; a tela atual mostra número fictício. Nenhum alerta de furto ou de ausência funciona hoje, e nada por pessoa liga antes do termo de ciência e do parecer do advogado.",
+ "entrada": [
+  {
+   "nome": "Câmeras no ar e gravando: X de Y",
+   "o_que_e": "Diz se o resto do painel vale, com as áreas-chave sem cobertura agora (entradas, docas, estoque, expedição)."
+  },
+  {
+   "nome": "Postos críticos descobertos agora",
+   "o_que_e": "Quantos, quais e há quantos minutos, com a soma de minutos do dia. Mostra zero em verde; nunca some."
+  },
+  {
+   "nome": "Setores abaixo do efetivo mínimo agora",
+   "o_que_e": "'X de Y setores', com presentes × escalados × mínimo de cada um, já descontados férias, atestados e folgas."
+  },
+  {
+   "nome": "Alertas e incidentes abertos, por gravidade",
+   "o_que_e": "Críticos em destaque e quantos foram confirmados por dois sinais nos últimos 7 dias. É o que pede decisão hoje."
+  },
+  {
+   "nome": "Perda sem explicação no mês, em reais",
+   "o_que_e": "Soma das diferenças de inventário e das baixas de estoque sem saída física comprovada."
+  },
+  {
+   "nome": "Acionamentos de pânico hoje",
+   "o_que_e": "Sempre visível, mesmo zerado."
+  }
+ ],
+ "familias": [
+  {
+   "pergunta": "Saúde das câmeras — a empresa está enxergando e gravando?",
+   "indicadores": [
+    "Câmeras no ar, degradadas e fora — transmitindo bem, com imagem ruim e sem sinal; mostrado como 'X de Y'.",
+    "Tempo fora do ar — minutos sem sinal por câmera, e as que caem repetidamente.",
+    "Gravação funcionando — câmeras no ar e com gravação confirmada nas últimas 24 horas, sobre o total.",
+    "Dias de gravação disponíveis × exigidos — quantos dias de vídeo existem por câmera, contra o prazo da política.",
+    "Espaço em disco — percentual ocupado e dias estimados até encher.",
+    "Áreas sem cobertura — entradas, docas, estoque, expedição e caixa sem nenhuma câmera no ar agora.",
+    "Tempo até consertar — da queda da câmera até voltar ao ar; mediana e pior caso."
+   ]
+  },
+  {
+   "pergunta": "Incidentes e resposta — os alertas estão sendo atendidos?",
+   "indicadores": [
+    "Alertas por tipo e gravidade — contagem do período por tipo (área restrita, pânico, placa desconhecida etc.).",
+    "Alertas não lidos — quantos ninguém abriu, com a idade do mais antigo.",
+    "Tempo até reconhecer — do disparo até alguém assumir; mediana e pior décimo, por gravidade.",
+    "Tempo até resolver — da abertura ao encerramento; mediana e pior décimo, por gravidade.",
+    "Incidentes abertos por situação — em aberto, reconhecido e resolvido, com dias parados e responsável.",
+    "Alertas sem tratamento — expirados ou fechados sem classificação de procedente ou falso.",
+    "Incidentes por local e horário — onde e em que faixa de hora os procedentes se concentram."
+   ]
+  },
+  {
+   "pergunta": "Acesso, perímetro e patrimônio — quem entra, e o que acontece fora do horário?",
+   "indicadores": [
+    "Pessoas não reconhecidas — detecções de quem não está no cadastro, por entrada, e quantas viraram visitante ou prestador.",
+    "Entradas fora do horário — pessoas nas entradas fora do expediente, com local e hora.",
+    "Veículos e placas desconhecidos — placas fora das listas e tempo que o veículo ficou parado.",
+    "Permanência em área restrita — entradas em zonas restritas por quem não tem permissão, e tempo de permanência.",
+    "Movimento em estoque e expedição fora do horário — detecções de pessoa ou veículo nessas zonas.",
+    "Doca ou portão aberto sem operação — minutos aberto sem coleta, entrega ou recebimento programado.",
+    "Cargas com conferência em vídeo — expedições e recebimentos com vídeo localizável da carga, sobre o total."
+   ]
+  },
+  {
+   "pergunta": "Segurança do trabalho — as pessoas estão protegidas?",
+   "indicadores": [
+    "Uso de equipamento de proteção por área — pessoas com o equipamento exigido sobre todas na zona; por área e turno.",
+    "Minutos sem equipamento de proteção — tempo somado por área; separa esquecimento de hábito.",
+    "Acionamentos de pânico — quantidade, local, horário e tempo até alguém responder.",
+    "Pânico de teste × real — testes, enganos e ocorrências reais; dias sem teste de cada botão.",
+    "Quedas e aglomeração — ocorrências por área e tempo até o atendimento (se a detecção estiver ligada).",
+    "Saída de emergência obstruída — minutos por turno com objeto parado em rota de fuga."
+   ]
+  },
+  {
+   "pergunta": "Presença e ocupação — quem está no posto?",
+   "indicadores": [
+    "Pessoas por zona agora — quantas há em cada setor neste minuto, contra o esperado para o horário.",
+    "Presença no posto — horas com o posto atribuído ocupado sobre a jornada cumprida; posto vazio = dono ausente, sem rosto.",
+    "Tempo fora do posto ou do setor — só períodos acima de 5 minutos, descontados intervalo e pausas; total, saídas e a mais longa.",
+    "Onde o setor esteve — distribuição do tempo fora por zona, só no nível setor; por pessoa nasce desligado.",
+    "Posto descoberto — minutos em que um posto que exige alguém ficou vazio no expediente.",
+    "Fluxo por horário — entradas e saídas por zona a cada hora; mostra pico e horário morto.",
+    "Primeira e última detecção do dia — ao lado da entrada e da saída do ponto."
+   ]
+  },
+  {
+   "pergunta": "Qualidade da IA — dá para confiar nos alertas?",
+   "indicadores": [
+    "Taxa de alarme falso — alertas falsos sobre os classificados, por tipo de detecção e por câmera.",
+    "Alarmes falsos por câmera por dia — contagem simples; diz se quem olha ainda aguenta.",
+    "Taxa de reconhecimento — detecções em que o sistema identificou a pessoa, sobre o total nas entradas (só após o advogado).",
+    "Identificações corrigidas — vezes em que alguém corrigiu a pessoa ou a placa apontada.",
+    "Câmeras sem detecção há muito tempo — no ar e sem detectar nada há mais dias que o normal do local.",
+    "Alertas sem classificação — percentual que ninguém marcou; enquanto for alto, a taxa de falso não vale.",
+    "Cobertura da medição — percentual da jornada de cada setor com dado válido de câmera; por setor, nunca por pessoa."
+   ]
+  },
+  {
+   "pergunta": "Furto, exposição — quanto está em risco agora?",
+   "indicadores": [
+    "Estoque sem pedido — valor e dias parados de sobras, amostras e devoluções sem pedido ligado.",
+    "Pedidos conferidos esperando coleta — quantos e há quantos minutos; destaque acima de 90.",
+    "Horas de área-chave sem câmera gravando — soma do mês, por zona.",
+    "Pessoas que pedem e aprovam ajuste — quantas têm as duas permissões no estoque; deve ser zero.",
+    "Cargas reconferidas de surpresa — cargas reconferidas na doca sobre as expedidas.",
+    "Inventário cíclico em dia — posições contadas no prazo sobre as programadas."
+   ]
+  },
+  {
+   "pergunta": "Furto, detecção — a empresa descobre sozinha?",
+   "indicadores": [
+    "Alertas de furto por tipo, zona e turno — contagem do período.",
+    "Como cada perda foi descoberta — por alerta, inventário, aviso de alguém, reclamação do cliente ou acaso; em percentual.",
+    "Tempo do fato até a descoberta — dias entre o fato e o alerta ou registro; mediana e pior caso.",
+    "Perdas que nenhum alerta pegou — perdas confirmadas sem alerta anterior.",
+    "Alertas com segundo sinal — percentual dos alertas confirmados por outro sistema.",
+    "Avisos pelo canal anônimo — contagem e desfecho dos avisos recebidos; nunca quem avisou."
+   ]
+  },
+  {
+   "pergunta": "Furto, resposta — alguém olha, e a tempo?",
+   "indicadores": [
+    "Tempo até olhar — do disparo até alguém abrir; mediana e pior décimo, por gravidade.",
+    "Tempo até o desfecho — do disparo até a classificação final.",
+    "Críticos sem dono — alertas críticos sem responsável depois de 10 minutos.",
+    "Prova preservada no prazo — apurações com vídeo e registros guardados antes de vencer a guarda, sobre o total.",
+    "Apurações abertas e dias paradas — quantidade e idade."
+   ]
+  },
+  {
+   "pergunta": "Furto, perda apurada — quanto se perdeu, e por quê?",
+   "indicadores": [
+    "Perda sem explicação — diferenças de inventário e baixas sem saída física, em reais e em % do valor movimentado.",
+    "Perda por motivo — quebra, perda, vencimento, correção e inventário, em reais.",
+    "Perda confirmada como furto ou fraude — valor dos casos com desfecho 'confirmado'.",
+    "Valor recuperado — devolvido, ressarcido pela transportadora ou descontado, sobre o confirmado.",
+    "Perda na gravação sem peça — peças dadas como perdidas sem destino."
+   ]
+  },
+  {
+   "pergunta": "Furto, qualidade do alerta e fila — dá para confiar, e onde olhar primeiro?",
+   "indicadores": [
+    "Procedência por regra — alertas confirmados sobre os classificados, regra por regra.",
+    "Inconclusivos — percentual de desfechos sem conclusão; alto demais indica falta de prova.",
+    "Avisos críticos por dia — quantos WhatsApp o dono recebeu; se forem muitos, ele para de ler.",
+    "Risco por zona — alertas procedentes, perda sem explicação, horas sem câmera, inventário atrasado e valor guardado, lado a lado.",
+    "Risco por turno — alertas procedentes, ajustes de perda, carregamentos sem romaneio ou vídeo e posto descoberto, por turno."
+   ]
+  },
+  {
+   "pergunta": "Cobertura de posto — os postos que não podem ficar vazios ficaram cobertos?",
+   "indicadores": [
+    "Postos críticos descobertos agora — postos críticos vazios além da carência, com os minutos de cada um.",
+    "Minutos de posto crítico descoberto — soma do dia e da semana no expediente, por posto.",
+    "Cobertura de posto crítico — tempo coberto sobre o tempo devido, por posto e setor; só conta tempo com dado.",
+    "Maior período descoberto do dia — o intervalo mais longo, com hora de início e de fim.",
+    "Descoberto com risco real — períodos que coincidiram com doca aberta, veículo na doca, máquina em uso ou cliente esperando.",
+    "Horário em que mais descobre — minutos descobertos por faixa de hora e dia da semana."
+   ]
+  },
+  {
+   "pergunta": "Efetivo × escala — há gente suficiente em cada setor, em cada horário?",
+   "indicadores": [
+    "Presentes × escalados × mínimo — por setor, agora e por faixa de horário.",
+    "Horas abaixo do mínimo — horas do dia e da semana com o setor abaixo do efetivo mínimo.",
+    "Aderência do setor à escala — horas-pessoa presentes sobre as escaladas; mede cobertura, não esforço.",
+    "Ausência prevista × imprevista — das horas que faltaram, quantas já estavam lançadas (férias, folga, atestado).",
+    "Funções de uma pessoa só — tarefas com um único habilitado e dias do mês em que ele não estava.",
+    "Fila × efetivo — volumes ou ordens aguardando por pessoa presente, por faixa de horário."
+   ]
+  },
+  {
+   "pergunta": "Ausência individual — indício para conversar, nunca veredito (só o dono, depois do termo e do advogado)",
+   "indicadores": [
+    "Tempo fora do posto no dia — períodos acima de 5 minutos, com descontos; em faixa (até 30, 30 a 60, acima de 60).",
+    "Ausências longas — períodos únicos acima de 30 minutos, com hora de início e de fim.",
+    "Dias com ausência longa — contagem nos últimos 10 dias úteis.",
+    "Padrões — mesmo horário, em dupla, antes do fim, depois da batida; cada um com as datas.",
+    "Contra o próprio histórico e a mediana do setor — sem lista ordenada de pessoas.",
+    "Explicação registrada — indícios com a explicação da pessoa anotada, e quantos ficaram sem conversa."
+   ]
+  },
+  {
+   "pergunta": "Qualidade do alerta de ausência — dá para confiar no que toca?",
+   "indicadores": [
+    "Alertas disparados, suprimidos e sem dado — por tipo, por dia; 'sem dado' alto é câmera, 'suprimido' alto é regra frouxa.",
+    "Taxa de alerta procedente — alertas procedentes sobre os classificados, por tipo e por zona.",
+    "Alertas de ausência sem classificação — percentual que ninguém marcou.",
+    "Críticos por dia — contagem simples, com o teto ao lado.",
+    "Zonas que mais disparam — as 5 zonas com mais alertas e sua parcela do total.",
+    "Conferência manual — última contagem feita a olho contra a da câmera, por zona, com a data."
+   ]
+  },
+  {
+   "pergunta": "Resposta ao alerta de ausência — quando toca, alguém resolve?",
+   "indicadores": [
+    "Tempo até alguém assumir — do disparo do crítico até a primeira marcação; mediana e pior décimo.",
+    "Tempo até o posto voltar a ficar coberto — do disparo até a presença confirmada; mediana e pior décimo.",
+    "Críticos sem resposta — abertos há mais de 10 minutos sem ninguém assumir.",
+    "Alerta que não chegou a ninguém — críticos cujo envio falhou ou que não tinham destinatário.",
+    "Desfecho — como terminou cada crítico: coberto, falso, sem dado ou virou tarefa."
+   ]
+  }
+ ],
+ "grupos_de_alerta": [
+  {
+   "grupo": "Furto físico",
+   "alertas": [
+    {
+     "nome": "Gente no estoque fora do horário",
+     "regra": "Pessoa em porta-paletes, triagem, expedição ou box de saída por 10 segundos ou mais, fora do horário (18h30–07h30, fins de semana e feriados).",
+     "segundo_sinal": "Não precisa: a zona deveria estar vazia. Exige detecção de pessoa, não vulto nem bicho.",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Doca ou portão aberto sem operação",
+     "regra": "Aberto por mais de 5 minutos fora do horário; mais de 30 minutos no expediente.",
+     "segundo_sinal": "Porta aberta + nenhuma coleta nem recebimento previsto na janela",
+     "quando": "na hora fora do horário; resumo das 8h no expediente"
+    },
+    {
+     "nome": "Veículo na doca sem coleta nem recebimento",
+     "regra": "Veículo parado na doca por mais de 5 minutos, sem coleta ou recebimento programado em 60 minutos antes ou depois.",
+     "segundo_sinal": "Veículo detectado + nada programado no Loggi nem no Estoki",
+     "quando": "na hora fora do horário; resumo das 8h no expediente"
+    },
+    {
+     "nome": "Placa desconhecida que volta",
+     "regra": "Mesma placa fora das listas, 3 vezes ou mais em 14 dias, perto da doca ou da portaria.",
+     "segundo_sinal": "Leitura de placa repetida + horário parecido",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Motorista ou terceiro dentro do estoque",
+     "regra": "Visitante, motorista ou prestador em zona interna por mais de 2 minutos.",
+     "segundo_sinal": "Presença em zona interna + não ser da equipe (versão sem rosto: colete ou crachá de cor)",
+     "quando": "na hora fora do horário; resumo das 8h no expediente"
+    },
+    {
+     "nome": "Pedido conferido mexido antes da coleta",
+     "regra": "Entrada no box de saída depois do romaneio confirmado e antes da saída; ou pedido conferido parado há mais de 90 minutos.",
+     "segundo_sinal": "Estado do romaneio (Estoki) + entrada na zona (Visão)",
+     "quando": "resumo das 8h; na hora se fora do horário"
+    },
+    {
+     "nome": "Permanência parada junto à doca, portão ou descarte",
+     "regra": "Pessoa parada por mais de 5 minutos em zona de borda, sem operação; mais de 1 minuto fora do horário.",
+     "segundo_sinal": "Tempo parado + zona de borda",
+     "quando": "só no painel no expediente; na hora fora do horário"
+    },
+    {
+     "nome": "Saída com volume pela porta de pedestres",
+     "regra": "Pessoa cruzando a porta de pedestres no sentido saída, carregando caixa.",
+     "segundo_sinal": "Cruzamento de linha + objeto grande",
+     "quando": "só no painel"
+    },
+    {
+     "nome": "Câmera de área-chave tapada, virada ou desligada",
+     "regra": "Obstrução, mudança de cena ou queda em câmera de doca, estoque ou expedição.",
+     "segundo_sinal": "Evento na câmera + movimento visto pela câmera vizinha, ou evento fora do horário",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Várias câmeras ou a gravação fora ao mesmo tempo",
+     "regra": "3 câmeras ou 20% do total fora; ou gravação parada há mais de 1 hora.",
+     "segundo_sinal": "Queda simultânea + horário sem manutenção programada",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Material indo para o descarte fora da rotina",
+     "regra": "Pessoa levando volume ao descarte fora do horário de limpeza; ou retirada do lixo por veículo fora da lista.",
+     "segundo_sinal": "Entrada na zona de descarte + volume, ou placa desconhecida",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Área de alto valor acessada por quem não tem permissão",
+     "regra": "Entrada na gaiola ou prateleira de itens pequenos e caros por pessoa fora da lista.",
+     "segundo_sinal": "Zona restrita + pessoa não autorizada, ou qualquer pessoa fora do horário",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Mercadoria sozinha na doca",
+     "regra": "Volume parado na doca por mais de 30 minutos sem ninguém da empresa na zona.",
+     "segundo_sinal": "Objeto parado + zona sem pessoa",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Carro de colaborador encostado na doca",
+     "regra": "Placa da lista de colaboradores na zona da doca por mais de 5 minutos.",
+     "segundo_sinal": "Placa de colaborador + zona de doca",
+     "quando": "resumo das 8h"
+    }
+   ]
+  },
+  {
+   "grupo": "Cruzado de furto (parte de câmera, estoque ou expedição)",
+   "alertas": [
+    {
+     "nome": "Diferença de inventário concentrada",
+     "regra": "Falta em item de alto valor (qualquer) ou acima de 1% das unidades; e 3 ou mais divergências na mesma zona em 30 dias.",
+     "segundo_sinal": "Contagem (Estoki) + mesma zona ou mesmo turno",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Baixa de estoque sem saída física",
+     "regra": "Ajuste por perda ou quebra sem ocorrência e sem foto; ou quem pede e quem aprova são a mesma pessoa; ou lançado fora do horário.",
+     "segundo_sinal": "Ajuste (Estoki) + ausência de registro físico",
+     "quando": "resumo das 8h; na hora se quem pede é quem aprova"
+    },
+    {
+     "nome": "Carregamento sem romaneio",
+     "regra": "Veículo carregando na doca sem romaneio confirmado e sem coleta aberta, em 30 minutos antes ou depois.",
+     "segundo_sinal": "Veículo e gente na doca (Visão) + nada no Estoki nem no Loggi",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Romaneio sem vídeo",
+     "regra": "Romaneio saiu para trânsito e não há veículo nem carregamento filmado na doca na janela.",
+     "segundo_sinal": "Estado do romaneio + ausência de imagem",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Volumes carregados diferentes do romaneio",
+     "regra": "Reconferência de surpresa na doca achou volume a mais ou a menos.",
+     "segundo_sinal": "Contagem física + romaneio",
+     "quando": "na hora se a mais; resumo das 8h se a menos"
+    },
+    {
+     "nome": "Reprovado na triagem que some",
+     "regra": "Lote reprovado sem destino (conserto, devolução ou sucata) em 5 dias úteis; ou sucata sem foto e sem segundo nome.",
+     "segundo_sinal": "Reprovação + ausência de destino",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Sobra que some",
+     "regra": "Recebido a mais sem endereço de estoque em 2 dias úteis; ou estoque sem pedido há mais de 30 dias que recebe baixa sem saída.",
+     "segundo_sinal": "Sobra + falta de endereço ou baixa sem saída",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Amostra sem retorno",
+     "regra": "Amostra que saiu sem aprovação do dono; ou sem retorno nem baixa em 15 dias.",
+     "segundo_sinal": "Saída de amostra + falta de aprovação ou de retorno",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Divergência de recebimento sempre com os mesmos",
+     "regra": "3 divergências em 60 dias com o mesmo conferente, o mesmo fornecedor ou o mesmo motorista.",
+     "segundo_sinal": "Divergência (Estoki) + repetição do par",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Conferência sem ninguém na doca",
+     "regra": "Lote marcado como conferido sem pessoa na zona de recebimento nos 30 minutos anteriores; ou com a câmera fora.",
+     "segundo_sinal": "Registro no Estoki + ausência na imagem",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Presença sem ponto",
+     "regra": "Pessoa em zona operacional sem ninguém com ponto aberto; ou ocupação da zona maior que o número de pessoas em jornada.",
+     "segundo_sinal": "Ocupação da zona (contagem, sem rosto) + ponto (DP)",
+     "quando": "na hora fora do horário; só no painel no expediente"
+    },
+    {
+     "nome": "Perda na gravação sem peça para mostrar",
+     "regra": "Perda acima de 2% do lote e peças perdidas sem foto nem destino.",
+     "segundo_sinal": "Perda (Fast) + ausência de destino (Estoki)",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Passagem entre setores não confirmada",
+     "regra": "Transferência pendente por mais de 4 horas úteis; ou material que saiu de um setor e não chegou a outro.",
+     "segundo_sinal": "Saída registrada + falta de confirmação na chegada",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Saiu sem nota",
+     "regra": "Romaneio em trânsito ou entrega feita sem nota fiscal emitida.",
+     "segundo_sinal": "Romaneio (Estoki) ou entrega (Loggi) + falta de nota (Finance)",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Corrida paga sem pedido",
+     "regra": "Corrida urbana ou frete pago sem pedido nem romaneio ligado.",
+     "segundo_sinal": "Frete (Loggi, Lalamove ou Finance) + ausência de pedido",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Ponto cego com perda",
+     "regra": "Diferença de inventário ou ajuste de perda em zona que ficou mais de 4 horas sem câmera no mesmo período.",
+     "segundo_sinal": "Perda (Estoki) + câmera fora (Visão)",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Acúmulo na mesma zona e turno",
+     "regra": "3 alertas procedentes de tipos diferentes na mesma zona e turno em 7 dias.",
+     "segundo_sinal": "Soma de alertas já classificados como procedentes",
+     "quando": "na hora"
+    }
+   ]
+  },
+  {
+   "grupo": "Posto ou setor descoberto",
+   "alertas": [
+    {
+     "nome": "Doca ou portão aberto sem ninguém",
+     "regra": "Doca ou portão aberto e zona da doca vazia por mais de 3 minutos no expediente; fora do expediente, 1 minuto.",
+     "segundo_sinal": "Porta aberta + zona da doca com zero pessoas",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Veículo na doca sem conferente",
+     "regra": "Veículo parado na doca de recebimento e zona de recebimento vazia por mais de 5 minutos.",
+     "segundo_sinal": "Veículo na doca + zona vazia; cruzar com recebimento previsto no dia",
+     "quando": "na hora acima de 10 minutos; resumo das 8h entre 5 e 10"
+    },
+    {
+     "nome": "Coleta na doca e expedição vazia",
+     "regra": "Coleta agendada para a próxima hora ou veículo de transportadora na doca, e expedição vazia por mais de 5 minutos.",
+     "segundo_sinal": "Coleta ou veículo + zona da expedição com zero pessoas",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Máquina de gravação em uso sem operador",
+     "regra": "Ordem em gravação em máquina com risco de fogo (laser, forno, prensa, sublimação) e zona da máquina vazia por mais de 2 minutos.",
+     "segundo_sinal": "Ordem em andamento (Fast) + zona da máquina vazia",
+     "quando": "na hora (desde o primeiro dia, por ser segurança física)"
+    },
+    {
+     "nome": "Setor-chave não abriu",
+     "regra": "Recebimento ou expedição sem nenhuma presença 20 minutos depois do início do expediente.",
+     "segundo_sinal": "Câmera no ar confirmada: sem dado não é ausência",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Setor de operação vazio no expediente",
+     "regra": "Recebimento, gravação ou expedição com zero pessoas por mais de 15 minutos (triagem e manuseio: 20), fora do intervalo.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h; na hora se houver carga, coleta ou ordem com prazo hoje"
+    },
+    {
+     "nome": "Setor de escritório vazio no expediente",
+     "regra": "Zona vazia por mais de 15 minutos (comercial) ou 30 (compras, financeiro, arte, logística), fora do intervalo.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h; na hora só com cliente esperando"
+    },
+    {
+     "nome": "Dois setores-chave descobertos ao mesmo tempo",
+     "regra": "Dois ou mais alertas de posto ou setor descoberto abertos juntos por mais de 10 minutos.",
+     "segundo_sinal": "Checar antes se várias câmeras caíram (queda de energia parece prédio vazio)",
+     "quando": "na hora (um só aviso, com os setores)"
+    },
+    {
+     "nome": "Setor zerado no almoço",
+     "regra": "Setor com 2 ou mais pessoas que fica com zero entre 11h e 14h por mais de 30 minutos, em 3 ou mais dias da semana.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h (semanal)"
+    },
+    {
+     "nome": "Setor esvazia antes do fim do expediente",
+     "regra": "Zona vazia nos últimos 30 minutos do expediente em 3 ou mais dias de 10, com ponto de saída batido no horário.",
+     "segundo_sinal": "Zona vazia + ponto de saída no horário",
+     "quando": "resumo das 8h (semanal)"
+    }
+   ]
+  },
+  {
+   "grupo": "Efetivo",
+   "alertas": [
+    {
+     "nome": "Efetivo abaixo do mínimo agora",
+     "regra": "Pessoas na zona do setor (mediana de 10 minutos) abaixo do efetivo mínimo da faixa de horário por mais de 15 minutos.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h; na hora se o efetivo for zero em setor-chave"
+    },
+    {
+     "nome": "Escala de amanhã abaixo do mínimo",
+     "regra": "Às 16h: escalados para o dia seguinte, descontados férias, atestados e folgas, abaixo do mínimo do setor.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Função de uma pessoa só, descoberta hoje",
+     "regra": "A única pessoa habilitada numa técnica ou tarefa sem ponto até 30 minutos após o início, com ordem dessa função com prazo hoje.",
+     "segundo_sinal": "Sem ponto + ordem ou tarefa com prazo hoje",
+     "quando": "na hora se houver prazo hoje; resumo das 8h se não"
+    },
+    {
+     "nome": "Aderência do setor à escala",
+     "regra": "Na semana: horas-pessoa presentes na zona divididas pelas escaladas abaixo de 85%.",
+     "segundo_sinal": "",
+     "quando": "só no painel; resumo das 8h (semanal) se abaixo por 2 semanas"
+    },
+    {
+     "nome": "Pausas sobrepostas",
+     "regra": "Mais da metade do setor fora da zona ao mesmo tempo, deixando abaixo do mínimo, por mais de 15 minutos, fora do almoço.",
+     "segundo_sinal": "",
+     "quando": "só no painel; resumo das 8h se repetir em 3 dias de 10"
+    },
+    {
+     "nome": "Fila crescendo com efetivo no mínimo",
+     "regra": "Volumes aguardando acima do prazo do setor (recebimento 4 h, triagem 8 h, manuseio 8 h, expedição 24 h) e efetivo no mínimo ou abaixo.",
+     "segundo_sinal": "Fila acima do prazo + efetivo no mínimo",
+     "quando": "resumo das 8h; na hora se houver pedido com entrega em até 2 dias"
+    }
+   ]
+  },
+  {
+   "grupo": "Individual (só o dono; só depois do termo e do advogado; nunca na hora)",
+   "alertas": [
+    {
+     "nome": "Ausência longa",
+     "regra": "Posto atribuído vazio por mais de 30 minutos seguidos, na jornada.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Tempo fora somado no dia",
+     "regra": "Soma dos períodos de posto vazio acima de 5 minutos, descontados intervalo e pausas, maior que 60 minutos.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Ausência repetida",
+     "regra": "Ausência longa ou tempo fora somado em 3 ou mais dias dentro de 10 dias úteis.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h (marcado como padrão)"
+    },
+    {
+     "nome": "Sempre no mesmo horário",
+     "regra": "Ausência acima de 15 minutos começando na mesma faixa de 30 minutos em 4 ou mais dias de 10.",
+     "segundo_sinal": "",
+     "quando": "só no painel; resumo mensal"
+    },
+    {
+     "nome": "Saídas em dupla",
+     "regra": "Dois postos do mesmo setor vazios com início a até 2 minutos um do outro, por mais de 15 minutos, 3 ou mais vezes em 10 dias.",
+     "segundo_sinal": "",
+     "quando": "só no painel (só o dono; sem nomes no WhatsApp)"
+    },
+    {
+     "nome": "Saída antes do fim",
+     "regra": "Posto vazio nos últimos 20 minutos da jornada e ponto de saída batido no horário, em 3 ou mais dias de 10.",
+     "segundo_sinal": "Posto vazio + ponto de saída no horário",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Demora para chegar ao posto depois da batida",
+     "regra": "Posto vazio por mais de 20 minutos depois da batida de entrada ou da volta do almoço, em 3 ou mais dias de 10.",
+     "segundo_sinal": "Batida de ponto + posto vazio",
+     "quando": "resumo das 8h"
+    }
+   ]
+  },
+  {
+   "grupo": "Presença indevida",
+   "alertas": [
+    {
+     "nome": "Pessoa em zona restrita",
+     "regra": "Qualquer pessoa em almoxarifado trancado, sala do servidor, estoque de amostras ou de não conformidade, sem ordem que justifique, por mais de 2 minutos.",
+     "segundo_sinal": "Para saber quem é: leitura de crachá (rosto só depois do advogado)",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Presença fora do expediente",
+     "regra": "Pessoa em zona interna antes das 7h30, depois das 18h30, em fim de semana ou feriado.",
+     "segundo_sinal": "Classificação 'pessoa' + duas detecções",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Mais gente na zona que o previsto",
+     "regra": "Contagem em estoque, expedição ou almoxarifado acima dos escalados mais visitantes registrados, por mais de 10 minutos.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h; na hora fora do expediente"
+    },
+    {
+     "nome": "Pessoa de outro setor em zona de operação",
+     "regra": "Pessoa com uniforme de cor diferente da do setor, na zona, por mais de 15 minutos.",
+     "segundo_sinal": "",
+     "quando": "só no painel; resumo das 8h se repetir em 3 dias de 10"
+    },
+    {
+     "nome": "Permanência prolongada em zona de passagem",
+     "regra": "Pessoa parada mais de 10 minutos em doca, corredor do estoque ou porta do almoxarifado, sem operação em curso.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h; na hora fora do expediente"
+    },
+    {
+     "nome": "Pessoa sozinha em área de risco",
+     "regra": "Uma única pessoa em zona de máquina, forno ou estoque alto por mais de 30 minutos; fora do expediente, a qualquer tempo.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h; na hora fora do expediente"
+    }
+   ]
+  },
+  {
+   "grupo": "Cruzado de ausência (ponto, computador, tarefa, escala)",
+   "alertas": [
+    {
+     "nome": "Bateu o ponto e não chegou ao posto",
+     "regra": "Batida de entrada feita e posto vazio, sem presença em outra zona de trabalho e sem computador ativo, por mais de 30 minutos.",
+     "segundo_sinal": "Ponto (DP) + posto vazio (Visão) + computador parado (Sentinela)",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Posto vazio e computador ativo",
+     "regra": "Posto vazio por mais de 15 minutos e teclado ou mouse em uso no computador daquele posto.",
+     "segundo_sinal": "Posto vazio (Visão) + computador ativo (Sentinela)",
+     "quando": "resumo das 8h; na hora se houver saída de arquivos junto"
+    },
+    {
+     "nome": "No posto e computador parado",
+     "regra": "Posto ocupado e computador sem uso por mais de 30 minutos, em função de computador.",
+     "segundo_sinal": "Posto ocupado + computador ocioso",
+     "quando": "só no painel"
+    },
+    {
+     "nome": "No posto sem ponto, ou depois da batida de saída",
+     "regra": "Posto ocupado por mais de 30 minutos sem batida de entrada, ou por mais de 15 minutos depois da batida de saída.",
+     "segundo_sinal": "Posto ocupado + ponto (DP); confirmar com o computador",
+     "quando": "resumo das 8h (para o DP regularizar)"
+    },
+    {
+     "nome": "Intervalo não tirado",
+     "regra": "Pessoa presente no posto ou no setor durante todo o intervalo, com menos de 60 minutos fora, em 3 ou mais dias de 10.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h (para o DP corrigir a escala)"
+    },
+    {
+     "nome": "Ordem em andamento e bancada vazia",
+     "regra": "Ordem com início dado e sem pausa, e bancada ou máquina vazia por mais de 15 minutos.",
+     "segundo_sinal": "Ordem em andamento (Fast) + bancada vazia",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Cliente esperando e comercial vazio",
+     "regra": "Conversa de cliente sem resposta há mais de 15 minutos e zona do comercial com zero pessoas.",
+     "segundo_sinal": "Conversa sem resposta (Zapp) + zona vazia",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Escalado sem nenhum sinal",
+     "regra": "Às 8h30 e às 9h: pessoa escalada sem batida, sem posto ocupado e sem computador ativo.",
+     "segundo_sinal": "Sem ponto + sem posto ocupado + sem computador",
+     "quando": "só no painel e na lista diária de presença (30 minutos após o início do expediente)"
+    },
+    {
+     "nome": "Pessoa de férias, afastada ou desligada com sinal de presença",
+     "regra": "Batida de ponto, computador ativo ou crachá usado por quem consta como ausente no DP.",
+     "segundo_sinal": "Sinal de presença + situação no DP",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Alerta de ausência suspenso por falta de dado",
+     "regra": "Zona-chave sem dado (câmera fora, imagem ruim, contagem travada) por mais de 15 minutos; ou mais de 20% da jornada de um setor sem dado.",
+     "segundo_sinal": "",
+     "quando": "na hora para zona-chave; resumo das 8h para as demais"
+    }
+   ]
+  },
+  {
+   "grupo": "Câmeras, gravação e resposta",
+   "alertas": [
+    {
+     "nome": "Incidente crítico sem reconhecimento",
+     "regra": "Ninguém assumiu em mais de 10 minutos.",
+     "segundo_sinal": "",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Câmera comum fora do ar",
+     "regra": "Sem sinal há mais de 4 horas.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Dias de gravação abaixo do exigido",
+     "regra": "Qualquer câmera com menos dias de vídeo que o prazo da política.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Disco enchendo",
+     "regra": "Acima de 85% ocupado ou menos de 7 dias até encher.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Câmera barulhenta",
+     "regra": "Mais de 10 alarmes falsos por dia na mesma câmera.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Câmera muda",
+     "regra": "No ar e sem nenhuma detecção há mais de 3 dias úteis.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Alertas sem classificação",
+     "regra": "Mais de 20% dos alertas da semana sem marcação de procedente ou falso.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    }
+   ]
+  },
+  {
+   "grupo": "Segurança do trabalho",
+   "alertas": [
+    {
+     "nome": "Acionamento de pânico",
+     "regra": "Qualquer acionamento não marcado como teste.",
+     "segundo_sinal": "",
+     "quando": "na hora (desde o primeiro dia, por ser segurança física)"
+    },
+    {
+     "nome": "Uso de equipamento de proteção caindo",
+     "regra": "Área abaixo de 90% de uso na semana.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Botão de pânico sem teste",
+     "regra": "Mais de 30 dias sem teste.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    }
+   ]
+  }
+ ],
+ "alertas": [],
+ "previsoes": [
+  "Disco de gravação — dias estimados até encher, no ritmo atual.",
+  "Escala de amanhã — às 16h da véspera, quais setores ficarão abaixo do efetivo mínimo."
+ ],
+ "okrs": [
+  "Enxergar e gravar sempre — [SUA META]% das câmeras no ar e gravando (áreas-chave: [SUA META]%); conserto de câmera de área-chave em [SUA META] horas; [SUA META] dias de gravação em 100% das câmeras.",
+  "Responder rápido ao que importa — reconhecer incidente crítico (mediana) em [SUA META] minutos; alertas não lidos há mais de 24 horas em [SUA META].",
+  "Alerta de câmera em que se pode confiar — alarme falso de [VALOR ATUAL] para [SUA META]%; [SUA META]% dos alertas classificados; nenhuma câmera acima de [SUA META] falsos por dia.",
+  "Proteger carga e pessoas — vídeo localizável em [SUA META]% das expedições; zero minuto de doca aberta sem operação fora do expediente; equipamento de proteção em [SUA META]% nas áreas obrigatórias.",
+  "Furto: saber rápido — tempo do fato até a descoberta em [SUA META] dias (mediana); [SUA META]% das perdas descobertas por alerta ou inventário; áreas-chave gravando em [SUA META]% do tempo.",
+  "Furto: responder sempre — todo crítico olhado em até [SUA META] minutos (limite inicial: 10); [SUA META]% com desfecho em até [SUA META] dias úteis; prova preservada em 100% das apurações.",
+  "Furto: alerta em que se confia — procedência dos críticos em [SUA META]%; [SUA META]% classificados (abaixo de 80% vira aviso); no máximo [SUA META] avisos críticos por dia.",
+  "Furto: perder menos — perda sem explicação em [SUA META]% do valor movimentado; zero baixa sem foto e segundo nome; [SUA META]% das cargas reconferidas de surpresa.",
+  "Nenhum posto crítico descoberto com risco real — minutos descobertos por semana em [SUA META]; zero 'doca aberta sem ninguém' e 'máquina em uso sem operador'; posto coberto de novo em [SUA META] minutos (mediana).",
+  "Cada setor com o efetivo que o dia pede — horas abaixo do mínimo em [SUA META] por semana; saber na véspera em [SUA META]% dos casos; substituto cadastrado para [SUA META] funções de uma pessoa só.",
+  "Alerta de ausência em que se confia — no máximo [SUA META] críticos por semana; [SUA META]% classificados; procedência de [VALOR ATUAL] para [SUA META]%; medição cobrindo [SUA META]% da jornada nas zonas-chave.",
+  "Indício vira conversa, não punição — explicação registrada em [SUA META]% dos indícios em 2 dias úteis; zero advertência ou desconto vindo direto do painel; 100% dos monitorados com termo vigente."
+ ],
+ "decisoes": [
+  "Q12 — Visão tem painel próprio, separado do Sentinela.",
+  "Q13 — Duas leituras: global (contagens) e detalhada (lista com quem, o quê, quando, onde).",
+  "Q18 — Foto e vídeo abrem só no Visão; o painel mostra só a lista.",
+  "Q27 — Aprovados os dois blocos: risco de furto (aqui, os 14 físicos e 17 cruzados) e ausência do setor (39 alertas, setor antes de pessoa).",
+  "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel, sem mensagem; só os confiáveis passam ao WhatsApp. Exceção: segurança física (máquina em uso sem operador) avisa desde o primeiro dia.",
+  "Q63 — Posto crítico descoberto avisa o dono, o coordenador do setor e o coordenador de RH; coordenador recebe só o aviso. Risco de furto vai só ao dono.",
+  "Q43 — Tempo fora ignora saídas de até 5 minutos, desconta almoço, pausas e outra zona prevista; sem câmera em banheiro ou vestiário; sem advertência automática.",
+  "Q49 — Tempo fora por pessoa, por posto e por setor; por pessoa nasce do posto atribuído (posto vazio = dono ausente). Reconhecimento facial só depois do advogado.",
+  "Q59 — Regras de tempo fora por cargo e setor na administração; 'onde esteve' por pessoa nasce desligado até o advogado; 'minutos fora de cobertura' por pessoa não aparece.",
+  "Q60 — Turnos e horários por setor vêm do DP; sem escala cadastrada, usa 08h–18h e marca 'escala não cadastrada'.",
+  "Q61 — O posto de cada pessoa e quem cobre quem ficam no DP; o painel só lê.",
+  "Q62 — Canal de aviso simples e anônimo; o painel lê só a contagem e o desfecho.",
+  "Q42 — Indício só com duas fontes e repetição; trabalho fora do expediente tem destino obrigatório no DP.",
+  "Q4 e Q57 — O painel só enxerga; apuração e decisão ficam no sistema dono e no DP.",
+  "Q8, Q14 e Q52 — O dono é o master; usuários nascem no DP e só veem o que o dono liberar.",
+  "Q29, Q30 e Q50 — Limites, efetivo mínimo, postos críticos e destinatários ajustáveis na administração, só pelo dono e pelo desenvolvedor, com registro.",
+  "Q51 e Q55 — Lê só o sistema novo, sem histórico: 'aguardando implantação' e 'histórico em formação'."
+ ],
+ "depende_de": [
+  "Visão: guardar vídeo de verdade (hoje não há mídia armazenada) e ligar o selo de prova ao trecho de cada alerta.",
+  "Visão: cadastro de posto dentro da zona (mesa, bancada, máquina, doca), com marca de 'crítico'; estado do posto (ocupado, vazio, sem dado) com a regra dos 5 minutos.",
+  "Visão: contagem contínua de pessoas por zona, sem rosto; estado 'sem dado' por zona; registro de conferência manual.",
+  "Visão: zonas novas (box de saída, porta de pedestres, descarte, alto valor); detecção de doca e portão aberto; cruzar placa com zona da doca.",
+  "Visão: ler do DP escala, feriados, férias, afastamentos e posto atribuído; ler coletas do Loggi e recebimentos e romaneios do Estoki; listas de placas do Singu e do DP.",
+  "Visão: classificação obrigatória de cada alerta; publicar alertas e desfechos para o Promo 360; trava do termo de ciência; trocar os números fictícios das telas.",
+  "Visão: garantir que não existe zona em banheiro nem vestiário e que 'fora de cobertura' não sai por pessoa.",
+  "Departamento Pessoal: porta de saída para ponto, escala e turnos por setor, intervalos, férias, afastamentos, folgas, hora extra autorizada e diaristas.",
+  "Departamento Pessoal: posto atribuído por colaborador, quem cobre quem, quem está habilitado em quê, coordenador de cada setor e de RH, termo de ciência com versão, canal de aviso anônimo.",
+  "Estoki: conferência cega; ajuste de perda com foto e segundo nome, sem a mesma pessoa pedir e aprovar; destino para reprovado, sobra e amostra; reconferência de surpresa; inventário cíclico; romaneio abrindo coleta no Loggi; tempo parado por setor.",
+  "Fast: cadastro dos postos e máquinas reais, marca de máquina com risco de fogo, ordem com quem iniciou e pausa com motivo; peças perdidas por lote, com causa e destino.",
+  "Loggi e Lalamove: janela de coleta agendada, rota externa em andamento, toda corrida ligada a pedido ou a motivo.",
+  "Sentinela: publicar computador ativo, parado, bloqueado ou desligado, ligado ao posto e ao colaborador do DP; parar de manter ponto próprio.",
+  "Zapp: tempo sem resposta por conversa e porta de envio dos alertas. Finance: nota por pedido e valor recuperado.",
+  "Administração do Promo 360: efetivo mínimo por setor e faixa de horário, postos críticos, limites, quem recebe, classificação do alerta e anotação da explicação.",
+  "Sem dono hoje: agenda de reuniões e treinamentos (para suprimir alertas) e chave comum de pedido e de colaborador."
+ ],
+ "atencao": [
+  "Com 6 câmeras, hoje só dá para medir por setor (zona grande). Por posto e por pessoa nasce de sinais sem câmera: login no computador, ordem no Fast, leitura de coletor ou crachá.",
+  "Termo de ciência: nada por pessoa liga antes de todos assinarem; o termo precisa citar posto atribuído, cruzamento com ponto e computador e prevenção de furto.",
+  "Reconhecimento facial é dado sensível e fica desligado até parecer do advogado. Os alertas que pediriam rosto têm versão sem rosto (contagem na zona, colete, crachá).",
+  "Controle de ida ao banheiro: a Justiça do Trabalho condena controle de tempo, inclusive indireto, e vai fixar tese obrigatória (Tema 117). Por isso não há zona em banheiro ou vestiário, saída curta não conta, e 'onde esteve' e 'minutos fora de cobertura' não aparecem por pessoa. O grupo Individual espera o advogado.",
+  "Tempo fora do posto nunca entra em prêmio, comissão, ranking ou advertência automática. O alerta abre pergunta à pessoa; decisão disciplinar é do DP, com apuração.",
+  "O registro prova para os dois lados: presença depois da batida, no intervalo ou fora do expediente é indício de hora extra e vira pedido de regularização no DP.",
+  "Vídeo como prova: hoje o Visão não guarda mídia, então ainda não existe prova de vídeo. Prova se preserva antes de qualquer conversa; acusar sem prova gera indenização.",
+  "Zero alerta não é zero furto: a maior parte da perda em depósito é interna, sai pela doca em horário normal, e a maioria das fraudes é descoberta por aviso de alguém. Controles de processo (reconferência de surpresa, conferência cega, lacre) pesam mais que câmera.",
+  "Sem dado não é ausência: câmera fora ou imagem ruim suspende o alerta e aparece em cinza. Crítico exige duas confirmações e tem teto de 3 por dia antes de rever o limite.",
+  "Vão ao advogado antes de ligar: revista visual e autorização de saída de material; roteiro de apuração; política de guarda de vídeo; câmera na doca apontada para motoristas de terceiros; se as regras de teleatendimento valem para o comercial; diaristas e terceiros.",
+  "Todos os limites são proposta inicial, ajustável; nenhum vem de lei ou norma. As decisões judiciais citadas foram lidas em notícia, não no texto original.",
+  "O manual indica escritório em Rio Verde e operação em São Paulo: o painel precisa do recorte por unidade, e o manual não diz quantas câmeras há em cada uma."
+ ],
+ "divergencias": [
+  "Cruzados de furto: 17 dos 18 ficaram aqui (partem de estoque, câmera, expedição ou frete); 'Lançamento no estoque por quem não está presente' foi para o Sentinela. 'Saiu sem nota' e 'Corrida paga sem pedido' partem de nota e frete, não de câmera — ficaram aqui por partirem da expedição.",
+  "Oito alertas do corpo do painel foram absorvidos pelos equivalentes dos complementos: movimento em estoque fora do horário; doca aberta (fora e dentro do expediente); câmera de área-chave fora do ar; várias câmeras fora; gravação parada; pessoa em área restrita; posto descoberto. 'Recepção' constava no posto descoberto do corpo e não aparece no complemento.",
+  "Os dois complementos têm 5 pares parecidos (gente fora do horário; doca aberta; veículo na doca; área restrita; permanência parada). Mantive todos para fechar 50 + 39; vale fundir na construção.",
+  "'Onde esteve' por pessoa: o complemento 27b diz que deixa de existir; a Q59 diz que nasce desligado até o advogado. Vale a Q59.",
+  "Destinatário do posto crítico: o complemento diz coordenador do setor e diretor; a Q63 acrescenta o coordenador de RH. Vale a Q63.",
+  "Furto: o complemento prevê aviso ao dono e a um substituto nomeado (liga em 10 minutos, vigilância em 30); a decisão registrada é 'furto só ao dono'. O substituto fica a confirmar.",
+  "Aviso desde o primeiro dia (Q67): os arquivos só citam 'máquina em uso sem operador'. Marquei também 'acionamento de pânico' por ser segurança física — a confirmar a lista completa.",
+  "Lista ordenada de pessoas: corpo e complementos dizem 'nunca' para risco e ausência; a Q41 pede comparação entre pessoas. Mantive sem lista ordenada neste painel — a confirmar.",
+  "Horário: os complementos usam 08h–18h e 'fora do horário' 18h30–07h30; a Q60 manda ler turnos por setor do DP. Os horários fixos valem só enquanto não houver escala cadastrada.",
+  "Tela de entrada: os três textos somam 16 números; ficaram 6. Desceram um clique: alertas não lidos, pessoas por setor × esperado (trocado por efetivo × mínimo), tempo até olhar o crítico e 'disparados, suprimidos e sem dado'.",
+  "'Taxa de reconhecimento', 'pessoas não reconhecidas' e 'primeira e última detecção' do corpo dependem de identificar a pessoa; mantidos, mas só valem depois do advogado.",
+  "'Escalado sem nenhum sinal' vai para a lista diária de presença (30 minutos após o início), que não é nenhum dos três destinos padrão."
+ ]
+}

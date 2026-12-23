@@ -1,0 +1,391 @@
+{
+ "n": 11,
+ "nome": "Sentinela",
+ "pergunta": "A informação da empresa está saindo por onde não devia, as regras de uso do computador estão sendo seguidas e dá para confiar no que o monitoramento mostra?",
+ "quem_ve": "Só o dono (usuário master), e só depois do termo de ciência assinado por todos. Outra pessoa só se o dono liberar, com confirmação em duas etapas e registro de acesso. Alertas de risco de furto e a pontuação por pessoa vão só ao dono (e a quem ele designar para apurar).",
+ "fontes": [
+  "Sentinela (agentes, violações, contestações, uso do computador)",
+  "Departamento Pessoal V3 (jornada, ponto, férias, afastamento, aviso prévio, desligamento, termo de ciência)",
+  "Singu (carteira de clientes, cadastros)",
+  "Champions, Supply, Finance e Loggi (pedido, compra, nota, entrega, comissão)",
+  "Gifts e Fuxico (exportações e e-mail: a verificar)",
+  "Estoki (lançamentos de estoque)"
+ ],
+ "estado": "aguardando implantação",
+ "estado_nota": "O Sentinela está sem nenhuma regra cadastrada e sem coleta desde agosto; a tela de indicadores atual mostra número fictício. A trava do termo de ciência ainda vai ser construída e o DP não tem porta de saída para ponto, férias e desligamento.",
+ "entrada": [
+  {
+   "nome": "Agentes ativos: X de Y",
+   "o_que_e": "Computadores com o agente funcionando, do total em uso. Vem primeiro: sem cobertura, zero alerta não quer dizer nada."
+  },
+  {
+   "nome": "Violações e alertas de furto abertos, críticos e altos",
+   "o_que_e": "O que pede decisão hoje. O clique abre a lista com nome, tipo, local e horário."
+  },
+  {
+   "nome": "Alertas confirmados por dois sinais nos últimos 7 dias",
+   "o_que_e": "Alertas que outro sistema confirmou. Um sinal é indício; dois sinais é o que vale abrir primeiro."
+  },
+  {
+   "nome": "Saídas de arquivo para fora hoje",
+   "o_que_e": "Arquivos que foram para pendrive, nuvem pessoal ou e-mail pessoal. É o risco que não se desfaz depois."
+  },
+  {
+   "nome": "Violações não lidas e tempo até alguém olhar o crítico",
+   "o_que_e": "Quantas ninguém abriu, a idade da mais antiga e a demora (mediana e pior caso). Mede se o alerta tem dono."
+  },
+  {
+   "nome": "Contestações pendentes",
+   "o_que_e": "Colaboradores esperando resposta sobre uma violação, e quantas já passaram do prazo."
+  }
+ ],
+ "familias": [
+  {
+   "pergunta": "Cobertura — dá para confiar nos outros números?",
+   "indicadores": [
+    "Computadores com agente ativo — equipamentos que enviaram sinal nas últimas 24 horas úteis, sobre o total em uso.",
+    "Agentes parados — equipamentos de quem está trabalhando hoje sem sinal há mais de 24 horas, com dias parados.",
+    "Agentes com versão desatualizada — equipamentos em versão anterior do agente, em quantidade e dias de atraso.",
+    "Pessoas sem equipamento monitorado — colaboradores ativos que usam computador e não têm agente vinculado.",
+    "Agente desligado ou removido — vezes em que o agente foi interrompido, desinstalado ou bloqueado, por equipamento.",
+    "Buracos de registro — horas da jornada de cada pessoa sem nenhum dado do agente, somadas por dia."
+   ]
+  },
+  {
+   "pergunta": "Segurança da informação — a informação está saindo ou correndo risco?",
+   "indicadores": [
+    "Violações abertas por gravidade — ainda sem tratamento, separadas em crítica, alta, média e baixa.",
+    "Violações por tipo de regra — contagem por regra disparada, comparada ao mês anterior.",
+    "Saída de arquivos para fora da empresa — arquivos e volume enviados a pendrive, nuvem pessoal ou e-mail pessoal, por canal.",
+    "Saídas bloqueadas × apenas registradas — das tentativas de saída, quantas o sistema impediu e quantas só registrou.",
+    "Acessos fora do horário — sessões fora da jornada da pessoa (noite, fim de semana, férias, afastamento), com horário e duração.",
+    "Dispositivos desconhecidos — pendrives, HDs e celulares fora da lista autorizada, por computador e pessoa.",
+    "Equipamento fora da área permitida — vezes em que notebook ou celular da empresa saiu da área definida, no horário de trabalho."
+   ]
+  },
+  {
+   "pergunta": "Tratamento e contestações — resolve-se a tempo, e o sistema está acertando?",
+   "indicadores": [
+    "Tempo até a primeira análise — do disparo até alguém abrir e classificar; mediana e pior décimo, por gravidade.",
+    "Tempo até o tratamento — do disparo até o encerramento com decisão; mediana, pior décimo e fila por responsável.",
+    "Violações não lidas — quantas ninguém abriu, com a idade da mais antiga.",
+    "Contestações abertas e prazo de resposta — quantas aguardam decisão, idade da mais antiga e quantas passaram do prazo.",
+    "Taxa de violações derrubadas — violações anuladas ou marcadas como falso alarme, sobre o total analisado.",
+    "Regras que mais erram — a mesma taxa regra por regra, ao lado do volume que cada regra gera por semana.",
+    "Reincidência e desfecho — pessoas com 3 ou mais violações procedentes iguais em 30 dias, e como cada caso terminou."
+   ]
+  },
+  {
+   "pergunta": "Uso do computador — como o equipamento é usado no dia a dia?",
+   "indicadores": [
+    "Tempo ativo — horas com teclado ou mouse em uso, por pessoa, contra a própria média e a do setor.",
+    "Tempo ocioso — horas com o computador ligado e sem uso, dentro da jornada.",
+    "Hora do primeiro e do último uso — ao lado da entrada e da saída do ponto.",
+    "Aplicativos e sites de trabalho × fora do trabalho — horas dentro e fora da lista de trabalho de cada função.",
+    "Aplicativos e sites sem classificação — horas em itens fora de qualquer lista; enquanto for alto, o anterior não vale.",
+    "Pessoas online agora — quantas estão com sessão ativa neste minuto, por setor."
+   ]
+  },
+  {
+   "pergunta": "Risco por pessoa — onde olhar primeiro? (componentes abertos, sem nota única)",
+   "indicadores": [
+    "Violações e alertas procedentes nos últimos 30 dias — por gravidade.",
+    "Saída de arquivos acima do próprio padrão — volume da semana contra as 8 semanas anteriores da pessoa e a média da função.",
+    "Acessos fora do horário no mês — em quantidade e horas.",
+    "Dispositivos desconhecidos conectados no mês — contagem por pessoa.",
+    "Situação de atenção — aviso prévio, desligamento agendado ou acesso a dado sensível (financeiro, carteira, preços).",
+    "Ajustes de perda e divergências de recebimento ligados à pessoa — comparados à média de quem tem a mesma função.",
+    "Pontuação aberta — quanto cada componente pesou e a data do último evento; serve só para ordenar a fila."
+   ]
+  },
+  {
+   "pergunta": "Conformidade — o monitoramento está de pé perante a lei?",
+   "indicadores": [
+    "Termo de ciência assinado — colaboradores com termo vigente sobre o total monitorado, com a lista de quem falta.",
+    "Monitorados sem termo — equipamentos com agente ativo cujo usuário não assinou; deve ser sempre zero.",
+    "Política publicada e atualizada — data da versão vigente e quantos deram ciência nessa versão.",
+    "Retenção dos registros — idade do registro mais antigo guardado, contra o prazo da política.",
+    "Quem consultou os registros — acessos aos dados de monitoramento no período e por quem.",
+    "Pedidos de colaboradores sobre seus dados — pedidos de acesso ou explicação recebidos e prazo de resposta."
+   ]
+  },
+  {
+   "pergunta": "Risco de furto de informação — alguém está levando dado da empresa, e alguém já olhou?",
+   "indicadores": [
+    "Alertas de furto de informação por tipo — contagem do período, por regra e por gravidade.",
+    "Alertas com segundo sinal — percentual dos alertas confirmados por outro sistema.",
+    "Pessoas em janela de saída com acesso sensível — quantas, e quantas já tiveram a revisão dos 90 dias feita.",
+    "Pedidos sem lastro — pedidos formalizados sem aprovação do cliente localizável, em quantidade e valor.",
+    "Tempo até olhar e até o desfecho — do disparo até alguém abrir e até a classificação final; mediana e pior décimo.",
+    "Críticos sem dono — alertas críticos sem responsável depois de 10 minutos.",
+    "Prova preservada no prazo — alertas em apuração com o registro do computador travado no Sentinela, sobre o total em apuração.",
+    "Procedência por regra e inconclusivos — alertas confirmados sobre classificados, regra por regra, e percentual sem conclusão.",
+    "Como cada perda foi descoberta — por alerta, por aviso de alguém, por reclamação do cliente ou por acaso.",
+    "Avisos pelo canal anônimo — contagem e desfecho dos avisos recebidos; nunca a identidade de quem avisou.",
+    "Avisos críticos por dia — quantos WhatsApp o dono recebeu; se forem muitos, ele para de ler."
+   ]
+  }
+ ],
+ "grupos_de_alerta": [
+  {
+   "grupo": "Furto de informação",
+   "alertas": [
+    {
+     "nome": "Cópia em massa para pendrive ou HD externo",
+     "regra": "Mais de 50 arquivos ou 200 MB em 1 hora, mesma pessoa; ou mais de 3 vezes a média das 8 semanas anteriores dela.",
+     "segundo_sinal": "Volume fora do padrão da própria pessoa + destino externo",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Envio para nuvem pessoal",
+     "regra": "Mesmos limites da cópia em massa (50 arquivos, 200 MB em 1 hora ou 3 vezes a média), para conta pessoal.",
+     "segundo_sinal": "Conta pessoal (não a da empresa) + volume fora do padrão",
+     "quando": "na hora"
+    },
+    {
+     "nome": "E-mail com anexo para endereço pessoal",
+     "regra": "Anexos acima do limite diário enviados a e-mail pessoal ou de concorrente. Limite diário ainda sem número: proposta inicial, a definir na administração.",
+     "segundo_sinal": "Remetente interno + destino fora da empresa + tamanho",
+     "quando": "resumo das 8h; na hora se a pessoa está em janela de saída"
+    },
+    {
+     "nome": "Exportação de carteira de clientes ou tabela de preços",
+     "regra": "Qualquer exportação, planilha ou relatório com mais de 100 registros de clientes ou preços.",
+     "segundo_sinal": "Ação de exportar + volume",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Consulta em massa fora da própria carteira",
+     "regra": "Abrir mais de 30 fichas de clientes de outro vendedor em 1 hora.",
+     "segundo_sinal": "Volume + clientes fora da carteira da pessoa",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Impressão em volume de lista de clientes ou preços",
+     "regra": "Mais de 30 páginas de documento marcado como sensível em 1 dia.",
+     "segundo_sinal": "Impressão + tipo de documento",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Tentativas repetidas de capturar a tela",
+     "regra": "Mais de 10 capturas bloqueadas em 1 hora em tela de cliente, preço ou financeiro.",
+     "segundo_sinal": "Bloqueios repetidos + sistema sensível aberto",
+     "quando": "só no painel"
+    },
+    {
+     "nome": "Acesso de quem não devia estar trabalhando",
+     "regra": "Sessão em sistema sensível por pessoa de férias, afastada ou fora da jornada (noite, fim de semana). Recorrente: mais de 3 dias no mês.",
+     "segundo_sinal": "Acesso + situação da pessoa no DP",
+     "quando": "na hora se férias, afastamento ou desligado; resumo das 8h se recorrente"
+    },
+    {
+     "nome": "Conta de desligado ainda ativa",
+     "regra": "Qualquer acesso, em qualquer sistema, depois da data de desligamento; ou conta ainda ativa 1 dia depois.",
+     "segundo_sinal": "Data de desligamento (DP) + conta ativa ou acesso",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Janela de saída: aviso prévio ou desligamento marcado",
+     "regra": "Pessoa de saída com qualquer saída de arquivo; ou revisão dos 90 dias anteriores não feita em 2 dias úteis.",
+     "segundo_sinal": "Situação de saída (DP) + qualquer cópia, envio, exportação, consulta em massa ou impressão",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Agente de monitoramento desligado ou removido",
+     "regra": "Agente parado ou desinstalado em equipamento de quem tem acesso sensível ou está em janela de saída.",
+     "segundo_sinal": "Agente parado + perfil da pessoa; conferir se há chamado de TI",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Dispositivo desconhecido seguido de cópia",
+     "regra": "Pendrive, HD ou celular fora da lista conectado, e cópia de arquivo em até 30 minutos.",
+     "segundo_sinal": "Dispositivo novo + cópia",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Juntou e mandou",
+     "regra": "Pico de arquivos abertos ou baixados da rede (3 vezes a média da pessoa) seguido de saída por qualquer canal em 24 horas.",
+     "segundo_sinal": "Dois eventos em sequência",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Senha emprestada",
+     "regra": "Mesmo usuário em dois equipamentos ao mesmo tempo; ou 3 contas diferentes no mesmo computador em 1 hora.",
+     "segundo_sinal": "Sessões simultâneas ou trocas rápidas",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Venda que não anda",
+     "regra": "Pedido formalizado sem compra emitida em 5 dias úteis; ou sem nota e sem entrega 15 dias depois, com comissão já contada.",
+     "segundo_sinal": "Pedido (Champions) + falta de compra (Supply), de nota (Finance) e de entrega (Loggi)",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Pedido sem rastro do cliente",
+     "regra": "Pedido formalizado sem e-mail de aprovação do cliente e sem conversa registrada no Singu nos 30 dias anteriores.",
+     "segundo_sinal": "Pedido + ausência de interação com o cliente",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Cancelamento depois da comissão firme",
+     "regra": "Pedido cancelado, devolvido ou com crédito depois dos 15 dias em que a comissão fica firme; ou 2 ou mais por vendedor no trimestre.",
+     "segundo_sinal": "Cancelamento + data da comissão",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Cadastro mexido antes de pagar",
+     "regra": "Troca de dados bancários de fornecedor, ou contato de cliente igual ao de colaborador, seguida de pagamento ou pedido em 7 dias.",
+     "segundo_sinal": "Alteração de cadastro + movimento financeiro",
+     "quando": "na hora"
+    }
+   ]
+  },
+  {
+   "grupo": "Cruzado (parte do computador ou da conta do usuário)",
+   "alertas": [
+    {
+     "nome": "Lançamento no estoque por quem não está presente",
+     "regra": "Ajuste, baixa ou conferência lançados por usuário sem ponto batido, de férias ou afastado.",
+     "segundo_sinal": "Lançamento (Estoki) + situação da pessoa no DP",
+     "quando": "na hora"
+    }
+   ]
+  },
+  {
+   "grupo": "Cobertura e conformidade do monitoramento",
+   "alertas": [
+    {
+     "nome": "Agente ativo em equipamento de pessoa sem termo assinado",
+     "regra": "Qualquer ocorrência.",
+     "segundo_sinal": "",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Cobertura do agente abaixo do mínimo",
+     "regra": "Agentes ativos em menos de 95% dos equipamentos em uso.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Agente parado",
+     "regra": "Equipamento de quem está trabalhando sem enviar sinal há mais de 24 horas úteis.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Registro guardado além do prazo da política",
+     "regra": "Qualquer ocorrência.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    }
+   ]
+  },
+  {
+   "grupo": "Tratamento das violações",
+   "alertas": [
+    {
+     "nome": "Violação crítica sem primeira análise",
+     "regra": "Ninguém abriu nem classificou em 1 hora útil.",
+     "segundo_sinal": "",
+     "quando": "na hora"
+    },
+    {
+     "nome": "Violação alta sem tratamento",
+     "regra": "Aberta há mais de 1 dia útil.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Contestação sem resposta",
+     "regra": "Pedido do colaborador sem decisão há mais de 5 dias úteis.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Regra errando demais",
+     "regra": "Mais de 30% das violações da regra derrubadas no mês (mínimo de 10 casos).",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Reincidência",
+     "regra": "3 violações procedentes do mesmo tipo em 30 dias, mesma pessoa.",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    },
+    {
+     "nome": "Dispositivo desconhecido conectado",
+     "regra": "Qualquer ocorrência de pendrive, HD ou celular fora da lista (avisos agrupados).",
+     "segundo_sinal": "",
+     "quando": "resumo das 8h"
+    }
+   ]
+  }
+ ],
+ "alertas": [],
+ "previsoes": [],
+ "okrs": [
+  "Confiar no que o monitoramento mostra — agentes ativos em [SUA META]% dos equipamentos; no máximo [SUA META] agentes parados há mais de 24 horas úteis; zero equipamento monitorado sem termo assinado.",
+  "Tratar rápido o que é grave — primeira análise de violação crítica (mediana) em [SUA META] horas; violações altas e críticas abertas há mais de 1 dia útil em [SUA META].",
+  "Menos alarme falso, mais alarme útil — taxa de violações derrubadas de [VALOR ATUAL] para [SUA META]%; revisar as [SUA META] regras que mais erram por mês; responder contestações em até [SUA META] dias úteis.",
+  "Fechar as portas de saída da informação — arquivos enviados a destinos pessoais em [SUA META] por mês; pessoas reincidentes no mesmo tipo de violação em [SUA META].",
+  "Saber rápido do furto de informação — tempo do fato até a descoberta em [SUA META] dias (mediana); [SUA META]% das perdas confirmadas descobertas por alerta, e não por acaso ou reclamação.",
+  "Responder sempre — todo alerta crítico olhado em até [SUA META] minutos (limite inicial: 10); [SUA META]% dos alertas com desfecho em até [SUA META] dias úteis; prova preservada em 100% das apurações.",
+  "Alerta em que se confia — procedência dos críticos em [SUA META]%; [SUA META]% dos alertas classificados; no máximo [SUA META] avisos críticos por dia ao dono.",
+  "Perder menos — zero pedido formalizado sem aprovação do cliente localizável."
+ ],
+ "decisoes": [
+  "Q12 — Sentinela tem painel próprio, separado do Visão.",
+  "Q13 — Duas leituras: global (contagens) e detalhada (lista com quem, o quê, quando, onde).",
+  "Q18 — Print e gravação de tela abrem só no Sentinela; o painel mostra só a lista.",
+  "Q27 — Aprovado o bloco de risco de furto: aqui entram os 18 alertas de informação e o cruzado que parte da conta do usuário.",
+  "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel, sem mensagem; só os que se provarem confiáveis passam ao WhatsApp. Limites iniciais são os propostos, ajustáveis.",
+  "Q63 — Alertas de risco de furto vão só ao dono.",
+  "Q62 — Canal de aviso simples e anônimo (dono sugerido: DP); o painel lê só a contagem e o desfecho.",
+  "Q42 — Indício só com duas fontes e repetição; a regra é revista quando mais de 30% forem descartados.",
+  "Q59 — O computador ativo é um dos sinais de 'em posto', com regra por cargo e setor na administração.",
+  "Q4 e Q57 — O painel só enxerga; apuração, prova e decisão ficam no Sentinela e no DP.",
+  "Q8, Q14 e Q52 — O dono é o master; usuários nascem no DP e só veem o que o dono liberar, com duas etapas e registro de acesso.",
+  "Q15 — Crítico na hora por WhatsApp; o restante no resumo das 8h.",
+  "Q29, Q30 e Q50 — Limites e destinatários ajustáveis na administração, só pelo dono e pelo desenvolvedor, com registro de cada mudança.",
+  "Q51 e Q55 — Lê só o sistema novo, sem histórico: mostra 'aguardando implantação' e 'histórico em formação'."
+ ],
+ "depende_de": [
+  "Sentinela: cadastrar as regras de saída de arquivo (hoje não há nenhuma), com limite fixo e comparação com a média da pessoa e da função.",
+  "Sentinela: religar a coleta dos computadores e trocar os números fictícios da tela atual.",
+  "Sentinela: trava do termo de ciência — nada liga antes de todos assinarem.",
+  "Sentinela: distinguir conta pessoal de conta da empresa (nuvem e e-mail) e reconhecer sequência de eventos (dispositivo novo + cópia; pico de download + saída).",
+  "Sentinela: usar o aviso prévio e a data de desligamento do DP (janela de saída e revisão de 90 dias); travar o registro em apuração e registrar quem consultou.",
+  "Sentinela: classificar cada alerta e publicar alertas e desfechos para o Promo 360; ligar cada computador ao colaborador do DP.",
+  "Departamento Pessoal: porta de saída com jornada, ponto, férias, afastamento, aviso prévio e desligamento; revogação de acessos no dia do desligamento; termo de ciência citando prevenção de furto e de vazamento; canal de aviso anônimo.",
+  "Champions, Singu e Gifts: registro de quem exporta, consulta em massa e altera cadastro; aprovação do cliente ligada ao pedido; data em que a comissão fica firme.",
+  "Finance, Supply e Loggi: nota e compra por pedido, alteração de dados bancários de fornecedor, entrega por pedido.",
+  "Fuxico: leitura do e-mail corporativo (a construir) para os alertas de anexo e de pedido sem rastro.",
+  "Todos os sistemas: login individual, sem senha compartilhada, e chave comum de pedido e de colaborador.",
+  "Zapp: porta de envio dos alertas (a construir)."
+ ],
+ "atencao": [
+  "Termo de ciência: o manual só permite ligar o monitoramento depois de todos assinarem; o termo precisa dizer o que é coletado e citar prevenção de furto e de vazamento. Termo antigo não cobre coleta nova.",
+  "O Sentinela registra telas e teclas. O guia da autoridade de proteção de dados dá esse tipo de registro como não admitido para medir produtividade, mesmo se informado antes. Por isso os alertas usam só eventos (cópia, envio, exportação, acesso); tela e teclas só entram em apuração já aberta, depois do advogado.",
+  "Base legal: o termo informa, mas consentimento de empregado é base fraca; o advogado precisa definir a base e o texto do termo antes de ligar.",
+  "Só equipamento e conta da empresa: nada de e-mail, WhatsApp ou nuvem pessoal, mesmo abertos no computador corporativo.",
+  "Acesso fora do horário prova hora extra: cada caso recorrente precisa de destino no DP — ou é risco, ou é hora a pagar.",
+  "Zero alerta não é zero furto: poucas fraudes são achadas por monitoramento; a maioria vem de aviso de alguém. Por isso o canal anônimo e a medida de como cada perda foi descoberta.",
+  "Indício não é prova: o alerta abre apuração, não fundamenta punição. Prova preservada antes de qualquer conversa, apuração por pessoa de fora do setor, desfecho 'inconclusivo' permitido e advogado antes de qualquer medida.",
+  "Pontuação por pessoa: só em componentes abertos, só para ordenar a fila, com decisão humana registrada. Nunca entram saúde, vida financeira, tempo de banheiro ou pausa, tempo ativo no computador, idade, sexo ou tempo de casa.",
+  "Nunca avisar em grupo. Um alerta 'só no painel' ou 'resumo' que ganhe segundo sinal de outro sistema em 24 horas sobe um nível; nenhum rebaixa sozinho.",
+  "Todos os limites são proposta inicial, ajustável; nenhum vem de norma. Vários alertas dependem de registros que os sistemas donos ainda não têm ou que não foram verificados (exportação, impressão, anexo de e-mail).",
+  "As decisões da Justiça do Trabalho citadas foram lidas em notícia, não no texto original."
+ ],
+ "divergencias": [
+  "Cruzados que 'partem do computador': o complemento não faz essa separação; dos 18 cruzados, só 'Lançamento no estoque por quem não está presente' (conta de usuário × ponto) veio para cá. Os outros 17 partem de estoque, câmera, expedição ou frete e ficaram no Visão.",
+  "Quatro dos 14 alertas do corpo do painel foram absorvidos pelos equivalentes do complemento (saída de arquivos em massa; agente desligado em pessoa de saída ou com acesso sensível; acesso fora do horário de férias, afastado ou desligado; acesso fora do horário recorrente). O limite 'recorrente = mais de 3 dias no mês' do corpo foi mantido dentro do alerta do complemento.",
+  "'Conta de desligado ainda ativa' aparece aqui (complemento) e também era alerta do painel Sistemas; ficou só aqui. O complemento diz 'conta ativa 1 dia depois', mas a regra do dono (seção 7.2) é revogar no mesmo dia — a confirmar qual prazo dispara.",
+  "Tempo para olhar o crítico: o corpo fala em 1 hora útil para violação crítica; o complemento fala em 10 minutos para alerta crítico de furto. Mantive os dois, cada um no seu alerta.",
+  "Destinatário: o complemento prevê aviso ao dono e a um substituto nomeado (liga para o substituto em 10 minutos, vigilância em 30); a decisão registrada é 'furto só ao dono'. O substituto fica a confirmar.",
+  "Lista ordenada de pessoas: corpo e complemento dizem 'nunca' para risco; a Q41 pede comparação entre pessoas. Mantive sem lista ordenada neste painel (risco não é desempenho) — a confirmar.",
+  "Tela de entrada: para caber em 6 números com os do complemento, 'Pessoas online agora' desceu um clique (continua na família Uso do computador). 'Perda sem explicação em reais' ficou no Visão.",
+  "'E-mail com anexo para endereço pessoal' não tem número de limite diário em nenhum arquivo: ficou 'a definir'.",
+  "Estado dos registros de exportação (Singu, Gifts, Champions), consulta em massa e anexo de e-mail: NÃO VERIFICADO nos dossiês."
+ ]
+}

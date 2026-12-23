@@ -1,0 +1,258 @@
+{
+ "n": 13,
+ "nome": "Sistemas",
+ "pergunta": "Os sistemas da empresa estão de pé, conversando entre si, protegidos e dentro do orçamento — e o que depende de mim para destravar?",
+ "quem_ve": "O dono (usuário master). Outra pessoa só se o dono liberar, com confirmação em duas etapas e registro de acesso. A área de administração fica só com o dono e o desenvolvedor.",
+ "fontes": [
+  "Verificação automática do próprio Promo 360 (teste de acesso e sinal de vida de cada sistema)",
+  "Provedores de hospedagem e de banco de dados (backup, tamanho, publicações)",
+  "Repositório de código (publicações, testes automáticos, varredura de senhas e falhas)",
+  "Fila de mensagens entre os sistemas (kit de eventos)",
+  "Registro de erros, desempenho e acesso de cada sistema",
+  "Departamento Pessoal V3 (desligamentos, quem deveria usar cada sistema)",
+  "Finance (contas a pagar e orçamento de nuvem)",
+  "Fator X (custo de IA)",
+  "Zapp (entrega dos alertas e do resumo diário)",
+  "Faturas dos fornecedores de nuvem e de IA"
+ ],
+ "estado": "liga em parte",
+ "estado_nota": "Teste de acesso, backup, publicações e faturas vêm de provedores e do repositório e podem ligar assim que o Promo 360 existir. Integrações, entrega de alertas, chamados, registro de ocorrências e estágio de cada sistema ainda não têm porta de saída ou não têm dono.",
+ "entrada": [
+  {
+   "nome": "Sistemas fora do ar agora",
+   "o_que_e": "Quantos e quais, com os minutos de interrupção em horário comercial no mês. Zero é o estado normal."
+  },
+  {
+   "nome": "Ligações paradas e idade do dado mais antigo não entregue",
+   "o_que_e": "Sistema no ar com integração parada é a falha que ninguém vê até o pedido sumir."
+  },
+  {
+   "nome": "Backup",
+   "o_que_e": "O banco com a cópia mais antiga e o banco há mais tempo sem teste de restauração."
+  },
+  {
+   "nome": "Segurança",
+   "o_que_e": "Senhas e chaves expostas ainda sem troca, e contas de ex-colaboradores ainda ativas."
+  },
+  {
+   "nome": "Aguardando sua aprovação",
+   "o_que_e": "Mudanças que só o dono libera, em quantidade e dias de espera. É o único número que depende só dele."
+  },
+  {
+   "nome": "Custo do mês contra o orçamento",
+   "o_que_e": "Gasto de nuvem e IA até hoje, com projeção para o fim do mês."
+  }
+ ],
+ "familias": [
+  {
+   "pergunta": "Disponibilidade e experiência — os sistemas estão de pé e quem usa sente isso?",
+   "indicadores": [
+    "Sistemas fora do ar agora — quantos e quais não responderam ao teste automático de acesso no último minuto.",
+    "Minutos de interrupção em horário comercial, no mês — soma por sistema, com cada ocorrência pelo nome e pelo processo afetado.",
+    "Tempo para perceber e tempo para voltar — do início real do problema ao primeiro aviso e à volta; mediana e pior caso.",
+    "Ocorrências repetidas — quantas do mês já tinham acontecido antes pelo mesmo motivo.",
+    "Erros vistos pelo usuário — telas com erro ou ações que falharam sobre o total, por sistema, e usuários atingidos.",
+    "Lentidão — percentual de telas e ações acima de 3 segundos, por sistema, e as 5 telas mais lentas.",
+    "Chamados abertos — pedidos de ajuda em aberto por sistema, com dias em aberto e o mais antigo em destaque."
+   ]
+  },
+  {
+   "pergunta": "Integrações e avisos — os sistemas conversam, o dado chega inteiro e o aviso chega a alguém?",
+   "indicadores": [
+    "Ligações paradas — ligações entre sistemas sem entregar agora, com origem, destino e há quanto tempo.",
+    "Mensagens enviadas contra entregues — do que um sistema mandou no dia, quanto o outro confirmou; a diferença está perdida ou presa.",
+    "Idade do dado mais antigo não entregue — há quanto tempo espera a mensagem mais velha de cada fila.",
+    "Mensagens rejeitadas aguardando conserto — recusadas pelo destino, por ligação e por motivo.",
+    "Divergência entre o dono do dado e as cópias — conferência diária de produtos, clientes, fornecedores e colaboradores; registros diferentes.",
+    "Há quanto tempo cada sistema não manda indicador — minutos desde o último envio, separando 'mudo' de 'sem movimento'.",
+    "Rotinas automáticas com falha — tarefas agendadas que falharam ou não rodaram, com a última vez que funcionaram.",
+    "Alerta que não chegou a ninguém — alertas críticos cujo envio falhou ou que não tinham destinatário.",
+    "Último envio do resumo diário — data e hora do último resumo das 8h de fato entregue."
+   ]
+  },
+  {
+   "pergunta": "Mudanças nos sistemas — as correções e novidades chegam rápido e sem quebrar?",
+   "indicadores": [
+    "Frequência de publicação — vezes por semana em que cada sistema recebeu versão nova em uso real.",
+    "Tempo até publicar — horas entre a mudança pronta e em uso, separando tempo de máquina e espera por aprovação.",
+    "Publicações com falha — percentual do mês que exigiu voltar atrás ou correção de emergência.",
+    "Tempo de recuperação de publicação com falha — minutos entre a publicação que quebrou e a volta ao normal.",
+    "Publicações de emergência — percentual não planejado, feito só para apagar incêndio.",
+    "Verificações automáticas quebradas — sistemas com os testes automáticos falhando ou sem rodar, e há quantos dias.",
+    "Aguardando sua aprovação — mudanças que só o dono libera, em quantidade e dias de espera, com a mais antiga em destaque."
+   ]
+  },
+  {
+   "pergunta": "Dados e backup — se algo se perder hoje, quanto eu recupero e em quanto tempo?",
+   "indicadores": [
+    "Último backup de cada banco — data e hora da última cópia concluída, e onde está guardada (no provedor e fora dele).",
+    "Quanto de trabalho eu perderia — horas desde o último backup válido de cada banco.",
+    "Último teste de restauração — data em que o backup foi de fato restaurado em teste e conferido.",
+    "Tempo para restaurar — quanto demorou a última restauração de teste; é o tempo parado num desastre.",
+    "O que fica fora do backup — se os arquivos anexados (artes, fotos, documentos, áudios) têm cópia própria.",
+    "Crescimento do banco — tamanho, crescimento no mês e percentual do limite do plano, com a data estimada do limite.",
+    "Backups com falha — rotinas que falharam ou não rodaram nos últimos 7 dias, por banco."
+   ]
+  },
+  {
+   "pergunta": "Segurança — tem porta aberta?",
+   "indicadores": [
+    "Credenciais expostas — senhas e chaves achadas onde não deviam estar, e dias da mais antiga sem troca.",
+    "Idade da pior falha conhecida — dias em aberto da falha grave mais antiga em componente de terceiro, e total aberto.",
+    "Acessos de administrador — contas com poder total por sistema e fornecedor, criadas no mês, e última troca das chaves.",
+    "Contas de ex-colaboradores ativas — desligados que ainda têm conta em algum sistema; a regra é revogar no mesmo dia.",
+    "Tentativas de login suspeitas — senha errada em sequência, país ou horário fora do padrão, acesso simultâneo de lugares diferentes.",
+    "Contas sem verificação em duas etapas — percentual das contas, e das de administrador, que entram só com senha.",
+    "Tabelas com dado exposto — tabelas sem regra de 'quem pode ver o quê' ativada, por sistema."
+   ]
+  },
+  {
+   "pergunta": "Custo e uso — quanto custa manter e quem está usando?",
+   "indicadores": [
+    "Custo mensal por sistema — banco, hospedagem, armazenamento, mensagens e IA, contra o mês anterior; por usuário nos sistemas em uso.",
+    "Custo mensal por fornecedor de nuvem — quanto vai para cada um, contra o orçamento e com projeção do mês.",
+    "Custo de IA — separado em IA que constrói os sistemas e IA que roda dentro deles; por sistema e tarefa.",
+    "Estouro contra o orçamento — diferença entre o gasto projetado e o orçamento, e o que mais cresceu na semana.",
+    "Gasto sem uso — recursos pagos e não utilizados no mês (projetos parados, bancos de teste esquecidos), em reais.",
+    "Usuários ativos por sistema — pessoas que usaram na semana sobre as que deveriam usar; só para sistemas em uso.",
+    "Estágio e uso de cada sistema — em construção, em implantação ou em uso, com data prevista e dias desde o último acesso."
+   ]
+  }
+ ],
+ "grupos_de_alerta": [],
+ "alertas": [
+  {
+   "nome": "Sistema já em uso fora do ar em horário comercial",
+   "regra": "5 minutos seguidos sem responder.",
+   "quando": "na hora"
+  },
+  {
+   "nome": "Ligação entre sistemas parada",
+   "regra": "Dado mais antigo não entregue há mais de 30 minutos, em horário comercial.",
+   "quando": "na hora"
+  },
+  {
+   "nome": "Credencial exposta",
+   "regra": "Qualquer senha ou chave encontrada onde não devia estar.",
+   "quando": "na hora"
+  },
+  {
+   "nome": "Backup de banco em uso real sem sucesso",
+   "regra": "Mais de 26 horas desde o último backup concluído.",
+   "quando": "na hora"
+  },
+  {
+   "nome": "Login suspeito em conta de administrador",
+   "regra": "Qualquer ocorrência.",
+   "quando": "na hora"
+  },
+  {
+   "nome": "Gasto fora do padrão em um fornecedor",
+   "regra": "Gasto do dia 3 vezes acima da média diária, ou projeção do mês acima de 120% do orçamento.",
+   "quando": "na hora"
+  },
+  {
+   "nome": "Publicação com falha que não voltou ao normal",
+   "regra": "30 minutos depois da publicação que quebrou.",
+   "quando": "na hora"
+  },
+  {
+   "nome": "Sistema mudo para o painel",
+   "regra": "Sem enviar sinal de vida há 15 minutos (sinal de vida, não movimento).",
+   "quando": "resumo das 8h; na hora se o sistema é crítico"
+  },
+  {
+   "nome": "Rotina automática com falha",
+   "regra": "2 falhas seguidas.",
+   "quando": "resumo das 8h"
+  },
+  {
+   "nome": "Teste de restauração vencido",
+   "regra": "Mais de 90 dias sem restaurar o backup em teste.",
+   "quando": "resumo das 8h"
+  },
+  {
+   "nome": "Falha grave de segurança em componente de terceiro",
+   "regra": "Aberta há mais de 10 dias úteis.",
+   "quando": "resumo das 8h"
+  },
+  {
+   "nome": "Mudança aguardando aprovação do dono",
+   "regra": "Mais de 2 dias úteis de espera.",
+   "quando": "resumo das 8h"
+  },
+  {
+   "nome": "Verificações automáticas quebradas",
+   "regra": "Mais de 1 dia falhando ou sem rodar.",
+   "quando": "resumo das 8h"
+  },
+  {
+   "nome": "Divergência entre o dono do dado e a cópia",
+   "regra": "Qualquer diferença na conferência diária.",
+   "quando": "resumo das 8h"
+  },
+  {
+   "nome": "Banco perto do limite do plano",
+   "regra": "80% do limite contratado.",
+   "quando": "resumo das 8h"
+  },
+  {
+   "nome": "Projeção de gasto acima do orçamento",
+   "regra": "Projeção do mês acima de 100% do orçamento.",
+   "quando": "resumo das 8h"
+  }
+ ],
+ "previsoes": [
+  "Custo de nuvem e IA — projeção para o fim do mês pelo ritmo atual, por fornecedor, contra o orçamento.",
+  "Banco de dados — data estimada em que cada banco atinge o limite do plano contratado."
+ ],
+ "okrs": [
+  "A operação nunca para por causa de sistema — no máximo [SUA META] minutos de interrupção em horário comercial por mês; [SUA META]% dos problemas percebidos pelo alarme antes do usuário; no máximo [SUA META] ocorrências repetidas por trimestre.",
+  "Nenhum dado se perde entre os sistemas nem em desastre — [SUA META] bancos com backup de menos de 24 horas e restauração testada no trimestre; dado não entregue há no máximo [SUA META] minutos; [SUA META] divergências na conferência diária.",
+  "Fechar as portas abertas — credenciais expostas trocadas em até [SUA META] horas e nenhuma pendente no fim do trimestre; [SUA META] contas de ex-colaboradores ativas depois do dia do desligamento; [SUA META]% dos administradores com duas etapas.",
+  "Mudar com segurança e gastar com controle — publicações com falha abaixo de [SUA META]%; espera por aprovação do dono abaixo de [SUA META] dias úteis; gasto dentro de [SUA META]% do orçamento e gasto sem uso abaixo de R$ [SUA META]."
+ ],
+ "decisoes": [
+  "Q28 — Painel aprovado na versão pesquisada (minutos fora do ar em horário comercial, último teste de restauração, 'aguardando sua aprovação'), com dois indicadores do legado: 'alerta que não chegou a ninguém' e 'último envio do resumo diário'.",
+  "Q29 e Q30 — Sistema fora do ar há mais de 5 minutos é valor inicial de alerta; todos os limites são ajustáveis na administração.",
+  "Q3 — Tudo atualizado em até 1 minuto; cada número mostra a hora do dado.",
+  "Q4 e Q57 — O painel só enxerga; cada item abre no sistema ou no fornecedor dono.",
+  "Q15 — Crítico na hora por WhatsApp; o restante no resumo das 8h (WhatsApp e e-mail).",
+  "Q67 — Nas primeiras 2 a 4 semanas os alertas aparecem só no painel; só os que se provarem confiáveis passam ao WhatsApp.",
+  "Q51 — Lê só os sistemas novos; cada sistema mostra 'aguardando implantação' até a área migrar, sem ponte para o legado.",
+  "Q55 — Sem carga do passado: tendências e comparações mostram 'histórico em formação'.",
+  "Q17 — Hospedagem própria (banco e tela); custo mensal exato aprovado pelo dono antes de criar.",
+  "Q50 — Administração só para o dono e o desenvolvedor, com registro de cada alteração.",
+  "Q8 e Q14 — O dono é o master; outros usuários só veem o que ele liberar, com duas etapas e registro de acesso."
+ ],
+ "depende_de": [
+  "Todos os sistemas: cadastrar o Promo 360 como destino e leitor; enviar sinal de vida; abrir o registro de erros, de lentidão e de acesso.",
+  "Kit de eventos: abrir para o painel a conferência da fila que já existe só para uso interno (idade do dado mais antigo não entregue, enviadas × confirmadas, rejeitadas).",
+  "Zapp: porta de envio dos alertas, com confirmação de entrega, para medir 'alerta que não chegou a ninguém' e 'último envio do resumo diário'.",
+  "Departamento Pessoal: porta de saída com os desligamentos e com quem deveria usar cada sistema.",
+  "Finance: contas a pagar de nuvem e o orçamento por fornecedor. Fator X: custo de IA por sistema e por tipo de tarefa (hoje sem fonte única).",
+  "Provedores de banco, hospedagem e repositório: leitura automática de backup, tamanho, publicações e faturas.",
+  "Rotina de backup fora do provedor e teste de restauração periódico, com o resultado registrado, incluindo os arquivos anexados.",
+  "Repositório de código: varredura automática de senhas expostas e de falhas graves em componentes de terceiros.",
+  "Sem dono hoje: registro de ocorrências, canal de chamados de TI e o cadastro do estágio de cada sistema (em construção, em implantação, em uso)."
+ ],
+ "atencao": [
+  "'Até 1 minuto' tem limite: o envio entre sistemas roda a cada minuto, sem garantia de ordem, e em falha tenta de novo de 1 a 32 minutos. O alerta de ligação parada (30 minutos) pode tocar durante essas novas tentativas — calibrar no período de silêncio.",
+  "Lição do legado: uma rotina de saúde rodou 83 vezes em 6 meses sem entregar nada e o WhatsApp ficou um mês caído sem aviso; o resumo diário antigo dá erro desde 05/12. Por isso os dois indicadores novos.",
+  "Sistema em construção ou em implantação não dispara alerta de disponibilidade, uso ou falta de dados — só de segurança, backup e custo. Sem movimento não é sistema quebrado.",
+  "Hoje a operação real está fora dos sistemas novos e só 1 ligação entre sistemas passa dado real; o painel vai mostrar muito 'aguardando implantação' no começo.",
+  "As telas de indicadores que já existem em vários sistemas mostram número fixo ou sorteado; não servem de fonte.",
+  "Backup só protege se for restaurado em teste; ele não inclui os arquivos anexados nem sobrevive à exclusão do projeto no provedor.",
+  "Senha exposta só conta como resolvida quando é trocada; apagar do lugar não basta.",
+  "Todos os limites são proposta inicial, ajustável; as referências de mercado são de empresas de software de fora, não são meta.",
+  "Custo mensal de hospedagem e de IA do próprio Promo 360 ainda não foi levantado."
+ ],
+ "divergencias": [
+  "Conta de ex-colaborador: o corpo dizia 24 horas; a regra do dono (seção 7.2) é revogar no mesmo dia — indicador e OKR corrigidos.",
+  "O alerta 'Conta de ex-colaborador ainda ativa' saiu daqui porque o mesmo alerta está no Sentinela (bloco de furto aprovado na Q27) e cada alerta fica em um painel só. O indicador e o número da entrada continuam aqui. Sobraram 16 dos 17 alertas do corpo.",
+  "'Alerta que não chegou a ninguém' e 'último envio do resumo diário' (Q28) entraram como indicadores na família Integrações. Nenhum arquivo define limite de alerta nem lugar na entrada para eles — a decidir.",
+  "Estágio de cada sistema, chamados de TI e registro de ocorrências não têm sistema dono; vários indicadores dependem deles.",
+  "O corpo previa alerta de ligação parada em 30 minutos; as novas tentativas de envio vão até 32 minutos. Mantive 30 e registrei o risco de alarme falso.",
+  "A Q67 fala do período de silêncio para os alertas em geral; apliquei também aqui, embora os exemplos da decisão sejam de furto e ausência."
+ ]
+}
