@@ -11,9 +11,9 @@ export const SEM_ALERTA_PREVISTO = 'Nenhum alerta previsto na ficha.'
 export const PAINEL_NAO_ENCONTRADO = 'Painel não encontrado.'
 export const ITEM_NAO_ENCONTRADO = 'Este indicador não faz parte deste painel.'
 export const FICHA_PELO_BANCO =
-  'O conteúdo deste painel é entregue pelo banco, só a quem entrou com as duas etapas. Essa ligação ainda não foi publicada.'
+  'O conteúdo deste painel é entregue pelo banco, só a quem entrou com as duas etapas. Essa ligação está desligada.'
 
 export const verTodos = (total: number) => `ver todos os ${total} números`
 export const VER_SO_OS_PRIMEIROS = 'mostrar só os cinco primeiros'
 export const contagemDeIndicadores = (n: number) => (n === 1 ? '1 indicador' : `${n} indicadores`)
-export const naoFoiPossivelAbrir = (nome: string) => `Não foi possível abrir o painel ${nome}`
+export const NAO_FOI_POSSIVEL_LER = 'Não foi possível ler este painel agora'

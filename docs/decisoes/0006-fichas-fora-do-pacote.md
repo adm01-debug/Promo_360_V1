@@ -30,7 +30,8 @@ Conferência depois da mudança: `npm run build && npx tsx scripts/conferir-paco
 
 ## Consequência
 
-- No pacote de produção, cada painel mostra o nome e "aguardando implantação" até a etapa que publicar `api.painel(n)` trocar a origem para `banco` em `src/dados/fonteDasFichas.ts` (uma linha).
+- Até o lote F2-4, o pacote de produção mostrava em cada painel só o nome e "aguardando implantação" (origem `desligada`).
+- **23/12/2026, lote F2-4:** a porta foi construída antes das etapas de painel, para o dono ver o conteúdo dos painéis já na primeira entrada: `config.ficha_painel` guarda as 13 fichas, `api.painel(n)` entrega a ficha só a quem está ativo, com as duas etapas e com o painel liberado (os demais recebem erro de permissão), e a origem em `src/dados/fonteDasFichas.ts` passou a `banco`. O pacote público continua sem texto de ficha (`conferir-pacote` → 0 trechos). Aplicação em produção: `docs/plano/APLICACAO-EM-PRODUCAO.md`, lote F2-4.
 - Em desenvolvimento (`npm run dev`) os 13 painéis seguem desenhados pela ficha.
 - **Trava:** nenhuma publicação da tela (etapa 246) acontece com esta decisão em aberto.
 - Se o dono escolher a opção 2: volta-se a ler as fichas no pacote (reverter o trecho de `fonteDasFichas.ts`) e `conferir-pacote` sai do `npm run verificar`; este registro passa a `decidida` com a data.

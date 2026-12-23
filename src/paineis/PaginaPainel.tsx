@@ -4,15 +4,15 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useAcesso } from '../auth/contexto'
 import { podeVerPainel } from '../auth/permissoes'
-import { obterFicha, type FichaObtida } from '../dados/fonteDasFichas'
+import { FalhaAoLerFicha, obterFicha, type FichaObtida } from '../dados/fonteDasFichas'
 import { EstadoVazio } from '../design/EstadoVazio'
 import { Superficie } from '../design/Superficie'
 import { CARREGANDO } from '../design/textosDeEstado'
 import { painelPorSlug, type PainelDoCatalogo } from './fichas'
 import { MoldeDePainel } from './MoldeDePainel'
-import { FICHA_PELO_BANCO, naoFoiPossivelAbrir, PAINEL_NAO_ENCONTRADO } from './textos'
+import { FICHA_PELO_BANCO, NAO_FOI_POSSIVEL_LER, PAINEL_NAO_ENCONTRADO } from './textos'
 
-type Carga = { chave: string; obtida: FichaObtida } | { chave: string; erro: string }
+type Carga = { chave: string; obtida: FichaObtida } | { chave: string; erro: string; semPermissao: boolean }
 
 /** Sem a ficha (a porta do banco ainda não foi publicada): só o nome do painel e o estado, em cinza. */
 function PainelAguardando({ painel }: { painel: PainelDoCatalogo }) {
@@ -35,7 +35,13 @@ function PainelCarregado({ painel }: { painel: PainelDoCatalogo }) {
     let vigente = true
     obterFicha(painel.n).then(
       (obtida) => vigente && setCarga({ chave, obtida }),
-      (falha: unknown) => vigente && setCarga({ chave, erro: falha instanceof Error ? falha.message : String(falha) }),
+      (falha: unknown) =>
+        vigente &&
+        setCarga({
+          chave,
+          erro: falha instanceof Error ? falha.message : String(falha),
+          semPermissao: falha instanceof FalhaAoLerFicha && falha.motivo === 'sem-permissao',
+        }),
     )
     return () => {
       vigente = false
@@ -50,12 +56,20 @@ function PainelCarregado({ painel }: { painel: PainelDoCatalogo }) {
     )
   }
   if ('erro' in carga) {
+    // O banco recusou (permissão retirada depois de a tela carregar): nada do painel é revelado.
+    if (carga.semPermissao) {
+      return (
+        <Superficie>
+          <EstadoVazio tipo="sem-permissao" tamanho="pagina" />
+        </Superficie>
+      )
+    }
     return (
       <Superficie>
         <EstadoVazio
           tipo="erro"
           tamanho="pagina"
-          titulo={naoFoiPossivelAbrir(painel.nome)}
+          titulo={NAO_FOI_POSSIVEL_LER}
           detalhe={carga.erro}
           acao={{ aoAcionar: () => setTentativa((n) => n + 1) }}
         />

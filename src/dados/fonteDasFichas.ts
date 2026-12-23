@@ -1,20 +1,20 @@
 // De onde a tela tira o texto das fichas (definições e regras de alerta).
 // Esse texto não pode ir no pacote público do site (docs/decisoes/0006-fichas-fora-do-pacote.md):
 //   - 'local': só no modo de desenvolvimento, lê docs/paineis/fichas/NN.json;
-//   - 'banco': fora dele, pede a `api.painel(n)`, que só responde a quem entrou com as duas etapas;
-//   - 'desligada': fora do desenvolvimento e sem a porta do banco publicada → "aguardando implantação".
-import type { SupabaseClient } from '@supabase/supabase-js'
+//   - 'banco': fora dele, pede a `api.painel(n)`, que só responde a quem entrou com as duas etapas
+//     e pode ver o painel;
+//   - 'desligada': a tela não pede a ficha a ninguém e mostra "aguardando implantação" (é a volta
+//     de uma linha se a porta do banco precisar sair do ar).
 import { supabase } from './cliente'
 import { validarFicha, type Ficha } from '../paineis/fichas'
 
 export type OrigemDasFichas = 'local' | 'banco' | 'desligada'
 
 /**
- * Origem fora do desenvolvimento. Fica 'desligada' enquanto `api.painel(n)` não existir no banco;
- * a etapa que publicar a porta (Fase 6) troca para 'banco'. Não é variável de ambiente de propósito:
- * a publicação só recebe a URL e a chave pública.
+ * Origem fora do desenvolvimento: a porta `api.painel(n)` do banco (lote F2-4). Não é variável de
+ * ambiente de propósito: a publicação só recebe a URL e a chave pública.
  */
-const ORIGEM_FORA_DO_DESENVOLVIMENTO = 'desligada' as Exclude<OrigemDasFichas, 'local'>
+const ORIGEM_FORA_DO_DESENVOLVIMENTO = 'banco' as Exclude<OrigemDasFichas, 'local'>
 
 export function origemDasFichas(emDesenvolvimento: boolean = import.meta.env.DEV): OrigemDasFichas {
   return emDesenvolvimento ? 'local' : ORIGEM_FORA_DO_DESENVOLVIMENTO
@@ -34,19 +34,52 @@ async function fichaLocal(n: number): Promise<unknown> {
   return carregar()
 }
 
-async function fichaDoBanco(n: number, cliente: SupabaseClient | null): Promise<unknown> {
-  if (!cliente) throw new Error('o endereço e a chave pública do banco não foram configurados')
-  const { data, error } = await cliente.schema('api').rpc('painel', { n })
-  if (error) throw new Error(error.message)
-  return data
+/** Por que a ficha não veio do banco. A tela decide o estado por aqui, sem ler texto de erro. */
+export type MotivoDaFalha = 'sem-permissao' | 'indisponivel'
+
+export class FalhaAoLerFicha extends Error {
+  readonly motivo: MotivoDaFalha
+
+  constructor(motivo: MotivoDaFalha, mensagem: string) {
+    super(mensagem)
+    this.name = 'FalhaAoLerFicha'
+    this.motivo = motivo
+  }
+}
+
+/** O que `obterFicha` precisa do cliente do banco (o cliente de verdade e o de teste cabem aqui). */
+export interface ClienteDasFichas {
+  rpc(
+    funcao: 'painel',
+    argumentos: { p_painel: number },
+  ): PromiseLike<{ data: unknown; error: { code?: string; message: string } | null }>
+}
+
+const SEM_PERMISSAO_NO_BANCO = '42501'
+
+async function fichaDoBanco(n: number, cliente: ClienteDasFichas | null): Promise<unknown> {
+  if (!cliente) {
+    throw new FalhaAoLerFicha('indisponivel', 'O endereço e a chave pública do banco não foram configurados.')
+  }
+  let resposta: Awaited<ReturnType<ClienteDasFichas['rpc']>>
+  try {
+    resposta = await cliente.rpc('painel', { p_painel: n })
+  } catch {
+    throw new FalhaAoLerFicha('indisponivel', 'O banco não respondeu.')
+  }
+  const { data, error } = resposta
+  if (!error) return data
+  if (error.code === SEM_PERMISSAO_NO_BANCO) throw new FalhaAoLerFicha('sem-permissao', 'Sem acesso a este painel.')
+  // O texto do erro do banco não vai para a tela; o código basta para quem for investigar.
+  console.error(`leitura da ficha do painel ${n} falhou (${error.code ?? 'sem código'})`)
+  throw new FalhaAoLerFicha('indisponivel', `O banco respondeu com erro (código ${error.code ?? 'desconhecido'}).`)
 }
 
 /** Ficha do painel `n`, já conferida. Lança erro com o motivo quando a origem responde fora do formato. */
 export async function obterFicha(
   n: number,
   origem: OrigemDasFichas = origemDasFichas(),
-  // `api.painel(n)` nasce nas etapas de painel (F6); até lá o cliente tipado não a conhece.
-  cliente: SupabaseClient | null = supabase as unknown as SupabaseClient | null,
+  cliente: ClienteDasFichas | null = supabase,
 ): Promise<FichaObtida> {
   if (origem === 'desligada') return { estado: 'aguardando implantação' }
   const ficha = validarFicha(origem === 'local' ? await fichaLocal(n) : await fichaDoBanco(n, cliente))
