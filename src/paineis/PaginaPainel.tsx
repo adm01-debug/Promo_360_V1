@@ -4,7 +4,8 @@ import { useAcesso } from '../auth/contexto'
 import { podeVerPainel } from '../auth/permissoes'
 import { EMPRESAS, PERIODOS, rotuloDe, useFiltros } from '../casca/filtros'
 import { obterFicha, type FichaObtida } from '../dados/fonteDasFichas'
-import { CLASSE_DO_TOM, SEM_DADO, tomDoEstado } from './estado'
+import { CLASSE_DO_TOM, tomDoEstado } from '../design/estado'
+import { SEM_DADO } from '../design/textosDeEstado'
 import {
   gruposDeAlerta,
   painelPorSlug,
