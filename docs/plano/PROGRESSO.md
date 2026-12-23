@@ -14,12 +14,12 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 001 | Fixar o procedimento-padrão do executor | F0 | A | em curso | — | `docs/plano/PROCEDIMENTO-DO-EXECUTOR.md`; linha no mural a cargo do coordenador |
 | 002 | Criar o registro de decisões e o quadro de progresso | F0 | A | em curso | — | `npx tsx scripts/conferir-progresso.ts` → `250 etapas, 0 problemas` |
 | 003 | Preparar o ambiente local e o banco descartável | F0 | A | em curso | — | `scripts/db/subir.sh subir && scripts/db/subir.sh testar` → 6 itens `ok`; versão do projeto oficial não verificada (etapa 033 confere) |
-| 004 | Criar o comando único `npm run verificar` | F0 | A | a fazer | — | — |
-| 005 | Decidir a CI no GitHub | F0 | A | a fazer | — | — |
-| 006 | Proteger a `main` e fixar as convenções de PR | F0 | A | a fazer | — | — |
-| 007 | Trocar as credenciais expostas em 23/12 | F0 | A | a fazer | — | — |
-| 008 | Incluir o banco na cópia de segurança externa da casa | F0 | A | a fazer | — | — |
-| 009 | Gerar o catálogo de indicadores e alertas a partir das fichas | F0 | A | a fazer | — | — |
+| 004 | Criar o comando único `npm run verificar` | F0 | A | em curso | — | `npm run verificar` → 8 passos `ok` em 17,8 s; fixture sem RLS sai com código 1; sem gitleaks no `PATH` o comando falha e diz como instalar |
+| 005 | Decidir a CI no GitHub | F0 | A | em curso | — | `docs/decisoes/0002-ci-no-github.md`: dono decidiu sem workflow (Q72, 23/12/2026); `ls .github/workflows` não existe |
+| 006 | Proteger a `main` e fixar as convenções de PR | F0 | A | aguardando o dono | — | `docs/decisoes/0003-protecao-da-main.md`: `main` sem proteção (404); gancho e convenções prontos; falta o dono liberar a regra no GitHub e o modelo em `.github/` |
+| 007 | Trocar as credenciais expostas em 23/12 | F0 | A | aguardando o dono | — | roteiro em `docs/operacao/ROTEIRO-TROCA-DE-CREDENCIAIS.md`; `gitleaks --log-opts="--all"` → `no leaks found`; falta o dono trocar e informar data e hora (`docs/decisoes/0004`). **Trava a F2** |
+| 008 | Incluir o banco na cópia de segurança externa da casa | F0 | A | aguardando o dono | — | desenho em `docs/operacao/COPIA-DE-SEGURANCA.md` e `docs/decisoes/0005`; depende da 007 e da credencial somente-leitura; pedido ao coordenador redigido, sem resposta; primeira cópia não confirmada |
+| 009 | Gerar o catálogo de indicadores e alertas a partir das fichas | F0 | A | em curso | — | `npm run catalogo:gerar` → `13 fichas, 642 indicadores, 274 alertas`; 77 números de entrada; nenhum código repetido |
 | 010 | Tirar o texto das fichas do pacote público da tela | F0 | A | a fazer | — | — |
 | 011 | Decidir a hospedagem da tela | F0 | A | a fazer | — | — |
 | 012 | Levar a base atual para a estrutura de pastas da espinha | F0 | A | a fazer | — | — |

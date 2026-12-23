@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Ponto de entrada do git (core.hooksPath = scripts/ganchos). A regra está em scripts/guarda-main.sh.
+exec "$(dirname "$0")/../guarda-main.sh" "$@"

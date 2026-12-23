@@ -78,6 +78,19 @@ cada painel, com o motivo de cada sugestão.
 | Q75 | Números na tela de entrada | Aprovado em 23/12: cinco em destaque e o sexto em "ver todos" |
 | Q76 | Usuário antes do DP ficar pronto | Aprovado em 23/12: master e desenvolvedor entram sem vínculo com colaborador do DP até o DP entregar a chave única. Exceção temporária à Q52 |
 | Q77 | Avisos assinados sem carimbo de hora | Aprovado em 23/12: o painel aceita em modo de transição os avisos de Champions, Gifts, Design e Estoki enquanto cada um corrige (correção pedida no mural) |
+| Q78 | Substituto nos alertas de furto | Aprovado pelo dono em 23/12: o alerta vai ao dono; sem leitura em 10 min vai ao substituto nomeado pelo dono; em 30 min o painel marca "ninguém viu". **Falta o dono dizer quem é o substituto** |
+| Q79 | Saída do silêncio (completa a Q67) | Aprovado pelo dono em 23/12: o painel mede o acerto de cada alerta e o dono libera um a um para o WhatsApp na administração; referência sugerida: acerto em 8 de cada 10 |
+| Q80 | Resumo das 8h | Aprovado pelo dono em 23/12: saem do resumo "mensagens", "contatos ativos" e "execuções de automação" (volume, que o dono não quer medir) |
+| Q81 | Texto dos resumos por IA | Aprovado pelo dono em 23/12: guardado por 30 dias e apagado, até o advogado dar o prazo definitivo |
+| Q82 | Cliente sem resposta | Aprovado pelo dono em 23/12: avisa com 15 min e marca grave com 30 min, em horário útil. Vale sobre a regra antiga de 1 hora (RN-16) |
+| Q83 | Tolerância de atraso no ponto | Aprovado pelo dono em 23/12: vale a regra cadastrada no DP; o painel não cria regra própria |
+| Q84 | Acesso de quem foi desligado | Aprovado pelo dono em 23/12: conta ativa de desligado vira alerta no mesmo dia |
+| Q85 | Volume não localizado e envio parado | Aprovado pelo dono em 23/12: 2 horas para volume não localizado; 24 horas úteis para envio parado; ambos ajustáveis na administração |
+| Q86 | Etapas da jornada do pedido | Aprovado pelo dono em 23/12: usar as 14 etapas reconstruídas do manual; o dono confere na tela da Visão geral |
+| Q87 | Bloco Controles do Financeiro | Aprovado pelo dono em 23/12: os quatro sinais nascem com definição mínima; dono e contador ajustam depois |
+| Q88 | Canal de aviso anônimo | Aprovado pelo dono em 23/12: construído no DP V3. Fecha a Q62 |
+| Q89 | Guarda de vídeo do Visão | Aprovado pelo dono em 23/12: 30 dias; o trecho ligado a um alerta fica até o caso ser encerrado. A confirmar com o advogado |
+| Q90 | Empresa no orçamento | Aprovado pelo dono em 23/12: orçamento segue sem empresa; a previsão por empresa usa o histórico do cliente. Confirma a Q65 |
 | Q49 | Tempo fora da estação | Em todos os níveis: por pessoa, por posto e por departamento. Por pessoa nasce do posto atribuído a cada colaborador (posto vazio = dono do posto ausente), cruzado com o ponto e o computador; o reconhecimento facial só entra para saber onde a pessoa esteve, depois de validado com o advogado |
 
 **Pedidos diretos do dono, incorporados como requisito:**
