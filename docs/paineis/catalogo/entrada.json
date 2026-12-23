@@ -1,0 +1,541 @@
+[
+  {
+    "codigo": "P01.E.01",
+    "painel": 1,
+    "painel_nome": "Visão geral",
+    "nome": "Faturamento do mês contra a meta",
+    "o_que_e": "Uma barra com faturado, já garantido, previsão em faixa e meta do mês."
+  },
+  {
+    "codigo": "P01.E.02",
+    "painel": 1,
+    "painel_nome": "Visão geral",
+    "nome": "Caixa disponível e dias de despesa cobertos",
+    "o_que_e": "Saldo conferido das contas dividido pela saída média diária dos últimos 90 dias, com o selo de conciliação."
+  },
+  {
+    "codigo": "P01.E.03",
+    "painel": 1,
+    "painel_nome": "Visão geral",
+    "nome": "Margem do mês",
+    "o_que_e": "Margem de contribuição sobre a receita líquida, contra a meta e o mês anterior."
+  },
+  {
+    "codigo": "P01.E.04",
+    "painel": 1,
+    "painel_nome": "Visão geral",
+    "nome": "Orçamentos abertos em valor",
+    "o_que_e": "Soma dos orçamentos enviados e sem resposta, com a quantidade e quantos estão há mais de 3 dias sem retorno ao cliente."
+  },
+  {
+    "codigo": "P01.E.05",
+    "painel": 1,
+    "painel_nome": "Visão geral",
+    "nome": "Pedidos com entrega em risco",
+    "o_que_e": "Pedidos cuja previsão de entrega passa do prazo ou deixa menos de 2 dias de folga, em quantidade e valor."
+  },
+  {
+    "codigo": "P01.E.06",
+    "painel": 1,
+    "painel_nome": "Visão geral",
+    "nome": "Semana mais apertada do caixa",
+    "o_que_e": "A semana, entre as próximas 13, com o menor saldo previsto, e a data em que o caixa cruza o mínimo."
+  },
+  {
+    "codigo": "P02.E.01",
+    "painel": 2,
+    "painel_nome": "Comercial",
+    "nome": "Realizado contra a meta do mês",
+    "o_que_e": "Valor dos pedidos fechados no mês sobre a meta, com a marca de onde deveria estar hoje."
+  },
+  {
+    "codigo": "P02.E.02",
+    "painel": 2,
+    "painel_nome": "Comercial",
+    "nome": "Tempo do pedido do cliente até o orçamento enviado",
+    "o_que_e": "Da primeira mensagem até a proposta completa, em mediana e pior quarto, em horas úteis."
+  },
+  {
+    "codigo": "P02.E.03",
+    "painel": 2,
+    "painel_nome": "Comercial",
+    "nome": "Conversão de orçamentos",
+    "o_que_e": "Orçamentos que viraram pedido sobre os que já tiveram desfecho, em quantidade e em valor."
+  },
+  {
+    "codigo": "P02.E.04",
+    "painel": 2,
+    "painel_nome": "Comercial",
+    "nome": "Orçamentos em aberto e sem retorno",
+    "o_que_e": "Quantidade e valor na mesa, e quanto disso está sem retorno ao cliente."
+  },
+  {
+    "codigo": "P02.E.05",
+    "painel": 2,
+    "painel_nome": "Comercial",
+    "nome": "Ticket médio",
+    "o_que_e": "Valor médio do pedido contra o mês anterior, sempre com a mediana ao lado."
+  },
+  {
+    "codigo": "P02.E.06",
+    "painel": 2,
+    "painel_nome": "Comercial",
+    "nome": "Vendas nos próximos 30 dias e cobertura da meta",
+    "o_que_e": "Previsão em faixa, ligada desde o dia 1 só com fatos, e se o que está na mesa cobre o que falta."
+  },
+  {
+    "codigo": "P03.E.01",
+    "painel": 3,
+    "painel_nome": "Rentabilidade",
+    "nome": "Margem de contribuição do mês",
+    "o_que_e": "O que sobra da venda depois de tudo o que só existe por causa do pedido, em reais e percentual, contra o mês anterior."
+  },
+  {
+    "codigo": "P03.E.02",
+    "painel": 3,
+    "painel_nome": "Rentabilidade",
+    "nome": "Perda de margem",
+    "o_que_e": "Margem prevista no orçamento menos a margem fechada dos pedidos entregues no mês."
+  },
+  {
+    "codigo": "P03.E.03",
+    "painel": 3,
+    "painel_nome": "Rentabilidade",
+    "nome": "Pedidos com margem negativa",
+    "o_que_e": "Quantidade e prejuízo somado dos pedidos que fecharam abaixo de zero; cada item abre o pedido."
+  },
+  {
+    "codigo": "P03.E.04",
+    "painel": 3,
+    "painel_nome": "Rentabilidade",
+    "nome": "Frete total sobre a receita e recuperação de frete",
+    "o_que_e": "Quanto o frete come da venda e quanto disso o cliente paga."
+  },
+  {
+    "codigo": "P03.E.05",
+    "painel": 3,
+    "painel_nome": "Rentabilidade",
+    "nome": "Desconto médio concedido",
+    "o_que_e": "Diferença média entre o preço de tabela e o preço fechado com o cliente."
+  },
+  {
+    "codigo": "P03.E.06",
+    "painel": 3,
+    "painel_nome": "Rentabilidade",
+    "nome": "Custo de urgência e retrabalho",
+    "o_que_e": "Gasto com frete expresso, compra urgente, regravação e reenvio, somado, sobre a receita."
+  },
+  {
+    "codigo": "P04.E.01",
+    "painel": 4,
+    "painel_nome": "Financeiro",
+    "nome": "Caixa disponível e dias de caixa",
+    "o_que_e": "Saldo conferido das contas e por quantos dias ele paga as contas se nada entrar."
+  },
+  {
+    "codigo": "P04.E.02",
+    "painel": 4,
+    "painel_nome": "Financeiro",
+    "nome": "Semana mais apertada das próximas 13",
+    "o_que_e": "Menor saldo previsto, a distância até o caixa mínimo e a data em que o caixa cruza o mínimo."
+  },
+  {
+    "codigo": "P04.E.03",
+    "painel": 4,
+    "painel_nome": "Financeiro",
+    "nome": "A receber: total e vencido",
+    "o_que_e": "Boletos em aberto, quanto já venceu e o percentual de inadimplência."
+  },
+  {
+    "codigo": "P04.E.04",
+    "painel": 4,
+    "painel_nome": "Financeiro",
+    "nome": "A pagar em 7 e em 30 dias",
+    "o_que_e": "O que já está lançado mais o que ainda vai ser lançado, com os impostos em destaque."
+  },
+  {
+    "codigo": "P04.E.05",
+    "painel": 4,
+    "painel_nome": "Financeiro",
+    "nome": "Faturamento e margem do mês",
+    "o_que_e": "Notas emitidas e margem de contribuição, com o marcador do ponto de equilíbrio."
+  },
+  {
+    "codigo": "P04.E.06",
+    "painel": 4,
+    "painel_nome": "Financeiro",
+    "nome": "Impostos: pagos no mês e a pagar em 30 dias",
+    "o_que_e": "Guias pagas e o que vem, separado em guia emitida, apurado e estimado."
+  },
+  {
+    "codigo": "P05.E.01",
+    "painel": 5,
+    "painel_nome": "Compras",
+    "nome": "Tempo do pedido fechado até a compra emitida",
+    "o_que_e": "Dias úteis entre o cliente fechar o pedido e a compra sair para o fornecedor. Cada dia aqui sai do prazo do cliente."
+  },
+  {
+    "codigo": "P05.E.02",
+    "painel": 5,
+    "painel_nome": "Compras",
+    "nome": "Fila aguardando compra",
+    "o_que_e": "Pedidos fechados que ainda não viraram compra: quantidade, valor e dias parados."
+  },
+  {
+    "codigo": "P05.E.03",
+    "painel": 5,
+    "painel_nome": "Compras",
+    "nome": "Entrega no prazo e completa",
+    "o_que_e": "Percentual das compras que chegaram na data prometida pelo fornecedor e com a quantidade toda."
+  },
+  {
+    "codigo": "P05.E.04",
+    "painel": 5,
+    "painel_nome": "Compras",
+    "nome": "Economia realizada",
+    "o_que_e": "Diferença entre o preço cotado no orçamento e o preço efetivamente pago, em reais e em percentual."
+  },
+  {
+    "codigo": "P05.E.05",
+    "painel": 5,
+    "painel_nome": "Compras",
+    "nome": "Reprovação na triagem",
+    "o_que_e": "Quanto do material de cada fornecedor chega com defeito ou diferente do pedido."
+  },
+  {
+    "codigo": "P06.E.01",
+    "painel": 6,
+    "painel_nome": "Estoque",
+    "nome": "Recebimentos aguardando conferência",
+    "o_que_e": "Quantos volumes chegaram e ainda não foram conferidos, e o mais antigo em horas. Prazo da regra: 4 horas."
+  },
+  {
+    "codigo": "P06.E.02",
+    "painel": 6,
+    "painel_nome": "Estoque",
+    "nome": "Tempo da chegada até liberado",
+    "o_que_e": "Horas entre o volume chegar e ficar liberado para a próxima etapa (mediana da semana)."
+  },
+  {
+    "codigo": "P06.E.03",
+    "painel": 6,
+    "painel_nome": "Estoque",
+    "nome": "Material em quarentena",
+    "o_que_e": "Material reprovado esperando decisão: volumes, valor e quantos pedidos de cliente estão travados por isso."
+  },
+  {
+    "codigo": "P06.E.04",
+    "painel": 6,
+    "painel_nome": "Estoque",
+    "nome": "Pedidos com material parado além do prazo da etapa",
+    "o_que_e": "Pedidos cujo material passou do prazo da etapa em que está, com a etapa onde parou."
+  },
+  {
+    "codigo": "P06.E.05",
+    "painel": 6,
+    "painel_nome": "Estoque",
+    "nome": "Valor imobilizado dentro de casa",
+    "o_que_e": "Custo de tudo o que está fisicamente na empresa, com a fatia sem pedido em destaque."
+  },
+  {
+    "codigo": "P06.E.06",
+    "painel": 6,
+    "painel_nome": "Estoque",
+    "nome": "Amostras com devolução vencida",
+    "o_que_e": "Amostras emprestadas que passaram da data de retorno: quantidade e valor."
+  },
+  {
+    "codigo": "P07.E.01",
+    "painel": 7,
+    "painel_nome": "Gravação",
+    "nome": "Ordens em risco de atraso",
+    "o_que_e": "Ordens cujo término previsto cai depois da data em que precisam sair para a expedição: quantidade e valor."
+  },
+  {
+    "codigo": "P07.E.02",
+    "painel": 7,
+    "painel_nome": "Gravação",
+    "nome": "Vai caber? Carga contra capacidade dos próximos 5 dias úteis",
+    "o_que_e": "Horas de trabalho já comprometidas contra horas disponíveis, por técnica. Acima de 100% não cabe."
+  },
+  {
+    "codigo": "P07.E.03",
+    "painel": 7,
+    "painel_nome": "Gravação",
+    "nome": "Ordens paradas aguardando arte ou material",
+    "o_que_e": "Ordens que não podem começar porque falta arte aprovada ou produto liberado: quantidade e dias."
+  },
+  {
+    "codigo": "P07.E.04",
+    "painel": 7,
+    "painel_nome": "Gravação",
+    "nome": "Aprovação na primeira vez no mês",
+    "o_que_e": "Peças aprovadas na conferência sem nenhum retoque, sobre as peças gravadas."
+  },
+  {
+    "codigo": "P07.E.05",
+    "painel": 7,
+    "painel_nome": "Gravação",
+    "nome": "Ordens em gravadora externa atrasadas",
+    "o_que_e": "Ordens fora de casa que passaram da data combinada de retorno."
+  },
+  {
+    "codigo": "P07.E.06",
+    "painel": 7,
+    "painel_nome": "Gravação",
+    "nome": "Custo de retrabalho e perdas no mês",
+    "o_que_e": "Reais gastos com horas refeitas, peças repostas e fretes de urgência causados por erro na gravação."
+  },
+  {
+    "codigo": "P08.E.01",
+    "painel": 8,
+    "painel_nome": "Logística",
+    "nome": "Entregas em risco",
+    "o_que_e": "Pedidos em transporte cuja previsão da transportadora cai depois da data prometida ao cliente."
+  },
+  {
+    "codigo": "P08.E.02",
+    "painel": 8,
+    "painel_nome": "Logística",
+    "nome": "Aguardando coleta",
+    "o_que_e": "Volumes prontos que ainda não saíram, com o mais antigo em horas. Prazo da regra para expedir: 24 horas."
+  },
+  {
+    "codigo": "P08.E.03",
+    "painel": 8,
+    "painel_nome": "Logística",
+    "nome": "Em transporte",
+    "o_que_e": "Total de volumes a caminho, com quantos estão parados sem movimentação."
+  },
+  {
+    "codigo": "P08.E.04",
+    "painel": 8,
+    "painel_nome": "Logística",
+    "nome": "Entregue no prazo e completo (mês)",
+    "o_que_e": "Pedidos entregues até a primeira data prometida e com tudo. Vira 'entregue antes do evento' quando a data do evento existir."
+  },
+  {
+    "codigo": "P08.E.05",
+    "painel": 8,
+    "painel_nome": "Logística",
+    "nome": "Frete do mês",
+    "o_que_e": "Valor gasto com frete e quanto isso representa da receita, com a fatia de frete urgente em destaque."
+  },
+  {
+    "codigo": "P08.E.06",
+    "painel": 8,
+    "painel_nome": "Logística",
+    "nome": "Entregas sem comprovante",
+    "o_que_e": "Entregas dadas como feitas há mais dias que o limite e ainda sem comprovante assinado."
+  },
+  {
+    "codigo": "P09.E.01",
+    "painel": 9,
+    "painel_nome": "Comunicação",
+    "nome": "Clientes aguardando agora",
+    "o_que_e": "Conversas de WhatsApp com a última mensagem do cliente sem resposta de uma pessoa, e a maior espera."
+  },
+  {
+    "codigo": "P09.E.02",
+    "painel": 9,
+    "painel_nome": "Comunicação",
+    "nome": "Tempo de 1ª resposta de hoje",
+    "o_que_e": "Mediana e percentual respondido dentro do alvo, comparado à semana passada; conta só o horário de trabalho."
+  },
+  {
+    "codigo": "P09.E.03",
+    "painel": 9,
+    "painel_nome": "Comunicação",
+    "nome": "Ligações perdidas sem retorno",
+    "o_que_e": "Ligações de clientes que ninguém atendeu e que ainda não foram retornadas."
+  },
+  {
+    "codigo": "P09.E.04",
+    "painel": 9,
+    "painel_nome": "Comunicação",
+    "nome": "E-mails de clientes sem resposta há mais de 24 horas úteis",
+    "o_que_e": "E-mails de clientes e fornecedores parados, com dono e dias sem resposta."
+  },
+  {
+    "codigo": "P09.E.05",
+    "painel": 9,
+    "painel_nome": "Comunicação",
+    "nome": "Promessas vencidas e reclamações de hoje",
+    "o_que_e": "Compromissos assumidos na conversa que passaram da data e conversas em que o cliente reclama, lidos por IA."
+  },
+  {
+    "codigo": "P09.E.06",
+    "painel": 9,
+    "painel_nome": "Comunicação",
+    "nome": "Clientes da carteira sem contato há mais de 60 dias",
+    "o_que_e": "Clientes ativos sem contato real, com o valor que compraram nos últimos 12 meses."
+  },
+  {
+    "codigo": "P10.E.01",
+    "painel": 10,
+    "painel_nome": "Pessoas",
+    "nome": "Presença de hoje",
+    "o_que_e": "Escalados × presentes, com os nomes de quem faltou, de quem está de atestado e de quem atrasou."
+  },
+  {
+    "codigo": "P10.E.02",
+    "painel": 10,
+    "painel_nome": "Pessoas",
+    "nome": "Afastados hoje e previsão de retorno",
+    "o_que_e": "Quem está afastado, por tipo de afastamento, e até quando precisa ser coberto."
+  },
+  {
+    "codigo": "P10.E.03",
+    "painel": 10,
+    "painel_nome": "Pessoas",
+    "nome": "Obrigações vencendo em 30 dias",
+    "o_que_e": "Férias, exames, contratos de experiência e banco de horas perto do prazo; evita multa e pagamento em dobro."
+  },
+  {
+    "codigo": "P10.E.04",
+    "painel": 10,
+    "painel_nome": "Pessoas",
+    "nome": "Tarefas atrasadas",
+    "o_que_e": "Total e por setor; é a medida de entrega que vale para todo mundo."
+  },
+  {
+    "codigo": "P10.E.05",
+    "painel": 10,
+    "painel_nome": "Pessoas",
+    "nome": "Dia explicado e indícios para olhar",
+    "o_que_e": "Percentual da jornada com alguma fonte dizendo o que aconteceu, e os indícios confirmados por duas fontes (no máximo 7)."
+  },
+  {
+    "codigo": "P10.E.06",
+    "painel": 10,
+    "painel_nome": "Pessoas",
+    "nome": "Folha sobre o faturamento",
+    "o_que_e": "Custo total de pessoal do mês dividido pelo faturamento, contra os últimos 12 meses."
+  },
+  {
+    "codigo": "P11.E.01",
+    "painel": 11,
+    "painel_nome": "Sentinela",
+    "nome": "Agentes ativos: X de Y",
+    "o_que_e": "Computadores com o agente funcionando, do total em uso. Vem primeiro: sem cobertura, zero alerta não quer dizer nada."
+  },
+  {
+    "codigo": "P11.E.02",
+    "painel": 11,
+    "painel_nome": "Sentinela",
+    "nome": "Violações e alertas de furto abertos, críticos e altos",
+    "o_que_e": "O que pede decisão hoje. O clique abre a lista com nome, tipo, local e horário."
+  },
+  {
+    "codigo": "P11.E.03",
+    "painel": 11,
+    "painel_nome": "Sentinela",
+    "nome": "Alertas confirmados por dois sinais nos últimos 7 dias",
+    "o_que_e": "Alertas que outro sistema confirmou. Um sinal é indício; dois sinais é o que vale abrir primeiro."
+  },
+  {
+    "codigo": "P11.E.04",
+    "painel": 11,
+    "painel_nome": "Sentinela",
+    "nome": "Saídas de arquivo para fora hoje",
+    "o_que_e": "Arquivos que foram para pendrive, nuvem pessoal ou e-mail pessoal. É o risco que não se desfaz depois."
+  },
+  {
+    "codigo": "P11.E.05",
+    "painel": 11,
+    "painel_nome": "Sentinela",
+    "nome": "Violações não lidas e tempo até alguém olhar o crítico",
+    "o_que_e": "Quantas ninguém abriu, a idade da mais antiga e a demora (mediana e pior caso). Mede se o alerta tem dono."
+  },
+  {
+    "codigo": "P11.E.06",
+    "painel": 11,
+    "painel_nome": "Sentinela",
+    "nome": "Contestações pendentes",
+    "o_que_e": "Colaboradores esperando resposta sobre uma violação, e quantas já passaram do prazo."
+  },
+  {
+    "codigo": "P12.E.01",
+    "painel": 12,
+    "painel_nome": "Visão",
+    "nome": "Câmeras no ar e gravando: X de Y",
+    "o_que_e": "Diz se o resto do painel vale, com as áreas-chave sem cobertura agora (entradas, docas, estoque, expedição)."
+  },
+  {
+    "codigo": "P12.E.02",
+    "painel": 12,
+    "painel_nome": "Visão",
+    "nome": "Postos críticos descobertos agora",
+    "o_que_e": "Quantos, quais e há quantos minutos, com a soma de minutos do dia. Mostra zero em verde; nunca some."
+  },
+  {
+    "codigo": "P12.E.03",
+    "painel": 12,
+    "painel_nome": "Visão",
+    "nome": "Setores abaixo do efetivo mínimo agora",
+    "o_que_e": "'X de Y setores', com presentes × escalados × mínimo de cada um, já descontados férias, atestados e folgas."
+  },
+  {
+    "codigo": "P12.E.04",
+    "painel": 12,
+    "painel_nome": "Visão",
+    "nome": "Alertas e incidentes abertos, por gravidade",
+    "o_que_e": "Críticos em destaque e quantos foram confirmados por dois sinais nos últimos 7 dias. É o que pede decisão hoje."
+  },
+  {
+    "codigo": "P12.E.05",
+    "painel": 12,
+    "painel_nome": "Visão",
+    "nome": "Perda sem explicação no mês, em reais",
+    "o_que_e": "Soma das diferenças de inventário e das baixas de estoque sem saída física comprovada."
+  },
+  {
+    "codigo": "P12.E.06",
+    "painel": 12,
+    "painel_nome": "Visão",
+    "nome": "Acionamentos de pânico hoje",
+    "o_que_e": "Sempre visível, mesmo zerado."
+  },
+  {
+    "codigo": "P13.E.01",
+    "painel": 13,
+    "painel_nome": "Sistemas",
+    "nome": "Sistemas fora do ar agora",
+    "o_que_e": "Quantos e quais, com os minutos de interrupção em horário comercial no mês. Zero é o estado normal."
+  },
+  {
+    "codigo": "P13.E.02",
+    "painel": 13,
+    "painel_nome": "Sistemas",
+    "nome": "Ligações paradas e idade do dado mais antigo não entregue",
+    "o_que_e": "Sistema no ar com integração parada é a falha que ninguém vê até o pedido sumir."
+  },
+  {
+    "codigo": "P13.E.03",
+    "painel": 13,
+    "painel_nome": "Sistemas",
+    "nome": "Backup",
+    "o_que_e": "O banco com a cópia mais antiga e o banco há mais tempo sem teste de restauração."
+  },
+  {
+    "codigo": "P13.E.04",
+    "painel": 13,
+    "painel_nome": "Sistemas",
+    "nome": "Segurança",
+    "o_que_e": "Senhas e chaves expostas ainda sem troca, e contas de ex-colaboradores ainda ativas."
+  },
+  {
+    "codigo": "P13.E.05",
+    "painel": 13,
+    "painel_nome": "Sistemas",
+    "nome": "Aguardando sua aprovação",
+    "o_que_e": "Mudanças que só o dono libera, em quantidade e dias de espera. É o único número que depende só dele."
+  },
+  {
+    "codigo": "P13.E.06",
+    "painel": 13,
+    "painel_nome": "Sistemas",
+    "nome": "Custo do mês contra o orçamento",
+    "o_que_e": "Gasto de nuvem e IA até hoje, com projeção para o fim do mês."
+  }
+]

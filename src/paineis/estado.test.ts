@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CLASSE_DO_TOM, tomDoEstado } from './estado'
-import { temaInicial } from '../lib/tema'
+import { temaInicial } from '../design/tema'
 
 describe('tomDoEstado', () => {
   it('pinta os estados das fichas', () => {
