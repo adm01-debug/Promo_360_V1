@@ -8,4 +8,3 @@ project_id = "kpekxndkmnrpectktpbz"
 # (docs/plano/APLICACAO-EM-PRODUCAO.md).
 [api]
 schemas = ["api"]
-extra_search_path = ["extensions"]

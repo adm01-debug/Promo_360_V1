@@ -75,7 +75,7 @@ compor() {
 
 # Lista as migrations em ordem de nome. Os irmãos de verificação (*.verify.sql) não são migration.
 listar_migrations() {
-  find "$MIGRATIONS" -maxdepth 1 -name '*.sql' ! -name '*.verify.sql' | sort
+  find "$MIGRATIONS" -maxdepth 1 -name '*.sql' ! -name '*.verify.sql' | LC_ALL=C sort
 }
 
 # Pede ao PostgREST local que releia o catálogo (só existe quando o serviço `rest` está no ar).

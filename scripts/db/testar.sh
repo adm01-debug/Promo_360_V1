@@ -11,16 +11,20 @@ exigir_docker
 exigir_no_ar
 
 # Apoio do harness (esquema `teste`, pgTAP): existe só no banco descartável, nunca em migration.
+# `sessao.sql` vem primeiro (cria o esquema); os demais apoios dependem dele.
 while IFS= read -r apoio; do
   rodar_sql_harness <"$apoio" >/dev/null || falhar "apoio $(basename "$apoio") falhou"
-done < <(find "$TESTES/_apoio" -maxdepth 1 -name '*.sql' | sort)
+done < <(
+  echo "$TESTES/_apoio/sessao.sql"
+  find "$TESTES/_apoio" -maxdepth 1 -name '*.sql' ! -name 'sessao.sql' | LC_ALL=C sort
+)
 
 listar_testes() {
   if [ "$#" -gt 0 ]; then
     printf '%s\n' "$@"
   else
     find "$TESTES" \( -path "$TESTES/_apoio" -o -path "$TESTES/harness" \) -prune -o \
-      -type f \( -name '*.sql' -o -name '*.sh' \) -print | sort
+      -type f \( -name '*.sql' -o -name '*.sh' \) -print | LC_ALL=C sort
   fi
 }
 

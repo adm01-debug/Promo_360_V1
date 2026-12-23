@@ -47,7 +47,7 @@ reverter_tudo() {
     echo "revertendo $(basename "$arquivo")"
     rodar_sql <"$volta" || falhar "reversão $(basename "$volta") falhou"
     total=$((total + 1))
-  done < <(listar_migrations | sort -r)
+  done < <(listar_migrations | LC_ALL=C sort -r)
   recarregar_api
   echo "ok: ${total} migrations revertidas"
 }
