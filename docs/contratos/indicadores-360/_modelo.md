@@ -1,0 +1,62 @@
+# Contrato `indicadores-360` — modelo por fonte
+
+Cada sistema dono copia este arquivo para `docs/contratos/indicadores-360/<fonte>.md` (no Promo 360, por PR ou pedido no mural) e preenche a tabela do fim. Decisão do dono: Q70 (23/12/2026). Formato: seção 3.4 da espinha (`docs/plano/PLANO.md`).
+
+## O que a porta é
+
+- Uma porta **somente-leitura** no sistema dono, com chave própria só de leitura (uma por consumidor; a do Promo 360 fica no Vault do Promo 360, nunca em código).
+- O Promo 360 chama a porta em intervalo fixo (um minuto por padrão). A porta precisa responder em até 5 segundos e aguentar essa cadência.
+- Devolve **indicadores já calculados pelo dono**, nunca linhas cruas. O Promo 360 não refaz conta de outro sistema.
+- Sem carga do passado: só vale o que acontecer da **data de estreia** em diante (Q51, Q55).
+- Sem dado pessoal além da chave única do colaborador (`dp_colaborador_id`). Nada de nome, CPF, telefone, motivo de saúde, texto de conversa.
+- Avisos críticos **não** passam por aqui: seguem por evento do kit, assinados.
+
+## Resposta
+
+```json
+{
+  "contrato_versao": "1",
+  "fonte": "fast",
+  "gerado_em": "2026-12-23T16:20:00-03:00",
+  "sinal_de_vida": "2026-12-23T16:19:58-03:00",
+  "data_de_estreia": "2027-01-05",
+  "itens": [
+    {
+      "codigo": "P07.F1.I01",
+      "recorte": { "empresa": null, "setor": "gravacao", "pessoa": null, "cliente": null, "ramo": null, "produto": null },
+      "periodo": { "tipo": "dia", "inicio": "2026-12-23", "fim": "2026-12-23" },
+      "valor": 4,
+      "unidade": "ordens",
+      "n_amostra": 37,
+      "referencia_abrir": "https://<sistema-dono>/ordens?filtro=em-risco"
+    }
+  ]
+}
+```
+
+| Campo | Regra |
+|---|---|
+| `contrato_versao` | Texto. Mudança que quebra quem lê sobe a versão e é avisada no mural antes |
+| `fonte` | Código fixo da fonte: `fast`, `dp`, `champions`, `finance`, `supply`, `estoki`, `loggi`, `lalamove`, `design`, `gifts`, `singu`, `zapp`, `hello`, `fuxico`, `sentinela`, `visao`, `fatorx` |
+| `gerado_em` | Hora em que o dono calculou, com fuso |
+| `sinal_de_vida` | Hora da última vez em que o sistema dono esteve de pé e lendo a própria base. É separado de movimento: sem pedido novo o sinal continua andando |
+| `data_de_estreia` | A partir de quando o dado é real. Antes dela o Promo 360 mostra "aguardando implantação" |
+| `codigo` | Código do indicador no catálogo do Promo 360 (`Pnn.Fx.Iyy` ou `Pnn.E.yy`), em `docs/paineis/catalogo/` |
+| `recorte` | Empresa emissora, setor, pessoa (`dp_colaborador_id`), cliente (chave do Singu), ramo, produto. O que não se aplica vai `null`. Um item por combinação |
+| `periodo` | `tipo`: `agora`, `dia`, `semana`, `mes`; `inicio` e `fim` no fuso de São Paulo |
+| `valor` e `unidade` | Número e unidade. Sem dado: omitir o item (o painel mostra "sem dado"); nunca mandar zero no lugar |
+| `n_amostra` | Quantos casos sustentam o número. O painel esconde média com amostra pequena |
+| `referencia_abrir` | Link para o item ou a lista no sistema dono. É o que o clique do diretor abre |
+
+## Erros
+
+- Chave inválida: 401. Fora do ar para manutenção: 503. Nunca devolver 200 com lista vazia para esconder erro.
+- Indicador que o sistema ainda não calcula: não mandar. O estado fica "aguardando implantação" no painel.
+
+## A preencher por fonte
+
+| Código | Nome do indicador | De onde sai no sistema dono | Já entrega? | Observação |
+|---|---|---|---|---|
+| | | | sim / não | |
+
+Estado da ligação e histórico do pedido: `docs/plano/PEDIDOS-AOS-DONOS.md`.
