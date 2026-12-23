@@ -2,13 +2,16 @@
 
 Painel de gestão da diretoria da Promo Brindes. Sistema separado, que **só lê** indicadores dos sistemas donos e não grava em nenhum deles.
 
-**Estado (23/12/2026):** desenho aprovado pelo dono. Nenhum código, banco ou hospedagem criado ainda.
+**Estado (23/12/2026):** desenho aprovado pelo dono e **base do sistema criada**: entrada por e-mail e senha com confirmação em duas etapas, casca com os 13 painéis desenhados a partir das fichas e área de administração. Nenhum indicador ligado ainda: todo número aparece como "sem dado". Banco oficial criado e vazio (nenhuma tabela); hospedagem ainda não definida.
 
 ## Onde está cada coisa
 
 | Caminho | Conteúdo |
 |---|---|
-| `docs/MELHORIAS-E-DECISOES.md` | Decisões do dono (Q1 a Q68), melhorias por painel, pontos legais, análise do ecossistema |
+| `AGENTS.md` | Instruções para agentes: banco oficial, comandos, regras do sistema e pendências abertas |
+| `src/` | A tela (Vite + React + TypeScript). `src/paineis/` lê as fichas; `src/auth/` cuida da entrada e de quem vê o quê |
+| `supabase/` | Configuração do projeto e pasta das migrations (vazia) |
+| `docs/MELHORIAS-E-DECISOES.md` | Decisões do dono (Q1 a Q69), melhorias por painel, pontos legais, análise do ecossistema |
 | `docs/paineis/fichas/NN.json` | Versão corrigida e vigente de cada um dos 13 painéis |
 | `docs/paineis/NN-*.md` | Pesquisa original de cada painel. O corpo traz limites antigos; vale a ficha |
 | `docs/paineis/complementos/` | Pesquisas de aprofundamento: risco de furto, ausência do setor, previsões, cruzamento |
@@ -24,3 +27,13 @@ Painel de gestão da diretoria da Promo Brindes. Sistema separado, que **só lê
 - Sem carga do passado: o histórico começa na data em que cada sistema é ligado.
 - Nenhuma informação sai do sistema: sem exportar, baixar ou imprimir.
 - Decisão de hospedagem do dono (23/12/2026): banco Supabase no plano gratuito e GitHub.
+
+## Como rodar
+
+```
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Antes de abrir PR: `npm run typecheck`, `npm run lint`, `npm run test` e `npm run build`.
