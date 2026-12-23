@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { useAcesso } from '../auth/contexto'
 import { ehMaster, podeVerPainel } from '../auth/permissoes'
+import { Fundo } from '../design/Fundo'
 import { PAINEIS } from '../paineis/fichas'
 import { Topo } from './Topo'
 import { TrilhoLateral } from './TrilhoLateral'
@@ -33,6 +34,7 @@ export function Casca() {
 
   return (
     <div className="flex min-h-screen">
+      <Fundo />
       <TrilhoLateral
         podeVer={(painel) => podeVerPainel(usuario, painel)}
         ehMaster={ehMaster(usuario)}

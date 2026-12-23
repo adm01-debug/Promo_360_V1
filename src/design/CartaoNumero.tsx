@@ -69,6 +69,7 @@ export function CartaoNumero({
   return (
     <Superficie
       como="article"
+      data-cartao-numero
       data-codigo={codigo}
       data-estado={temValor ? 'ok' : vazio}
       className={`relative flex min-w-0 flex-col gap-4 ${grande ? 'sm:col-span-2' : ''} ${
