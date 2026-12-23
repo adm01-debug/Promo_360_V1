@@ -69,6 +69,13 @@
       "lote": "F2-2",
       "etapa": "046",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191300_acesso_dado_sensivel.sql",
+      "md5": "36a636f435f17d959459bbc3231e68f8",
+      "lote": "F2-2",
+      "etapa": "047",
+      "aplicada_em_producao": null
     }
   ]
 }
