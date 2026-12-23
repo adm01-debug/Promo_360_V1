@@ -125,7 +125,7 @@ As etapas foram escritas em sete frentes. Onde duas etapas citarem o mesmo objet
 
 | Assunto | Vale |
 |---|---|
-| Referência visual | Template "Kinora" (decisão do dono, Q91). Vale sobre toda menção a "MO CRM", "vidro" e ao protótipo antigo nas etapas 013 a 032. Linguagem e capturas em `docs/design/REFERENCIA-VISUAL.md`. Cor de destaque = cor da marca Promo Brindes; semáforo separado do destaque |
+| Referência visual | Template "Kinora" (decisão do dono, Q91). Vale sobre toda menção a "MO CRM", "vidro" e ao protótipo antigo nas etapas 013 a 032. Linguagem e capturas em `docs/design/REFERENCIA-VISUAL.md`. Cor de destaque = verde-limão `#9ae600` (Q92); o "ok" do semáforo usa outro verde e estado nunca vem só pela cor |
 | Código de indicador | `Pnn.Fx.Iyy` (painel, família, ordem). Número de entrada: `Pnn.E.yy`. Nascem no gerador da etapa de catálogo (F0) e ficam em `docs/paineis/catalogo/codigos.json`; código nunca muda nem é reaproveitado (estado `aposentado`) |
 | Código de alerta | `A-Pnn-Gg-yy`. Painel sem grupo usa `G0` (ex.: `A-P07-G0-03`). Onde uma etapa citar o alerta só pelo nome ou por `A-Pnn-*`, vale o código do catálogo gerado |
 | Código de previsão | `PRV-01` a `PRV-20` |

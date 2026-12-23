@@ -14,8 +14,8 @@ O template é pago e não foi comprado. **Reproduzimos a linguagem visual com c�
 
 - **Fundo e superfície.** Claro: fundo cinza muito claro, cartão branco. Escuro: fundo quase preto (`#050506`), cartão um degrau acima (`#0e1011`) com brilho muito sutil no topo. Sem desfoque de vidro pesado.
 - **Cartão.** Canto bem arredondado (cerca de 20 px no cartão, 10 px nos controles), borda de 1 px quase invisível (no escuro, branco a 10%), sombra mínima. Respiro interno generoso (24 px).
-- **Uma cor de destaque só.** No Kinora é verde-limão (`#9ae600`). **No Promo 360 é a cor da marca Promo Brindes**, definida a partir do logotipo oficial (etapa 016, portão do dono). Até lá fica um token `--destaque` provisório e neutro. O resto é preto, cinza e branco.
-- **Semáforo separado do destaque.** Verde, amarelo e vermelho são só estado (ok, atenção, crítico). A cor de destaque nunca indica estado, e estado nunca vem só pela cor: sempre com ícone ou texto.
+- **Uma cor de destaque só: verde-limão** (`#9ae600`), como no Kinora. Decisão do dono (Q92, 23/12/2026). Token `--destaque`. Sobre o verde-limão o texto é sempre escuro (texto branco não tem contraste). No tema claro, texto e ícone na cor de destaque usam um tom mais fechado do mesmo verde, para passar no contraste; o tom exato sai da etapa 013 com a conferência de contraste. O resto é preto, cinza e branco.
+- **Semáforo separado do destaque.** Verde, amarelo e vermelho são só estado (ok, atenção, crítico). Como o destaque também é verde, o "ok" do semáforo usa um verde diferente (mais fechado e azulado) e **estado nunca vem só pela cor**: sempre com ícone e texto. A cor de destaque nunca indica estado.
 - **Tipografia.** Inter. Título de cartão em peso 600; número grande em peso 600 com algarismos tabulares; rótulo pequeno em cinza; unidade menor e mais clara ao lado do número ("72 BPM", "812 / 1.000").
 - **Barra lateral.** Aberta: ícone e texto, grupos com título pequeno em maiúsculas, item ativo em pílula clara com a cor de destaque. Recolhida: trilho só de ícones. O botão de recolher fica no topo.
 - **Topo.** Enxuto: busca, seletor de empresa e período (no lugar do idioma), botão de tema, sino de alertas e usuário.
@@ -28,7 +28,7 @@ O template é pago e não foi comprado. **Reproduzimos a linguagem visual com c�
 
 - Foto ou ilustração decorativa (o corpo humano, os banners de motivação).
 - Cartão de "sequência de dias", conquistas e qualquer pontuação de pessoa.
-- O verde-limão e a marca Kinora.
+- A marca e o nome Kinora.
 
 ## Onde isso entra no plano
 
