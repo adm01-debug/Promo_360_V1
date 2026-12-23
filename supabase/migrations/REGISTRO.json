@@ -167,6 +167,13 @@
       "lote": "F3-1",
       "etapa": "066",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200300_ingestao_registros.sql",
+      "md5": "8d737a3dec90955538b18d95099753ec",
+      "lote": "F3-1",
+      "etapa": "067",
+      "aplicada_em_producao": null
     }
   ]
 }
