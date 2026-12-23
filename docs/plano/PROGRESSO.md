@@ -272,3 +272,6 @@ Uma linha por lote aplicado no banco oficial. Roteiro, lista de migrations e md5
 | F2-2 | 044 a 048 (aplicação: 049) | — | aguardando o dono | — | não aplicado |
 | F2-3 | 051 a 057, 059 e 060 (aplicação: 062) | — | aguardando o dono | — | não aplicado |
 | F2-4 | 010 (fichas pelo banco) | — | aguardando o dono | — | não aplicado |
+| F3-1 | 064 a 073 (porta `indicadores-360`, coleta e agenda) | — | aguardando o dono | — | não aplicado |
+| F3-2 | 074, 077, 078 e 079 (avisos, saúde, mapa de chaves) e a publicação da edge `receber-aviso` (075) | — | aguardando o dono | — | não aplicado; edge não publicada |
+| F3-3 | 082, 083 e 084 (uso do plano, limpeza, saúde na tela) | — | aguardando o dono | — | não aplicado |

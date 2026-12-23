@@ -40,6 +40,20 @@ Os nomes antigos continuam valendo (`scripts/db/subir.sh subir | aplicar | testa
 - **Senha:** gerada na hora, só dentro do contêiner; não existe em arquivo. Os comandos rodam por `docker exec`, como o papel `postgres` (o mesmo que aplica migration no Supabase); o preparo do harness roda como `supabase_admin`.
 - **Docker real:** nesta máquina há um atalho em `~/.local/bin/docker` que troca `docker run --name` por um banco num serviço compartilhado. O script pede o Docker de verdade com `SKIP_DOCKER_SHIM=1`, o desvio que o próprio atalho documenta. Para olhar o contêiner à mão: `SKIP_DOCKER_SHIM=1 docker ps --filter name=promo360-descartavel`.
 
+## Entrada de dados (Fase 3): simulador e medição
+
+Tudo roda contra o banco descartável. Nenhuma chamada sai para sistema da casa.
+
+| Comando | O que faz |
+|---|---|
+| `npm run simulador` | sobe o simulador de fonte (`ferramentas/simulador-fonte/`, com LEIAME próprio): responde a porta `indicadores-360` nos modos boa, vazia, lenta, erro 500, inválida, fora de ordem, repetida e silêncio, e serve os casos de contrato |
+| `ferramentas/simulador-fonte/medir.sh [minutos]` | liga duas fontes de teste no banco descartável, deixa as rotinas do `pg_cron` coletarem de verdade pelo `pg_net` e imprime coletas, disparos no mesmo segundo, idade do dado e saúde. Ao terminar, remove o que criou. Resultado guardado em `docs/validacao/idade-do-dado.md` |
+| `npm run db:testar -- supabase/tests/contrato/081_contrato.sh` | roda os casos de contrato (`supabase/tests/contrato/casos/*.json`) por `ingestao.processar_carga`; os mesmos arquivos são conferidos contra o esquema JSON em `src/dados/contrato.test.ts` |
+
+- **Edge function `receber-aviso`:** o código fica em `supabase/functions/receber-aviso/` e **não é publicado por aqui**. O teste local roda o handler no Node (`index.test.ts`, dentro do `npm run test`) e contra o PostgREST do banco descartável (`supabase/tests/ingestao/075_receber_aviso.sh`).
+- **Cópia do kit de eventos:** `supabase/functions/_shared/promo-tarefas/` vem do repositório do kit por `vendor-sync` e não se edita à mão. O arquivo `.promo-tarefas.lock` que o `vendor-sync` grava fica só na máquina (está no `.gitignore`): com ele, `node scripts/check-promo-tarefas.mjs` confere que a cópia não foi alterada.
+- **Simulador e contêiner:** o `pg_net` roda dentro do contêiner, então o simulador escuta no endereço da máquina na rede do contêiner (os scripts descobrem sozinhos com `docker inspect`).
+
 ## Supabase CLI: só local
 
 Permitido, sempre contra a máquina: `supabase start`, `supabase stop`, `supabase functions serve`, `supabase migration new` e `supabase gen types typescript --schema api --remote=<endereço do banco local>` (é o que `npm run db:tipos` roda; no CLI 3 a opção `--remote` é só o nome de "banco por endereço" e o script só passa `127.0.0.1`). O CLI é dependência de desenvolvimento do projeto (`supabase`, em `package.json`).
