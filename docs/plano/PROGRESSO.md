@@ -68,7 +68,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 055 | Criar as RPCs `api.admin_*` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `api/admin.sql` 21 itens ok (18 funções; leitor, só a senha e conta desativada recebem 42501 em todas; dev não liga nem desliga chave, Q74); tipos regenerados |
 | 056 | Carregar os valores iniciais decididos pelo dono | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; 28 parâmetros com fonte (Q82 15 e 30 min; Q84; Q85; Q78; Q79; Q81; Q89) e 4 destinatários por papel; reaplicar não sobrescreve |
 | 057 | Carregar a régua do manual (DD-159 e seções 7.1 e 7.2) | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; 27 parâmetros (DD-159 com sete linhas); nenhuma chave `ponto.*` (Q83); a confirmar: `ia.resumo_guarda_dias` e `visao.video_guarda_dias` |
-| 058 | Tratar autenticador perdido, sessão expirada e acesso revogado | F2 | A | a fazer | — | — |
+| 058 | Tratar autenticador perdido, sessão expirada e acesso revogado | F2 | A | em curso | — | lógica pronta: `recuperacao.test.tsx` 8 testes e `provedor.test.tsx` 4 testes ok (pedido registrado uma vez; 401 avisa a sessão; `/entrar` guarda a origem; `ativo = false` sai sozinho; inatividade com relógio falso). Falta: imagens das três telas claro/escuro, a tela da administração que atende os pedidos e os lotes F2-2 e F2-3 em produção |
 | 059 | Fixar as regras de cor do semáforo e do envelhecimento | F2 | A | a fazer | — | — |
 | 060 | Declarar a política de retenção e de tamanho do banco | F2 | A | a fazer | — | — |
 | 061 | Fechar a suíte de RLS com os sete personagens | F2 | A | a fazer | — | — |

@@ -7,6 +7,7 @@ import { Administracao } from './administracao/Administracao'
 import { Entrar } from './auth/Entrar'
 import { PaginaInicial } from './auth/PaginaInicial'
 import { EstadoVazio } from './design/EstadoVazio'
+import { PerdiAutenticador } from './auth/PerdiAutenticador'
 import { RotaDoPainel } from './paineis/registro'
 
 // Só em desenvolvimento, e fora do pacote principal: no pacote de produção `import.meta.env.DEV`
@@ -48,6 +49,7 @@ export function App() {
               )
             }
           />
+          <Route path="/entrar/perdi-o-autenticador" element={<PerdiAutenticador />} />
           <Route element={<RotaProtegida />}>
             <Route element={<Casca />}>
               <Route index element={<PaginaInicial />} />
