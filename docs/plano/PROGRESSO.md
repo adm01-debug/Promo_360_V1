@@ -63,7 +63,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 050 | Ler as permissões do banco e esconder menus e rotas | F2 | A | em curso | — | lógica e rotas prontas: `src/auth/permissoes.test.tsx` 13 testes ok ({7, 13} → 2 painéis sem Administração; rentabilidade sem permissão registra `negado`; erro na consulta não abre nada; dono 13 painéis, dev só Sistemas). Falta: menu da casca receber as permissões de forma explícita (pasta da F1), imagens claro/escuro e o lote F2-2 em produção |
 | 051 | Criar `config.parametro` e `config.historico_alteracao` com gatilho | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `config/parametro.sql` 24 itens ok (histórico só de acréscimo, até para `service_role`) |
 | 052 | Criar `config.meta`, `config.limite_alerta` e `config.destinatario_aviso` | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `config/metas_chaves_posto.sql` 27 itens ok |
-| 053 | Criar `config.chave` com os cinco blocos jurídicos desligados | F2 | A | a fazer | — | — |
+| 053 | Criar `config.chave` com os cinco blocos jurídicos desligados | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; oito chaves (espinha, seção 6; o título da etapa fala em cinco), nenhuma ligada; ligar sem parecer e termo falha |
 | 054 | Criar `config.regra_posto` e `config.excecao_pessoa` | F2 | A | a fazer | — | — |
 | 055 | Criar as RPCs `api.admin_*` | F2 | A | a fazer | — | — |
 | 056 | Carregar os valores iniciais decididos pelo dono | F2 | A | a fazer | — | — |
