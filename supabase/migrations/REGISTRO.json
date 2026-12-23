@@ -148,6 +148,125 @@
       "aplicada_em_producao": null
     },
     {
+      "nome": "20261223200000_ingestao_validar_carga.sql",
+      "md5": "c13c8ada76fb6c43acead4f6f77f8d29",
+      "lote": "F3-1",
+      "etapa": "064",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200100_ingestao_fonte_contrato.sql",
+      "md5": "f548b7dc8e5543dc1d1ef8f858be684f",
+      "lote": "F3-1",
+      "etapa": "065",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200200_ingestao_chave_da_fonte.sql",
+      "md5": "70172c0305644453e1d1b4254e642ff2",
+      "lote": "F3-1",
+      "etapa": "066",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200300_ingestao_registros.sql",
+      "md5": "8d737a3dec90955538b18d95099753ec",
+      "lote": "F3-1",
+      "etapa": "067",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200400_ingestao_coletar.sql",
+      "md5": "2e5448509cc125811e502d152f130ee0",
+      "lote": "F3-1",
+      "etapa": "068",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200500_ingestao_recolher.sql",
+      "md5": "7d786ff7c8f1f3aa0c552c2a959583eb",
+      "lote": "F3-1",
+      "etapa": "069",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200600_ingestao_processar_carga.sql",
+      "md5": "915ba758876936e5c4e3e4a94fc9eb94",
+      "lote": "F3-1",
+      "etapa": "070",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200700_ingestao_agenda.sql",
+      "md5": "571b6a6b9980762a2b102d373f21466f",
+      "lote": "F3-1",
+      "etapa": "071",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200800_ingestao_ordem.sql",
+      "md5": "eddb4aba2e8bad75dc6d7ef44080d52d",
+      "lote": "F3-1",
+      "etapa": "072",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200900_ingestao_relogio.sql",
+      "md5": "8b57084a464543204b5c549745c04a63",
+      "lote": "F3-1",
+      "etapa": "073",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201000_ingestao_evento.sql",
+      "md5": "a1a59e6b3945ade13a7d8559ad949142",
+      "lote": "F3-2",
+      "etapa": "074",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201100_ingestao_saude.sql",
+      "md5": "9bdcdc90310da31c58a36e1dfee66514",
+      "lote": "F3-2",
+      "etapa": "077",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201200_ingestao_saude_rotina.sql",
+      "md5": "93594bfec688b2fc6a1b6fdd36b2a243",
+      "lote": "F3-2",
+      "etapa": "078",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201300_ingestao_mapa_chave.sql",
+      "md5": "bc2dcb086fb396c38317e48fde1c7f6b",
+      "lote": "F3-2",
+      "etapa": "079",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201400_ingestao_uso.sql",
+      "md5": "cde529d3dc3905dd923cb76ceb337888",
+      "lote": "F3-3",
+      "etapa": "082",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201500_ingestao_limpeza.sql",
+      "md5": "c0b8099e530a8533c0e825d129f4a513",
+      "lote": "F3-3",
+      "etapa": "083",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201600_api_saude_fontes.sql",
+      "md5": "3a2a73c0ee5f5806b98c938e7fd8f761",
+      "lote": "F3-3",
+      "etapa": "084",
+      "aplicada_em_producao": null
+    },
+    {
       "nome": "20261224000000_config_ficha_painel.sql",
       "md5": "fbd376f0e477efd83d5f09d7784d47da",
       "lote": "F2-4",

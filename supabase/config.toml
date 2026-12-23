@@ -8,3 +8,9 @@ project_id = "kpekxndkmnrpectktpbz"
 # (docs/plano/APLICACAO-EM-PRODUCAO.md).
 [api]
 schemas = ["api"]
+
+# receber-aviso (etapa 075): quem autentica o aviso é a assinatura HMAC do kit de eventos, não um
+# JWT de usuário. A função ainda NÃO está publicada: a publicação e a gravação do segredo
+# PROMO_EVENTOS_WEBHOOK_SECRETS são passos do dono (docs/plano/APLICACAO-EM-PRODUCAO.md, lote F3-2).
+[functions.receber-aviso]
+verify_jwt = false

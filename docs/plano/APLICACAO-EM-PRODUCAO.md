@@ -186,3 +186,120 @@ painel agora" em todo painel, porque a função ainda não existe.
 `npm run fichas:carga -- --nova <AAAAMMDDHHMMSS> --lote <FN-N> --etapa <NNN>` (atualiza só as fichas
 cujo arquivo mudou) e aplicar como lote próprio. `npm run fichas:conferir` reprova a PR que mudar uma
 ficha sem a carga correspondente.
+
+## Lote F3-1 — entrada de dados pela porta `indicadores-360` (etapas 064 a 073) · **aguardando o dono**
+
+Liberação esperada: `APROVADO lote F3-1`. Depende dos lotes F2-1, F2-2 e F2-3 já aplicados.
+As migrations deste lote têm data anterior às do lote F2-4 (`20261224…`), que já pode estar aplicado:
+aplicar uma a uma, na ordem da tabela, pelo mesmo caminho dos lotes anteriores.
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261223200000_ingestao_validar_carga.sql` | 064 | `c13c8ada76fb6c43acead4f6f77f8d29` |
+| 2 | `20261223200100_ingestao_fonte_contrato.sql` | 065 | `f548b7dc8e5543dc1d1ef8f858be684f` |
+| 3 | `20261223200200_ingestao_chave_da_fonte.sql` | 066 | `70172c0305644453e1d1b4254e642ff2` |
+| 4 | `20261223200300_ingestao_registros.sql` | 067 | `8d737a3dec90955538b18d95099753ec` |
+| 5 | `20261223200400_ingestao_coletar.sql` | 068 | `2e5448509cc125811e502d152f130ee0` |
+| 6 | `20261223200500_ingestao_recolher.sql` | 069 | `7d786ff7c8f1f3aa0c552c2a959583eb` |
+| 7 | `20261223200600_ingestao_processar_carga.sql` | 070 | `915ba758876936e5c4e3e4a94fc9eb94` |
+| 8 | `20261223200700_ingestao_agenda.sql` | 071 | `571b6a6b9980762a2b102d373f21466f` |
+| 9 | `20261223200800_ingestao_ordem.sql` | 072 | `eddb4aba2e8bad75dc6d7ef44080d52d` |
+| 10 | `20261223200900_ingestao_relogio.sql` | 073 | `8b57084a464543204b5c549745c04a63` |
+
+**O que entra:** o contrato de leitura (`ingestao.validar_carga`), as 17 fontes externas e a fonte
+interna `promo360` (**todas desligadas**), a leitura da chave de cada fonte pelo Vault, os registros
+de coleta, recusados e fila de itens, a coleta pelo `pg_net`, a agenda pelo `pg_cron`, a regra de
+repetição e ordem e a regra de relógio e fuso. Cria também o mínimo de `medida.indicador` (vazio; a
+carga é da etapa 085).
+**O que não muda:** nenhuma fonte é ligada e nenhuma rotina de coleta é criada (só existe rotina
+para fonte ativa); nenhuma chamada sai do banco; nenhum sistema da casa é tocado.
+
+**Conferência própria do lote:**
+
+- `select count(*) from ingestao.fonte where ativa` → 0.
+- `select count(*) from cron.job where jobname like 'coleta-%'` → 0.
+- `select count(*) from vault.secrets where name like 'promo360_leitura_%'` → 0 (as chaves entram depois, uma por fonte, pelo roteiro `docs/operacao/chaves-das-fontes.md`).
+- `select extversion from pg_extension where extname in ('pg_net', 'pg_cron')` → as duas instaladas.
+
+**Depois do lote (cada passo com a liberação do dono, uma fonte por vez):** gravar a chave de
+leitura da fonte no Vault, preencher `url_porta` e ligar a fonte por migration própria. O Fast é a
+primeira (etapas 109 a 111).
+
+**Desfaz:** as dez reversões, da última para a primeira. Para a coleta e **perde** o que estiver nas
+tabelas de passagem (coletas, recusados, fila de itens, memória de repetição). Os números já
+aplicados pelo motor não moram aqui.
+
+## Lote F3-2 — avisos, saúde das fontes e mapa de chaves (etapas 074 a 079) · **aguardando o dono**
+
+Liberação esperada: `APROVADO lote F3-2`. Depende do lote F3-1.
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261223201000_ingestao_evento.sql` | 074 | `a1a59e6b3945ade13a7d8559ad949142` |
+| 2 | `20261223201100_ingestao_saude.sql` | 077 | `9bdcdc90310da31c58a36e1dfee66514` |
+| 3 | `20261223201200_ingestao_saude_rotina.sql` | 078 | `93594bfec688b2fc6a1b6fdd36b2a243` |
+| 4 | `20261223201300_ingestao_mapa_chave.sql` | 079 | `bc2dcb086fb396c38317e48fde1c7f6b` |
+
+**O que entra:** a guarda de avisos por `evento_id` e a porta `api.registrar_evento` (só a chave de
+serviço), a saúde de cada fonte, a rotina `saude-fontes` (a cada 5 minutos) e o mapa de chaves.
+**O que não muda:** nenhum tipo de aviso é aceito (`tipos_aceitos` vazio em todas as fontes); com
+todas as fontes desligadas, a rotina `saude-fontes` só mantém as 18 linhas em "aguardando
+implantação".
+
+**Passos do dono fora do banco (só com `APROVADO` próprio, depois das migrations):**
+
+1. Publicar a edge function `receber-aviso` (`supabase/functions/receber-aviso/`, com
+   `verify_jwt = false`, já declarado em `supabase/config.toml`). Ela não está publicada.
+2. Gravar o segredo `PROMO_EVENTOS_WEBHOOK_SECRETS` da função: um JSON com uma chave
+   `promo360_hmac_<fonte>` por produtor que já tiver cadastrado o Promo 360 como destino
+   (`docs/integracao/destino-de-eventos.md`). Sem produtor cadastrado, a função responde 401 a tudo.
+3. Decidir a data de fim do modo `transicao` de Champions, Gifts, Design e Estoki (Q77), quando
+   cada dono responder no mural.
+
+**Conferência própria do lote:**
+
+- `select count(*) from ingestao.saude_fonte where estado <> 'aguardando_implantacao'` → 0.
+- `select jobname, schedule from cron.job where jobname = 'saude-fontes'` → `*/5 * * * *`.
+- `select count(*) from ingestao.fonte where tipos_aceitos <> '{}'` → 0.
+- Depois de 15 minutos: `select status, count(*) from cron.job_run_details d join cron.job j using (jobid) where j.jobname = 'saude-fontes' group by 1` → só `succeeded`.
+
+**Desfaz:** as quatro reversões, da última para a primeira (e despublicar a função, se publicada).
+**Perde** os avisos recebidos e ainda não processados e as ligações de chave informadas.
+
+## Lote F3-3 — uso do plano, limpeza e saúde na tela (etapas 082 a 084) · **aguardando o dono**
+
+Liberação esperada: `APROVADO lote F3-3`. Depende dos lotes F3-1 e F3-2. O dono aprova junto os
+prazos de retenção abaixo (propostas iniciais, ajustáveis depois em `config.politica_retencao`).
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261223201400_ingestao_uso.sql` | 082 | `cde529d3dc3905dd923cb76ceb337888` |
+| 2 | `20261223201500_ingestao_limpeza.sql` | 083 | `c0b8099e530a8533c0e825d129f4a513` |
+| 3 | `20261223201600_api_saude_fontes.sql` | 084 | `3a2a73c0ee5f5806b98c938e7fd8f761` |
+
+**O que entra:** a contagem diária de chamadas de edge e do `pg_net` contra o teto do plano, a rotina
+`limpeza-ingestao` (uma vez por dia, 03:40 de São Paulo) e a view `api.saude_fontes` para a tela.
+**O que não muda:** nenhum dado de outro sistema é tocado; a limpeza só mexe nas tabelas de passagem
+do próprio Promo 360, nas respostas do `pg_net` e no histórico das rotinas do `pg_cron`.
+
+**Prazos de retenção que o dono aprova:**
+
+| O quê | Prazo | Observação |
+|---|---|---|
+| Item da fila já aplicado pelo motor | 2 dias | Item não aplicado nunca sai |
+| Coletas (`ingestao.execucao_coleta`) | 14 dias | Antes de sair viram resumo por dia e fonte, guardado 400 dias. Valor já definido na etapa 060; a etapa 083 do plano fala em 30 dias |
+| Recusados (`ingestao.rejeitado`) | 30 dias | Valor já definido na etapa 060; a etapa 083 do plano fala em 90 dias |
+| Corpo do aviso já processado | 30 dias | O `evento_id` fica 90 dias (etapa 060), barrando repetição |
+| Memória de repetição (`ingestao.ultimo_aplicado`) | 35 dias depois do fim do período | Depois disso, um reenvio muito atrasado do mesmo período voltaria a entrar |
+| Uso diário e resumo das coletas | 400 dias | |
+| Respostas do `pg_net` | 1 dia | |
+| Histórico das rotinas do `pg_cron` | 7 dias | |
+
+**Conferência própria do lote:**
+
+- `select jobname, schedule from cron.job where jobname = 'limpeza-ingestao'` → `40 6 * * *`.
+- `select count(*) from config.politica_retencao` → 14.
+- O dono abre o painel Sistemas e lê as 18 fontes em "aguardando implantação"; um leitor sem o painel 13 não lê nenhuma.
+
+**Desfaz:** as três reversões, da última para a primeira. **Perde** o histórico diário de uso e o
+resumo diário das coletas; o que a limpeza já tiver removido não volta.
