@@ -24,7 +24,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 011 | Decidir a hospedagem da tela | F0 | A | feita | [#12](https://github.com/adm01-debug/Promo_360_V1/pull/12) | `docs/decisoes/0007-hospedagem.md`: dono decidiu Cloudflare (Q71, 23/12/2026); `npm run preview` devolve 200 em `/painel/gravacao`; nenhum serviço criado; publicação só na 246, depois da 010 |
 | 012 | Levar a base atual para a estrutura de pastas da espinha | F0 | A | feita | [#12](https://github.com/adm01-debug/Promo_360_V1/pull/12) | 4 arquivos renomeados com `git mv`; `src/lib` e `src/paginas` não existem; só `src/dados/` importa o supabase-js; `docs/plano/ESTRUTURA.md` |
 | 013 | Definir os tokens de design nos dois temas | F1 | A | em curso | — | `npx vitest run src/design/tokens.test.ts` → 4 testes ok (mesma lista nos dois temas); `grep -rnE "#[0-9a-fA-F]{3,8}\|rgb\(" src --include=*.tsx` vazio; `docs/design/TOKENS.md`; imagens em `docs/design/conferencia-visual/` |
-| 014 | Fixar tipografia, números tabulares e formatos | F1 | A | a fazer | — | — |
+| 014 | Fixar tipografia, números tabulares e formatos | F1 | A | em curso | — | `npx vitest run src/design/formato.test.ts` → 16 testes ok (`null → "sem dado"` em cada função); Inter pelo pacote `@fontsource-variable/inter` 5.3.2 (dependência nova): +133,5 kB de fonte em `dist/` (2 arquivos `.woff2`, latino e latino estendido); pedidos de rede só à própria origem (`CONFERENCIA.md`) |
 | 015 | Construir o fundo com profundidade e a superfície de vidro | F1 | A | a fazer | — | — |
 | 016 | Adotar uma biblioteca de ícones e o logotipo oficial | F1 | A | a fazer | — | — |
 | 017 | Criar os componentes de estado: `Pilula`, `Semaforo` e `SeloOrigem` | F1 | A | a fazer | — | — |

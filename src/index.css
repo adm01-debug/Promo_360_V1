@@ -1,3 +1,4 @@
+@import './design/fonte.css';
 @import './design/tokens.css';
 
 @tailwind base;
@@ -28,6 +29,12 @@
   }
   .botao {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle bg-destaque px-5 text-sm font-semibold text-sobre-destaque disabled:opacity-50;
+  }
+  /* Números: algarismos tabulares e espaçamento apertado, para alinhar coluna pela direita. */
+  .numero {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
+    letter-spacing: -0.02em;
   }
   .botao-leve {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle border border-borda bg-superficie px-4 text-sm font-medium text-texto hover:bg-relevo;
