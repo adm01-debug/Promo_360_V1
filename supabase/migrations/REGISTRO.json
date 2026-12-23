@@ -1,3 +1,11 @@
 {
-  "migrations": []
+  "migrations": [
+    {
+      "nome": "20261223190000_fundacao.sql",
+      "md5": "6d9ff3f3c189012f24366353e1f0e5f8",
+      "lote": "F2-1",
+      "etapa": "035",
+      "aplicada_em_producao": null
+    }
+  ]
 }
