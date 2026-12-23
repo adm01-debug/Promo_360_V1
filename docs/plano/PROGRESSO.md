@@ -13,7 +13,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 |---|---|---|---|---|---|---|
 | 001 | Fixar o procedimento-padrão do executor | F0 | A | em curso | — | `docs/plano/PROCEDIMENTO-DO-EXECUTOR.md`; linha no mural a cargo do coordenador |
 | 002 | Criar o registro de decisões e o quadro de progresso | F0 | A | em curso | — | `npx tsx scripts/conferir-progresso.ts` → `250 etapas, 0 problemas` |
-| 003 | Preparar o ambiente local e o banco descartável | F0 | A | a fazer | — | — |
+| 003 | Preparar o ambiente local e o banco descartável | F0 | A | em curso | — | `scripts/db/subir.sh subir && scripts/db/subir.sh testar` → 6 itens `ok`; versão do projeto oficial não verificada (etapa 033 confere) |
 | 004 | Criar o comando único `npm run verificar` | F0 | A | a fazer | — | — |
 | 005 | Decidir a CI no GitHub | F0 | A | a fazer | — | — |
 | 006 | Proteger a `main` e fixar as convenções de PR | F0 | A | a fazer | — | — |
