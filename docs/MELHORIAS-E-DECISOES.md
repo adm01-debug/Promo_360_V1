@@ -91,6 +91,7 @@ cada painel, com o motivo de cada sugestão.
 | Q88 | Canal de aviso anônimo | Aprovado pelo dono em 23/12: construído no DP V3. Fecha a Q62 |
 | Q89 | Guarda de vídeo do Visão | Aprovado pelo dono em 23/12: 30 dias; o trecho ligado a um alerta fica até o caso ser encerrado. A confirmar com o advogado |
 | Q90 | Empresa no orçamento | Aprovado pelo dono em 23/12: orçamento segue sem empresa; a previsão por empresa usa o histórico do cliente. Confirma a Q65 |
+| Q91 | Referência visual | Aprovado pelo dono em 23/12: o template "Kinora" (Aniq UI) passa a ser a referência visual principal, no lugar do MO CRM (revê a Q1 e a Q10 quanto ao estilo; claro e escuro continuam). Código próprio, sem comprar nem copiar. Cor de destaque = cor da marca Promo Brindes. Detalhe em `docs/design/REFERENCIA-VISUAL.md` |
 | Q49 | Tempo fora da estação | Em todos os níveis: por pessoa, por posto e por departamento. Por pessoa nasce do posto atribuído a cada colaborador (posto vazio = dono do posto ausente), cruzado com o ponto e o computador; o reconhecimento facial só entra para saber onde a pessoa esteve, depois de validado com o advogado |
 
 **Pedidos diretos do dono, incorporados como requisito:**
