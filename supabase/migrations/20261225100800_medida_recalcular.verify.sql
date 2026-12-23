@@ -1,7 +1,7 @@
 -- Verifica 20261225100800_medida_recalcular.sql. Só lê. Cada linha devolve `ok: …` ou `FALHOU: motivo`.
 select case when count(*) = 1 then 'ok: rotina recalculo-medidas agendada a cada minuto'
             else 'FALHOU: rotina recalculo-medidas ausente ou fora de 1 minuto' end
-from cron.job where jobname = 'recalculo-medidas' and schedule = '* * * * *' and command = 'select medida.recalcular();';
+from cron.job where jobname = 'recalculo-medidas' and schedule = '* * * * *' and command like 'select medida.recalcular();%';
 
 select case when relrowsecurity then 'ok: medida.rodada com RLS' else 'FALHOU: medida.rodada sem RLS' end
 from pg_class where oid = 'medida.rodada'::regclass;

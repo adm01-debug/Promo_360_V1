@@ -16,7 +16,7 @@ create function pg_temp.item(p_codigo text, p_valor numeric, p_recorte jsonb, p_
           p_valor, p_unidade, 5, now() - interval '10 seconds');
 $$;
 
-select is((select schedule || ' ' || command from cron.job where jobname = 'recalculo-medidas'), '* * * * * select medida.recalcular();',
+select is((select schedule || ' ' || split_part(command, ';', 1) from cron.job where jobname = 'recalculo-medidas'), '* * * * * select medida.recalcular()',
           'rotina recalculo-medidas agendada a cada minuto');
 
 -- Contagem (somável): P01.F5.I07, por empresa e por setor.

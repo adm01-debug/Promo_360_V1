@@ -6,6 +6,7 @@ set local search_path = extensions, pg_catalog;
 select plan(13);
 -- Com o catálogo carregado (etapa 085) a rotina saude-fontes grava itens próprios (fonte promo360); saem do caminho deste teste.
 delete from ingestao.item_aceito where fonte = 'promo360';
+delete from ingestao.ultimo_aplicado where fonte = 'promo360';
 
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio, tempo_limite_ms)
 values ('simulador', 'Simulador local', 'teste', 'http://127.0.0.1:9/x', true, now(), 'em_implantacao', 1000);

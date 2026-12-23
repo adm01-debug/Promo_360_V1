@@ -5,6 +5,7 @@ set local search_path = extensions, pg_catalog;
 select plan(10);
 -- Com o catálogo carregado (etapa 085) a rotina saude-fontes grava itens próprios (fonte promo360); saem do caminho deste teste.
 delete from ingestao.item_aceito where fonte = 'promo360';
+delete from ingestao.ultimo_aplicado where fonte = 'promo360';
 
 select is(ingestao.dia_sp(timestamptz '2027-01-06 02:30:00+00'), date '2027-01-05',
           'evento às 23:30 de São Paulo cai no dia 05, não no dia 06 de UTC');
