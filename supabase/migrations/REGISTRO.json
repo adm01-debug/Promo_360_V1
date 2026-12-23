@@ -160,6 +160,13 @@
       "lote": "F3-1",
       "etapa": "065",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200200_ingestao_chave_da_fonte.sql",
+      "md5": "70172c0305644453e1d1b4254e642ff2",
+      "lote": "F3-1",
+      "etapa": "066",
+      "aplicada_em_producao": null
     }
   ]
 }
