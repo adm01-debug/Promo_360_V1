@@ -160,6 +160,13 @@
       "lote": "F2-4",
       "etapa": "010",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223200100_ingestao_fonte_contrato.sql",
+      "md5": "65052d2da0257618fce92f47c9dbacb5",
+      "lote": "F3-1",
+      "etapa": "065",
+      "aplicada_em_producao": null
     }
   ]
 }
