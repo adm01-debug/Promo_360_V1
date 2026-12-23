@@ -55,6 +55,13 @@
       "lote": "F2-2",
       "etapa": "044",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191100_acesso_funcoes.sql",
+      "md5": "ecad73a4fe8c147ef7307687c683eeae",
+      "lote": "F2-2",
+      "etapa": "045",
+      "aplicada_em_producao": null
     }
   ]
 }
