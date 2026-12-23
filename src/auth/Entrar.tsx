@@ -4,36 +4,18 @@ import { supabase } from '../dados/cliente'
 import { mensagemDeErroDeAcesso } from './acesso'
 import { useAcesso } from './contexto'
 import { Marca } from '../casca/Marca'
+import { Aviso, CampoDeCodigo } from './PecasDaEntrada'
+import { PedidoDeLink } from './PedidoDeLink'
 
-function Aviso({ tom = 'erro', children }: { tom?: 'erro' | 'neutro'; children: ReactNode }) {
-  const cor = tom === 'erro' ? 'bg-erro-fundo text-erro-texto' : 'bg-cinza-fundo text-cinza-texto'
-  return (
-    <p role={tom === 'erro' ? 'alert' : 'status'} className={`rounded-xl px-3 py-2 text-sm ${cor}`}>
-      {children}
-    </p>
-  )
-}
-
-function CampoDeCodigo({ valor, aoMudar }: { valor: string; aoMudar: (v: string) => void }) {
-  return (
-    <label className="flex flex-col gap-1 text-sm font-medium">
-      Código de 6 dígitos do aplicativo autenticador
-      <input
-        className="campo tracking-[0.3em]"
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        pattern="[0-9]{6}"
-        maxLength={6}
-        required
-        autoFocus
-        value={valor}
-        onChange={(e) => aoMudar(e.target.value.replace(/\D/g, ''))}
-      />
-    </label>
-  )
-}
-
-function FormularioDeLogin({ sessaoExpirada, acessoEncerrado }: { sessaoExpirada: boolean; acessoEncerrado: boolean }) {
+function FormularioDeLogin({
+  sessaoExpirada,
+  acessoEncerrado,
+  aoPedirLink,
+}: {
+  sessaoExpirada: boolean
+  acessoEncerrado: boolean
+  aoPedirLink: () => void
+}) {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -79,6 +61,9 @@ function FormularioDeLogin({ sessaoExpirada, acessoEncerrado }: { sessaoExpirada
       {erro && <Aviso>{erro}</Aviso>}
       <button className="botao" type="submit" disabled={enviando}>
         {enviando ? 'Entrando…' : 'Entrar'}
+      </button>
+      <button type="button" className="self-start text-xs font-semibold text-texto underline" onClick={aoPedirLink}>
+        Esqueci a senha / primeiro acesso
       </button>
       <p className="text-xs text-suave">
         O acesso é criado pelo Departamento Pessoal. Aqui não há cadastro de conta.
@@ -212,6 +197,7 @@ function CadastroDoFator() {
 export function Entrar() {
   const { etapa, usuario, sessaoExpirada, acessoEncerrado = false, erro, sair, conferirDeNovo } = useAcesso()
   const local = useLocation()
+  const [pedindoLink, setPedindoLink] = useState(false)
 
   if (etapa === 'autenticado') {
     const destino = (local.state as { de?: string } | null)?.de
@@ -229,7 +215,15 @@ export function Entrar() {
   } else if (etapa === 'carregando') {
     conteudo = <Aviso tom="neutro">Conferindo o acesso…</Aviso>
   } else if (etapa === 'sem_sessao') {
-    conteudo = <FormularioDeLogin sessaoExpirada={sessaoExpirada} acessoEncerrado={acessoEncerrado} />
+    conteudo = pedindoLink ? (
+      <PedidoDeLink aoVoltar={() => setPedindoLink(false)} />
+    ) : (
+      <FormularioDeLogin
+        sessaoExpirada={sessaoExpirada}
+        acessoEncerrado={acessoEncerrado}
+        aoPedirLink={() => setPedindoLink(true)}
+      />
+    )
   } else if (etapa === 'confirmar_fator') {
     conteudo = <ConfirmacaoDoFator />
   } else if (etapa === 'cadastrar_fator') {

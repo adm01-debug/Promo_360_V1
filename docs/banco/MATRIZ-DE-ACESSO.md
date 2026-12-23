@@ -98,6 +98,7 @@ Valores ajustáveis, metas, limites, chaves jurídicas e o histórico de altera�
 | `config.excecao_pessoa` | `select 1 from config.excecao_pessoa` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.historico_alteracao` | `select 1 from config.historico_alteracao` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.politica_retencao` | `select 1 from config.politica_retencao` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
+| `config.ficha_painel` | `select 1 from config.ficha_painel` (linhas) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.amarelo_venceu(timestamp with time zone,timestamp with time zone)` | `select config.amarelo_venceu(now(), now())` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.valor_numerico(text)` | `select config.valor_numerico('banco.teto_mb')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.exigir_motivo(text)` | `select config.exigir_motivo('x')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
@@ -114,11 +115,15 @@ A única superfície que a tela enxerga.
 | Objeto | Sonda | Sem sessão | Só a senha | Leitor sem painel | Leitor com painel | Coordenador Comercial | Dono | Desenvolvedor | Conta desativada |
 |---|---|---|---|---|---|---|---|---|---|
 | `api.parametros` | `select 1 from api.parametros` (linhas) | negado | vazio | responde | responde | responde | responde | responde | vazio |
+| `api.saude_fontes` | `select 1 from api.saude_fontes` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `api.minhas_permissoes()` | `select 1 from api.minhas_permissoes()` (linhas) | negado | vazio | responde | responde | responde | responde | responde | responde |
 | `api.minhas_permissoes()` | `select pode_administrar from api.minhas_permissoes()` (bool) | negado | vazio | não | não | não | sim | sim | não |
 | `api.registrar_acesso(text,integer,uuid)` | `select api.registrar_acesso('painel_aberto', 7, null)` (exec) | negado | negado | responde | responde | responde | responde | responde | responde |
 | `api.registrar_acesso(text,integer,uuid)` | `select api.registrar_acesso('negado', 7, null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `api.pedir_troca_autenticador()` | `select api.pedir_troca_autenticador()` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
+| `api.painel(integer)` | `select api.painel(7)` (exec) | negado | negado | negado | responde | negado | responde | negado | negado |
+| `api.painel(integer)` | `select api.painel(3)` (exec) | negado | negado | negado | negado | responde | responde | negado | negado |
+| `api.painel(integer)` | `select api.painel(13)` (exec) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_definir_parametro(text,jsonb,text)` | `select api.admin_definir_parametro(null, null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_definir_limite(text,text,numeric,text,text)` | `select api.admin_definir_limite(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_definir_destinatario(jsonb,text)` | `select api.admin_definir_destinatario(null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | responde | negado |
@@ -140,4 +145,4 @@ A única superfície que a tela enxerga.
 | `api.admin_pedidos_recuperacao(integer,integer)` | `select 1 from api.admin_pedidos_recuperacao()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 85 sondas × 8 personagens.
+Total: 90 sondas × 8 personagens.

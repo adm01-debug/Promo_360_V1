@@ -4,6 +4,8 @@
 # Cada caso roda numa transação desfeita. Os mesmos arquivos são conferidos contra o esquema JSON em
 # src/dados/contrato.test.ts (npm run test).
 set -euo pipefail
+# Não herda a entrada padrão de quem chama (o db:testar lê dela a lista de testes).
+exec </dev/null
 
 NOME="${PROMO360_PG_NOME:-promo360-descartavel}"
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

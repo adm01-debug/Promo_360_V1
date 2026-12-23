@@ -27,6 +27,8 @@
     "db:matriz:conferir": "node scripts/db/matriz.mjs --conferir",
     "catalogo:gerar": "tsx scripts/gerar-catalogo.ts",
     "catalogo:conferir": "tsx scripts/gerar-catalogo.ts --conferir",
+    "fichas:carga": "tsx scripts/gerar-carga-fichas.ts",
+    "fichas:conferir": "tsx scripts/gerar-carga-fichas.ts --conferir",
     "simulador": "node ferramentas/simulador-fonte/servidor.mjs"
   },
   "dependencies": {

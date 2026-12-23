@@ -24,6 +24,20 @@ export type Database = {
                         Relationships: [
                     
                   ]
+                },"saude_fontes": {
+                  Row: {
+                    "atualizado_em": string,"critica": boolean,"desvio_relogio_s": number | null,"estado": string,"estagio": string,"falhas_seguidas": number,"fonte": string,"idade_dado_s": number | null,"idade_mediana_dia_s": number | null,"idade_pior_dia_s": number | null,"nome": string,"rotina_parada": boolean,"ultima_coleta_ok": string | null,"ultimo_dado_em": string | null,"ultimo_movimento": string | null,"ultimo_sinal_de_vida": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "atualizado_em"?: string | null,"critica"?: boolean | null,"desvio_relogio_s"?: number | null,"estado"?: string | null,"estagio"?: string | null,"falhas_seguidas"?: number | null,"fonte"?: string | null,"idade_dado_s"?: number | null,"idade_mediana_dia_s"?: number | null,"idade_pior_dia_s"?: number | null,"nome"?: string | null,"rotina_parada"?: boolean | null,"ultima_coleta_ok"?: string | null,"ultimo_dado_em"?: string | null,"ultimo_movimento"?: string | null,"ultimo_sinal_de_vida"?: string | null
+                         }
+                        Update: {
+                           "atualizado_em"?: string | null,"critica"?: boolean | null,"desvio_relogio_s"?: number | null,"estado"?: string | null,"estagio"?: string | null,"falhas_seguidas"?: number | null,"fonte"?: string | null,"idade_dado_s"?: number | null,"idade_mediana_dia_s"?: number | null,"idade_pior_dia_s"?: number | null,"nome"?: string | null,"rotina_parada"?: boolean | null,"ultima_coleta_ok"?: string | null,"ultimo_dado_em"?: string | null,"ultimo_movimento"?: string | null,"ultimo_sinal_de_vida"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
                 }
           }
           Functions: {
@@ -93,6 +107,9 @@ export type Database = {
 { Args: Record<PropertyKey, never>; Returns: {
               "ativo": boolean,"dados_sensiveis": (string)[],"paineis": (number)[],"perfil": string,"pode_administrar": boolean
             }[]
+                           },
+"painel":
+{ Args: { "p_painel": number }; Returns: Json
                            },
 "pedir_troca_autenticador":
 { Args: Record<PropertyKey, never>; Returns: undefined

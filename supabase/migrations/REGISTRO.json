@@ -265,6 +265,20 @@
       "lote": "F3-3",
       "etapa": "084",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261224000000_config_ficha_painel.sql",
+      "md5": "fbd376f0e477efd83d5f09d7784d47da",
+      "lote": "F2-4",
+      "etapa": "010",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261224000100_carga_fichas_painel.sql",
+      "md5": "4a6d49abfd3ae3c82d98522a6bc1f836",
+      "lote": "F2-4",
+      "etapa": "010",
+      "aplicada_em_producao": null
     }
   ]
 }

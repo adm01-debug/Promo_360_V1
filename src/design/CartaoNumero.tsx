@@ -37,7 +37,7 @@ interface Propriedades {
 function Valor({ texto, grande }: { texto: string; grande: boolean }) {
   const { prefixo, numero, unidade } = partesDoValor(texto)
   return (
-    <p className={`numero flex items-baseline gap-1.5 font-semibold text-texto ${grande ? 'text-numero-grande' : 'text-numero'}`}>
+    <p className={`numero flex min-w-0 flex-wrap items-baseline gap-x-1.5 font-semibold text-texto ${grande ? 'text-numero-grande' : 'text-numero'}`}>
       {prefixo && <span className="text-corpo font-medium text-suave">{prefixo}</span>}
       <span data-valor>{numero}</span>
       {unidade && <span className="text-corpo font-medium text-suave">{unidade}</span>}
@@ -76,7 +76,8 @@ export function CartaoNumero({
         aoAbrir ? 'transition-shadow focus-within:shadow-sombra-2 hover:shadow-sombra-2' : ''
       }`}
     >
-      <div className="flex items-start gap-3">
+      {/* A largura que conta é a do cartão, não a da janela: estreito, o minigráfico desce para baixo do texto. */}
+      <div data-cabecalho className="flex flex-wrap items-start gap-3 [container-type:inline-size]">
         <span
           aria-hidden="true"
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-pilula border ${
@@ -91,13 +92,17 @@ export function CartaoNumero({
               <button
                 type="button"
                 onClick={aoAbrir}
-                className="rounded-sm text-left after:absolute after:inset-0 after:rounded-cartao"
+                className="block rounded-sm text-left after:absolute after:inset-0 after:rounded-cartao"
               >
-                {rotulo}
+                <span data-rotulo title={rotulo} className="line-clamp-2">
+                  {rotulo}
+                </span>
                 <span className="sr-only"> — abrir o detalhe</span>
               </button>
             ) : (
-              rotulo
+              <span data-rotulo title={rotulo} className="line-clamp-2">
+                {rotulo}
+              </span>
             )}
           </h3>
           {temValor ? (
@@ -115,7 +120,14 @@ export function CartaoNumero({
           )}
           {legenda && <p className="text-legenda text-suave">{legenda}</p>}
         </div>
-        {temValor && miniatura && <div className="w-24 shrink-0 self-center">{miniatura}</div>}
+        {temValor && miniatura && (
+          <div
+            data-miniatura
+            className="shrink-0 basis-full pl-[3.25rem] [@container(min-width:19rem)]:basis-auto [@container(min-width:19rem)]:self-center [@container(min-width:19rem)]:pl-0"
+          >
+            <div className="w-24">{miniatura}</div>
+          </div>
+        )}
       </div>
 
       {temValor && meta && (
