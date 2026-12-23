@@ -328,6 +328,13 @@
       "lote": "F4-1",
       "etapa": "090",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100700_medida_comparacao.sql",
+      "md5": "196fde9582446ac25cd23efecaae42da",
+      "lote": "F4-1",
+      "etapa": "091",
+      "aplicada_em_producao": null
     }
   ]
 }
