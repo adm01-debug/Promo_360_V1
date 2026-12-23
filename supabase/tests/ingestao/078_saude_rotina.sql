@@ -4,6 +4,8 @@ begin;
 set local search_path = extensions, pg_catalog;
 
 select plan(11);
+-- Com o catálogo carregado (etapa 085) a rotina saude-fontes grava itens próprios (fonte promo360); saem do caminho deste teste.
+delete from ingestao.item_aceito where fonte = 'promo360';
 
 select is((select schedule from cron.job where jobname = 'saude-fontes'), '*/5 * * * *', 'saude-fontes roda a cada 5 minutos');
 select is((select command from cron.job where jobname = 'saude-fontes'), 'select ingestao.rodar_saude();', 'e chama ingestao.rodar_saude');

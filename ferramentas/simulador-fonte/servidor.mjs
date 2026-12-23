@@ -112,7 +112,8 @@ export function criarSimulador({ chave, chavePublica = 'chave-publica-do-simulad
         return responder(res, 401, { erro: 'gateway_recusou' })
       if (chave && req.headers['x-indicadores-chave'] !== chave) return responder(res, 401, { erro: 'chave_invalida' })
       contagem.gateway = (contagem.gateway ?? 0) + 1
-      return responder(res, 200, cargaBoa(new Date(), fonte))
+      // /gateway/<fonte>/indicadores-360 responde em nome da fonte do caminho.
+      return responder(res, 200, cargaBoa(new Date(), partes.length === 3 ? partes[1].replace(/[^a-z0-9]/g, '') : fonte))
     }
     if (chave && req.headers.authorization !== `Bearer ${chave}`) return responder(res, 401, { erro: 'chave_invalida' })
 
