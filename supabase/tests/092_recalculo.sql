@@ -50,7 +50,7 @@ select is((select v.valor::text || '/' || v.origem from medida.valor_atual v joi
           'o consolidado da mediana é o que a fonte recalculou e entregou');
 select is((select count(*)::integer from medida.serie_diaria where fonte = 'simulador' and dia = ingestao.dia_sp(now())) > 0, true,
           'a rodada mantém o ponto de hoje na série diária');
-select is((select count(*)::integer from medida.rodada where rotina = 'recalculo-medidas' and resultado = 'ok' and not lenta), 2,
+select is((select count(*)::integer from medida.rodada where rotina = 'recalculo-medidas' and resultado = 'ok' and not lenta and iniciada_em >= now()), 2,
           'cada rodada fica registrada com a duração');
 select set_config('role', 'authenticated', true);
 select throws_ok($$ select medida.recalcular() $$, '42501', null, 'sessão de usuário não roda o motor');

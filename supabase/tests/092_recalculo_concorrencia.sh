@@ -44,8 +44,10 @@ conferir "os 5 mil itens saíram da fila" \
   "$(sql -c "select count(*) from ingestao.item_aceito where fonte = 'simulador092' and aplicado_em is not null")" "5000"
 conferir "cada item virou um valor, sem duplicar" \
   "$(sql -c "select count(*) from medida.valor_atual where fonte = 'simulador092' and origem = 'fonte'")" "5000"
-conferir "a soma dos itens aplicados pelas rodadas é 5 mil (nenhum aplicado duas vezes)" \
-  "$(sql -v inicio="$INICIO" <<<"select sum(itens) from medida.rodada where rotina = 'recalculo-medidas' and resultado = 'ok' and iniciada_em >= :'inicio'")" "5000"
+# A rotina saude-fontes pode ter posto itens próprios na fila no meio do teste: a conta é sobre tudo o que foi aplicado.
+conferir "o total gravado pelas rodadas é igual ao total de itens aplicados (nenhum aplicado duas vezes)" \
+  "$(sql -v inicio="$INICIO" <<<"select sum(itens) from medida.rodada where rotina = 'recalculo-medidas' and resultado = 'ok' and iniciada_em >= :'inicio'")" \
+  "$(sql -v inicio="$INICIO" <<<"select count(*) from ingestao.item_aceito where aplicado_em >= :'inicio' and recusa_motor is null")"
 conferir "a rodada com a carga ficou abaixo do limite de aviso" \
   "$(sql -v inicio="$INICIO" <<<"select count(*) from medida.rodada where rotina = 'recalculo-medidas' and lenta and iniciada_em >= :'inicio'")" "0"
 echo "# duração (ms) e itens das rodadas deste teste: $(sql -v inicio="$INICIO" <<<"select string_agg(duracao_ms || ' ms/' || itens || ' itens/' || resultado, ' · ' order by id) from medida.rodada where rotina = 'recalculo-medidas' and iniciada_em >= :'inicio'")"

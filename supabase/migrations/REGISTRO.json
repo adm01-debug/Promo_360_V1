@@ -303,14 +303,14 @@
     },
     {
       "nome": "20261225100300_medida_valor_atual.sql",
-      "md5": "f0d50de7e89ab5f63151c93c022e42d6",
+      "md5": "c9e1528d81eba467891518e9c94f97c5",
       "lote": "F4-1",
       "etapa": "087",
       "aplicada_em_producao": null
     },
     {
       "nome": "20261225100400_medida_serie_diaria.sql",
-      "md5": "574360733d1d9f7d9e16a302ee7c176e",
+      "md5": "c28c3713eadae386769f8f45b7db6954",
       "lote": "F4-1",
       "etapa": "088",
       "aplicada_em_producao": null
@@ -341,6 +341,13 @@
       "md5": "db086b9bb7645f8c9ea9c82e942bda9a",
       "lote": "F4-1",
       "etapa": "092",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100900_ingestao_transporte.sql",
+      "md5": "cdfbfcd64242f3718d15e6a6df7febc4",
+      "lote": "F4-1",
+      "etapa": "068",
       "aplicada_em_producao": null
     }
   ]
