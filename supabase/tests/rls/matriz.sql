@@ -56,6 +56,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('acesso.registro_acesso', 'linhas', $$select 1 from acesso.registro_acesso$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('acesso.pedido_recuperacao', 'linhas', $$select 1 from acesso.pedido_recuperacao$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('api.parametros', 'linhas', $$select 1 from api.parametros$$, 'negado vazio responde responde responde responde responde vazio'),
+  ('api.saude_fontes', 'linhas', $$select 1 from api.saude_fontes$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('config.parametro', 'linhas', $$select 1 from config.parametro$$, 'negado vazio responde responde responde responde responde vazio'),
   ('config.parametro', 'linhas', $$select 1 from config.parametro where not visivel_na_tela$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('config.meta', 'linhas', $$select 1 from config.meta$$, 'negado vazio vazio vazio vazio responde vazio vazio'),

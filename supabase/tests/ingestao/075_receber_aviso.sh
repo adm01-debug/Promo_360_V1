@@ -4,6 +4,8 @@
 # segredo local do harness). Confere deduplicação, modo estrito × transição e o tempo de resposta.
 # A edge NÃO é publicada: aqui só o código dela roda, no Node.
 set -euo pipefail
+# Não herda a entrada padrão de quem chama (o db:testar lê dela a lista de testes).
+exec </dev/null
 
 NOME="${PROMO360_PG_NOME:-promo360-descartavel}"
 PORTA_REST="${PROMO360_REST_PORTA:-54330}"
