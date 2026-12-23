@@ -32,32 +32,27 @@ type Alvo = Permissoes | Usuario | null | undefined
 
 /**
  * Aceita as permissões ou o usuário do contexto de acesso (que as carrega em `usuario.permissoes`).
- * O ProvedorDeAcesso sempre preenche `usuario.permissoes`. Um contexto montado à mão sem esse campo
- * (prévia da casca e testes de tela) devolve `null` aqui e é tratado como "sem recorte de permissão":
- * a rota continua fechada pela RotaProtegida, que não usa este atalho.
+ * Sem usuário, ou usuário sem permissões lidas, nada está liberado.
  */
-function permissoesDe(alvo: Alvo): Permissoes | null {
+function permissoesDe(alvo: Alvo): Permissoes {
   if (!alvo) return SEM_PERMISSOES
   if ('paineis' in alvo) return alvo
-  return alvo.permissoes ?? null
+  return alvo.permissoes ?? SEM_PERMISSOES
 }
 
 export function podeVerPainel(alvo: Alvo, painel: number | PainelDoCatalogo): boolean {
   const permissoes = permissoesDe(alvo)
-  if (!permissoes) return true
   const numero = typeof painel === 'number' ? painel : painel.n
   return permissoes.ativo && permissoes.paineis.includes(numero)
 }
 
 export function podeAdministrar(alvo: Alvo): boolean {
   const permissoes = permissoesDe(alvo)
-  if (!permissoes) return true
   return permissoes.ativo && permissoes.podeAdministrar
 }
 
 export function podeVerDadoSensivel(alvo: Alvo, tipo: string): boolean {
   const permissoes = permissoesDe(alvo)
-  if (!permissoes) return false
   return permissoes.ativo && permissoes.dadosSensiveis.includes(tipo)
 }
 

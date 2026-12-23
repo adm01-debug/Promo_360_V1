@@ -68,7 +68,7 @@ function PainelCarregado({ painel }: { painel: PainelDoCatalogo }) {
 
 export function PaginaPainel() {
   const { slug } = useParams()
-  const { usuario } = useAcesso()
+  const { permissoes } = useAcesso()
   const painel = painelPorSlug(slug)
 
   if (!painel) {
@@ -79,7 +79,7 @@ export function PaginaPainel() {
     )
   }
   // Sem acesso, nada do painel é revelado: nem o nome.
-  if (!podeVerPainel(usuario, painel)) {
+  if (!podeVerPainel(permissoes?.permissoes, painel)) {
     return (
       <Superficie>
         <EstadoVazio tipo="sem-permissao" tamanho="pagina" />

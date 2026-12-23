@@ -59,6 +59,13 @@ describe('o que a tela mostra a cada permissão', () => {
     expect(podeAdministrar({ ...MASTER, ativo: false })).toBe(false)
     expect(podeVerDadoSensivel(null, 'margem')).toBe(false)
   })
+
+  it('usuário sem permissões lidas não vê nada (não existe "sem recorte")', () => {
+    const semLeitura: Usuario = { id: 'u1', email: 'pessoa@exemplo.com' }
+    expect(menuDe(semLeitura)).toEqual([])
+    expect(ehMaster(semLeitura)).toBe(false)
+    expect(podeAdministrar(semLeitura)).toBe(false)
+  })
 })
 
 function abrir(rota: string, leitura: EstadoDasPermissoes | undefined, recarregarPermissoes = () => {}) {

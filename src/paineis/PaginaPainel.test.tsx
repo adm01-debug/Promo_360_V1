@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { ContextoDeAcesso, type Acesso } from '../auth/contexto'
+import { TUDO_LIBERADO } from '../auth/teste/permissoes'
 import * as fonte from '../dados/fonteDasFichas'
 import { PaginaPainel } from './PaginaPainel'
 
@@ -12,6 +13,7 @@ const acesso: Acesso = {
   erro: null,
   sair: async () => {},
   conferirDeNovo: async () => {},
+  permissoes: TUDO_LIBERADO,
 }
 
 function abrir(rota: string) {

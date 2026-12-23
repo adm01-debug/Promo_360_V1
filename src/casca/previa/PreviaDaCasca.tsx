@@ -21,6 +21,17 @@ const ACESSO_DE_PREVIA: Acesso = {
   erro: null,
   sair: async () => {},
   conferirDeNovo: async () => {},
+  // Perfil de mentira, só desta prévia: todos os painéis e o catálogo de componentes, sem administração.
+  permissoes: {
+    situacao: 'pronto',
+    permissoes: {
+      perfil: 'dev',
+      paineis: PAINEIS.map((painel) => painel.n),
+      dadosSensiveis: [],
+      podeAdministrar: false,
+      ativo: true,
+    },
+  },
 }
 
 export default function PreviaDaCasca() {
