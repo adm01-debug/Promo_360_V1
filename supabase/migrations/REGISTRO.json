@@ -34,6 +34,13 @@
       "lote": "F2-1",
       "etapa": "040",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190500_nucleo_feriado.sql",
+      "md5": "4e43ec64c2255b4da3d0b9ad6079addd",
+      "lote": "F2-1",
+      "etapa": "041",
+      "aplicada_em_producao": null
     }
   ]
 }
