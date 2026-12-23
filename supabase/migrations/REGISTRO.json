@@ -314,6 +314,13 @@
       "lote": "F4-1",
       "etapa": "088",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100500_medida_mediana.sql",
+      "md5": "604986629b478aad2e920bd7053795c3",
+      "lote": "F4-1",
+      "etapa": "089",
+      "aplicada_em_producao": null
     }
   ]
 }
