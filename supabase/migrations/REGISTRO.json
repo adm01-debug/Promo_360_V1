@@ -237,6 +237,13 @@
       "lote": "F3-2",
       "etapa": "078",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223201300_ingestao_mapa_chave.sql",
+      "md5": "bc2dcb086fb396c38317e48fde1c7f6b",
+      "lote": "F3-2",
+      "etapa": "079",
+      "aplicada_em_producao": null
     }
   ]
 }
