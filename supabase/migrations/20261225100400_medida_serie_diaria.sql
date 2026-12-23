@@ -13,7 +13,8 @@ create table medida.serie_diaria (
   dado_sensivel text,
   valor numeric not null,
   n_amostra integer,
-  fonte text not null references ingestao.fonte (codigo),
+  -- Fonte removida leva junto o que ela entregou (mesma regra de ingestao.item_aceito).
+  fonte text not null references ingestao.fonte (codigo) on delete cascade,
   gerado_em timestamptz not null,
   -- Nulo enquanto o dia está em curso; preenchido quando o dia de São Paulo vira.
   fechado_em timestamptz,

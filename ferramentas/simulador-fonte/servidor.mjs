@@ -93,7 +93,7 @@ export function cargaBoa(agora = new Date(), fonte = 'simulador') {
   }
 }
 
-export function criarSimulador({ chave, atrasoMs = 15_000, fonte = 'simulador', inicio = new Date() } = {}) {
+export function criarSimulador({ chave, chavePublica = 'chave-publica-do-simulador', atrasoMs = 15_000, fonte = 'simulador', inicio = new Date() } = {}) {
   let chamadasForaDeOrdem = 0
   const contagem = {}
   const responder = (res, status, corpo) => {
@@ -105,6 +105,16 @@ export function criarSimulador({ chave, atrasoMs = 15_000, fonte = 'simulador', 
     const partes = url.pathname.split('/').filter(Boolean)
     if (url.pathname === '/saude') return responder(res, 200, { ok: true, contagem })
     if (req.method !== 'GET' || partes.at(-1) !== 'indicadores-360') return responder(res, 404, { erro: 'nao_encontrado' })
+    // Porta atrás de um gateway que já usa Authorization (caso Supabase): `apikey` e `Authorization` levam a
+    // chave PÚBLICA do projeto dono; a chave de leitura do Promo 360 vem em X-Indicadores-Chave.
+    if (partes[0] === 'gateway') {
+      if (req.headers.apikey !== chavePublica || req.headers.authorization !== `Bearer ${chavePublica}`)
+        return responder(res, 401, { erro: 'gateway_recusou' })
+      if (chave && req.headers['x-indicadores-chave'] !== chave) return responder(res, 401, { erro: 'chave_invalida' })
+      contagem.gateway = (contagem.gateway ?? 0) + 1
+      // /gateway/<fonte>/indicadores-360 responde em nome da fonte do caminho.
+      return responder(res, 200, cargaBoa(new Date(), partes.length === 3 ? partes[1].replace(/[^a-z0-9]/g, '') : fonte))
+    }
     if (chave && req.headers.authorization !== `Bearer ${chave}`) return responder(res, 401, { erro: 'chave_invalida' })
 
     const modo = partes.length === 1 ? 'boa' : partes[0]

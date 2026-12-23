@@ -3,6 +3,9 @@ begin;
 set local search_path = extensions, pg_catalog;
 
 select plan(11);
+-- Com o catálogo carregado (etapa 085) a rotina saude-fontes grava itens próprios (fonte promo360); saem do caminho deste teste.
+delete from ingestao.item_aceito where fonte = 'promo360';
+delete from ingestao.ultimo_aplicado where fonte = 'promo360';
 
 insert into medida.indicador (codigo, painel, familia, nome) values ('P07.F1.I01', 7, 'F1', 'indicador de teste')
  on conflict (codigo) do update set nome = excluded.nome, unidade = excluded.unidade, ativo = true;

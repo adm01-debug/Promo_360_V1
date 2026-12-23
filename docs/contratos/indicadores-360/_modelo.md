@@ -11,6 +11,15 @@ Cada sistema dono copia este arquivo para `docs/contratos/indicadores-360/<fonte
 - Sem dado pessoal além da chave única do colaborador (`dp_colaborador_id`). Nada de nome, CPF, telefone, motivo de saúde, texto de conversa.
 - Avisos críticos **não** passam por aqui: seguem por evento do kit, assinados.
 
+## Transporte
+
+- **Só `GET`.** A resposta é o JSON do modelo abaixo, em UTF-8.
+- **Onde vai a chave de leitura do Promo 360:**
+  - porta própria do sistema dono: `Authorization: Bearer <chave>`;
+  - porta atrás de um gateway que já usa `Authorization` (caso de função ou edge function no Supabase do dono, que exige `apikey` e `Authorization: Bearer <chave pública do projeto>`): a chave do Promo 360 vai no cabeçalho `X-Indicadores-Chave`, e os cabeçalhos públicos do gateway são cadastrados à parte.
+- **Chave inválida ou ausente: `401`.** O Promo 360 marca a fonte como "credencial recusada" e não insiste com a mesma chave.
+- No cadastro da fonte (`ingestao.fonte`): `cabecalho_da_chave` (`Authorization`, `X-Indicadores-Chave` ou `x-api-key`), `prefixo_da_chave` (`Bearer ` só para `Authorization`) e `cabecalhos_publicos` (só valores **públicos**, como a chave publicável do projeto dono; segredo nunca entra ali: fica no Vault).
+
 ## Resposta
 
 ```json
