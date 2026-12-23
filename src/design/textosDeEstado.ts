@@ -55,3 +55,15 @@ export function vazioDoEstado(estado: EstadoDoDado): TipoDeVazio | 'carregando' 
 
 /** Meta ainda em branco: o dono preenche na administração (metas em branco nos 3 primeiros meses). */
 export const SUA_META = '[SUA META]'
+
+/** Selo de maturidade da previsão (Q36). */
+export type SeloDePrevisao = 'baseada-em-fatos' | 'estimativa-simples' | 'modelo-testado'
+
+export const TEXTO_DO_SELO: Record<SeloDePrevisao, string> = {
+  'baseada-em-fatos': 'Baseada em fatos',
+  'estimativa-simples': 'Estimativa simples',
+  'modelo-testado': 'Modelo testado',
+}
+
+export const ACERTO_NAO_MEDIDO = 'acerto ainda não medido'
+export const PREVISAO_SEM_FAIXA = 'previsão sem faixa não é exibida'
