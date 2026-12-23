@@ -94,6 +94,9 @@ export type Database = {
               "ativo": boolean,"dados_sensiveis": (string)[],"paineis": (number)[],"perfil": string,"pode_administrar": boolean
             }[]
                            },
+"painel":
+{ Args: { "p_painel": number }; Returns: Json
+                           },
 "pedir_troca_autenticador":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },

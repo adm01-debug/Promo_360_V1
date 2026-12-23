@@ -43,6 +43,7 @@ const PASSOS: Passo[] = [
   },
   { nome: 'fichas', comando: 'npx', argumentos: ['vitest', 'run', 'src/paineis/fichas.test.ts'] },
   { nome: 'catalogo:conferir', comando: 'npm', argumentos: ['run', '--silent', 'catalogo:conferir'] },
+  { nome: 'fichas:conferir', comando: 'npm', argumentos: ['run', '--silent', 'fichas:conferir'] },
   { nome: 'conferir-progresso', comando: 'npx', argumentos: ['tsx', 'scripts/conferir-progresso.ts'] },
 ]
 
