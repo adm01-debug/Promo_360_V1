@@ -300,6 +300,13 @@
       "lote": "F4-1",
       "etapa": "086",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100300_medida_valor_atual.sql",
+      "md5": "f0d50de7e89ab5f63151c93c022e42d6",
+      "lote": "F4-1",
+      "etapa": "087",
+      "aplicada_em_producao": null
     }
   ]
 }
