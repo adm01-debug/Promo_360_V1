@@ -56,6 +56,12 @@ export function podeVerDadoSensivel(alvo: Alvo, tipo: string): boolean {
   return permissoes.ativo && permissoes.dadosSensiveis.includes(tipo)
 }
 
+/** Perfil desenvolvedor: é quem vê o catálogo interno de componentes (`/dev/componentes`). */
+export function ehDev(alvo: Alvo): boolean {
+  const permissoes = permissoesDe(alvo)
+  return permissoes.ativo && permissoes.perfil === 'dev'
+}
+
 /** Nome antigo de `podeAdministrar` (administração: só o dono e o desenvolvedor, Q50). */
 export function ehMaster(usuario: Usuario | null): boolean {
   return podeAdministrar(usuario)

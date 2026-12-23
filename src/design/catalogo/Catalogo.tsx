@@ -129,7 +129,7 @@ function FileiraDeCartoes() {
 }
 
 interface Propriedades {
-  /** Perfil dev. Até o banco de acesso existir (F2), a rota só existe em desenvolvimento. */
+  /** Perfil dev (`ehDev`, em src/auth/permissoes.ts). A rota só existe em desenvolvimento. */
   podeVer?: boolean
 }
 

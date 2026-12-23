@@ -8,6 +8,7 @@ import type { Usuario } from './acesso'
 import { ContextoDeAcesso, type Acesso } from './contexto'
 import { PaginaInicial } from './PaginaInicial'
 import {
+  ehDev,
   ehMaster,
   podeAdministrar,
   podeVerDadoSensivel,
@@ -58,6 +59,15 @@ describe('o que a tela mostra a cada permissão', () => {
     expect(menuDe(usuarioCom({ ...MASTER, ativo: false }))).toEqual([])
     expect(podeAdministrar({ ...MASTER, ativo: false })).toBe(false)
     expect(podeVerDadoSensivel(null, 'margem')).toBe(false)
+  })
+
+  it('ehDev: só o perfil desenvolvedor com a conta ativa', () => {
+    expect(ehDev(DEV)).toBe(true)
+    expect(ehDev(usuarioCom(DEV))).toBe(true)
+    expect(ehDev(MASTER)).toBe(false)
+    expect(ehDev(LEITOR)).toBe(false)
+    expect(ehDev({ ...DEV, ativo: false })).toBe(false)
+    expect(ehDev(null)).toBe(false)
   })
 
   it('usuário sem permissões lidas não vê nada (não existe "sem recorte")', () => {

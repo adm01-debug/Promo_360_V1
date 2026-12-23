@@ -5,6 +5,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ContextoDeAcesso, type Acesso } from '../../auth/contexto'
+import { ehDev } from '../../auth/permissoes'
 import { EstadoVazio } from '../../design/EstadoVazio'
 import { PAINEIS } from '../../paineis/fichas'
 import { RotaDoPainel } from '../../paineis/registro'
@@ -46,7 +47,7 @@ export default function PreviaDaCasca() {
               path="dev/componentes"
               element={
                 <Suspense fallback={<EstadoVazio tipo="carregando" tamanho="pagina" />}>
-                  <Catalogo />
+                  <Catalogo podeVer={ehDev(ACESSO_DE_PREVIA.permissoes?.permissoes)} />
                 </Suspense>
               }
             />

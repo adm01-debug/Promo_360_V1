@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { useAcesso } from '../auth/contexto'
-import { podeAdministrar, podeVerPainel, SEM_PERMISSOES } from '../auth/permissoes'
+import { ehDev, podeAdministrar, podeVerPainel, SEM_PERMISSOES } from '../auth/permissoes'
 import { Fundo } from '../design/Fundo'
 import { PAINEIS } from '../paineis/fichas'
 import { Topo } from './Topo'
@@ -42,7 +42,7 @@ export function Casca() {
         podeVer={(painel) => podeVerPainel(permissoes, painel)}
         ehMaster={podeAdministrar(permissoes)}
         estado={estadoDoMenu}
-        mostrarCatalogo={import.meta.env.DEV}
+        mostrarCatalogo={import.meta.env.DEV && ehDev(permissoes)}
         email={usuario?.email}
         recolhido={recolhido}
       />

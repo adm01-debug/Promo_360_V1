@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { useAcesso } from './auth/contexto'
+import { ehDev } from './auth/permissoes'
 import { ProvedorDeAcesso } from './auth/ProvedorDeAcesso'
 import { RotaProtegida } from './auth/RotaProtegida'
 import { Casca } from './casca/Casca'
@@ -14,6 +16,12 @@ import { RotaDoPainel } from './paineis/registro'
 // vira `false`, o empacotador descarta os dois e `scripts/conferir-pacote.ts` confere.
 const Catalogo = import.meta.env.DEV ? lazy(() => import('./design/catalogo/Catalogo')) : null
 const PreviaDaCasca = import.meta.env.DEV ? lazy(() => import('./casca/previa/PreviaDaCasca')) : null
+
+/** O catálogo de componentes é do perfil desenvolvedor; os demais veem "sem permissão". */
+function CatalogoDoDev() {
+  const { permissoes } = useAcesso()
+  return Catalogo ? <Catalogo podeVer={ehDev(permissoes?.permissoes)} /> : null
+}
 
 const NaoEncontrada = () => <p className="p-8 text-sm text-suave">Página não encontrada.</p>
 const Carregando = () => <EstadoVazio tipo="carregando" tamanho="pagina" titulo="Carregando a página" />
@@ -33,14 +41,14 @@ export function App() {
       <ProvedorDeAcesso>
         <Routes>
           <Route path="/entrar" element={<Entrar />} />
-          {/* Catálogo interno de componentes: até o banco de acesso existir (F2), só em desenvolvimento. */}
+          {/* Catálogo interno de componentes: só em desenvolvimento e só para o perfil desenvolvedor. */}
           <Route
             path="/dev/*"
             element={
               Catalogo ? (
                 <Suspense fallback={<Carregando />}>
                   <Routes>
-                    <Route path="componentes" element={<Catalogo />} />
+                    <Route path="componentes" element={<CatalogoDoDev />} />
                     <Route path="*" element={<NaoEncontrada />} />
                   </Routes>
                 </Suspense>

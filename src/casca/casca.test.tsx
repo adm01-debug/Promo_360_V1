@@ -93,4 +93,13 @@ describe('casca do painel', () => {
     abrir('/painel/gravacao', { ...acesso, permissoes: { ...TUDO_LIBERADO, situacao: 'erro' } })
     expect(within(screen.getByRole('navigation', { name: 'Painéis' })).queryAllByRole('link')).toHaveLength(0)
   })
+
+  it('o atalho do catálogo de componentes aparece só para o perfil desenvolvedor', () => {
+    abrir('/painel/sistemas', acesso)
+    expect(screen.queryByRole('link', { name: /Componentes/ })).toBeNull()
+    cleanup()
+    const dev = { perfil: 'dev' as const, paineis: [13], dadosSensiveis: [], podeAdministrar: true, ativo: true }
+    abrir('/painel/sistemas', { ...acesso, permissoes: { situacao: 'pronto', permissoes: dev } })
+    expect(screen.getByRole('link', { name: /Componentes/ })).toBeTruthy()
+  })
 })
