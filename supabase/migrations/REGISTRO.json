@@ -307,6 +307,41 @@
       "lote": "F4-1",
       "etapa": "087",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100400_medida_serie_diaria.sql",
+      "md5": "574360733d1d9f7d9e16a302ee7c176e",
+      "lote": "F4-1",
+      "etapa": "088",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100500_medida_mediana.sql",
+      "md5": "604986629b478aad2e920bd7053795c3",
+      "lote": "F4-1",
+      "etapa": "089",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100600_nucleo_horas_uteis_setor.sql",
+      "md5": "4a7bb269da8a62d20ed7aa70f65a06d3",
+      "lote": "F4-1",
+      "etapa": "090",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100700_medida_comparacao.sql",
+      "md5": "196fde9582446ac25cd23efecaae42da",
+      "lote": "F4-1",
+      "etapa": "091",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100800_medida_recalcular.sql",
+      "md5": "db086b9bb7645f8c9ea9c82e942bda9a",
+      "lote": "F4-1",
+      "etapa": "092",
+      "aplicada_em_producao": null
     }
   ]
 }

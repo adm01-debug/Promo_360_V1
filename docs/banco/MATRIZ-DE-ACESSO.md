@@ -50,6 +50,7 @@ Referências da empresa (pessoas, setores, postos, escalas, feriados) e a régua
 | `nucleo.feriados_carregados()` | `select nucleo.feriados_carregados()` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `nucleo.horas_de_escala_entre(uuid,timestamp with time zone,timestamp with time zone)` | `select nucleo.horas_de_escala_entre(null, now(), now())` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `nucleo.horas_uteis_entre(timestamp with time zone,timestamp with time zone,uuid)` | `select nucleo.horas_uteis_entre(now(), now(), null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
+| `nucleo.horas_uteis_do_setor(timestamp with time zone,timestamp with time zone,uuid)` | `select * from nucleo.horas_uteis_do_setor(now(), now(), null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `nucleo.prazo_em_horas_uteis(timestamp with time zone,numeric,uuid)` | `select nucleo.prazo_em_horas_uteis(now(), 1, null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `nucleo.somar_dias_uteis(date,integer,uuid)` | `select nucleo.somar_dias_uteis(date '2027-01-04', 1, null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 
@@ -145,4 +146,4 @@ A única superfície que a tela enxerga.
 | `api.admin_pedidos_recuperacao(integer,integer)` | `select 1 from api.admin_pedidos_recuperacao()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 90 sondas × 8 personagens.
+Total: 91 sondas × 8 personagens.

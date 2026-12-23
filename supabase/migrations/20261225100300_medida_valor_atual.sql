@@ -30,7 +30,8 @@ create table medida.valor_atual (
   valor numeric,
   unidade text,
   n_amostra integer check (n_amostra >= 0),
-  fonte text not null references ingestao.fonte (codigo),
+  -- Fonte removida leva junto o que ela entregou (mesma regra de ingestao.item_aceito).
+  fonte text not null references ingestao.fonte (codigo) on delete cascade,
   gerado_em timestamptz not null,
   atualizado_em timestamptz not null default clock_timestamp(),
   estado text not null check (estado in ('com_dado', 'sem_dado', 'aguardando_implantacao', 'historico_em_formacao')),
