@@ -1,0 +1,7 @@
+{
+  // Tela do Promo 360 no Cloudflare (Q71): só arquivos estáticos, sem código de servidor.
+  // A rota única entrega o index.html para qualquer caminho (a tela usa rotas do navegador).
+  "name": "promo-360",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}
