@@ -1,0 +1,46 @@
+# Promo 360 — instruções para agentes
+
+Regras gerais do dono (onde trabalhar, git, banco, segurança, postura): `~/REGRAS-DOS-AGENTES.md`. Leia antes de tudo. Este arquivo só traz o que é próprio deste sistema.
+
+## O que é
+
+Painel de gestão da diretoria. Sistema separado, que **só lê** indicadores dos sistemas donos e não grava em nenhum deles. Uso no computador, tema claro e escuro.
+
+## Banco oficial
+
+- Supabase, plano gratuito. Projeto ref `kpekxndkmnrpectktpbz` — `https://kpekxndkmnrpectktpbz.supabase.co`.
+- Criado em 23/12/2026, vazio (0 tabelas em `public`). Confira qual projeto respondeu antes de rodar qualquer SQL.
+- DDL (tabela, RLS, grant, cron) só nasce como migration em `supabase/migrations/`, dentro de PR, e só vai ao banco com liberação do dono. Nada de `supabase db push`, `db reset`, `link` ou SQL direto.
+- No código entram só a URL e a chave pública, por `VITE_*` (`.env.example`). Senha do banco, token `sbp_` e `service_role` nunca entram no repositório.
+
+## Stack e comandos
+
+Vite + React + TypeScript (strict) + Tailwind + React Router + `@supabase/supabase-js`. Gerenciador: npm. Gráficos (Recharts) só entram quando houver dado real para desenhar.
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | sobe a tela local (copie `.env.example` para `.env.local`) |
+| `npm run build` | gera o pacote em `dist/` |
+| `npm run typecheck` | confere os tipos |
+| `npm run lint` | ESLint sem avisos |
+| `npm run test` | testes unitários (Vitest) |
+
+## Regras deste sistema
+
+- **As fichas são a especificação vigente**: `docs/paineis/fichas/NN.json`. A tela de cada painel é desenhada a partir da ficha (`src/paineis/fichas.ts` importa direto de `docs/`, uma ficha por rota). Mudou o painel → mude a ficha; o teste confere as 13.
+- **Sem mock, sem número inventado, sem dado de negócio fixo no código.** Onde não há dado, a tela mostra "sem dado" em cinza. Cinza nunca vira verde.
+- Cada número mostra de onde veio e a hora da atualização. Indicador ganha dado real em PR própria, lendo do sistema dono.
+- **Nenhuma informação sai do sistema**: não crie exportar, baixar, copiar tudo ou imprimir.
+- O painel não cria usuário: a pessoa nasce no Departamento Pessoal; aqui o dono só define o que cada uma vê. Todos entram com confirmação em duas etapas.
+- **Sem workflow em `.github/`** enquanto o dono não aprovar (repositório privado, custo zero). Rode `typecheck`, `lint`, `test` e `build` na máquina antes da PR e cole a saída.
+- Cores só pelos tokens de `src/index.css`. Destaque em preto/neutro; a cor da marca fica só no logotipo.
+
+## Pendências abertas (registradas aqui, não espalhadas no código)
+
+1. **Quem vê qual painel** — `src/auth/permissoes.ts`. O banco ainda não tem tabela de perfis e permissões: hoje todo usuário que entrou com as duas etapas vê os 13 painéis e a administração. Falta a migration (com RLS) e trocar as duas funções desse arquivo: liberação por usuário (Q8, Q14, Q52), Rentabilidade só para o dono e o Coordenador Comercial (Q53), administração só para o dono e o desenvolvedor (Q50). A regra precisa valer no banco, não só na tela.
+2. **Duas etapas no banco** — a tela exige a segunda etapa, mas toda tabela futura precisa exigir o mesmo na RLS (`aal2`), senão a exigência é só visual.
+3. **Empresas emissoras** — `src/casca/filtros.ts`. O seletor só oferece "Todas as empresas": a lista das três emissoras (Q54) ainda não tem fonte.
+4. **Fichas dentro do pacote da tela** — o texto das fichas (definições e regras de alerta) vai no pacote público do site. Antes de hospedar, o dono decide se isso é aceitável ou se as fichas passam a ser servidas pelo banco, só para quem entrou.
+5. **Perda do autenticador** — não há tela de recuperação; hoje a troca é feita pelo dono ou pelo desenvolvedor no console do Supabase.
+6. **Logotipo oficial** — a marca na tela é provisória e neutra (`src/casca/Marca.tsx`).
+7. **Hospedagem** — ainda não definida; a tela usa rotas do navegador e precisa da regra "toda rota abre o `index.html`".

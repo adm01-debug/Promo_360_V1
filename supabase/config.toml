@@ -1,0 +1,3 @@
+# Projeto Supabase oficial do Promo 360. Escrito à mão: nenhum `supabase link`,
+# `login` ou `db push` foi rodado. DDL só entra por migration em PR, com liberação do dono.
+project_id = "kpekxndkmnrpectktpbz"

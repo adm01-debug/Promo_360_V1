@@ -1,0 +1,10 @@
+# Mantém TODAS as regras padrão do gitleaks. A única exceção é a chave pública do Supabase
+# (prefixo sb_publishable_): ela é pública por natureza, vai no pacote da tela, e a regra
+# genérica a confunde com segredo. Chave secreta (sb_secret_), token sbp_ e service_role
+# continuam sendo barrados.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chave pública (publishable) do Supabase"
+regexes = ['''^sb_publishable_[A-Za-z0-9_-]+$''']

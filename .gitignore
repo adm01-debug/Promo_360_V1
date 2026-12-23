@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+*.log
+*.local
+.DS_Store
+
+# Segredos locais (nunca commitar). Só o .env.example é versionado.
+.env
+.env.*
+!.env.example
+
+# Estado local da CLI do Supabase
+supabase/.temp
+supabase/.branches

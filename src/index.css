@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens de cor (canais RGB) — tema claro por padrão, escuro em [data-tema='escuro'].
+   Destaque é preto/neutro; a cor da marca fica só no logotipo (decisão do dono). */
+:root {
+  --fundo: 238 240 246;
+  --superficie: 255 255 255;
+  --relevo: 246 247 251;
+  --borda: 221 224 234;
+  --texto: 18 18 20;
+  --suave: 86 91 110;
+  --destaque: 18 18 20;
+  --sobre-destaque: 255 255 255;
+  --cinza-fundo: 232 234 240;
+  --cinza-texto: 86 91 110;
+  --ambar-fundo: 255 232 209;
+  --ambar-texto: 138 66 0;
+  --erro-fundo: 253 226 226;
+  --erro-texto: 153 27 27;
+  color-scheme: light;
+}
+
+[data-tema='escuro'] {
+  --fundo: 14 15 19;
+  --superficie: 24 26 32;
+  --relevo: 32 34 42;
+  --borda: 48 51 62;
+  --texto: 240 241 245;
+  --suave: 160 165 182;
+  --destaque: 240 241 245;
+  --sobre-destaque: 18 18 20;
+  --cinza-fundo: 44 47 58;
+  --cinza-texto: 176 181 196;
+  --ambar-fundo: 74 46 12;
+  --ambar-texto: 255 200 140;
+  --erro-fundo: 80 24 24;
+  --erro-texto: 254 202 202;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-fundo font-sans text-texto antialiased;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-destaque;
+  }
+}
+
+@layer components {
+  .cartao {
+    @apply rounded-cartao border border-borda bg-superficie;
+  }
+  .campo {
+    @apply min-h-11 w-full rounded-xl border border-borda bg-superficie px-3 text-sm text-texto placeholder:text-suave;
+  }
+  .botao {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-destaque px-5 text-sm font-semibold text-sobre-destaque disabled:opacity-50;
+  }
+  .botao-leve {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-borda bg-superficie px-4 text-sm font-medium text-texto hover:bg-relevo;
+  }
+}
