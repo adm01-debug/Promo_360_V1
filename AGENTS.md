@@ -16,6 +16,7 @@ Painel de gestão da diretoria. Sistema separado, que **só lê** indicadores do
 - Criado em 23/12/2026, vazio (0 tabelas em `public`). Confira qual projeto respondeu antes de rodar qualquer SQL.
 - DDL (tabela, RLS, grant, cron) só nasce como migration em `supabase/migrations/`, dentro de PR, e só vai ao banco com liberação do dono. Nada de `supabase db push`, `db reset`, `link` ou SQL direto.
 - No código entram só a URL e a chave pública, por `VITE_*` (`.env.example`). Senha do banco, token `sbp_` e `service_role` nunca entram no repositório.
+- Entrada sem cadastro público: a pessoa chega por convite ou por "Esqueci a senha / primeiro acesso", define a senha em `/entrar/definir-senha` (o endereço precisa estar nas "Redirect URLs" do projeto; quem já tem autenticador informa o código antes de trocar a senha) e segue para o autenticador em `/entrar`.
 
 ## Stack e comandos
 
