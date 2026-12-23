@@ -126,6 +126,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('nucleo.feriados_carregados()', 'exec', $$select nucleo.feriados_carregados()$$, 'negado responde responde responde responde responde responde responde'),
   ('nucleo.horas_de_escala_entre(uuid,timestamp with time zone,timestamp with time zone)', 'exec', $$select nucleo.horas_de_escala_entre(null, now(), now())$$, 'negado responde responde responde responde responde responde responde'),
   ('nucleo.horas_uteis_entre(timestamp with time zone,timestamp with time zone,uuid)', 'exec', $$select nucleo.horas_uteis_entre(now(), now(), null)$$, 'negado responde responde responde responde responde responde responde'),
+  ('nucleo.horas_uteis_do_setor(timestamp with time zone,timestamp with time zone,uuid)', 'exec', $$select * from nucleo.horas_uteis_do_setor(now(), now(), null)$$, 'negado responde responde responde responde responde responde responde'),
   ('nucleo.prazo_em_horas_uteis(timestamp with time zone,numeric,uuid)', 'exec', $$select nucleo.prazo_em_horas_uteis(now(), 1, null)$$, 'negado responde responde responde responde responde responde responde'),
   ('nucleo.somar_dias_uteis(date,integer,uuid)', 'exec', $$select nucleo.somar_dias_uteis(date '2027-01-04', 1, null)$$, 'negado responde responde responde responde responde responde responde');
 
