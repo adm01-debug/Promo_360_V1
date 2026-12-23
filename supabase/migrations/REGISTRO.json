@@ -139,6 +139,13 @@
       "lote": "F2-3",
       "etapa": "059",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192800_config_retencao.sql",
+      "md5": "63946f9a8874d9bb04a539dcc31c4517",
+      "lote": "F2-3",
+      "etapa": "060",
+      "aplicada_em_producao": null
     }
   ]
 }

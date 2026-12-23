@@ -70,7 +70,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 057 | Carregar a régua do manual (DD-159 e seções 7.1 e 7.2) | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; 27 parâmetros (DD-159 com sete linhas); nenhuma chave `ponto.*` (Q83); a confirmar: `ia.resumo_guarda_dias` e `visao.video_guarda_dias` |
 | 058 | Tratar autenticador perdido, sessão expirada e acesso revogado | F2 | A | em curso | — | lógica pronta: `recuperacao.test.tsx` 8 testes e `provedor.test.tsx` 4 testes ok (pedido registrado uma vez; 401 avisa a sessão; `/entrar` guarda a origem; `ativo = false` sai sozinho; inatividade com relógio falso). Falta: imagens das três telas claro/escuro, a tela da administração que atende os pedidos e os lotes F2-2 e F2-3 em produção |
 | 059 | Fixar as regras de cor do semáforo e do envelhecimento | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; `config/semaforo_retencao.sql` 20 itens ok (540 combinações sem dado, nenhuma verde; crítico aberto é vermelho; amarelo vence em 5 dias úteis) |
-| 060 | Declarar a política de retenção e de tamanho do banco | F2 | A | a fazer | — | — |
+| 060 | Declarar a política de retenção e de tamanho do banco | F2 | A | em curso | — | irmão `.verify.sql` só com `ok`; ida e volta sem sobra; sete objetos com prazo e fonte; `config.uso_do_banco()` só para dono e dev; banco descartável em 12 MB; orçamento em `docs/banco/ORCAMENTO-DE-ESPACO.md` é estimativa (produção NÃO VERIFICADA) |
 | 061 | Fechar a suíte de RLS com os sete personagens | F2 | A | a fazer | — | — |
 | 062 | Aplicar o lote F2-3 e encerrar a fase | F2 | A | a fazer | — | — |
 | 063 | Escrever o contrato de indicadores | F3 | B | a fazer | — | — |
