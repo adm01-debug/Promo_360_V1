@@ -140,3 +140,22 @@ guardar a previsão de cada dia, sem sobrescrever: data, horizonte, número mais
 ### TODOS — etapa 139
 
 (1) tela simples da fila de integração do seu sistema, com enviadas, confirmadas, rejeitadas, idade do item mais antigo e o botão 'reenviar'; (2) publicar na porta `indicadores-360` a saúde da fila (os mesmos quatro números) e o endereço da tela. O Promo 360 só lê e abre a sua tela; não reprocessa nada. Para quê: P13.F2.
+
+## Distribuição pela coordenação do ecossistema (23/12/2026)
+
+A sessão `claude/coordenador` distribuiu os pedidos como TAREFA no mural, em cinco ondas. Regra posta a todos: abrir PR e não publicar; publicar função e aplicar banco seguem com o dono.
+
+| Onda | Sistemas (etapas) | Por que nesta ordem |
+|---|---|---|
+| 1 | DP V3 (112, 113, 114) e kit de tarefas (138) | A chave única do colaborador e o registro da porta como contrato do kit destravam os demais |
+| 2 | Fast (110) | Primeiro painel a ser ligado (Gravação) |
+| 3 | Champions (116, 117), Finance (119, 120), Supply (122), Singu (128), Gifts (127) | Comercial, Financeiro, Compras e recortes por cliente |
+| 4 | Estoki (123), Loggi (124), Lalamove (124), Design (126) | Estoque, Logística e arte |
+| 5 | Zapp (129, 130), Hello (131), Fuxico (132), Fator X (133, 134), Sentinela (135), Visão (136) | Comunicação, previsões e os blocos que dependem do jurídico |
+
+Impedimentos informados pela coordenação (não verificados pelo chat do Promo 360):
+
+- **Loggi:** não publica evento nenhum hoje; a rotina que agenda o despachante entrou no código mas não foi aplicada ao banco. A data de estreia do Loggi fica em aberto até o dono liberar a aplicação.
+- **Hello:** em 21/12 constava no teto de funções e com token do Supabase inválido. Reconferir antes de contar com porta nova lá.
+- **Fila de verificação do GitHub saturada na conta:** as PRs dos donos vão demorar a ficar verdes.
+- **Fator X:** responde primeiro o custo; só constrói depois de o dono aprovar.
