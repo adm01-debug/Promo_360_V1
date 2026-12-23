@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://promo360.local/contratos/indicadores-360.v1.schema.json",
+  "title": "Resposta da porta indicadores-360, versão 1",
+  "description": "Regra executável de docs/contratos/indicadores-360/LEIAME.md. A mesma regra roda no banco em ingestao.validar_carga. Campo fora desta lista é dado proibido.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contrato_versao", "fonte", "gerado_em", "sinal_de_vida", "itens"],
+  "properties": {
+    "contrato_versao": { "type": "string", "pattern": "^1(\\.[0-9]+)?$" },
+    "fonte": { "type": "string", "pattern": "^[a-z0-9]+$" },
+    "gerado_em": { "$ref": "#/$defs/instante" },
+    "sinal_de_vida": { "$ref": "#/$defs/instante" },
+    "data_de_estreia": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/data" }] },
+    "itens": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "instante": {
+      "description": "Instante com fuso explícito. Sem fuso é recusado.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "data": {
+      "description": "Dia no fuso de São Paulo.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "chave": { "anyOf": [{ "type": "null" }, { "type": "string", "minLength": 1 }] },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["codigo", "recorte", "periodo", "valor", "unidade"],
+      "properties": {
+        "codigo": { "type": "string", "pattern": "^P[0-9]{2}\\.(F[0-9]+\\.I[0-9]{2}|E\\.[0-9]{2})$" },
+        "recorte": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "empresa": { "$ref": "#/$defs/chave" },
+            "setor": { "$ref": "#/$defs/chave" },
+            "pessoa": { "$ref": "#/$defs/chave" },
+            "cliente": { "$ref": "#/$defs/chave" },
+            "ramo": { "$ref": "#/$defs/chave" },
+            "produto": { "$ref": "#/$defs/chave" }
+          }
+        },
+        "periodo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "inicio", "fim"],
+          "properties": {
+            "tipo": { "enum": ["agora", "dia", "semana", "mes"] },
+            "inicio": { "anyOf": [{ "$ref": "#/$defs/data" }, { "$ref": "#/$defs/instante" }] },
+            "fim": { "anyOf": [{ "$ref": "#/$defs/data" }, { "$ref": "#/$defs/instante" }] }
+          }
+        },
+        "valor": { "type": ["number", "null"] },
+        "unidade": { "type": "string", "minLength": 1 },
+        "n_amostra": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0 }] },
+        "referencia_abrir": { "anyOf": [{ "type": "null" }, { "type": "string", "pattern": "^https://" }] }
+      }
+    }
+  }
+}
