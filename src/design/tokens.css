@@ -39,6 +39,8 @@
   --superficie: 255 255 255;
   --relevo: 245 246 248;
   --borda: 226 229 233;
+  /* Borda de campo, seletor e botão leve: 3:1 contra a superfície (etapa 029). */
+  --borda-controle: 128 135 145;
   --texto: 10 12 14;
   --suave: 92 98 108;
 
@@ -85,6 +87,7 @@
   --superficie: 14 16 17;
   --relevo: 24 27 29;
   --borda: 38 41 43;
+  --borda-controle: 112 118 126;
   --texto: 244 245 246;
   --suave: 160 166 174;
 

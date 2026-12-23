@@ -120,7 +120,7 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
               setBusca(evento.target.value)
               irParaOPainel(evento.target.value, true)
             }}
-            className="min-h-10 w-52 rounded-controle border border-borda bg-relevo pl-9 pr-3 text-corpo text-texto placeholder:text-suave"
+            className="min-h-10 w-52 rounded-controle border border-borda-controle bg-relevo pl-9 pr-3 text-corpo text-texto placeholder:text-suave"
           />
           <datalist id={idDaLista}>
             {paineis.map((painel) => (
