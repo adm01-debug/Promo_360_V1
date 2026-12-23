@@ -321,6 +321,13 @@
       "lote": "F4-1",
       "etapa": "089",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225100600_nucleo_horas_uteis_setor.sql",
+      "md5": "4a7bb269da8a62d20ed7aa70f65a06d3",
+      "lote": "F4-1",
+      "etapa": "090",
+      "aplicada_em_producao": null
     }
   ]
 }
