@@ -17,6 +17,8 @@ Painel de gestão da diretoria da Promo Brindes. Sistema separado, que **só lê
 | `docs/paineis/complementos/` | Pesquisas de aprofundamento: risco de furto, ausência do setor, previsões, cruzamento |
 | `docs/analise-ecossistema/` | Leitura do manual do ecossistema em cinco frentes |
 | `docs/pagina-aprovacao/` | Fonte da página única de aprovação (`build.py`, `modelo.html`) |
+| `docs/plano/PLANO.md` | **Plano de construção em 250 etapas**, com checklist de conclusão, escrito para agentes executarem. Comece por aqui |
+| `docs/plano/ESPINHA.md` | Arquitetura e nomes fixos que o plano usa (também está no início do `PLANO.md`) |
 | `docs/CUSTO-MENSAL.md` | Levantamento de custo de 23/12/2026 |
 
 ## Regras que valem aqui
