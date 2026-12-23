@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { ContextoDeAcesso, type Acesso } from '../auth/contexto'
+import { leitorCom, TUDO_LIBERADO } from '../auth/teste/permissoes'
 import { PaginaPainel } from '../paineis/PaginaPainel'
 import { PAINEIS } from '../paineis/fichas'
 import { Casca } from './Casca'
@@ -13,6 +14,7 @@ const acesso: Acesso = {
   erro: null,
   sair: async () => {},
   conferirDeNovo: async () => {},
+  permissoes: TUDO_LIBERADO,
 }
 
 function abrir(rota: string, valor: Acesso = acesso) {
@@ -74,5 +76,30 @@ describe('casca do painel', () => {
   it('mostra o erro de acesso acima do conteúdo', () => {
     abrir('/painel/visao-geral', { ...acesso, erro: 'não foi possível conferir a sessão' })
     expect(screen.getByRole('alert').textContent).toContain('não foi possível conferir a sessão')
+  })
+
+  it('o menu mostra só o que o dono liberou: leitor com Gravação e Sistemas não vê os outros nem a Administração', () => {
+    abrir('/painel/gravacao', { ...acesso, permissoes: leitorCom(7, 13) })
+    const menu = within(screen.getByRole('navigation', { name: 'Painéis' }))
+    expect(menu.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/painel/gravacao', '/painel/sistemas'])
+    expect(screen.queryByRole('link', { name: /Administração/ })).toBeNull()
+  })
+
+  it('sem a leitura das permissões no contexto, ou com erro na leitura, o menu não mostra painel nenhum', () => {
+    abrir('/painel/gravacao', { ...acesso, permissoes: undefined })
+    expect(within(screen.getByRole('navigation', { name: 'Painéis' })).queryAllByRole('link')).toHaveLength(0)
+    expect(screen.queryByRole('link', { name: /Administração/ })).toBeNull()
+    cleanup()
+    abrir('/painel/gravacao', { ...acesso, permissoes: { ...TUDO_LIBERADO, situacao: 'erro' } })
+    expect(within(screen.getByRole('navigation', { name: 'Painéis' })).queryAllByRole('link')).toHaveLength(0)
+  })
+
+  it('o atalho do catálogo de componentes aparece só para o perfil desenvolvedor', () => {
+    abrir('/painel/sistemas', acesso)
+    expect(screen.queryByRole('link', { name: /Componentes/ })).toBeNull()
+    cleanup()
+    const dev = { perfil: 'dev' as const, paineis: [13], dadosSensiveis: [], podeAdministrar: true, ativo: true }
+    abrir('/painel/sistemas', { ...acesso, permissoes: { situacao: 'pronto', permissoes: dev } })
+    expect(screen.getByRole('link', { name: /Componentes/ })).toBeTruthy()
   })
 })

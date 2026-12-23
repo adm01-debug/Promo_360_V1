@@ -1,18 +1,27 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { useAcesso } from './auth/contexto'
+import { ehDev } from './auth/permissoes'
 import { ProvedorDeAcesso } from './auth/ProvedorDeAcesso'
 import { RotaProtegida } from './auth/RotaProtegida'
 import { Casca } from './casca/Casca'
 import { Administracao } from './administracao/Administracao'
 import { Entrar } from './auth/Entrar'
+import { PaginaInicial } from './auth/PaginaInicial'
 import { EstadoVazio } from './design/EstadoVazio'
-import { PAINEIS } from './paineis/fichas'
+import { PerdiAutenticador } from './auth/PerdiAutenticador'
 import { RotaDoPainel } from './paineis/registro'
 
 // Só em desenvolvimento, e fora do pacote principal: no pacote de produção `import.meta.env.DEV`
 // vira `false`, o empacotador descarta os dois e `scripts/conferir-pacote.ts` confere.
 const Catalogo = import.meta.env.DEV ? lazy(() => import('./design/catalogo/Catalogo')) : null
 const PreviaDaCasca = import.meta.env.DEV ? lazy(() => import('./casca/previa/PreviaDaCasca')) : null
+
+/** O catálogo de componentes é do perfil desenvolvedor; os demais veem "sem permissão". */
+function CatalogoDoDev() {
+  const { permissoes } = useAcesso()
+  return Catalogo ? <Catalogo podeVer={ehDev(permissoes?.permissoes)} /> : null
+}
 
 const NaoEncontrada = () => <p className="p-8 text-sm text-suave">Página não encontrada.</p>
 const Carregando = () => <EstadoVazio tipo="carregando" tamanho="pagina" titulo="Carregando a página" />
@@ -32,14 +41,14 @@ export function App() {
       <ProvedorDeAcesso>
         <Routes>
           <Route path="/entrar" element={<Entrar />} />
-          {/* Catálogo interno de componentes: até o banco de acesso existir (F2), só em desenvolvimento. */}
+          {/* Catálogo interno de componentes: só em desenvolvimento e só para o perfil desenvolvedor. */}
           <Route
             path="/dev/*"
             element={
               Catalogo ? (
                 <Suspense fallback={<Carregando />}>
                   <Routes>
-                    <Route path="componentes" element={<Catalogo />} />
+                    <Route path="componentes" element={<CatalogoDoDev />} />
                     <Route path="*" element={<NaoEncontrada />} />
                   </Routes>
                 </Suspense>
@@ -48,11 +57,14 @@ export function App() {
               )
             }
           />
+          <Route path="/entrar/perdi-o-autenticador" element={<PerdiAutenticador />} />
           <Route element={<RotaProtegida />}>
             <Route element={<Casca />}>
-              <Route index element={<Navigate to={`/painel/${PAINEIS[0]?.slug}`} replace />} />
-              <Route path="painel/:slug" element={<RotaDoPainel />} />
-              <Route element={<RotaProtegida exigeMaster />}>
+              <Route index element={<PaginaInicial />} />
+              <Route path="painel/:slug" element={<RotaProtegida painel="da-rota" />}>
+                <Route index element={<RotaDoPainel />} />
+              </Route>
+              <Route element={<RotaProtegida exigeAdministracao />}>
                 <Route path="administracao" element={<Administracao />} />
               </Route>
               <Route path="*" element={<NaoEncontrada />} />

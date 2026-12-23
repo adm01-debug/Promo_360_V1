@@ -48,6 +48,10 @@ function abrir(etapa: Etapa, rota: string) {
     erro: null,
     sair: async () => {},
     conferirDeNovo: async () => {},
+    permissoes: {
+      situacao: 'pronto',
+      permissoes: { perfil: 'master', paineis: [1, 4], dadosSensiveis: [], podeAdministrar: true, ativo: true },
+    },
   }
   render(
     <ContextoDeAcesso.Provider value={acesso}>
@@ -56,7 +60,7 @@ function abrir(etapa: Etapa, rota: string) {
           <Route path="/entrar" element={<Destino />} />
           <Route element={<RotaProtegida />}>
             <Route path="/painel/:slug" element={<p>painel aberto</p>} />
-            <Route element={<RotaProtegida exigeMaster />}>
+            <Route element={<RotaProtegida exigeAdministracao />}>
               <Route path="/administracao" element={<p>administração aberta</p>} />
             </Route>
           </Route>

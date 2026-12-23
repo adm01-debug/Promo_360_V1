@@ -1,0 +1,151 @@
+{
+  "migrations": [
+    {
+      "nome": "20261223190000_fundacao.sql",
+      "md5": "6d9ff3f3c189012f24366353e1f0e5f8",
+      "lote": "F2-1",
+      "etapa": "035",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190100_nucleo_estrutura.sql",
+      "md5": "b6724bf0e601794a9a291912bf765b24",
+      "lote": "F2-1",
+      "etapa": "037",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190200_nucleo_pessoa.sql",
+      "md5": "917e2efcbb512023125704f1a58b710d",
+      "lote": "F2-1",
+      "etapa": "038",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190300_nucleo_posto.sql",
+      "md5": "447a0915d9074fc8cefef5e5f13c7a56",
+      "lote": "F2-1",
+      "etapa": "039",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190400_nucleo_escala.sql",
+      "md5": "b304e0924f0047f3f1af6111e84c8387",
+      "lote": "F2-1",
+      "etapa": "040",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190500_nucleo_feriado.sql",
+      "md5": "4e43ec64c2255b4da3d0b9ad6079addd",
+      "lote": "F2-1",
+      "etapa": "041",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223190600_nucleo_calendario.sql",
+      "md5": "d3f01bc75b8464c6a25009b9652fd1e2",
+      "lote": "F2-1",
+      "etapa": "042",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191000_acesso_usuario.sql",
+      "md5": "e7ca1be1164dee6f28c44c9add6b9a8b",
+      "lote": "F2-2",
+      "etapa": "044",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191100_acesso_funcoes.sql",
+      "md5": "ecad73a4fe8c147ef7307687c683eeae",
+      "lote": "F2-2",
+      "etapa": "045",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191200_acesso_painel.sql",
+      "md5": "edc396107a249395aaaf24cf08fd5d3e",
+      "lote": "F2-2",
+      "etapa": "046",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191300_acesso_dado_sensivel.sql",
+      "md5": "36a636f435f17d959459bbc3231e68f8",
+      "lote": "F2-2",
+      "etapa": "047",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223191400_acesso_registro.sql",
+      "md5": "af9ee4b730870967a5669a0fd53fe3ec",
+      "lote": "F2-2",
+      "etapa": "048",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192000_config_parametro.sql",
+      "md5": "a6f26736de52df90d42a569aba058862",
+      "lote": "F2-3",
+      "etapa": "051",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192100_config_metas_limites.sql",
+      "md5": "f549451525a4ceb5ed0ea561b3960386",
+      "lote": "F2-3",
+      "etapa": "052",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192200_config_chave.sql",
+      "md5": "a67fb90f5e192f45090241ae643a0589",
+      "lote": "F2-3",
+      "etapa": "053",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192300_config_regra_posto.sql",
+      "md5": "ec6c784f868735b594f72e8d39ac8402",
+      "lote": "F2-3",
+      "etapa": "054",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192400_api_admin.sql",
+      "md5": "e03da07b55ef5ab3bfedbd137085ac75",
+      "lote": "F2-3",
+      "etapa": "055",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192500_carga_decisoes_do_dono.sql",
+      "md5": "e5673a81458017b6d2536d749513e04a",
+      "lote": "F2-3",
+      "etapa": "056",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192600_carga_regua_do_manual.sql",
+      "md5": "390af5fb80edfc7c8c22ad48d10346e1",
+      "lote": "F2-3",
+      "etapa": "057",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192700_config_semaforo.sql",
+      "md5": "8611e9a490f5ca70537c0c2416810c4c",
+      "lote": "F2-3",
+      "etapa": "059",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261223192800_config_retencao.sql",
+      "md5": "63946f9a8874d9bb04a539dcc31c4517",
+      "lote": "F2-3",
+      "etapa": "060",
+      "aplicada_em_producao": null
+    }
+  ]
+}

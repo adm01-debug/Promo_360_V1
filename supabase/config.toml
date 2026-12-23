@@ -1,3 +1,10 @@
 # Projeto Supabase oficial do Promo 360. Escrito à mão: nenhum `supabase link`,
 # `login` ou `db push` foi rodado. DDL só entra por migration em PR, com liberação do dono.
 project_id = "kpekxndkmnrpectktpbz"
+
+# A API só enxerga o esquema `api` (espinha, seção 3.1). Os outros oito esquemas e o `public`
+# não são alcançáveis de fora: `supabase/tests/api/so_api.sh` confere no banco descartável.
+# No projeto oficial o mesmo ajuste ("Esquemas expostos") é feito à mão, no lote F2-1
+# (docs/plano/APLICACAO-EM-PRODUCAO.md).
+[api]
+schemas = ["api"]

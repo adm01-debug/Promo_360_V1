@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { useAcesso } from '../auth/contexto'
-import { ehMaster, podeVerPainel } from '../auth/permissoes'
+import { ehDev, podeAdministrar, podeVerPainel, SEM_PERMISSOES } from '../auth/permissoes'
 import { Fundo } from '../design/Fundo'
 import { PAINEIS } from '../paineis/fichas'
 import { Topo } from './Topo'
@@ -18,7 +18,10 @@ function trilhoGuardado(): boolean {
 }
 
 export function Casca() {
-  const { usuario, erro, sair } = useAcesso()
+  const { usuario, erro, sair, permissoes: leitura } = useAcesso()
+  // Enquanto a leitura não termina, ou se ela falhar, nada aparece no menu.
+  const permissoes = leitura?.situacao === 'pronto' ? leitura.permissoes : SEM_PERMISSOES
+  const estadoDoMenu = leitura?.situacao === 'carregando' ? 'carregando' : leitura?.situacao === 'pronto' ? 'ok' : 'erro'
   const [recolhido, setRecolhido] = useState(trilhoGuardado)
 
   function alternarTrilho() {
@@ -36,9 +39,10 @@ export function Casca() {
     <div className="flex min-h-screen">
       <Fundo />
       <TrilhoLateral
-        podeVer={(painel) => podeVerPainel(usuario, painel)}
-        ehMaster={ehMaster(usuario)}
-        mostrarCatalogo={import.meta.env.DEV}
+        podeVer={(painel) => podeVerPainel(permissoes, painel)}
+        ehMaster={podeAdministrar(permissoes)}
+        estado={estadoDoMenu}
+        mostrarCatalogo={import.meta.env.DEV && ehDev(permissoes)}
         email={usuario?.email}
         recolhido={recolhido}
       />
@@ -48,7 +52,7 @@ export function Casca() {
           aoSair={() => void sair()}
           trilhoRecolhido={recolhido}
           aoAlternarTrilho={alternarTrilho}
-          paineis={PAINEIS.filter((painel) => podeVerPainel(usuario, painel))}
+          paineis={PAINEIS.filter((painel) => podeVerPainel(permissoes, painel))}
         />
         {erro && (
           <p role="alert" className="mx-8 mt-4 rounded-controle bg-erro-fundo px-3 py-2 text-sm text-erro-texto">

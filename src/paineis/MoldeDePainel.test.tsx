@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { axe } from 'vitest-axe'
 import { ContextoDeAcesso, type Acesso } from '../auth/contexto'
 import * as permissoes from '../auth/permissoes'
+import { TUDO_LIBERADO } from '../auth/teste/permissoes'
 import { Casca } from '../casca/Casca'
 import { ativarPeloTeclado } from '../design/teste/teclado'
 import { PAINEIS, validarFicha, type Ficha } from './fichas'
@@ -18,6 +19,7 @@ const acesso: Acesso = {
   erro: null,
   sair: async () => {},
   conferirDeNovo: async () => {},
+  permissoes: TUDO_LIBERADO,
 }
 
 function fichaDe(n: number): Ficha {

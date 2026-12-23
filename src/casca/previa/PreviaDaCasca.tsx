@@ -5,6 +5,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ContextoDeAcesso, type Acesso } from '../../auth/contexto'
+import { ehDev } from '../../auth/permissoes'
 import { EstadoVazio } from '../../design/EstadoVazio'
 import { PAINEIS } from '../../paineis/fichas'
 import { RotaDoPainel } from '../../paineis/registro'
@@ -21,6 +22,17 @@ const ACESSO_DE_PREVIA: Acesso = {
   erro: null,
   sair: async () => {},
   conferirDeNovo: async () => {},
+  // Perfil de mentira, só desta prévia: todos os painéis e o catálogo de componentes, sem administração.
+  permissoes: {
+    situacao: 'pronto',
+    permissoes: {
+      perfil: 'dev',
+      paineis: PAINEIS.map((painel) => painel.n),
+      dadosSensiveis: [],
+      podeAdministrar: false,
+      ativo: true,
+    },
+  },
 }
 
 export default function PreviaDaCasca() {
@@ -35,7 +47,7 @@ export default function PreviaDaCasca() {
               path="dev/componentes"
               element={
                 <Suspense fallback={<EstadoVazio tipo="carregando" tamanho="pagina" />}>
-                  <Catalogo />
+                  <Catalogo podeVer={ehDev(ACESSO_DE_PREVIA.permissoes?.permissoes)} />
                 </Suspense>
               }
             />
