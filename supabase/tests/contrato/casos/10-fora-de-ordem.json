@@ -1,0 +1,75 @@
+{
+  "nome": "10-fora-de-ordem",
+  "descricao": "A carga mais nova chega antes da mais velha: vale a mais nova; a velha é recusada. Dados de teste, sem sentido de negócio.",
+  "cargas": [
+    {
+      "contrato_versao": "1",
+      "fonte": "simulador",
+      "gerado_em": "@agora-30s",
+      "sinal_de_vida": "@agora-30s",
+      "itens": [
+        {
+          "codigo": "P07.F1.I01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "dia",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": 22,
+          "unidade": "ordens"
+        }
+      ]
+    },
+    {
+      "contrato_versao": "1",
+      "fonte": "simulador",
+      "gerado_em": "@agora-90s",
+      "sinal_de_vida": "@agora-30s",
+      "itens": [
+        {
+          "codigo": "P07.F1.I01",
+          "recorte": {
+            "empresa": null,
+            "setor": "gravacao",
+            "pessoa": null,
+            "cliente": null,
+            "ramo": null,
+            "produto": null
+          },
+          "periodo": {
+            "tipo": "dia",
+            "inicio": "@hoje",
+            "fim": "@hoje"
+          },
+          "valor": 11,
+          "unidade": "ordens"
+        }
+      ]
+    }
+  ],
+  "esperado": [
+    {
+      "resultado": "ok",
+      "aceitos": 1,
+      "rejeitados": 0,
+      "motivos": []
+    },
+    {
+      "resultado": "ok",
+      "aceitos": 0,
+      "rejeitados": 1,
+      "motivos": [
+        "mais_velho_que_aplicado"
+      ],
+      "fila": 1
+    }
+  ]
+}
