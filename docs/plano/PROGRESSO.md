@@ -1,0 +1,263 @@
+# Quadro de progresso — 250 etapas
+
+Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da própria etapa na mesma PR (passo 5 do `PROCEDIMENTO-DO-EXECUTOR.md`). `npx tsx scripts/conferir-progresso.ts` confere o quadro e entra no `npm run verificar`.
+
+**Estados aceitos:** `a fazer`, `em curso`, `aguardando o dono`, `aguardando sistema dono`, `feita`. Etapa `feita` exige o link da PR.
+
+**Travas registradas:**
+
+- Nenhuma etapa de banco da F2 (033 a 062) começa enquanto a etapa 007 (troca das credenciais expostas em 23/12) estiver em `aguardando o dono`.
+- Nenhuma publicação da tela (etapa 246) acontece antes de a etapa 010 (fichas fora do pacote público) estar `feita`.
+
+| Etapa | Título | Fase | Onda | Estado | PR | Evidência |
+|---|---|---|---|---|---|---|
+| 001 | Fixar o procedimento-padrão do executor | F0 | A | em curso | — | `docs/plano/PROCEDIMENTO-DO-EXECUTOR.md`; linha no mural a cargo do coordenador |
+| 002 | Criar o registro de decisões e o quadro de progresso | F0 | A | em curso | — | `npx tsx scripts/conferir-progresso.ts` → `250 etapas, 0 problemas` |
+| 003 | Preparar o ambiente local e o banco descartável | F0 | A | a fazer | — | — |
+| 004 | Criar o comando único `npm run verificar` | F0 | A | a fazer | — | — |
+| 005 | Decidir a CI no GitHub | F0 | A | a fazer | — | — |
+| 006 | Proteger a `main` e fixar as convenções de PR | F0 | A | a fazer | — | — |
+| 007 | Trocar as credenciais expostas em 23/12 | F0 | A | a fazer | — | — |
+| 008 | Incluir o banco na cópia de segurança externa da casa | F0 | A | a fazer | — | — |
+| 009 | Gerar o catálogo de indicadores e alertas a partir das fichas | F0 | A | a fazer | — | — |
+| 010 | Tirar o texto das fichas do pacote público da tela | F0 | A | a fazer | — | — |
+| 011 | Decidir a hospedagem da tela | F0 | A | a fazer | — | — |
+| 012 | Levar a base atual para a estrutura de pastas da espinha | F0 | A | a fazer | — | — |
+| 013 | Definir os tokens de design nos dois temas | F1 | A | a fazer | — | — |
+| 014 | Fixar tipografia, números tabulares e formatos | F1 | A | a fazer | — | — |
+| 015 | Construir o fundo com profundidade e a superfície de vidro | F1 | A | a fazer | — | — |
+| 016 | Adotar uma biblioteca de ícones e o logotipo oficial | F1 | A | a fazer | — | — |
+| 017 | Criar os componentes de estado: `Pilula`, `Semaforo` e `SeloOrigem` | F1 | A | a fazer | — | — |
+| 018 | Criar o `EstadoVazio` e o esqueleto de carregamento | F1 | A | a fazer | — | — |
+| 019 | Criar o `CartaoNumero` | F1 | A | a fazer | — | — |
+| 020 | Preparar o tema dos gráficos e a `Tendencia` | F1 | A | a fazer | — | — |
+| 021 | Criar a `FaixaPrevisao` | F1 | A | a fazer | — | — |
+| 022 | Criar a `TabelaIndicadores` e a `ListaAtencao` | F1 | A | a fazer | — | — |
+| 023 | Criar a `Gaveta` de detalhe | F1 | A | a fazer | — | — |
+| 024 | Criar `BarraEtapas`, `Cascata` e `MapaCalor` | F1 | A | a fazer | — | — |
+| 025 | Criar a `LinhaDoDia` e a `LinhaDoPedido` | F1 | A | a fazer | — | — |
+| 026 | Criar a `ComparacaoLadoALado` | F1 | A | a fazer | — | — |
+| 027 | Trocar a barra lateral pelo trilho compacto | F1 | A | a fazer | — | — |
+| 028 | Montar o topo: empresa, período, nível, tema e saída | F1 | A | a fazer | — | — |
+| 029 | Fechar a acessibilidade do sistema de design | F1 | A | a fazer | — | — |
+| 030 | Publicar o catálogo interno de componentes | F1 | A | a fazer | — | — |
+| 031 | Refazer a `Casca` e a `PaginaPainel` com os componentes novos | F1 | A | a fazer | — | — |
+| 032 | Conferir a tela por imagem contra a referência e o protótipo | F1 | A | a fazer | — | — |
+| 033 | Montar o Postgres descartável e o executor de testes | F2 | A | a fazer | — | — |
+| 034 | Fixar o padrão de migration, verificação, reversão e aplicação em produção | F2 | A | a fazer | — | — |
+| 035 | Criar extensões, esquemas, GRANTs de base e a exigência de duas etapas | F2 | A | a fazer | — | — |
+| 036 | Expor só o esquema `api` e gerar os tipos da tela | F2 | A | a fazer | — | — |
+| 037 | Criar `nucleo.unidade`, `empresa_emissora`, `setor` e `cargo` | F2 | A | a fazer | — | — |
+| 038 | Criar `nucleo.pessoa_ref` com a chave única do colaborador | F2 | A | a fazer | — | — |
+| 039 | Criar `nucleo.posto_ref` e `nucleo.cobertura_ref` | F2 | A | a fazer | — | — |
+| 040 | Criar `nucleo.escala_ref` e a regra "escala não cadastrada" | F2 | A | a fazer | — | — |
+| 041 | Criar `nucleo.feriado_ref` | F2 | A | a fazer | — | — |
+| 042 | Criar as funções de dias úteis e de horas úteis | F2 | A | a fazer | — | — |
+| 043 | Aplicar o lote F2-1 em produção (fundação e núcleo) | F2 | A | a fazer | — | — |
+| 044 | Criar `acesso.perfil` e `acesso.usuario` | F2 | A | a fazer | — | — |
+| 045 | Criar as funções de perfil e exigir duas etapas dentro da RLS | F2 | A | a fazer | — | — |
+| 046 | Criar `acesso.permissao_painel` e `acesso.pode_ver_painel(int)` | F2 | A | a fazer | — | — |
+| 047 | Criar `acesso.permissao_dado_sensivel` e `api.minhas_permissoes()` | F2 | A | a fazer | — | — |
+| 048 | Criar `acesso.registro_acesso` e o pedido de troca do autenticador | F2 | A | a fazer | — | — |
+| 049 | Aplicar o lote F2-2 e criar o master e o desenvolvedor | F2 | A | a fazer | — | — |
+| 050 | Ler as permissões do banco e esconder menus e rotas | F2 | A | a fazer | — | — |
+| 051 | Criar `config.parametro` e `config.historico_alteracao` com gatilho | F2 | A | a fazer | — | — |
+| 052 | Criar `config.meta`, `config.limite_alerta` e `config.destinatario_aviso` | F2 | A | a fazer | — | — |
+| 053 | Criar `config.chave` com os cinco blocos jurídicos desligados | F2 | A | a fazer | — | — |
+| 054 | Criar `config.regra_posto` e `config.excecao_pessoa` | F2 | A | a fazer | — | — |
+| 055 | Criar as RPCs `api.admin_*` | F2 | A | a fazer | — | — |
+| 056 | Carregar os valores iniciais decididos pelo dono | F2 | A | a fazer | — | — |
+| 057 | Carregar a régua do manual (DD-159 e seções 7.1 e 7.2) | F2 | A | a fazer | — | — |
+| 058 | Tratar autenticador perdido, sessão expirada e acesso revogado | F2 | A | a fazer | — | — |
+| 059 | Fixar as regras de cor do semáforo e do envelhecimento | F2 | A | a fazer | — | — |
+| 060 | Declarar a política de retenção e de tamanho do banco | F2 | A | a fazer | — | — |
+| 061 | Fechar a suíte de RLS com os sete personagens | F2 | A | a fazer | — | — |
+| 062 | Aplicar o lote F2-3 e encerrar a fase | F2 | A | a fazer | — | — |
+| 063 | Escrever o contrato de indicadores | F3 | B | a fazer | — | — |
+| 064 | Criar o esquema de validação do contrato | F3 | B | a fazer | — | — |
+| 065 | Criar `ingestao.fonte` e `ingestao.contrato` | F3 | B | a fazer | — | — |
+| 066 | Guardar a chave de leitura de cada fonte no Vault | F3 | B | a fazer | — | — |
+| 067 | Criar `ingestao.execucao_coleta`, `ingestao.rejeitado` e a fila de itens aceitos | F3 | B | a fazer | — | — |
+| 068 | Implementar o disparo de `ingestao.coletar(fonte)` com `pg_net` | F3 | B | a fazer | — | — |
+| 069 | Recolher a resposta assíncrona do `pg_net` e tratar erro | F3 | B | a fazer | — | — |
+| 070 | Validar a carga contra o contrato e separar aceitos de rejeitados | F3 | B | a fazer | — | — |
+| 071 | Agendar as rotinas `coleta-<fonte>` de 1 minuto, escalonadas | F3 | B | a fazer | — | — |
+| 072 | Garantir idempotência e ordem na aplicação dos itens | F3 | B | a fazer | — | — |
+| 073 | Tratar relógio, fuso e dado atrasado | F3 | B | a fazer | — | — |
+| 074 | Criar `ingestao.evento_recebido` e `ingestao.registrar_evento` | F3 | B | a fazer | — | — |
+| 075 | Construir a edge function `receber-aviso` | F3 | B | a fazer | — | — |
+| 076 | Definir segredos por produtor, modo de assinatura e o cadastro como destino | F3 | B | a fazer | — | — |
+| 077 | Criar `ingestao.saude_fonte`: sinal de vida separado de movimento | F3 | B | a fazer | — | — |
+| 078 | Agendar a rotina `saude-fontes` | F3 | B | a fazer | — | — |
+| 079 | Criar o mapa de chaves entre os sistemas | F3 | B | a fazer | — | — |
+| 080 | Construir o simulador local de fonte | F3 | B | a fazer | — | — |
+| 081 | Montar o conjunto de casos de contrato | F3 | B | a fazer | — | — |
+| 082 | Contar chamadas de edge function e uso do `pg_net` contra o teto | F3 | B | a fazer | — | — |
+| 083 | Agendar a rotina `limpeza-ingestao` | F3 | B | a fazer | — | — |
+| 084 | Medir "até 1 minuto" de ponta a ponta: idade do dado por fonte | F3 | B | a fazer | — | — |
+| 085 | Carregar o catálogo `medida.indicador` a partir das fichas | F4 | B | a fazer | — | — |
+| 086 | Criar `medida.recorte`: empresa, três níveis e recortes de negócio | F4 | B | a fazer | — | — |
+| 087 | Criar `medida.valor_atual` e `medida.gravar_lote` | F4 | B | a fazer | — | — |
+| 088 | Criar `medida.serie_diaria` | F4 | B | a fazer | — | — |
+| 089 | Criar as funções de mediana e pior caso | F4 | B | a fazer | — | — |
+| 090 | Criar as funções de horas e dias úteis | F4 | B | a fazer | — | — |
+| 091 | Comparar com o período anterior e com a meta; marcar "histórico em formação" | F4 | B | a fazer | — | — |
+| 092 | Implementar `medida.recalcular` e a rotina `recalculo-medidas` | F4 | B | a fazer | — | — |
+| 093 | Criar `medida.estado_semaforo` e a rotina `semaforo-envelhecer` | F4 | B | a fazer | — | — |
+| 094 | Carregar `alerta.regra` a partir das fichas, com tipo de regra | F4 | B | a fazer | — | — |
+| 095 | Criar `alerta.ocorrencia`, o avaliador e a rotina `avaliar-alertas` | F4 | B | a fazer | — | — |
+| 096 | Avaliar o segundo sinal de outro sistema e definir a gravidade | F4 | B | a fazer | — | — |
+| 097 | Aplicar a supressão por contexto | F4 | B | a fazer | — | — |
+| 098 | Criar `alerta.fase_silencio` | F4 | B | a fazer | — | — |
+| 099 | Criar `alerta.atencao` ("Precisa da sua atenção") | F4 | B | a fazer | — | — |
+| 100 | Resolver os destinatários e criar a fila `alerta.entrega` | F4 | B | a fazer | — | — |
+| 101 | Construir a edge `enviar-aviso` e a rotina `enviar-avisos` | F4 | B | a fazer | — | — |
+| 102 | Montar o resumo das 8h: rotina `resumo-8h` e edge `resumo-diario` | F4 | B | a fazer | — | — |
+| 103 | Agendar a rotina `lista-presenca` | F4 | B | a fazer | — | — |
+| 104 | Agendar a rotina `vigia-avisos` | F4 | B | a fazer | — | — |
+| 105 | Ler o desfecho do sistema dono e medir cada regra | F4 | B | a fazer | — | — |
+| 106 | Publicar as views e RPCs de `api` e o canal em tempo real do crítico | F4 | B | a fazer | — | — |
+| 107 | Criar os hooks de medidas, alertas, atenção e semáforo | F4 | B | a fazer | — | — |
+| 108 | Testar o motor inteiro em Postgres descartável | F4 | B | a fazer | — | — |
+| 109 | Registrar o pedido comum a todos os produtores | F5 | B | a fazer | — | — |
+| 110 | Fast: pedir os campos que faltam e fechar o contrato | F5 | C | a fazer | — | — |
+| 111 | Fast: ligar a coleta e provar com dado real | F5 | C | a fazer | — | — |
+| 112 | DP V3: pedir a porta de saída e a chave única do colaborador | F5 | C | a fazer | — | — |
+| 113 | DP V3: pedir usuários do painel, coordenadores, canal anônimo e aviso de desligamento | F5 | C | a fazer | — | — |
+| 114 | DP V3: pedir escalas, posto, cobertura e destino do trabalho fora do expediente | F5 | C | a fazer | — | — |
+| 115 | DP V3: ligar a coleta, preencher as referências e provar | F5 | D | a fazer | — | — |
+| 116 | Champions: pedir pedidos, orçamentos, metas, etapas e os campos obrigatórios | F5 | D | a fazer | — | — |
+| 117 | Champions: combinar empresa emissora, previsão única e o fim do módulo Diretoria | F5 | D | a fazer | — | — |
+| 118 | Champions: ligar a coleta e provar | F5 | D | a fazer | — | — |
+| 119 | Finance: pedir títulos, caixa, impostos, despesas e as três empresas | F5 | D | a fazer | — | — |
+| 120 | Finance: pedir o bloco Controles, o caixa mínimo e a leitura da previsão única | F5 | D | a fazer | — | — |
+| 121 | Finance: ligar a coleta, carregar as empresas e provar | F5 | D | a fazer | — | — |
+| 122 | Supply: pedir, ligar e provar compras, cotações, fornecedor e prazos | F5 | D | a fazer | — | — |
+| 123 | Estoki: pedir, ligar e provar recebimento, triagem, tempo parado e inventário | F5 | D | a fazer | — | — |
+| 124 | Loggi e Lalamove: pedir expedição, transporte, corrida urbana e data-limite de despacho | F5 | D | a fazer | — | — |
+| 125 | Loggi e Lalamove: ligar as coletas, receber o frete final e provar | F5 | D | a fazer | — | — |
+| 126 | Promo Design: pedir, ligar e provar fila de arte, marcos de horário e rodadas | F5 | D | a fazer | — | — |
+| 127 | Gifts: pedir, ligar e provar orçamentos, valor orçado, tempo padrão e catálogo | F5 | D | a fazer | — | — |
+| 128 | Singu: pedir, ligar e provar clientes, ramo e carteira | F5 | D | a fazer | — | — |
+| 129 | Zapp: pedir e ligar a porta de envio de alertas | F5 | C | a fazer | — | — |
+| 130 | Zapp: pedir, ligar e provar tempo de resposta, quem respondeu e ativas × passivas | F5 | E | a fazer | — | — |
+| 131 | Hello: pedir, ligar e provar as ligações por colaborador | F5 | E | a fazer | — | — |
+| 132 | Fuxico: pedir, ligar e provar os e-mails por colaborador | F5 | E | a fazer | — | — |
+| 133 | Fator X: pedir e ligar o livro de previsões | F5 | F | a fazer | — | — |
+| 134 | Fator X: pedir e ligar os resumos por IA e o custo de IA | F5 | F | a fazer | — | — |
+| 135 | Sentinela: pedir a trava do termo, as regras, os eventos e a cobertura de agentes | F5 | E | a fazer | — | — |
+| 136 | Visão: pedir a trava do termo, a guarda de vídeo, as zonas e o estado de posto e doca | F5 | E | a fazer | — | — |
+| 137 | Sentinela e Visão: ligar as coletas atrás das chaves jurídicas e provar | F5 | E | a fazer | — | — |
+| 138 | Kit de tarefas: pedir a publicação de criação e mudança e ligar as tarefas delegadas | F5 | E | a fazer | — | — |
+| 139 | Pedir a cada sistema a tela da própria fila de integração e ligá-la ao painel Sistemas | F5 | C | a fazer | — | — |
+| 140 | Gerar do banco a matriz indicador × fonte × estado da ligação | F5 | F | a fazer | — | — |
+| 141 | Mapear e publicar os dados da Visão geral | F6 | C | a fazer | — | — |
+| 142 | Construir a tela de entrada da Visão geral | F6 | C | a fazer | — | — |
+| 143 | Abrir o detalhe por clique da Visão geral | F6 | C | a fazer | — | — |
+| 144 | Ligar alertas e objetivos da Visão geral | F6 | C | a fazer | — | — |
+| 145 | Fazer o aceite da Visão geral com dado real | F6 | C | a fazer | — | — |
+| 146 | Mapear e publicar os dados do Comercial | F6 | D | a fazer | — | — |
+| 147 | Construir a tela de entrada do Comercial | F6 | D | a fazer | — | — |
+| 148 | Abrir o detalhe por clique do Comercial | F6 | D | a fazer | — | — |
+| 149 | Ligar alertas e objetivos do Comercial | F6 | D | a fazer | — | — |
+| 150 | Fazer o aceite do Comercial com dado real | F6 | D | a fazer | — | — |
+| 151 | Mapear e publicar os dados da Rentabilidade | F6 | D | a fazer | — | — |
+| 152 | Construir a tela de entrada da Rentabilidade | F6 | D | a fazer | — | — |
+| 153 | Abrir o detalhe por clique da Rentabilidade | F6 | D | a fazer | — | — |
+| 154 | Ligar alertas e objetivos da Rentabilidade | F6 | D | a fazer | — | — |
+| 155 | Fazer o aceite da Rentabilidade com dado real | F6 | D | a fazer | — | — |
+| 156 | Mapear e publicar os dados do Financeiro | F6 | D | a fazer | — | — |
+| 157 | Construir a tela de entrada do Financeiro | F6 | D | a fazer | — | — |
+| 158 | Abrir o detalhe por clique do Financeiro | F6 | D | a fazer | — | — |
+| 159 | Ligar alertas e objetivos do Financeiro | F6 | D | a fazer | — | — |
+| 160 | Fazer o aceite do Financeiro com dado real | F6 | D | a fazer | — | — |
+| 161 | Mapear e publicar os dados de Compras | F6 | D | a fazer | — | — |
+| 162 | Construir a tela de entrada de Compras | F6 | D | a fazer | — | — |
+| 163 | Abrir o detalhe por clique de Compras | F6 | D | a fazer | — | — |
+| 164 | Ligar alertas e objetivos de Compras | F6 | D | a fazer | — | — |
+| 165 | Fazer o aceite de Compras com dado real | F6 | D | a fazer | — | — |
+| 166 | Mapear e publicar os dados do Estoque | F6 | D | a fazer | — | — |
+| 167 | Construir a tela de entrada do Estoque | F6 | D | a fazer | — | — |
+| 168 | Abrir o detalhe por clique do Estoque | F6 | D | a fazer | — | — |
+| 169 | Ligar alertas e objetivos do Estoque | F6 | D | a fazer | — | — |
+| 170 | Fazer o aceite do Estoque com dado real | F6 | D | a fazer | — | — |
+| 171 | Mapear e publicar os dados da Gravação | F6 | C | a fazer | — | — |
+| 172 | Construir a tela de entrada da Gravação | F6 | C | a fazer | — | — |
+| 173 | Abrir o detalhe por clique da Gravação | F6 | C | a fazer | — | — |
+| 174 | Ligar alertas e objetivos da Gravação | F6 | C | a fazer | — | — |
+| 175 | Fazer o aceite da Gravação com dado real do Fast | F6 | C | a fazer | — | — |
+| 176 | Mapear e publicar os dados da Logística | F6 | D | a fazer | — | — |
+| 177 | Construir a tela de entrada da Logística | F6 | D | a fazer | — | — |
+| 178 | Abrir o detalhe por clique da Logística | F6 | D | a fazer | — | — |
+| 179 | Ligar alertas e objetivos da Logística | F6 | D | a fazer | — | — |
+| 180 | Fazer o aceite da Logística com dado real | F6 | D | a fazer | — | — |
+| 181 | Registrar no motor os dados do painel Comunicação | F7 | E | a fazer | — | — |
+| 182 | Construir a tela de entrada do painel Comunicação | F7 | E | a fazer | — | — |
+| 183 | Construir o detalhe por clique, os níveis e os recortes do painel Comunicação | F7 | E | a fazer | — | — |
+| 184 | Ligar os alertas e os objetivos do painel Comunicação | F7 | E | a fazer | — | — |
+| 185 | Validar o painel Comunicação com dado real | F7 | E | a fazer | — | — |
+| 186 | Registrar no motor os dados do painel Pessoas | F7 | E | a fazer | — | — |
+| 187 | Construir a tela de entrada do painel Pessoas | F7 | E | a fazer | — | — |
+| 188 | Construir o detalhe, os níveis e a produtividade por função do painel Pessoas | F7 | E | a fazer | — | — |
+| 189 | Ligar os alertas e os objetivos do painel Pessoas | F7 | E | a fazer | — | — |
+| 190 | Validar o painel Pessoas com dado real | F7 | E | a fazer | — | — |
+| 191 | Registrar no motor os dados do painel Sentinela | F7 | E | a fazer | — | — |
+| 192 | Construir a tela de entrada do painel Sentinela | F7 | E | a fazer | — | — |
+| 193 | Construir o detalhe e o risco em componentes abertos do painel Sentinela | F7 | E | a fazer | — | — |
+| 194 | Ligar os alertas e os objetivos do painel Sentinela | F7 | E | a fazer | — | — |
+| 195 | Validar o painel Sentinela com dado real | F7 | E | a fazer | — | — |
+| 196 | Registrar no motor os dados do painel Visão | F7 | E | a fazer | — | — |
+| 197 | Construir a tela de entrada do painel Visão | F7 | E | a fazer | — | — |
+| 198 | Construir o detalhe por setor, posto e prova do painel Visão | F7 | E | a fazer | — | — |
+| 199 | Ligar os alertas e os objetivos do painel Visão | F7 | E | a fazer | — | — |
+| 200 | Validar o painel Visão com dado real | F7 | E | a fazer | — | — |
+| 201 | Registrar no motor os dados do painel Sistemas | F7 | C | a fazer | — | — |
+| 202 | Construir a tela de entrada do painel Sistemas | F7 | C | a fazer | — | — |
+| 203 | Construir o detalhe e a saúde das filas do painel Sistemas | F7 | C | a fazer | — | — |
+| 204 | Ligar os alertas e os objetivos do painel Sistemas | F7 | C | a fazer | — | — |
+| 205 | Validar o painel Sistemas com dado real | F7 | C | a fazer | — | — |
+| 206 | Montar os dados da ficha do colaborador | F7 | E | a fazer | — | — |
+| 207 | Construir a tela da ficha do colaborador | F7 | E | a fazer | — | — |
+| 208 | Montar os trechos da linha do dia | F7 | E | a fazer | — | — |
+| 209 | Construir o componente LinhaDoDia e a tela do dia | F7 | E | a fazer | — | — |
+| 210 | Montar a linha do pedido e o componente LinhaDoPedido | F7 | E | a fazer | — | — |
+| 211 | Gerar os indícios e medir a taxa de descarte | F7 | E | a fazer | — | — |
+| 212 | Montar os dados da comparação entre pessoas | F7 | E | a fazer | — | — |
+| 213 | Construir a tela da comparação entre pessoas | F7 | E | a fazer | — | — |
+| 214 | Ler a contagem e o desfecho do canal de aviso anônimo | F7 | E | a fazer | — | — |
+| 215 | Combinar o contrato do livro de previsões e a previsão única | F8 | F | a fazer | — | — |
+| 216 | Criar o espelho do livro: `previsao.leitura`, `previsao.acerto` e `previsao.ler_livro()` | F8 | F | a fazer | — | — |
+| 217 | Construir `FaixaPrevisao` e o cartão padrão de previsão | F8 | F | a fazer | — | — |
+| 218 | Mostrar a escada de maturidade e a regra de subir de degrau | F8 | F | a fazer | — | — |
+| 219 | Ligar a previsão de vendas do dia 1 e a divisão por empresa | F8 | F | a fazer | — | — |
+| 220 | Ligar o caixa em 13 semanas, os cenários e a semana que cruza o mínimo | F8 | F | a fazer | — | — |
+| 221 | Ligar impostos em três estados com ficha tributária por empresa | F8 | F | a fazer | — | — |
+| 222 | Ligar as demais previsões do catálogo nos painéis donos | F8 | F | a fazer | — | — |
+| 223 | Construir a página "posso confiar?" e a rotina `acerto-previsoes` | F8 | F | a fazer | — | — |
+| 224 | Derivar alertas de previsão com entrada dupla e saída com folga | F8 | F | a fazer | — | — |
+| 225 | Mostrar os resumos por IA com conferência de números e pendências | F8 | F | a fazer | — | — |
+| 226 | Travar o resumo de ligações na chave jurídica e acompanhar o custo de IA | F8 | F | a fazer | — | — |
+| 227 | Abrir a casca da administração com período padrão e parâmetros | F9 | F | a fazer | — | — |
+| 228 | Construir a tela de metas e OKRs do trimestre | F9 | F | a fazer | — | — |
+| 229 | Construir a tela de limites de alerta e fase de silêncio | F9 | F | a fazer | — | — |
+| 230 | Construir a tela de destinatários e canais | F9 | F | a fazer | — | — |
+| 231 | Construir a tela de regras de tempo fora por cargo e setor | F9 | E | a fazer | — | — |
+| 232 | Construir a tela de usuários e do que cada um vê | F9 | F | a fazer | — | — |
+| 233 | Construir a tela das chaves jurídicas com parecer e termo | F9 | E | a fazer | — | — |
+| 234 | Construir a tela de histórico de alterações e registro de acesso | F9 | F | a fazer | — | — |
+| 235 | Montar a pauta do advogado e registrar cada resposta | F10 | E | a fazer | — | — |
+| 236 | Montar a pauta do contador e a ficha tributária das três empresas | F10 | D | a fazer | — | — |
+| 237 | Usar o termo de ciência como portão dos blocos de colaboradores | F10 | E | a fazer | — | — |
+| 238 | Escrever o relatório de impacto e aplicar a política de retenção | F10 | E | a fazer | — | — |
+| 239 | Auditar a segurança do banco e da tela | F10 | F | a fazer | — | — |
+| 240 | Varrer a regra "nenhuma informação sai do sistema" | F10 | F | a fazer | — | — |
+| 241 | Testar cada painel de ponta a ponta com dado real | F11 | F | a fazer | — | — |
+| 242 | Medir desempenho e os limites do plano gratuito | F11 | F | a fazer | — | — |
+| 243 | Testar a restauração da cópia de segurança externa | F11 | F | a fazer | — | — |
+| 244 | Medir o período de silêncio e calibrar os limites | F11 | F | a fazer | — | — |
+| 245 | Fazer o aceite painel a painel com o dono | F11 | F | a fazer | — | — |
+| 246 | Publicar a tela no endereço definitivo | F11 | F | a fazer | — | — |
+| 247 | Vigiar o próprio painel e o resumo das 8h | F11 | F | a fazer | — | — |
+| 248 | Escrever o manual de operação e de incidentes | F11 | F | a fazer | — | — |
+| 249 | Escrever o guia de uso para o dono | F11 | F | a fazer | — | — |
+| 250 | Encerrar a V1: manual do ecossistema, pendências e relatório final | F11 | F | a fazer | — | — |
