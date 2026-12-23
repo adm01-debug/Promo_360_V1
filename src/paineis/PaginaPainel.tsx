@@ -3,9 +3,9 @@ import { useParams } from 'react-router-dom'
 import { useAcesso } from '../auth/contexto'
 import { podeVerPainel } from '../auth/permissoes'
 import { EMPRESAS, PERIODOS, rotuloDe, useFiltros } from '../casca/filtros'
+import { obterFicha, type FichaObtida } from '../dados/fonteDasFichas'
 import { CLASSE_DO_TOM, SEM_DADO, tomDoEstado } from './estado'
 import {
-  carregarFicha,
   gruposDeAlerta,
   painelPorSlug,
   separarIndicador,
@@ -13,7 +13,7 @@ import {
   type PainelDoCatalogo,
 } from './fichas'
 
-type Carga = { slug: string; ficha: Ficha } | { slug: string; erro: string }
+type Carga = { slug: string; obtida: FichaObtida } | { slug: string; erro: string }
 
 function Selo({ children, classe }: { children: string; classe: string }) {
   return (
@@ -135,13 +135,29 @@ function ConteudoDoPainel({ ficha }: { ficha: Ficha }) {
   )
 }
 
+/** Sem a ficha (a porta do banco ainda não foi publicada): só o nome do painel e o estado, em cinza. */
+function PainelAguardando({ painel, estado }: { painel: PainelDoCatalogo; estado: string }) {
+  return (
+    <article className="flex max-w-6xl flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-semibold tracking-tight">{painel.nome}</h1>
+        <Selo classe={CLASSE_DO_TOM[tomDoEstado(estado)]}>{estado}</Selo>
+      </div>
+      <p className="text-sm text-suave">
+        O conteúdo deste painel é entregue pelo banco, só a quem entrou com as duas etapas. Essa ligação ainda não
+        foi publicada.
+      </p>
+    </article>
+  )
+}
+
 function PainelCarregado({ painel }: { painel: PainelDoCatalogo }) {
   const [carga, setCarga] = useState<Carga | null>(null)
 
   useEffect(() => {
     let vigente = true
-    carregarFicha(painel).then(
-      (ficha) => vigente && setCarga({ slug: painel.slug, ficha }),
+    obterFicha(painel.n).then(
+      (obtida) => vigente && setCarga({ slug: painel.slug, obtida }),
       (falha: unknown) =>
         vigente && setCarga({ slug: painel.slug, erro: falha instanceof Error ? falha.message : String(falha) }),
     )
@@ -164,7 +180,8 @@ function PainelCarregado({ painel }: { painel: PainelDoCatalogo }) {
       </p>
     )
   }
-  return <ConteudoDoPainel ficha={carga.ficha} />
+  if (carga.obtida.estado !== 'pronta') return <PainelAguardando painel={painel} estado={carga.obtida.estado} />
+  return <ConteudoDoPainel ficha={carga.obtida.ficha} />
 }
 
 export function PaginaPainel() {
