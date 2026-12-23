@@ -44,11 +44,11 @@ set search_path = ''
 as $$
   select k #>> '{}'
   from jsonb_path_query(coalesce(p_corpo, '{}'::jsonb), '$.** ? (@.type() == "object").keyvalue().key') k
-  where lower(k #>> '{}') ~ '(^|_)(cpf|rg|nome|email|e_mail|telefone|celular|whatsapp|endereco|cep|nascimento|chave_pix|pix|senha|token|salario)($|_)'
+  where lower(k #>> '{}') ~ '(^|_)(cpf|rg|nome|email|e_mail|telefone|celular|whatsapp|endereco|cep|nascimento|chave_pix|pix|senha|token|salario)($|_)|^(agente|recebido_por|responsavel_nome)$'
   limit 1;
 $$;
 comment on function ingestao.campo_proibido(jsonb) is
-  'Primeiro campo com nome de dado pessoal (cpf, nome, e-mail, telefone, endereço, chave pix…) em qualquer nível do corpo de um aviso; nulo se não houver.';
+  'Primeiro campo com nome de dado pessoal (cpf, nome, e-mail, telefone, endereço, chave pix, agente, recebido_por…) em qualquer nível do corpo de um aviso; nulo se não houver.';
 revoke execute on function ingestao.campo_proibido(jsonb) from public;
 
 -- Devolve novo, repetido, tipo_nao_aceito ou dado_proibido.
