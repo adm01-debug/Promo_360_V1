@@ -538,6 +538,13 @@
       "lote": "F4-6",
       "etapa": "106",
       "aplicada_em_producao": "2026-12-24"
+    },
+    {
+      "nome": "20261230000000_alertas_ligados.sql",
+      "md5": "f214eced4f865d21eda961def6c55025",
+      "lote": "F4-2",
+      "etapa": "095",
+      "aplicada_em_producao": null
     }
   ]
 }
