@@ -21,7 +21,7 @@ function Endereco() {
 function montar(entrada: string, props: Partial<Parameters<typeof Topo>[0]> = {}) {
   const pagina = (
     <>
-      <Topo aoSair={() => {}} trilhoRecolhido={false} aoAlternarTrilho={() => {}} paineis={PAINEIS} {...props} />
+      <Topo trilhoRecolhido={false} aoAlternarTrilho={() => {}} paineis={PAINEIS} {...props} />
       <Endereco />
     </>
   )
@@ -106,15 +106,14 @@ describe('Topo', () => {
     expect(localStorage.getItem('promo360.vidro')).toBe('desligado')
   })
 
-  it('traz estado da atualização, Sair e recolher; a saudação fica no cabeçalho do painel; nenhum botão de saída de dado', () => {
-    const aoSair = vi.fn()
+  // O "Sair" foi para o pé da barra lateral (como na referência): quem o testa é o TrilhoLateral.
+  it('traz estado da atualização e recolher; o Sair não fica no topo; a saudação fica no cabeçalho do painel; nenhum botão de saída de dado', () => {
     const aoAlternarTrilho = vi.fn()
-    const { container } = montar('/painel/gravacao', { aoSair, aoAlternarTrilho, agora: new Date('2026-12-23T17:00:00Z') })
+    const { container } = montar('/painel/gravacao', { aoAlternarTrilho, agora: new Date('2026-12-23T17:00:00Z') })
     expect(screen.queryByText('Boa tarde')).toBeNull()
     expect(container.querySelector('[data-ultima-atualizacao]')?.textContent).toBe('dados: aguardando implantação')
-    fireEvent.click(screen.getByRole('button', { name: 'Sair' }))
+    expect(screen.queryByRole('button', { name: 'Sair' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Recolher a barra lateral' }))
-    expect(aoSair).toHaveBeenCalledTimes(1)
     expect(aoAlternarTrilho).toHaveBeenCalledTimes(1)
     expect(container.textContent).not.toMatch(/exportar|baixar|imprimir|copiar/i)
   })
