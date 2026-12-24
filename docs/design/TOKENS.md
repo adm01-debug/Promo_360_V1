@@ -73,3 +73,29 @@ O plano chama estes tokens de "vidro". Por decisão do dono (Q91) o valor é o c
 | "destaque em preto" | destaque verde-limão `#9ae600` | Q92 |
 | "vidro fosco com desfoque" | cartão sólido, sem desfoque | Q91, `REFERENCIA-VISUAL.md` |
 | raio 28 px e 14 px | 20 px e 10 px | `REFERENCIA-VISUAL.md`, item "Cartão" |
+
+## Passada de fidelidade (23–27/12/2026): medidas adotadas da referência
+
+Os valores abaixo foram medidos na referência e passaram a valer nos nossos tokens e componentes. O código é nosso: nenhum HTML, CSS, nome de classe, ícone, imagem ou texto do template entrou no repositório.
+
+| O quê | Medida adotada |
+|---|---|
+| Moldura da janela | recuo de 8 px (16 px a partir de 1500 px de largura), raio 22 px, aro de 1 px em degradê |
+| Barra lateral | 216 px (248 px em janela larga); recolhida 76 px com item de 48 px; item com altura mínima de 44 px, texto 14 px, raio 12 px, ícone 20 px; item ativo com lavagem na cor de destaque, brilho e aro em degradê |
+| Topo | 70 px de altura; botões de 40 × 40 px com ícone de 24 px; busca de 204 × 42 px (228 px em janela larga) |
+| Cartão | raio 20 px, respiro 20 px (24 px no cartão largo); cinco camadas: brilho em diagonal, dois reflexos, degradê e aro em degradê na borda de 1 px; halo de borda |
+| Grade | vão de 14 px; 1ª linha `1,586fr 0,981fr 0,933fr` (mín. 376 px); 2ª linha `1fr 1fr 1,03fr` (mín. 302 px); linha de dois `0,786fr 1fr` (mín. 245 px); duas colunas a partir de 680 px e três a partir de 1080 px **da largura do conteúdo** |
+| Texto | título da página 34 px médio; título de cartão 18 px seminegrito; número grande 28 px seminegrito com unidade de 16 px; rótulo 13 px; descrição 15 px com entrelinha 1,7 |
+| Disco de ícone | 36 px (34 e 46 nas variantes), degradê de três paradas, anel cônico, brilho radial; desenho de 22 px com traço 2,25, em degradê vertical e sombra de 2 px; tons destaque, âmbar e neutro |
+| Painel interno de vidro | raio 16 px, respiro 19 px, desfoque de 8 px |
+| Seletor em pílula | raio total, fundo de realce, texto 14 px médio |
+| Linha de lista | raio 11 px, fundo de relevo, título 14,5 px, apoio 12,5 px |
+| Anel | caixa de 160, raios 74 / 57 / 40, traço 12 com ponta redonda, trilha discreta, brilho de 6 px |
+| Rosca | caixa de 190, raio 76, traço 38, total no centro |
+| Barras | até 18 px de largura, topo redondo, degradê vertical; a mais recente em destaque pleno |
+| Linha | traço 2 px, curva suave, área em degradê de 28% a 0, grade tracejada `4 4`, pontos de 8 px com aura (o mais recente maior) |
+| Rótulo flutuante | raio 8 px, 12 px médio, seta de 8 px |
+
+Ajustes por contraste (o medido reprovava para texto): `--suave` no claro ficou `104 105 105` (medido `109 110 110`); o traço fantasma passou de 20% para 14% de opacidade.
+
+O que não foi trazido, de propósito: a ilustração do corpo e os banners com foto (no lugar do desenho, o cartão largo leva o disco de ícone do painel em tamanho grande), a bandeira de idioma e o retrato do usuário.

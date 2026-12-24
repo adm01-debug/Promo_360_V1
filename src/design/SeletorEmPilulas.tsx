@@ -9,7 +9,7 @@ interface Propriedades<T extends string> {
 /** Seletor em pílulas dentro do cartão (janela do gráfico). Botões nativos: Tab e Enter funcionam. */
 export function SeletorEmPilulas<T extends string>({ rotulo, opcoes, valor, aoMudar }: Propriedades<T>) {
   return (
-    <div role="group" aria-label={rotulo} data-seletor-em-pilulas className="inline-flex rounded-pilula border border-borda bg-relevo p-0.5">
+    <div role="group" aria-label={rotulo} data-seletor-em-pilulas className="pilula-seletor inline-flex shrink-0 p-[3px]">
       {opcoes.map((opcao) => {
         const ativa = opcao.id === valor
         return (
@@ -18,8 +18,8 @@ export function SeletorEmPilulas<T extends string>({ rotulo, opcoes, valor, aoMu
             type="button"
             aria-pressed={ativa}
             onClick={() => aoMudar(opcao.id)}
-            className={`min-h-8 rounded-pilula px-3 text-legenda font-semibold ${
-              ativa ? 'bg-superficie text-texto shadow-sombra-1' : 'text-suave hover:text-texto'
+            className={`min-h-[30px] rounded-pilula px-3 text-rotulo font-medium ${
+              ativa ? 'bg-superficie text-texto shadow-sombra-1' : 'text-texto-secundario hover:text-texto'
             }`}
           >
             {opcao.rotulo}

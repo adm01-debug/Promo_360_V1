@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { caminhoDaAreaSuave, caminhoSuave } from './graficos/geometria'
 
 /** A forma do gráfico que o lugar vai ter quando a fonte for ligada. */
 export type TipoDeSilhueta = 'barras' | 'linha' | 'anel' | 'medidor' | 'rosca' | 'barra-meta'
@@ -10,6 +10,7 @@ interface Propriedades {
   className?: string
 }
 
+/** Contorno do traço fantasma nos desenhos em SVG. */
 const TRACO = {
   fill: 'none',
   stroke: 'currentColor',
@@ -20,102 +21,119 @@ const TRACO = {
   vectorEffect: 'non-scaling-stroke',
 } as const
 
-/** Alturas fixas do desenho: é só a forma, igual em todo cartão — não vem de dado nenhum. */
-const BARRAS = [0.42, 0.62, 0.5, 0.74, 0.58, 0.82, 0.66, 0.9, 0.72, 0.56, 0.8, 0.68]
-const LINHA = 'M2 60 C 24 58, 34 40, 56 44 S 92 62, 114 46 S 150 18, 172 30 S 214 34, 238 12'
+/** Alturas e pontos fixos do desenho: é só a forma, igual em todo cartão — não vem de dado nenhum. */
+const BARRAS = [0.5, 0.66, 0.58, 0.74, 0.62, 0.82, 0.7, 0.9, 0.76]
+const LINHA = [
+  [3, 74],
+  [19, 60],
+  [35, 68],
+  [51, 52],
+  [67, 56],
+  [83, 38],
+  [97, 24],
+].map(([x, y], indice) => ({ x: x ?? 0, y: y ?? 0, indice }))
 
-function arco(cx: number, cy: number, raio: number, de: number, ate: number): string {
-  const ponto = (graus: number) => {
-    const rad = ((graus - 90) * Math.PI) / 180
-    return `${(cx + raio * Math.cos(rad)).toFixed(2)} ${(cy + raio * Math.sin(rad)).toFixed(2)}`
-  }
-  return `M${ponto(de)} A${raio} ${raio} 0 ${ate - de > 180 ? 1 : 0} 1 ${ponto(ate)}`
+/** Raios dos três anéis e da rosca: os mesmos dos gráficos com valor (`Anel` e `Rosca`). */
+const ANEIS = [74, 57, 40] as const
+
+function Grade() {
+  return (
+    <span className="absolute inset-0 flex flex-col justify-between">
+      <span className="linha-da-grade" />
+      <span className="linha-da-grade" />
+      <span className="linha-da-grade" />
+      <span className="linha-da-grade" />
+    </span>
+  )
 }
 
 /**
- * Silhueta do gráfico em traço fantasma: contorno pontilhado, sem valor, sem eixo e sem número.
+ * Silhueta do gráfico em traço fantasma: a mesma construção do gráfico com valor (anel de traço grosso,
+ * rosca, barras de topo arredondado, linha com pontos sobre a grade pontilhada), só que na cor da trilha
+ * e com o contorno pontilhado — sem valor, sem eixo e sem número.
  * É só decoração (`aria-hidden`): quem diz o estado é o texto ao lado ("aguardando implantação").
  */
 export function Silhueta({ tipo, formato = 'faixa', className = '' }: Propriedades) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
-  const degrade = `p360-fantasma-${id}`
-  const redondo = tipo === 'anel' || tipo === 'medidor' || tipo === 'rosca'
-  const estica = !redondo && formato === 'faixa'
-  const caixa = redondo ? (tipo === 'medidor' ? '0 0 120 70' : '0 0 80 80') : tipo === 'barra-meta' ? '0 0 240 40' : '0 0 240 72'
+  const comum = { 'aria-hidden': true, 'data-silhueta': tipo, 'data-formato': formato } as const
+
+  if (tipo === 'barras') {
+    return (
+      <span {...comum} className={`relative block text-suave/60 ${className}`.trim()}>
+        <Grade />
+        <span className="absolute inset-0 flex items-end justify-between px-1.5">
+          {BARRAS.map((altura, i) => (
+            <span
+              key={i}
+              className="w-[18px] max-w-[9%] rounded-pilula border border-dashed border-current bg-trilha"
+              style={{ height: `${altura * 100}%` }}
+            />
+          ))}
+        </span>
+      </span>
+    )
+  }
+
+  if (tipo === 'linha') {
+    return (
+      <span {...comum} className={`relative block text-suave/60 ${className}`.trim()}>
+        <Grade />
+        <svg focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+          <path d={caminhoDaAreaSuave(LINHA, 100)} stroke="none" fill="currentColor" className="text-trilha" fillOpacity={0.55} />
+          <path d={caminhoSuave(LINHA)} {...TRACO} strokeWidth={1.5} />
+        </svg>
+        {LINHA.map((ponto) => (
+          <span
+            key={ponto.indice}
+            className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-pilula border border-dashed border-current bg-trilha"
+            style={{ left: `${ponto.x}%`, top: `${ponto.y}%` }}
+          />
+        ))}
+      </span>
+    )
+  }
+
+  if (tipo === 'barra-meta') {
+    return (
+      <span {...comum} className={`relative flex items-center text-suave/60 ${className}`.trim()}>
+        <span className="relative h-4 w-full rounded-pilula border border-dashed border-current bg-trilha">
+          <span className="absolute inset-y-0 left-[40%] border-l border-dashed border-current" />
+          <span className="absolute inset-y-0 left-[62%] border-l border-dashed border-current" />
+        </span>
+        <span className="absolute inset-y-0 left-[84%] w-0.5 rounded-pilula bg-current" />
+      </span>
+    )
+  }
+
+  if (tipo === 'medidor') {
+    return (
+      <svg {...comum} focusable="false" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" className={`block text-suave/60 ${className}`.trim()}>
+        <path d="M6 82 A74 74 0 0 1 154 82" fill="none" stroke="currentColor" className="text-trilha" strokeWidth={12} strokeLinecap="round" />
+        <path d="M6 82 A74 74 0 0 1 154 82" {...TRACO} />
+        <path d="M80 82 L80 30" {...TRACO} strokeDasharray="1 4" />
+        <circle cx={80} cy={82} r={4} {...TRACO} strokeDasharray="0" />
+      </svg>
+    )
+  }
+
+  if (tipo === 'rosca') {
+    return (
+      <svg {...comum} focusable="false" viewBox="0 0 190 190" preserveAspectRatio="xMidYMid meet" className={`block text-suave/60 ${className}`.trim()}>
+        <circle cx={95} cy={95} r={76} fill="none" stroke="currentColor" className="text-trilha" strokeWidth={38} />
+        <circle cx={95} cy={95} r={94.4} {...TRACO} />
+        <circle cx={95} cy={95} r={57.6} {...TRACO} />
+        <path d="M95 0.6 V37.4 M176.7 142.2 L144.8 123.8 M13.3 142.2 L45.2 123.8" {...TRACO} />
+      </svg>
+    )
+  }
 
   return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      data-silhueta={tipo}
-      viewBox={caixa}
-      preserveAspectRatio={estica ? 'none' : 'xMidYMid meet'}
-      className={`block text-suave/60 ${className}`.trim()}
-    >
-      <defs>
-        <linearGradient id={degrade} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="currentColor" stopOpacity={0.16} className="text-destaque" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity={0} className="text-destaque" />
-        </linearGradient>
-      </defs>
-
-      {tipo === 'barras' &&
-        BARRAS.map((altura, i) => {
-          const largura = 240 / BARRAS.length
-          const h = altura * 62
-          return (
-            <rect
-              key={i}
-              x={i * largura + largura * 0.22}
-              y={70 - h}
-              width={largura * 0.56}
-              height={h}
-              rx={4}
-              {...TRACO}
-              fill={`url(#${degrade})`}
-            />
-          )
-        })}
-
-      {tipo === 'linha' && (
-        <>
-          <path d="M2 24 H238 M2 46 H238 M2 68 H238" {...TRACO} strokeDasharray="1 6" opacity={0.6} />
-          <path d={`${LINHA} L238 70 L2 70 Z`} fill={`url(#${degrade})`} stroke="none" />
-          <path d={LINHA} {...TRACO} strokeWidth={1.5} />
-        </>
-      )}
-
-      {tipo === 'anel' && (
-        <>
-          <circle cx={40} cy={40} r={31} {...TRACO} strokeWidth={7} strokeDasharray="2 5" opacity={0.55} />
-          <circle cx={40} cy={40} r={19} {...TRACO} strokeWidth={5} strokeDasharray="2 5" opacity={0.4} />
-        </>
-      )}
-
-      {tipo === 'rosca' && (
-        <>
-          <path d={arco(40, 40, 30, 6, 136)} {...TRACO} strokeWidth={9} strokeDasharray="2 5" opacity={0.6} />
-          <path d={arco(40, 40, 30, 148, 244)} {...TRACO} strokeWidth={9} strokeDasharray="2 5" opacity={0.45} />
-          <path d={arco(40, 40, 30, 256, 354)} {...TRACO} strokeWidth={9} strokeDasharray="2 5" opacity={0.3} />
-        </>
-      )}
-
-      {tipo === 'medidor' && (
-        <>
-          <path d={arco(60, 62, 50, -90, 90)} {...TRACO} strokeWidth={9} strokeDasharray="2 5" opacity={0.55} />
-          <path d="M60 62 L60 22" {...TRACO} strokeDasharray="1 4" />
-          <circle cx={60} cy={62} r={3.5} {...TRACO} strokeDasharray="0" />
-        </>
-      )}
-
-      {tipo === 'barra-meta' && (
-        <>
-          <rect x={1} y={12} width={238} height={16} rx={8} {...TRACO} />
-          <rect x={1} y={12} width={96} height={16} rx={8} fill={`url(#${degrade})`} stroke="none" />
-          <path d="M97 12 V28 M150 12 V28" {...TRACO} strokeDasharray="1 3" />
-          <path d="M200 4 V36" {...TRACO} strokeDasharray="0" strokeWidth={1.5} />
-        </>
-      )}
+    <svg {...comum} focusable="false" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet" className={`block text-suave/60 ${className}`.trim()}>
+      {ANEIS.map((raio) => (
+        <g key={raio}>
+          <circle cx={80} cy={80} r={raio} fill="none" stroke="currentColor" className="text-trilha" strokeWidth={12} />
+          <circle cx={80} cy={80} r={raio} {...TRACO} />
+        </g>
+      ))}
     </svg>
   )
 }
@@ -127,7 +145,7 @@ export function TracoFantasma({ largura = '4rem', alto = false }: { largura?: st
       aria-hidden="true"
       data-traco-fantasma
       style={{ width: largura }}
-      className={`inline-block max-w-full rounded-pilula bg-suave/20 align-middle ${alto ? 'h-5' : 'h-2.5'}`}
+      className={`inline-block max-w-full rounded-pilula bg-suave/[0.14] align-middle ${alto ? 'h-5' : 'h-2.5'}`}
     />
   )
 }

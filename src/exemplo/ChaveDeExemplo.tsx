@@ -1,6 +1,6 @@
 import { Icone } from '../design/Icone'
 import { useEstadoDoExemplo } from './contexto'
-import { definirModoDeExemplo, ROTULO_DA_CHAVE } from './modo'
+import { definirModoDeExemplo, ROTULO_CURTO_DA_CHAVE, ROTULO_DA_CHAVE } from './modo'
 
 /** Chave do modo de exemplo. Só aparece para o perfil master; nasce desligada a cada carga da página. */
 export function ChaveDeExemplo() {
@@ -11,18 +11,21 @@ export function ChaveDeExemplo() {
       type="button"
       role="switch"
       aria-checked={ligado}
+      aria-label={ROTULO_DA_CHAVE}
+      title={ROTULO_DA_CHAVE}
       data-chave-de-exemplo
       onClick={() => definirModoDeExemplo(!ligado)}
-      className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-pilula border px-3 text-legenda font-semibold ${
-        ligado ? 'border-transparent bg-destaque text-sobre-destaque' : 'border-borda-controle text-texto hover:bg-relevo'
+      className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-pilula px-3.5 text-rotulo font-medium ${
+        ligado ? 'bg-destaque text-sobre-destaque' : 'pilula-seletor hover:text-texto'
       }`}
     >
       <Icone nome="exemplo" tamanho={16} />
-      {ROTULO_DA_CHAVE}
-      <span
-        aria-hidden="true"
-        className={`relative h-4 w-7 rounded-pilula ${ligado ? 'bg-sobre-destaque/30' : 'bg-suave/30'}`}
-      >
+      {/* O rótulo inteiro só cabe no topo em tela larga; estreita, fica a forma curta (o nome lido é o inteiro). */}
+      <span className="hidden min-[1700px]:inline">{ROTULO_DA_CHAVE}</span>
+      <span aria-hidden="true" className="min-[1700px]:hidden">
+        {ROTULO_CURTO_DA_CHAVE}
+      </span>
+      <span aria-hidden="true" className={`relative h-4 w-7 rounded-pilula ${ligado ? 'bg-sobre-destaque/30' : 'bg-suave/30'}`}>
         <span className={`absolute top-0.5 h-3 w-3 rounded-pilula ${ligado ? 'left-3.5 bg-sobre-destaque' : 'left-0.5 bg-suave'}`} />
       </span>
     </button>

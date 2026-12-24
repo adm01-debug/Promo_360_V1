@@ -23,7 +23,7 @@ interface Propriedades extends HTMLAttributes<HTMLElement> {
 export function Superficie({
   nivel = 'vidro',
   como: Elemento = 'div',
-  respiro = 'amplo',
+  respiro = 'normal',
   className = '',
   children,
   ...resto

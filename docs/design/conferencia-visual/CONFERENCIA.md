@@ -83,6 +83,32 @@ Nenhuma linha "corrigir" em aberto.
 | No catálogo, o selo dizia "atualizado há 342 dias" | horas de demonstração contadas a partir da abertura da página |
 | Na gaveta, a lista de fontes vinha alinhada à direita em bloco | fontes em lista própria |
 
+## Passada de fidelidade à referência (27/12/2026)
+
+34 imagens (17 por tema), geradas por `npx tsx scripts/capturar-telas.ts`. Entraram duas telas novas por tema: `trilho-recolhido-*.png` (barra lateral recolhida) e `exemplo-trilho-recolhido-*.png` (Gravação com dados de exemplo e barra recolhida, o mesmo enquadramento da referência).
+
+Comparações lado a lado (referência × nosso) foram montadas fora do repositório e olhadas uma a uma: cartão, disco de ícone, barra lateral aberta e recolhida, topo e gráficos, no claro e no escuro.
+
+| Achado na conferência | Correção |
+|---|---|
+| Com a chave de exemplo, o topo quebrava em duas linhas a 1440 px | uma linha só: seletores em pílula que encolhem, rótulo curto da chave abaixo de 1700 px, "Sair" no pé da barra lateral (como na referência) |
+| Cartão grande do primeiro número com vão no meio | texto em cima e o gráfico ocupando o resto do cartão |
+| Título da página saía na cor do fundo | o tamanho do título tinha o mesmo nome de uma cor; renomeado |
+| Selo de estado e desenho grande se sobrepunham no cartão largo | selo ao lado da saudação; desenho menor, no canto |
+| Com a faixa de exemplo, o "Sair" da barra lateral ficava encoberto | a barra termina antes da faixa |
+| Na captura de página inteira, a moldura cobria o meio da página | a máscara da moldura cobre só o recuo e os cantos |
+| "Ver todos" deixava um vão na segunda linha | botão fora da grade |
+| Total da rosca não cabia no miolo | texto do centro e da legenda menores |
+
+O que ainda difere da referência, e por quê:
+
+- Cartão largo sem ilustração: a figura do corpo não foi trazida; no lugar vai o disco de ícone do painel.
+- Topo com mais itens (empresa, período, estado dos dados, chave de exemplo, modo desempenho): são funções nossas; a referência só tem busca, tema, avisos e conta.
+- Barra lateral com 13 painéis em grupos e ponto de semáforo por painel; a referência tem 10 itens sem grupo.
+- Cartões de número trazem meta, comparação, origem e a marca "exemplo": regras da casa (todo número diz de onde veio).
+- No claro, `--suave` é um pouco mais escuro que o medido, para passar no contraste de texto.
+- Sem dado, os gráficos aparecem em silhueta pontilhada; a referência sempre tem valor.
+
 ## Teclado (roteiro da etapa 029, no navegador)
 
 Resultado gravado em `teclado.json` pela mesma execução.
@@ -105,4 +131,5 @@ Resultado gravado em `teclado.json` pela mesma execução.
 - Tela de entrada com o formulário e a segunda etapa.
 - A casca com sessão real (o caminho publicado); a prévia usa os mesmos componentes, com um acesso de faz de conta.
 - Gravação de desempenho no navegador (etapa 015).
-- Outros navegadores além do Chromium; larguras abaixo de 1280 px.
+- Outros navegadores além do Chromium; larguras abaixo de 1280 px e acima de 1440 px (a moldura de 16 px e a barra de 248 px não foram capturadas).
+- Barra lateral aberta no escuro contra a referência: não há captura da referência nesse estado.

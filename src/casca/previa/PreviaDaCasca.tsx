@@ -63,7 +63,7 @@ export default function PreviaDaCasca() {
         </Routes>
         <p
           role="note"
-          className="fixed bottom-3 right-3 z-40 rounded-pilula bg-texto px-3 py-1.5 text-legenda font-semibold text-superficie shadow-sombra-2"
+          className="fixed bottom-5 right-5 z-50 rounded-pilula bg-texto px-3 py-1.5 text-legenda font-semibold text-superficie shadow-sombra-2"
         >
           {AVISO_DA_PREVIA}
         </p>
