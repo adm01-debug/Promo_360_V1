@@ -1,7 +1,7 @@
 -- Correções: item recusado é pedido de novo; aviso recebido é tratado; a api informa o estado da fonte.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(13);
+select plan(18);
 select teste.criar_personagens();
 
 -- 19. Item recusado: a porta volta a ser chamada sem `desde`, no máximo uma vez por hora.
@@ -24,9 +24,24 @@ select 'simulador', max(id), 'chave_nao_casa', now() - interval '1 hour' from in
 select is(pg_temp.coletar(), 'completa', 'item recusado: pede o retrato completo de novo');
 select is(pg_temp.coletar(), 'incremental', 'e não insiste a cada minuto');
 
+update ingestao.execucao_coleta set disparada_em = disparada_em - interval '13 hours' where fonte = 'simulador';
+delete from ingestao.rejeitado where fonte = 'simulador';
+select is(pg_temp.coletar(), 'completa', 'sem recusa, ainda assim o retrato completo volta antes de a leitura vencer');
+
+-- Feriado: o nome da data entra; dado pessoal continua recusado.
+update ingestao.fonte set tipos_aceitos = array['calendario.feriado.criado', 'acesso.revogar'] where codigo = 'dp';
+select is(ingestao.registrar_evento('00000000-0000-4000-8000-000000000c03', 'dp', 'calendario.feriado.criado', '1', now(), null,
+  '{"ids": {}, "dados": {"dp_feriado_id": "f1", "data": "2027-09-07", "nome": "Independência", "origem": "nacional"}}'), 'novo', 'feriado com nome é aceito');
+select is(ingestao.registrar_evento('00000000-0000-4000-8000-000000000c04', 'dp', 'calendario.feriado.criado', '1', now(), null,
+  '{"dados": {"nome": "x", "email": "a@b.c"}}'), 'dado_proibido', 'feriado com outro dado pessoal é recusado');
+select is(ingestao.registrar_evento('00000000-0000-4000-8000-000000000c05', 'dp', 'calendario.feriado.criado', '1', now(), null,
+  '{"dados": {"nome": {"cpf": "0"}}}'), 'dado_proibido', 'nome que não é texto não esconde nada');
+select is(ingestao.registrar_evento('00000000-0000-4000-8000-000000000c06', 'dp', 'acesso.revogar', '1', now(), null,
+  '{"dados": {"nome": "Fulano Fictício"}}'), 'dado_proibido', 'fora do feriado, nome continua recusado');
+
 -- 5. Aviso recebido.
 update ingestao.fonte set tipos_aceitos = array['gravacao.concluida'] where codigo = 'fast';
-update ingestao.fonte set tipos_aceitos = array['acesso.revogar'] where codigo = 'dp';
+update ingestao.fonte set tipos_aceitos = array['acesso.revogar', 'acesso.provisionar'] where codigo = 'dp';
 select ingestao.registrar_evento('00000000-0000-4000-8000-000000000c01', 'fast', 'gravacao.concluida', '1', now(), null, '{}');
 select ingestao.registrar_evento('00000000-0000-4000-8000-000000000c02', 'dp', 'acesso.revogar', '1', now(), null, '{"ids": {"dp_colaborador_id": "x"}}');
 select is((select count(*)::integer from cron.job where jobname = 'processar-avisos-recebidos'), 1, 'há rotina consumidora');
@@ -36,11 +51,13 @@ select is((select resultado || ' · ' || (processado_em is not null) from ingest
 select is((select resultado || ' · ' || (processado_em is not null) from ingestao.evento_recebido where tipo = 'acesso.revogar'),
           'recebido · false', 'aviso que pede ação sem regra decidida fica pendente');
 select is((select count(*)::integer from alerta.pendencia where causa = 'avisos:sem_tratamento' and resolvida_em is null), 1, 'e aparece na lista de atenção');
-update ingestao.evento_recebido set recebido_em = now() - interval '91 days' where tipo = 'acesso.revogar';
+select ingestao.registrar_evento('00000000-0000-4000-8000-000000000c07', 'dp', 'acesso.provisionar', '1', now(), null, '{}');
+update ingestao.evento_recebido set recebido_em = now() - interval '91 days' where fonte = 'dp';
 select ingestao.processar_eventos();
 select ingestao.limpar();
-select is((select count(*)::integer from ingestao.evento_recebido where tipo = 'acesso.revogar'), 0, 'e não fica guardado para sempre');
-select is((select count(*)::integer from alerta.pendencia where causa = 'avisos:sem_tratamento' and resolvida_em is null), 0, 'a pendência fecha junto');
+select is((select count(*)::integer from ingestao.evento_recebido where tipo = 'acesso.provisionar'), 0, 'provisionamento velho não fica guardado para sempre');
+select is((select string_agg(tipo, ',' order by tipo) from ingestao.evento_recebido where processado_em is null and corpo is not null),
+          'acesso.revogar,calendario.feriado.criado', 'revogação e feriado nunca somem sozinhos');
 
 -- 7. Fonte muda: a api diz o estado da fonte e até quando o número vale.
 update medida.indicador set fonte = 'simulador' where codigo = 'P07.E.01';

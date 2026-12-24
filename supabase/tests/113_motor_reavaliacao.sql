@@ -2,7 +2,7 @@
 -- de outro período não vale; a confirmação por tempo não atravessa buraco de dado.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(13);
+select plan(14);
 select teste.criar_personagens();
 delete from alerta.atencao; delete from alerta.entrega; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
 delete from alerta.sinal_critico; delete from medida.serie_diaria; delete from medida.valor_atual; delete from medida.estado_semaforo;
@@ -30,6 +30,8 @@ select pg_temp.ler('P12.F1.I01', (select setor from t), 20, timestamptz '2027-01
 select alerta.avaliar(timestamptz '2027-01-04 20:01-03');
 select is((select suprimida_por || ' · ' || (select count(*) from alerta.entrega) from alerta.ocorrencia where regra = 'A-P12-G3-01'),
           'fora_da_escala · 0', 'aberta fora da escala: suprimida e sem aviso');
+select alerta.avaliar(timestamptz '2027-01-05 10:00-03');
+select is((select suprimida_por from alerta.ocorrencia where regra = 'A-P12-G3-01'), 'fora_da_escala', 'leitura de ontem não derruba a supressão de manhã');
 select pg_temp.ler('P12.F1.I01', (select setor from t), 20, timestamptz '2027-01-05 10:00-03');
 select alerta.avaliar(timestamptz '2027-01-05 10:01-03');
 select is((select coalesce(suprimida_por, 'nenhuma') from alerta.ocorrencia where regra = 'A-P12-G3-01'), 'nenhuma', 'a supressão cai quando o contexto muda');

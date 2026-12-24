@@ -20,7 +20,8 @@ update config.parametro set descricao = 'Tolerância depois da hora do resumo di
        fonte = 'plano, etapa 104 (15 minutos depois do resumo)' where chave = 'motor.vigia_resumo_tolerancia_min';
 select set_config('p360.motivo', '', false);
 
--- Aviso velho ou de ocorrência já encerrada não sai: fica "expirado", com o motivo.
+-- Aviso velho ou de ocorrência já encerrada não sai: fica "expirado", com o motivo. Exceção: risco físico e
+-- furto saem mesmo depois de a condição passar (ela pode durar um minuto); só o prazo os vence.
 create function alerta.expirar_fila() returns integer
 language plpgsql
 security definer
@@ -30,24 +31,27 @@ declare
   v_n integer;
 begin
   perform ingestao.exigir_rotina();
-  with vencida as (
-    select e.id,
-           exists (select 1 from alerta.ocorrencia o where o.id = e.ocorrencia and o.encerrada_em is not null) as encerrada
+  with sem_efeito as (
+    select o.id
+    from alerta.ocorrencia o join alerta.regra r on r.codigo = o.regra
+    where o.encerrada_em is not null and not r.seguranca_fisica and r.grupo_destinatario is distinct from 'risco_furto'
+  ), vencida as (
+    select e.id, exists (select 1 from sem_efeito s where s.id = e.ocorrencia) as encerrada
     from alerta.entrega e
     where e.estado in ('pendente', 'aguardando_porta')
-      and (exists (select 1 from alerta.ocorrencia o where o.id = e.ocorrencia and o.encerrada_em is not null)
+      and (exists (select 1 from sem_efeito s where s.id = e.ocorrencia)
         or e.criada_em < clock_timestamp() - make_interval(mins => config.valor_numerico('motor.validade_' || e.tipo || '_min')::integer))
   )
   update alerta.entrega e set estado = 'expirado', proxima_tentativa_em = null,
          erro = case when v.encerrada then 'ocorrência encerrada antes do envio'
                      when e.estado = 'aguardando_porta' then 'sem canal: prazo vencido antes de existir a porta de envio'
                      else 'prazo de envio vencido' end
-  from vencida v where v.id = e.id;
+  from vencida v where v.id = e.id and e.estado in ('pendente', 'aguardando_porta');
   get diagnostics v_n = row_count;
   return v_n;
 end;
 $$;
-comment on function alerta.expirar_fila() is 'Expira o aviso que passou do prazo do seu tipo (motor.validade_<tipo>_min) ou cuja ocorrência já encerrou.';
+comment on function alerta.expirar_fila() is 'Expira o aviso que passou do prazo do seu tipo (motor.validade_<tipo>_min) ou cuja ocorrência já encerrou (menos risco físico e furto).';
 revoke execute on function alerta.expirar_fila() from public;
 grant execute on function alerta.expirar_fila() to service_role;
 

@@ -492,21 +492,21 @@
     },
     {
       "nome": "20261228000000_motor_reavaliacao.sql",
-      "md5": "0aa94a485b72fc2467a3bc1fa71456ce",
+      "md5": "697876bbdcff72345c64a77d1aa59c52",
       "lote": "F4-2",
       "etapa": "095",
       "aplicada_em_producao": null
     },
     {
       "nome": "20261228000100_fila_validade.sql",
-      "md5": "8b55c403acc670d8a2ae12e33a133ac5",
+      "md5": "f883ce235f4cbaf63a4ec367bd374b93",
       "lote": "F4-3",
       "etapa": "101",
       "aplicada_em_producao": null
     },
     {
       "nome": "20261228000200_resumo_periodo.sql",
-      "md5": "2282298d4dd08a380d9d625c2d5efee4",
+      "md5": "b8400dc902d205ab535cdb9eb7cf9400",
       "lote": "F4-3",
       "etapa": "102",
       "aplicada_em_producao": null
@@ -520,14 +520,14 @@
     },
     {
       "nome": "20261228000400_coleta_pede_recusado.sql",
-      "md5": "a7e8e02b9de220be50e972043df27670",
+      "md5": "7a598388104d8d61bfdd75c4c72652b5",
       "lote": "F4-1",
       "etapa": "068",
       "aplicada_em_producao": null
     },
     {
       "nome": "20261228000500_consumidor_de_avisos.sql",
-      "md5": "3ce383755e31f43085d1c727a7aa0e24",
+      "md5": "dea8ff52dd3088bf5b62d5caab82459b",
       "lote": "F3-2",
       "etapa": "074",
       "aplicada_em_producao": null

@@ -22,7 +22,7 @@ próxima leitura.
 
 O Promo 360 nunca guarda `contato.*` nem `fornecedor.chave_pix.*`, e recusa o aviso inteiro quando o
 corpo traz campo de dado pessoal (`cpf`, `nome`, `email`, `telefone`, `endereco`, `chave_pix`,
-`agente`, `recebido_por`…). Pessoa, cliente e pedido vão só pela chave do dono
+`agente`, `recebido_por`…; a única exceção é o nome do feriado, no fim deste documento). Pessoa, cliente e pedido vão só pela chave do dono
 (`dp_colaborador_id`, `singu_empresa_id`, `champions_pedido_id`).
 
 ## Passos no sistema produtor
@@ -82,3 +82,14 @@ quando o dono do sistema responder no mural (F5). O modo é por fonte e é confe
 
 Para Champions, Gifts, Design e Estoki, acrescentar: "e passar a assinar com carimbo de hora
 (`x-timestamp`), informando a data em que isso fica pronto".
+
+## O que o Promo 360 faz com o aviso recebido
+
+A rotina `processar-avisos-recebidos` (a cada 5 minutos) baixa o aviso como `ignorado`: este documento não define os
+campos de `dados` nem o efeito de nenhum tipo, então o aviso só conta como sinal de vida e movimento da fonte. O corpo
+sai aos 30 dias e a linha aos 90.
+
+`calendario.feriado.*` e `acesso.*` pedem uma ação que depende de decisão do dono: ficam pendentes e aparecem em
+"Precisa da sua atenção". Feriado e `acesso.revogar` nunca são baixados sozinhos; `acesso.provisionar` é baixado no
+prazo de guarda da linha. O `nome` do feriado (nome da data) é a única exceção à recusa de dado pessoal: vale só nos
+três tipos `calendario.feriado.*`, só em `dados.nome` e só se for texto.
