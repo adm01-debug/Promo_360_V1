@@ -10,10 +10,11 @@ interface Propriedades {
   aoMudar: (id: string) => void
   /** Nota curta ao lado, lida junto com o campo. */
   nota?: string
+  desabilitado?: boolean
 }
 
 /** Seletor em pílula. É um `select` nativo: teclado e leitor de tela funcionam sem código próprio. */
-export function Seletor({ rotulo, icone, valor, opcoes, aoMudar, nota }: Propriedades) {
+export function Seletor({ rotulo, icone, valor, opcoes, aoMudar, nota, desabilitado }: Propriedades) {
   const idDaNota = useId()
   return (
     <div className="flex min-w-0 items-center gap-2">
@@ -24,9 +25,10 @@ export function Seletor({ rotulo, icone, valor, opcoes, aoMudar, nota }: Proprie
         </span>
         <select
           value={valor}
+          disabled={desabilitado}
           onChange={(evento) => aoMudar(evento.target.value)}
           aria-describedby={nota ? idDaNota : undefined}
-          className="pilula-seletor h-9 appearance-none py-0 pl-[2.375rem] pr-8 text-corpo font-medium hover:text-texto"
+          className="pilula-seletor h-9 appearance-none py-0 pl-[2.375rem] pr-8 text-corpo font-medium hover:text-texto disabled:text-cinza-texto"
         >
           {opcoes.map((opcao) => (
             <option key={opcao.id} value={opcao.id}>

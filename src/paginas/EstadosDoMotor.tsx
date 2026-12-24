@@ -61,7 +61,7 @@ function Numeros({ numeros }: { numeros: readonly NumeroDoPainel[] }) {
 
 export default function EstadosDoMotor({ podeVer = true }: { podeVer?: boolean }) {
   const [painel, setPainel] = useState(7)
-  const entrada = useEntrada(painel, podeVer)
+  const entrada = useEntrada(painel, podeVer, RECORTE)
   const indicadores = useIndicadores(painel, podeVer, RECORTE)
   const alertas = useAlertas(painel, podeVer)
   const atencao = useAtencao(podeVer)
