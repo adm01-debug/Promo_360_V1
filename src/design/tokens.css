@@ -28,7 +28,7 @@
   --vao-da-grade: 14px;
 
   /* Escala de texto: tamanho / altura de linha. */
-  --texto-pagina: 2.125rem; /* 34 px — título do painel */
+  --texto-pagina: 1.5rem; /* 24 px — título do painel */
   --texto-numero-grande: 1.75rem; /* 28 px — número do cartão de gráfico */
   --texto-numero: 1.3125rem; /* 21 px — número ao lado do disco de ícone */
   --texto-titulo: 1.125rem; /* 18 px — título de cartão */
