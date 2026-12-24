@@ -419,6 +419,13 @@
       "lote": "F4-3",
       "etapa": "101",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102000_alerta_resumo.sql",
+      "md5": "405ee843d4ec7e5c8bfe1479918ffe17",
+      "lote": "F4-3",
+      "etapa": "102",
+      "aplicada_em_producao": null
     }
   ]
 }
