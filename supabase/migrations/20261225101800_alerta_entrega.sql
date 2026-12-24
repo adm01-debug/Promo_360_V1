@@ -14,6 +14,8 @@ create table alerta.entrega (
   ocorrencia bigint references alerta.ocorrencia (id) on delete cascade,
   -- Dia de referência e conteúdo (só números e códigos) dos avisos que não são de ocorrência.
   dia date,
+  -- O que distingue dois avisos do mesmo tipo no mesmo dia (ex.: a escala da lista de presença).
+  referencia text,
   carga jsonb,
   destinatario uuid references nucleo.pessoa_ref (id),
   papel text,
@@ -29,7 +31,7 @@ create table alerta.entrega (
   ninguem_viu boolean not null default false,
   erro text check (char_length(erro) <= 200),
   criada_em timestamptz not null default clock_timestamp(),
-  constraint entrega_unica unique nulls not distinct (tipo, ocorrencia, dia, destinatario, papel, canal),
+  constraint entrega_unica unique nulls not distinct (tipo, ocorrencia, dia, referencia, destinatario, papel, canal),
   constraint entrega_alerta_tem_ocorrencia check ((tipo = 'alerta') = (ocorrencia is not null)),
   constraint entrega_sem_destinatario_coerente check ((estado = 'sem_destinatario') = (destinatario is null))
 );
