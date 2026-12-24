@@ -370,6 +370,27 @@
       "lote": "F4-2",
       "etapa": "094",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101300_alerta_ocorrencia.sql",
+      "md5": "d99d9ce3d6421a04ba11d0a71f93cc7d",
+      "lote": "F4-2",
+      "etapa": "095",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101400_alerta_segundo_sinal.sql",
+      "md5": "f1053e7d01207f909637536f2b9bb1b2",
+      "lote": "F4-2",
+      "etapa": "096",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101500_alerta_supressao.sql",
+      "md5": "97a6abcfc10e560dd4452dfd36ded9f8",
+      "lote": "F4-2",
+      "etapa": "097",
+      "aplicada_em_producao": null
     }
   ]
 }
