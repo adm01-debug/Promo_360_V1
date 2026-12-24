@@ -36,12 +36,12 @@ npm run build && npx tsx scripts/conferir-pacote.ts && npx wrangler deploy
 - **Edge `receber-aviso`:** publicada, sem segredos de produtor configurados: responde 405 a GET e 401 `assinatura_invalida` a POST sem assinatura.
 - **Registro em dia:** `supabase/migrations/REGISTRO.json` (`aplicada_em_producao` = 2026-12-23 nas 40 migrations), `docs/plano/APLICACAO-EM-PRODUCAO.md` e a tabela de lotes do `PROGRESSO.md` foram atualizados na PR da F4.
 
-## Preparado na F4 e ainda NÃO publicado (aguardando o dono)
+## Motor de indicadores (F4), aplicado em 23/12/2026 (liberado pelo dono no chat)
 
-- **Migrations:** 25, nos lotes F4-1 a F4-4 de `docs/plano/APLICACAO-EM-PRODUCAO.md`. Nenhuma foi aplicada em produção.
-- **Edge functions `enviar-aviso` e `resumo-diario`:** código e teste em `supabase/functions/`; **não publicadas**. Segredos que elas leem (só os nomes): `ENVIAR_AVISO_CHAVE`, `ZAPP_ALERTAS_URL`, `ZAPP_ALERTAS_SEGREDO`, `RESUMO_DIARIO_CHAVE`; no Vault do banco, `promo360_edge_enviar_aviso`.
+- **Migrations:** 25, lotes F4-1 a F4-4, com o md5 conferido e a verificação de cada uma. Conferido no banco depois: 65 migrations, 719 indicadores, 274 regras, 55 tabelas e nenhuma sem RLS, nada em `public`, 9 rotinas ativas, nenhuma fonte ligada, nenhum aviso enviado.
+- **Tela:** republicada com o motor (PR #24). Sem login, `api.semaforo` responde 401.
+- **Edge functions `enviar-aviso` e `resumo-diario`:** código e teste em `supabase/functions/`; **não publicadas** (faltam a porta do Zapp e o aval do dono ao texto do resumo). Segredos que elas leem (só os nomes): `ENVIAR_AVISO_CHAVE`, `ZAPP_ALERTAS_URL`, `ZAPP_ALERTAS_SEGREDO`, `RESUMO_DIARIO_CHAVE`; no Vault do banco, `promo360_edge_enviar_aviso`.
 - **Porta de envio do Zapp:** não existe. Até existir, todo aviso fica só no painel, com a entrega marcada `aguardando_porta` ("sem canal"). Nenhum canal alternativo é usado.
-- **Tela:** a versão da PR da F4 já chama `api.indicadores`, `api.entrada`, `api.alertas`, `api.atencao`, `api.semaforo` e `api.situacao_do_motor`. Publicada antes do lote F4-4, ela continua mostrando "aguardando implantação" (a chamada falha e o painel mantém o estado anterior).
 
 ## Não verificado
 
