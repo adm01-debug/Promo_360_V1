@@ -1,4 +1,4 @@
--- Etapa 105 · lote F4-2 · desfecho lido do sistema dono e medição de cada regra (Q67).
+-- Etapa 105 · lote F4-3 · desfecho lido do sistema dono e medição de cada regra (Q67).
 -- O desfecho de um alerta é apurado no sistema dono (Sentinela, Visão, Estoki…) e LIDO daqui: confirmado,
 -- erro_de_processo, descartado ou inconclusivo. Ninguém o digita no Promo 360: a única rotina que grava
 -- desfecho é alerta.registrar_desfecho, chamada pela ingestão, e ela recusa sessão de usuário.
