@@ -36,6 +36,8 @@ export interface Ficha {
   familias: Familia[]
   alertas: Alerta[]
   grupos_de_alerta?: GrupoDeAlerta[]
+  /** Um texto por linha: "Objetivo: resultado; resultado" ou "Objetivo — resultado". */
+  okrs?: string[]
 }
 
 export interface PainelDoCatalogo {
@@ -109,6 +111,7 @@ export function validarFicha(bruta: unknown): Ficha {
         ehObjeto(g) && ehTexto(g.grupo) && Array.isArray(g.alertas) && g.alertas.every(alertaValido),
     )
   }
+  if (bruta.okrs !== undefined) listaDe(bruta.okrs, 'okrs', ehTexto)
   return bruta as unknown as Ficha
 }
 
