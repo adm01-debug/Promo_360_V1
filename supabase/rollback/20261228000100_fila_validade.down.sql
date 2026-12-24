@@ -254,6 +254,8 @@ begin
 end;
 $$;
 drop function alerta.expirar_fila();
+drop function alerta.reenfileirar_sem_canal();
+alter table alerta.entrega drop column reenviada_em;
 update alerta.entrega set estado = 'falhou' where estado = 'expirado';
 alter table alerta.entrega drop constraint entrega_estado_check,
   add constraint entrega_estado_check check (estado in ('pendente', 'enviando', 'entregue', 'falhou', 'sem_destinatario', 'aguardando_porta'));

@@ -2,7 +2,7 @@
 -- hora do resumo e o que o vigia conta.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(13);
+select plan(18);
 select teste.criar_personagens();
 delete from alerta.atencao; delete from alerta.pendencia; delete from alerta.entrega; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
@@ -73,6 +73,25 @@ select is((select p.valor #>> '{}' from config.parametro p where p.chave = 'resu
 delete from alerta.entrega; delete from alerta.ocorrencia;
 select pg_temp.fila(pg_temp.abrir('A-P07-G0-04', now() - interval '2 days'), now() - interval '1 minute');
 select is((alerta.vigiar() ->> 'nao_chegou')::integer, 0, 'o prazo do vigia conta de quando o aviso entrou na fila');
+
+-- Vencido por falta de canal: volta uma vez quando o canal passa a existir.
+delete from alerta.entrega; delete from alerta.ocorrencia;
+create temp table sc as select pg_temp.abrir('A-P07-G0-01') as aberta, pg_temp.abrir('A-P07-G0-02') as suprimida, pg_temp.abrir('A-P07-G0-03') as encerrada;
+select pg_temp.fila((select aberta from sc), now() - interval '5 hours');
+select pg_temp.fila((select suprimida from sc), now() - interval '5 hours');
+select pg_temp.fila((select encerrada from sc), now() - interval '5 hours');
+update alerta.entrega set estado = 'aguardando_porta';
+select alerta.expirar_fila();
+update alerta.ocorrencia set suprimida_por = 'feriado' where id = (select suprimida from sc);
+update alerta.ocorrencia set encerrada_em = now() where id = (select encerrada from sc);
+select is(alerta.reenfileirar_sem_canal(), 0, 'sem entrega confirmada no canal, nada volta');
+insert into alerta.entrega (tipo, dia, destinatario, papel, canal, estado, entregue_em)
+select 'resumo', current_date, u.pessoa_id, 'dono', 'whatsapp', 'entregue', now() from acesso.usuario u where u.perfil_codigo = 'master';
+select is(alerta.reenfileirar_sem_canal(), 1, 'canal existe: volta só o aviso da ocorrência que continua valendo');
+select is((select ocorrencia from alerta.entrega where estado = 'pendente'), (select aberta from sc), 'a aberta e não suprimida');
+select is(jsonb_array_length(alerta.proximo_lote(10)), 1, 'e sai no lote');
+update alerta.entrega set estado = 'expirado', erro = 'sem canal: teste' where ocorrencia = (select aberta from sc);
+select is(alerta.reenfileirar_sem_canal(), 0, 'um só reenvio por ocorrência e destinatário');
 
 select * from finish();
 rollback;
