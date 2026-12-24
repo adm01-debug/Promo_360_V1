@@ -468,8 +468,8 @@
 /* Ponto focal do cartão largo: o disco de ícone em tamanho grande, com halo e dois aros de eco. Só enfeite. */
 .emblema {
   position: absolute;
-  right: 30px;
-  top: 34px;
+  right: 24px;
+  top: 24px;
   align-items: center;
   justify-content: center;
   pointer-events: none;
@@ -477,15 +477,15 @@
 .emblema::before {
   content: '';
   position: absolute;
-  inset: -30%;
+  inset: -20%;
   border-radius: var(--raio-pilula);
   background: radial-gradient(closest-side, var(--halo-suave) 0%, transparent 72%);
 }
 .emblema > .chip-icone {
   position: relative;
   box-shadow:
-    0 0 0 14px rgb(var(--texto) / 0.022),
-    0 0 0 30px rgb(var(--texto) / 0.012);
+    0 0 0 10px rgb(var(--texto) / 0.022),
+    0 0 0 20px rgb(var(--texto) / 0.012);
 }
 [data-vidro='desligado'] .emblema::before {
   display: none;
