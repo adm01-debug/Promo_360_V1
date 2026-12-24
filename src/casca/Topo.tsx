@@ -141,7 +141,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
     <header className="topo sticky top-[var(--moldura-borda)] z-30">
       <span aria-hidden="true" className="topo-borda" />
       {/* Uma linha só: o recorte fica inteiro; abaixo de 1500 px o estado dos dados fica só no ícone. */}
-      <div className="flex h-[var(--altura-topo)] items-center gap-2 px-4">
+      <div className="flex min-h-[var(--altura-topo)] flex-wrap items-center gap-2 px-4 md:h-[var(--altura-topo)] md:flex-nowrap">
         <BotaoDeIcone
           icone="recolher-trilho"
           rotulo={trilhoRecolhido ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
@@ -150,7 +150,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
         />
 
         {/* O recorte vale para a tela inteira: empresa, período e o nível em que a pessoa está. */}
-        <div data-recorte className="flex shrink-0 items-center gap-2">
+        <div data-recorte className="flex min-w-0 flex-wrap items-center gap-2 md:shrink-0 md:flex-nowrap">
           <SeletorEmpresa
             valor={recorte.empresa}
             todas={TODAS_AS_EMPRESAS}
@@ -197,7 +197,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
             )}
           </span>
           <ChaveDeExemplo />
-          <form role="search" onSubmit={aoBuscar} className="campo-do-topo relative hidden h-[42px] w-[204px] items-center min-[1500px]:w-[228px] md:flex">
+          <form role="search" onSubmit={aoBuscar} className="campo-do-topo relative hidden h-[42px] w-[176px] items-center min-[1500px]:w-[228px] md:flex">
             <span aria-hidden="true" className="pointer-events-none absolute left-[17px] text-suave">
               <Icone nome="busca" tamanho={16} />
             </span>

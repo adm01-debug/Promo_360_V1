@@ -645,6 +645,18 @@
   }
 }
 
+/* Em janela baixa o anel do cartão de número encolhe: a segunda fileira cabe na dobra. */
+@media (max-height: 831px) {
+  [data-cartao-numero] [data-anel='anel'] {
+    width: 96px !important;
+    height: 96px !important;
+  }
+  [data-cartao-numero] [data-anel='medidor'] {
+    width: 128px !important;
+    height: 72px !important;
+  }
+}
+
 /* Lugar reservado: contorno pontilhado. É o desenho de quem ainda não tem dado. */
 .reservado {
   border: 1px dashed rgb(var(--borda-controle) / 0.55);

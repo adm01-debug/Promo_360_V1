@@ -77,7 +77,7 @@ export function BotaoDeFiltros(props: PropriedadesDoBotao) {
         <section
           id={id}
           aria-label="Filtros deste painel"
-          className="absolute left-0 top-11 z-40 flex max-h-[min(70vh,34rem)] w-[min(34rem,calc(100vw-2rem))] flex-col gap-3 overflow-y-auto rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
+          className="absolute left-0 top-11 z-40 flex max-h-[min(70vh,34rem)] w-[min(34rem,calc(100vw-2rem))] max-sm:fixed max-sm:inset-x-3 max-sm:top-20 max-sm:w-auto flex-col gap-3 overflow-y-auto rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
         >
           <CamposDeFiltro {...props} />
         </section>
