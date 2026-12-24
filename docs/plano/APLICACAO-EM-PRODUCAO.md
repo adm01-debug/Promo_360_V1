@@ -440,3 +440,11 @@ canal em tempo real. Sem as duas etapas as leituras devolvem 0 linhas; sem o pai
 - Com o dono logado, na tela: os painéis abrem; cada cartão mostra "aguardando implantação" até a primeira fonte ser ligada.
 
 **Desfaz:** a reversão única. A tela volta a mostrar só as silhuetas; nenhum dado medido se perde.
+
+## Lote F4-5 — resumo diário às 7h · **aplicado em 24/12/2026**
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261226000000_resumo_as_7h.sql` | 102 | `4056888ce44a51b61d7ee05b89910613` |
+
+Pedido do dono no chat em 24/12. Verificação ok; rotina `resumo-8h` em `0 10 * * 1-5` (07:00 de São Paulo).
