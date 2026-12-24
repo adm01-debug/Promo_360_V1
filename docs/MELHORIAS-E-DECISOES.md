@@ -95,6 +95,24 @@ cada painel, com o motivo de cada sugestão.
 | Q92 | Cor de destaque | Decidido pelo dono em 23/12: verde-limão do Kinora (`#9ae600`), sem esperar o logotipo. Revê a parte da Q91 que falava em cor da marca. O "ok" do semáforo usa outro verde e todo estado vem com ícone e texto |
 | Q93 | Números principais dos 13 painéis | Aprovados pelo dono em 24/12: os 77 números de entrada de `docs/paineis/catalogo/entrada.json` (6 por painel; Compras com 5). Trocar, tirar ou incluir um deles só com nova decisão dele |
 | Q94 | Filtros e períodos | Aprovados pelo dono em 24/12: hoje, semana, mês, mês anterior, trimestre, ano e meta; empresa (juntas ou separadas); departamento, pessoa, unidade, cliente, ramo, produto, fornecedor, pedido, canal, técnica, máquina, transportadora, rota, câmera, sistema, turno, cargo; comparar pessoas lado a lado e linha do dia (essas duas seguem atrás da chave legal). Dado de folha, advertência e atestado é sensível, com permissão por tipo |
+| Q95 | Caixa mínimo | Aceito pelo dono em 24/12: vale uma folha mais os impostos do mês e a pior semana das próximas 13; falta o dono informar o valor em reais (A-P01-G0-02 e A-P04-G0-01 pendentes) |
+| Q96 | Pedido de cliente em atraso | Aceito pelo dono em 24/12: avisar todos, mesmo os já autorizados (A-P04-G0-07 ligada) |
+| Q97 | Cliente grande e magro | Aceito pelo dono em 24/12: margem abaixo da média da empresa, no lugar de abaixo do piso (A-P03-G0-09 ligada) |
+| Q98 | Perda de margem | Aceito pelo dono em 24/12: medida em pontos percentuais; pendente até o sistema de origem mandar em pontos (A-P03-G0-11) |
+| Q99 | Material parado | Aceito pelo dono em 24/12: avisar ao passar do prazo da etapa, só no resumo diário (A-P06-G0-07 ligada) |
+| Q100 | Espaço | Aceito pelo dono em 24/12: ligar só "área acima de 85% ocupada"; embalagem depois (A-P06-G0-11 ligada) |
+| Q101 | Aprovação na primeira vez | Aceito pelo dono em 24/12: ligar só "abaixo de 95% na semana"; queda por técnica depois (A-P07-G0-08 ligada) |
+| Q102 | Entrega sem comprovante | Aceito pelo dono em 24/12: limite de 5 dias, contado na origem (A-P08-G0-09 ligada) |
+| Q103 | Reclamação | Aceito pelo dono em 24/12: avisar toda reclamação detectada (A-P09-G0-03 ligada) |
+| Q104 | Jornada | Aceito pelo dono em 24/12: inclui menos de 11 horas de descanso (A-P10-G0-16 ligada) |
+| Q105 | Fora do expediente | Aceito pelo dono em 24/12: não avisar quando há hora extra lançada; pendente até a origem descontar (A-P10-G0-22) |
+| Q106 | Ausência repetida | Aceito pelo dono em 24/12: só "3 dias com ausência longa em 10 dias úteis", sem o tempo somado; segue atrás do advogado (A-P12-G5-03 ligada) |
+| Q107 | Desligado ou ausente com acesso | Aceito pelo dono em 24/12: conta de desligado ativa vale como confirmada e avisa na hora, depois do silêncio (A-P11-G1-09 ligada); presença de ausente espera a batida de ponto no mesmo número (A-P12-G7-09 pendente) |
+| Q108 | Pedido sem rastro | Aceito pelo dono em 24/12: "sem aprovação do cliente localizável", sem os 30 dias sem conversa, só no resumo diário (A-P11-G1-16 ligada) |
+| Q109 | Sistema fora do ar | Aceito pelo dono em 24/12: só sistemas em uso; pendente até o número vir assim (A-P13-G0-01) |
+| Q110 | Backup atrasado | Aceito pelo dono em 24/12: só bancos em uso real; pendente até o número vir assim (A-P13-G0-04) |
+| Q111 | Login suspeito | Aceito pelo dono em 24/12: só conta de administrador; pendente até existir o número separado (A-P13-G0-05) |
+| Q112 | Falha grave de segurança | Aceito pelo dono em 24/12: 14 dias corridos no lugar de 10 dias úteis (A-P13-G0-11 ligada) |
 | Q49 | Tempo fora da estação | Em todos os níveis: por pessoa, por posto e por departamento. Por pessoa nasce do posto atribuído a cada colaborador (posto vazio = dono do posto ausente), cruzado com o ponto e o computador; o reconhecimento facial só entra para saber onde a pessoa esteve, depois de validado com o advogado |
 
 **Pedidos diretos do dono, incorporados como requisito:**

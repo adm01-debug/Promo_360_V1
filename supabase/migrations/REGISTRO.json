@@ -552,6 +552,13 @@
       "lote": "F4-2",
       "etapa": "095",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261231000000_alertas_decisoes_do_dono.sql",
+      "md5": "0dd426024c5eb8b0b7e40318348b5d04",
+      "lote": "F4-2",
+      "etapa": "095",
+      "aplicada_em_producao": null
     }
   ]
 }
