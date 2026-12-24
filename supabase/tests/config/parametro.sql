@@ -60,7 +60,7 @@ select is((select count(*) from config.parametro where valor is null and estado 
 -- Os parâmetros da ingestão (F3: chaves ingestao.* e edge.*) são contados nos testes de supabase/tests/ingestao/;
 -- os do motor (F4: chaves medida.* e motor.*), nos testes das etapas 085 a 108.
 select is((select count(*) from config.parametro where chave !~ '^(teste|ingestao|edge|medida|motor)\.'), 62::bigint, 'ao todo, 62 parâmetros carregados na F2 (28 + 27 + 4 + 3)');
-select is((select count(*) from config.parametro where chave ~ '^(ingestao|edge)\.'), 5::bigint, 'mais 5 da ingestão (F3)');
+select is((select count(*) from config.parametro where chave ~ '^(ingestao|edge)\.'), 6::bigint, 'mais 6 da ingestão (F3 e a releitura completa)');
 select is(
   (select count(*) from config.historico_alteracao where tabela = 'config.parametro' and operacao = 'UPDATE' and registro = 'sistemas.fora_do_ar_min'),
   1::bigint, 'alteração fora da RPC (papel das migrations) também fica no histórico');

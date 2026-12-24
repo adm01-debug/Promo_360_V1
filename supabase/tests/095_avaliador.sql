@@ -51,7 +51,8 @@ select is(pg_temp.abertas('A-P07-G0-03'), 1, 'zona: abre pelo recorte que a font
 select is(pg_temp.abertas('A-P07-G0-04'), 1, 'repeticao: 3 dias com ocorrência em 10 abre');
 select is(pg_temp.abertas('A-P07-G0-05'), 1, 'segundo_sinal: o primeiro sinal abre (sem subir de gravidade)');
 select is(pg_temp.abertas('A-P07-G0-06'), 0, 'regra com confirmação de 30 minutos ainda não abre');
-select alerta.avaliar(timestamptz '2027-01-04 10:32-03');
+-- A rotina roda a cada minuto: um buraco maior que motor.confirmacao_lacuna_max_min zera a contagem.
+select alerta.avaliar(timestamptz '2027-01-04 10:01-03' + make_interval(mins => n)) from generate_series(1, 31) n;
 select is(pg_temp.abertas('A-P07-G0-06'), 1, 'depois de 30 minutos com a condição mantida, abre');
 
 -- Mesma condição por 10 rodadas: continua 1 ocorrência.
