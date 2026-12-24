@@ -262,7 +262,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 <Pilula tom={tomDoEstado(ficha.estado)}>{ficha.estado}</Pilula>
               </div>
               <div className="relative mt-[0.8rem] flex max-w-full items-center gap-3 md:max-w-[66%]">
-                <h1 title={ficha.nome} className="line-clamp-2 min-w-0 text-cabecalho font-medium [overflow-wrap:anywhere]">{ficha.nome}</h1>
+                <h1 title={ficha.nome} className="line-clamp-2 min-w-0 text-cabecalho font-semibold tracking-tight [overflow-wrap:anywhere]">{ficha.nome}</h1>
                 <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="medio" quadrado className="shrink-0" />
               </div>
               <p className="relative mt-4 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:max-w-[62%]">{ficha.pergunta}</p>
