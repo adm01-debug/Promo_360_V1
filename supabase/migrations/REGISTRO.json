@@ -356,6 +356,20 @@
       "lote": "F4-1",
       "etapa": "093",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101100_alerta_regra.sql",
+      "md5": "9dff71ce96f170fb31ad9c16beab5957",
+      "lote": "F4-2",
+      "etapa": "094",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101200_carga_alerta_regras.sql",
+      "md5": "77a6a1b017b5a65575daaaf59cc82931",
+      "lote": "F4-2",
+      "etapa": "094",
+      "aplicada_em_producao": null
     }
   ]
 }
