@@ -57,7 +57,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366×768 com a chave de exemplo ligada, os dois `select` têm `scrollWidth <= clientWidth` e mostram "Todas as empresas" e "Este trimestre"; `grep -c "truncate" src/design/Seletor.tsx` = 0.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E002 — Impedir que o valor longo passe por cima da meta no cartão de número
 - **Onda:** 1 Quebras de design
@@ -70,7 +70,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com o valor "R$ 123.456.789,00" injetado, os retângulos (`getBoundingClientRect`) de `[data-valor]` e `[data-meta]` não se cruzam a 1366 e a 1920; teste de componente cobre o caso.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E003 — Quebrar palavra longa no título do cartão e no título do painel
 - **Onda:** 1 Quebras de design
@@ -83,7 +83,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com uma palavra de 80 letras injetada no nome do indicador e no nome do painel, nenhum texto passa do retângulo do seu cartão a 1366 (`right` do texto ≤ `right` do cartão).
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E004 — Fazer a grade "Como está cada área" seguir a largura do cartão
 - **Onda:** 1 Quebras de design
@@ -96,7 +96,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366 e a 1920, para todo `a` dentro de `[data-areas]`: largura do link ≤ largura da sua célula (`li`); nenhuma sobreposição entre links vizinhos.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E005 — Manter as migalhas de setor e pessoa em uma linha dentro do topo
 - **Onda:** 1 Quebras de design
@@ -176,7 +176,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c -- "--texto-pagina: 1.5rem" src/design/tokens.css` = 1; em qualquer painel, `getComputedStyle(h1).fontSize` = "24px".
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E011 — Arredondar o token de número de 21 px para 20 px
 - **Onda:** 2 Fundação
@@ -202,7 +202,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "subtitulo:" tailwind.config.ts` = 1 e `grep -c -- "--texto-subtitulo" src/design/tokens.css` = 1; `npm run verificar` passa.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E013 — Criar o papel de texto "vitrine" para a chamada da tela de entrada
 - **Onda:** 2 Fundação
@@ -306,7 +306,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `npx tsx scripts/conferir-contraste.ts` passa com o par `barra` × `trilha` ≥ 3:1 nos dois temas; `grep -c "'trilha'" scripts/conferir-contraste.ts` ≥ 1.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E021 — Dar nome às três alturas de controle (32, 40 e 44 px)
 - **Onda:** 2 Fundação
@@ -425,7 +425,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "text-(2xl|3xl)" src --include=*.tsx` = 0; em painel, painel aguardando, Administração e catálogo, `fontSize` e `fontWeight` computados do h1 = 24px e 600.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E010
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E030 — Trocar `text-sm` e `text-xs` pelos papéis corpo e legenda
 - **Onda:** 3 Fontes e proporções globais
@@ -752,7 +752,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** em cada fileira de cartões de número, a 1366 e 1920, o `top` de `[data-valor]` é o mesmo em todos os cartões (diferença ≤ 1 px).
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E012
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E055 — Pôr o seletor em pílulas na altura de controle
 - **Onda:** 4 Componentes base
@@ -793,7 +793,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366, o bloco `[aria-label="O que este painel traz"]` tem altura ≤ 56 px nos 13 painéis e nenhum item quebra de linha.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E058 — Reduzir a altura do cartão de cabeçalho do painel
 - **Onda:** 5 Telas das tarefas frequentes
@@ -806,7 +806,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366, a soma das alturas dos filhos de `[data-cabecalho-do-painel]` (conteúdo, sem o esticar da fileira) é ≤ 304 px nos 13 painéis; `grep -c "max-w-\[6" src/paineis/MoldeDePainel.tsx` = 0.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E057
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E059 — Baixar as alturas das fileiras de cartões para os números caberem na dobra
 - **Onda:** 5 Telas das tarefas frequentes
@@ -832,7 +832,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366×768, com os 13 painéis e o rodapé de administrador, `nav.scrollHeight <= nav.clientHeight` (13 itens à vista); todo item com altura ≥ 24 px.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E061 — Deixar todos os controles do topo com 40 px
 - **Onda:** 5 Telas das tarefas frequentes
@@ -1005,7 +1005,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com o exemplo ligado em /painel/gravacao, o texto de `[data-valor]` no cartão clicado e na gaveta é o mesmo; sem exemplo, a gaveta mostra o estado vazio como hoje.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E074 — Avisar quando a busca do topo não encontra painel
 - **Onda:** 7 Estados e retorno
@@ -1150,7 +1150,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: com `?periodo=este-trimestre`, clicar em "Comercial" no menu leva a `/painel/comercial?periodo=este-trimestre` e o seletor mostra "Este trimestre".
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E085 — Escrever o nome da página no título da aba
 - **Onda:** 8 Navegação e acessibilidade
