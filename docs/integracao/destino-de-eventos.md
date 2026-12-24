@@ -82,3 +82,14 @@ quando o dono do sistema responder no mural (F5). O modo é por fonte e é confe
 
 Para Champions, Gifts, Design e Estoki, acrescentar: "e passar a assinar com carimbo de hora
 (`x-timestamp`), informando a data em que isso fica pronto".
+
+## O que o Promo 360 faz com o aviso recebido
+
+A rotina `processar-avisos-recebidos` (a cada 5 minutos) baixa o aviso como `ignorado`: este documento não define os
+campos de `dados` nem o efeito de nenhum tipo, então o aviso só conta como sinal de vida e movimento da fonte. O corpo
+sai aos 30 dias e a linha aos 90.
+
+`calendario.feriado.*` e `acesso.*` pedem uma ação que depende de decisão do dono: ficam pendentes, aparecem em
+"Precisa da sua atenção" e, sem tratamento no prazo de guarda da linha, também são baixados. Atenção: o campo `nome`
+do feriado é recusado hoje como dado pessoal (`dado_proibido`); o contrato do calendário precisa resolver isso antes
+de o DP cadastrar o Promo 360.
