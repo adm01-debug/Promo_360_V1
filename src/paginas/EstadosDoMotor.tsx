@@ -78,7 +78,7 @@ export default function EstadosDoMotor({ podeVer = true }: { podeVer?: boolean }
   return (
     <main data-estados-do-motor className="mx-auto flex max-w-5xl flex-col gap-6 p-8">
       <header className="flex flex-col gap-2">
-        <h1 className="text-cabecalho font-medium">Estados do motor</h1>
+        <h1 className="text-cabecalho font-semibold tracking-tight">Estados do motor</h1>
         <p className="text-corpo text-suave">Página interna do desenvolvedor: o que cada hook de src/dados/ devolve agora. Não aparece no pacote de produção.</p>
         <label className="flex items-center gap-2 text-corpo">
           Painel
