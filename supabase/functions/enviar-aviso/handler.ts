@@ -36,10 +36,32 @@ export type Dependencias = {
   proximoLote: (limite: number) => Promise<Aviso[]>;
   registrar: (entregaId: number, resultado: Resultado, erro?: string) => Promise<void>;
   buscar?: typeof fetch;
+  /** Quanto esperar o Zapp antes de desistir do pedido. */
+  prazoDoZappMs?: number;
   agoraMs?: () => number;
   /** Recebe só códigos curtos; nunca o corpo nem o segredo. */
   logErro?: (...args: unknown[]) => void;
 };
+
+const PRAZO_DO_ZAPP_MS = 10_000;
+const TENTATIVAS_DE_REGISTRO = 3;
+
+/**
+ * Grava o desfecho, tentando de novo se o banco não responder. Nunca troca o desfecho: aviso que o Zapp
+ * aceitou não pode virar `falhou` (seria reenviado). Falso = ficou sem registro.
+ */
+async function registrarDesfecho(deps: Dependencias, entregaId: number, resultado: Resultado, erro?: string): Promise<boolean> {
+  for (let tentativa = 1; tentativa <= TENTATIVAS_DE_REGISTRO; tentativa++) {
+    try {
+      await deps.registrar(entregaId, resultado, erro);
+      return true;
+    } catch {
+      if (tentativa < TENTATIVAS_DE_REGISTRO) await new Promise((feito) => setTimeout(feito, 200 * tentativa));
+    }
+  }
+  deps.logErro?.('enviar-aviso', 'sem_registro', entregaId, resultado);
+  return false;
+}
 
 function json(corpo: unknown, status: number): Response {
   return new Response(JSON.stringify(corpo), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
@@ -86,35 +108,34 @@ export async function enviarAviso(req: Request, deps: Dependencias): Promise<Res
   const buscar = deps.buscar ?? fetch;
   const semPorta = !deps.zappUrl || !deps.zappSegredo;
 
+  let semRegistro = 0;
+
   for (const aviso of avisos) {
-    if (semPorta) {
-      // Porta do Zapp ainda não existe: o aviso fica só no painel. Não se inventa canal.
-      await deps.registrar(aviso.entrega_id, 'sem_canal');
-      contagem.sem_canal++;
-      continue;
-    }
-    try {
-      const corpo = JSON.stringify(pedidoParaOZapp(aviso));
-      const assinados = await cabecalhosAssinados(deps.zappSegredo as string, corpo, deps.agoraMs?.());
-      const resposta = await buscar(deps.zappUrl as string, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', ...assinados },
-        body: corpo,
-      });
-      if (resposta.ok) {
-        await deps.registrar(aviso.entrega_id, 'entregue');
-        contagem.entregue++;
-      } else {
-        await deps.registrar(aviso.entrega_id, 'falhou', `zapp_${resposta.status}`);
-        contagem.falhou++;
+    let resultado: Resultado = 'sem_canal';
+    let erro: string | undefined;
+    // Sem a porta do Zapp o aviso fica só no painel. Não se inventa canal.
+    if (!semPorta) {
+      try {
+        const corpo = JSON.stringify(pedidoParaOZapp(aviso));
+        const assinados = await cabecalhosAssinados(deps.zappSegredo as string, corpo, deps.agoraMs?.());
+        const resposta = await buscar(deps.zappUrl as string, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...assinados },
+          body: corpo,
+          signal: AbortSignal.timeout(deps.prazoDoZappMs ?? PRAZO_DO_ZAPP_MS),
+        });
+        resultado = resposta.ok ? 'entregue' : 'falhou';
+        if (!resposta.ok) erro = `zapp_${resposta.status}`;
+      } catch (falha) {
+        deps.logErro?.('enviar-aviso', 'falha_de_rede');
+        resultado = 'falhou';
+        erro = falha instanceof Error ? 'falha_de_rede' : 'falha_desconhecida';
       }
-    } catch (falha) {
-      deps.logErro?.('enviar-aviso', 'falha_de_rede');
-      await deps.registrar(aviso.entrega_id, 'falhou', falha instanceof Error ? 'falha_de_rede' : 'falha_desconhecida');
-      contagem.falhou++;
     }
+    if (!(await registrarDesfecho(deps, aviso.entrega_id, resultado, erro))) semRegistro++;
+    contagem[resultado]++;
   }
-  return json({ avisos: avisos.length, ...contagem }, 200);
+  return json({ avisos: avisos.length, ...contagem, ...(semRegistro > 0 && { sem_registro: semRegistro }) }, 200);
 }
 
 /** Liga o handler às duas portas de `api` pelo PostgREST, com a chave de serviço. */

@@ -5,7 +5,13 @@ import { registrarAcesso } from '../dados/registroDeAcesso'
 import { usePermissoes } from '../dados/usePermissoes'
 import { etapaDeAcesso, mensagemDeErroDeAcesso, type Etapa, type Usuario } from './acesso'
 import { ContextoDeAcesso, type Acesso } from './contexto'
-import { INATIVIDADE_PADRAO_MIN, vigiarInatividade } from './inatividade'
+import {
+  anotarSaida,
+  identificarSessao,
+  INATIVIDADE_PADRAO_MIN,
+  paradaAlemDoPrazo,
+  vigiarInatividade,
+} from './inatividade'
 import type { Permissoes } from './permissoes'
 
 interface Estado {
@@ -14,6 +20,15 @@ interface Estado {
 }
 
 const SEM_SESSAO: Estado = { etapa: 'sem_sessao', usuario: null }
+const PRAZO_DO_REGISTRO_MS = 3000
+
+/** Registra a saída enquanto ainda há sessão. Registro lento ou com erro não segura a saída. */
+function registrarSaida(): Promise<unknown> {
+  return Promise.race([
+    registrarAcesso('saida').catch(() => console.error('registro de acesso (saida) não gravado')),
+    new Promise((feito) => setTimeout(feito, PRAZO_DO_REGISTRO_MS)),
+  ])
+}
 
 export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
   const [estado, setEstado] = useState<Estado>(
@@ -25,6 +40,28 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
   const saidaPedida = useRef(false)
   const tinhaSessao = useRef(false)
   const entradaRegistrada = useRef<string | null>(null)
+  const idDaSessao = useRef('')
+  const saindoPorParada = useRef<Promise<void> | null>(null)
+
+  // Encerra a sessão sem a pessoa pedir (banco recusou a sessão, conta desativada, tela parada):
+  // /entrar mostra o motivo em vez de tratar como saída comum.
+  const encerrar = useCallback(async () => {
+    if (!supabase) return
+    await supabase.auth.signOut({ scope: 'local' })
+  }, [])
+
+  const encerrarPorParada = useCallback(() => {
+    saindoPorParada.current ??= (async () => {
+      if (anotarSaida(idDaSessao.current)) await registrarSaida()
+      // A tela fecha mesmo que o encerramento falhe (sem internet).
+      setEstado(SEM_SESSAO)
+      setSessaoExpirada(true)
+      await encerrar()
+    })().finally(() => {
+      saindoPorParada.current = null
+    })
+    return saindoPorParada.current
+  }, [encerrar])
 
   const avaliar = useCallback(async (sessao: Session | null) => {
     if (!supabase) return
@@ -39,12 +76,18 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
       setEstado({ etapa: 'falha', usuario })
       return
     }
+    idDaSessao.current = identificarSessao(sessao)
+    // Sessão recuperada (aba reaberta) que ficou parada além do prazo não volta a abrir o painel.
+    if (data.currentLevel === 'aal2' && paradaAlemDoPrazo(idDaSessao.current)) {
+      void encerrarPorParada()
+      return
+    }
     setErro(null)
     setEstado({
       etapa: etapaDeAcesso(true, { atual: data.currentLevel, proximo: data.nextLevel }),
       usuario,
     })
-  }, [])
+  }, [encerrarPorParada])
 
   useEffect(() => {
     if (!supabase) return
@@ -52,6 +95,7 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
       if (evento === 'SIGNED_OUT') {
         if (tinhaSessao.current && !saidaPedida.current) setSessaoExpirada(true)
         saidaPedida.current = false
+        entradaRegistrada.current = null
       } else if (evento === 'SIGNED_IN') {
         setSessaoExpirada(false)
         setAcessoEncerrado(false)
@@ -66,6 +110,7 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
   const sair = useCallback(async () => {
     if (!supabase) return
     saidaPedida.current = true
+    if (estado.etapa === 'autenticado') await registrarSaida()
     const { error } = await supabase.auth.signOut()
     if (error) {
       saidaPedida.current = false
@@ -73,20 +118,13 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
     } else {
       setErro(null)
     }
-  }, [])
+  }, [estado.etapa])
 
   const conferirDeNovo = useCallback(async () => {
     if (!supabase) return
     const { data } = await supabase.auth.getSession()
     await avaliar(data.session)
   }, [avaliar])
-
-  // Encerra a sessão sem a pessoa pedir (banco recusou a sessão, conta desativada, tela parada):
-  // /entrar mostra o motivo em vez de tratar como saída comum.
-  const encerrar = useCallback(async () => {
-    if (!supabase) return
-    await supabase.auth.signOut({ scope: 'local' })
-  }, [])
 
   // Resposta 401 da API de dados: tenta renovar a sessão; se não der, ela terminou.
   const renovando = useRef(false)
@@ -130,13 +168,18 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
     let cancelado = false
     void lerParametroNumerico('sessao.inatividade_min').then((minutos) => {
       if (cancelado) return
-      desligar = vigiarInatividade(minutos && minutos > 0 ? minutos : INATIVIDADE_PADRAO_MIN, () => void encerrar())
+      desligar = vigiarInatividade(
+        minutos && minutos > 0 ? minutos : INATIVIDADE_PADRAO_MIN,
+        () => void encerrarPorParada(),
+        window,
+        idDaSessao.current,
+      )
     })
     return () => {
       cancelado = true
       desligar?.()
     }
-  }, [idAutenticado, encerrar])
+  }, [idAutenticado, encerrarPorParada])
 
   const valor = useMemo<Acesso>(
     () => ({

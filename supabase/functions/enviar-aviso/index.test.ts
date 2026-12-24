@@ -162,4 +162,66 @@ describe('enviar-aviso', () => {
     expect((await enviarAviso(pedido(), { ...deps, chaveDaRotina: undefined })).status).toBe(401);
     expect(f.chamadasDoLote()).toBe(0);
   });
+
+  it('Zapp aceitou e o registro falhou uma vez: tenta registrar de novo, sem marcar falhou nem reenviar', async () => {
+    const f = fila([aviso()]);
+    const pedidos: Resultado[] = [];
+    let chamadas = 0;
+    await enviarAviso(pedido(), {
+      chaveDaRotina: CHAVE,
+      zappUrl: ZAPP,
+      zappSegredo: SEGREDO,
+      ...f,
+      registrar: async (id, resultado, erro) => {
+        pedidos.push(resultado);
+        if (pedidos.length === 1) throw new Error('rest_503');
+        await f.registrar(id, resultado, erro);
+      },
+      buscar: (async () => {
+        chamadas++;
+        return new Response('{}');
+      }) as unknown as typeof fetch,
+    });
+    expect(pedidos).toEqual(['entregue', 'entregue']);
+    expect(f.estados.get(1)?.resultado).toBe('entregue');
+    expect(chamadas).toBe(1);
+  });
+
+  it('registro indisponível: nunca vira falhou e os demais avisos do lote seguem', async () => {
+    const pedidos: [number, Resultado][] = [];
+    const logs: unknown[][] = [];
+    const resposta = await enviarAviso(pedido(), {
+      chaveDaRotina: CHAVE,
+      zappUrl: ZAPP,
+      zappSegredo: SEGREDO,
+      ...fila([aviso(), aviso({ entrega_id: 2 })]),
+      registrar: async (id, resultado) => {
+        pedidos.push([id, resultado]);
+        if (id === 1) throw new Error('rest_503');
+      },
+      buscar: (async () => new Response('{}')) as unknown as typeof fetch,
+      logErro: (...args) => void logs.push(args),
+    });
+    expect(resposta.status).toBe(200);
+    expect(await resposta.json()).toEqual({ avisos: 2, entregue: 2, falhou: 0, sem_canal: 0, sem_registro: 1 });
+    expect(pedidos.filter(([, r]) => r === 'falhou')).toEqual([]);
+    expect(pedidos).toContainEqual([2, 'entregue']);
+    expect(logs).toContainEqual(['enviar-aviso', 'sem_registro', 1, 'entregue']);
+  });
+
+  it('Zapp que não responde é cortado no prazo e conta como falha de rede', async () => {
+    const f = fila([aviso()]);
+    await enviarAviso(pedido(), {
+      chaveDaRotina: CHAVE,
+      zappUrl: ZAPP,
+      zappSegredo: SEGREDO,
+      ...f,
+      prazoDoZappMs: 20,
+      buscar: ((_url: string, init: RequestInit) =>
+        new Promise((_ok, falhar) => {
+          init.signal?.addEventListener('abort', () => falhar(init.signal?.reason));
+        })) as unknown as typeof fetch,
+    });
+    expect(f.estados.get(1)).toEqual({ resultado: 'falhou', erro: 'falha_de_rede' });
+  }, 2000);
 });
