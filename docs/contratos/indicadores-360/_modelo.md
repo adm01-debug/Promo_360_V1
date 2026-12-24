@@ -51,11 +51,25 @@ Cada sistema dono copia este arquivo para `docs/contratos/indicadores-360/<fonte
 | `sinal_de_vida` | Hora da última vez em que o sistema dono esteve de pé e lendo a própria base. É separado de movimento: sem pedido novo o sinal continua andando |
 | `data_de_estreia` | A partir de quando o dado é real. Antes dela o Promo 360 mostra "aguardando implantação" |
 | `codigo` | Código do indicador no catálogo do Promo 360 (`Pnn.Fx.Iyy` ou `Pnn.E.yy`), em `docs/paineis/catalogo/` |
-| `recorte` | Empresa emissora, setor, pessoa (`dp_colaborador_id`), cliente (chave do Singu), ramo, produto. O que não se aplica vai `null`. Um item por combinação |
-| `periodo` | `tipo`: `agora`, `dia`, `semana`, `mes`; `inicio` e `fim` no fuso de São Paulo |
+| `recorte` | Empresa emissora, setor, pessoa (`dp_colaborador_id`), cliente (chave do Singu), ramo, produto e, opcionais, as chaves de "Filtros". O que não se aplica vai `null`. Um item por combinação |
+| `periodo` | `tipo`: `agora`, `dia`, `semana`, `mes`, `trimestre`, `ano`; `inicio` e `fim` no fuso de São Paulo |
 | `valor` e `unidade` | Número e unidade. Sem dado: omitir o item (o painel mostra "sem dado"); nunca mandar zero no lugar |
 | `n_amostra` | Quantos casos sustentam o número. O painel esconde média com amostra pequena |
 | `referencia_abrir` | Link para o item ou a lista no sistema dono. É o que o clique do diretor abre |
+
+## Filtros (dimensões) — versão 1.1
+
+Campos opcionais; quem não manda nada continua valendo como está.
+
+- **No `recorte`**, além das seis chaves: `unidade`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`, `transportadora`, `rota`, `camera`, `sistema`, `turno`, `cargo`. Cada combinação é um item próprio; o item
+  detalhado **não** entra no total, então o total continua sendo mandado num item sem essas chaves. Texto de até 120
+  caracteres. `unidade` e `cargo` são as chaves do cadastro do DP; `pedido` é a chave única do pedido.
+- **No topo**, `dimensoes`: lista de `{ "dimensao", "chave", "rotulo" }` para o filtro mostrar o nome de cada chave.
+  `dimensao` é uma de `cliente`, `ramo`, `produto`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`,
+  `transportadora`, `rota`, `camera`, `sistema`, `turno`. Só chave e rótulo: nenhum cadastro é copiado. **Nunca** nome
+  de pessoa (departamento, cargo, unidade, empresa e pessoa vêm do cadastro espelhado). Sem carga, o filtro fica vazio.
+- **`periodo.tipo`** aceita também `trimestre` e `ano`. Se a fonte não mandar, o Promo 360 soma os meses, só para
+  indicador de soma ou contagem.
 
 ## Erros
 
