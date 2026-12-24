@@ -10,6 +10,6 @@ select case when count(*) = 77 then 'ok: 77 números de entrada marcados'
             else 'FALHOU: esperados 77 números de entrada ativos, achados ' || count(*) end
 from medida.indicador where na_entrada and ativo;
 
-select case when count(*) >= 19 then 'ok: 19 códigos com unidade declarada; os demais aguardam a ficha dizer a unidade'
-            else 'FALHOU: esperados ao menos 19 códigos com unidade, achados ' || count(*) end
+select case when count(*) >= 21 then 'ok: 21 códigos com unidade declarada; os demais aguardam a ficha dizer a unidade'
+            else 'FALHOU: esperados ao menos 21 códigos com unidade, achados ' || count(*) end
 from medida.indicador where unidade is not null;

@@ -144,6 +144,8 @@ A única superfície que a tela enxerga.
 | `api.admin_historico(integer,integer,text)` | `select 1 from api.admin_historico(100, 0, 'config.meta')` (linhas) | negado | negado | negado | negado | negado | responde | vazio | negado |
 | `api.admin_registro_acesso(integer,integer,uuid)` | `select 1 from api.admin_registro_acesso()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_pedidos_recuperacao(integer,integer)` | `select 1 from api.admin_pedidos_recuperacao()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.proximo_lote_de_avisos(integer)` | `select api.proximo_lote_de_avisos(0)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
+| `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 91 sondas × 8 personagens.
+Total: 93 sondas × 8 personagens.

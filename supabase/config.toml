@@ -14,3 +14,7 @@ schemas = ["api"]
 # PROMO_EVENTOS_WEBHOOK_SECRETS são passos do dono (docs/plano/APLICACAO-EM-PRODUCAO.md, lote F3-2).
 [functions.receber-aviso]
 verify_jwt = false
+
+# Chamada só pela rotina enviar-avisos do banco, com chave própria no cabeçalho (etapa 101).
+[functions.enviar-aviso]
+verify_jwt = false
