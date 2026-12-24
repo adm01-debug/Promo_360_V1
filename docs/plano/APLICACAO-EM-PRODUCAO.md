@@ -481,3 +481,13 @@ Liberado pelo dono em 24/12. Verificação de cada migration ok; 77 migrations, 
 | 1 | `20261229000000_config_okr_meta.sql` | 228 | `027102fd24ee37b167c344013e7d7dc1` |
 
 Cria `config.okr_meta` (3 metas já escritas pelo dono) e `api.okr_metas(n)`. A tela funciona sem ela: os OKRs aparecem pela ficha, só sem meta numérica nem percentual. Desfaz: `supabase/rollback/20261229000000_config_okr_meta.down.sql`.
+
+## OKRs, alertas ligados e decisões do dono · **aplicados em 24/12/2026**
+
+| Migration | md5 |
+|---|---|
+| `20261229000000_config_okr_meta.sql` | `027102fd24ee37b167c344013e7d7dc1` |
+| `20261230000000_alertas_ligados.sql` | `f214eced4f865d21eda961def6c55025` |
+| `20261231000000_alertas_decisoes_do_dono.sql` | `0dd426024c5eb8b0b7e40318348b5d04` |
+
+Liberado pelo dono em 24/12. Verificação de cada uma ok; 80 migrations, 56 de 274 regras ligadas.

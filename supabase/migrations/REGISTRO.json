@@ -544,21 +544,21 @@
       "md5": "027102fd24ee37b167c344013e7d7dc1",
       "lote": "F9-1",
       "etapa": "228",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-24"
     },
     {
       "nome": "20261230000000_alertas_ligados.sql",
       "md5": "f214eced4f865d21eda961def6c55025",
       "lote": "F4-2",
       "etapa": "095",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-24"
     },
     {
       "nome": "20261231000000_alertas_decisoes_do_dono.sql",
       "md5": "0dd426024c5eb8b0b7e40318348b5d04",
       "lote": "F4-2",
       "etapa": "095",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-24"
     }
   ]
 }
