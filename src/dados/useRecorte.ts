@@ -1,5 +1,5 @@
-// O recorte da tela (empresa, período e nível) mora no endereço: sobrevive a recarregar e pode ser
-// reaberto. Vale para todo número financeiro, fiscal e de vendas (Q54).
+// O recorte da tela (período, empresa, nível e demais filtros) mora no endereço: sobrevive a recarregar
+// e pode ser reaberto. Vale para os números principais e o detalhe do painel (Q54).
 import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
@@ -7,68 +7,172 @@ export const TODAS_AS_EMPRESAS = 'todas'
 
 /** O painel abre em "este mês", contra o mês anterior e a meta (Q29). O padrão virá de `config.parametro` (F9). */
 export const PERIODOS = [
+  { id: 'hoje', rotulo: 'Hoje' },
+  { id: 'esta-semana', rotulo: 'Esta semana' },
   { id: 'este-mes', rotulo: 'Este mês' },
   { id: 'mes-anterior', rotulo: 'Mês anterior' },
   { id: 'este-trimestre', rotulo: 'Este trimestre' },
   { id: 'este-ano', rotulo: 'Este ano' },
 ] as const
 
-export const PERIODO_PADRAO = PERIODOS[0].id
+export type Periodo = (typeof PERIODOS)[number]['id']
+
+export const PERIODO_PADRAO: Periodo = 'este-mes'
+
+/** O id do seletor da tela na palavra que o motor entende. */
+export const PERIODO_DO_MOTOR: Readonly<Record<string, string>> = {
+  hoje: 'hoje',
+  'esta-semana': 'esta_semana',
+  'este-mes': 'este_mes',
+  'mes-anterior': 'mes_anterior',
+  'este-trimestre': 'este_trimestre',
+  'este-ano': 'este_ano',
+}
+
+const TODOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+/**
+ * Em quais painéis cada filtro vale: espelho de `medida.dimensao_painel` (o teste compara com a
+ * migration). `setor` é o "departamento" do banco.
+ */
+export const PAINEIS_DO_FILTRO = {
+  empresa: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  unidade: [5, 6, 7, 8, 10, 11, 12],
+  setor: TODOS,
+  pessoa: TODOS,
+  cargo: [10, 11, 12],
+  turno: [10, 12],
+  cliente: [1, 2, 3, 4, 6, 7, 8, 9],
+  ramo: [1, 2, 3, 4, 6, 7, 8, 9],
+  produto: [2, 3, 5, 6, 7],
+  fornecedor: [1, 2, 3, 4, 5, 6, 8, 9],
+  pedido: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12],
+  canal: [2, 9, 11],
+  tecnica: [2, 3, 7],
+  maquina: [7],
+  transportadora: [1, 3, 8, 12],
+  rota: [3, 8],
+  camera: [12],
+  sistema: [13],
+} as const satisfies Record<string, readonly number[]>
+
+export type Filtro = keyof typeof PAINEIS_DO_FILTRO
+/** Os filtros que não têm campo próprio no recorte (empresa, departamento e pessoa têm). */
+export type OutroFiltro = Exclude<Filtro, 'empresa' | 'setor' | 'pessoa'>
+
+export const OUTROS_FILTROS = Object.keys(PAINEIS_DO_FILTRO).filter(
+  (f): f is OutroFiltro => f !== 'empresa' && f !== 'setor' && f !== 'pessoa',
+)
+
+export const valeNoPainel = (filtro: Filtro, painel: number): boolean => (PAINEIS_DO_FILTRO[filtro] as readonly number[]).includes(painel)
 
 export type Nivel = 'empresa' | 'departamento' | 'pessoa'
 
 export interface Recorte {
-  /** `todas` ou o código da empresa emissora (a lista vem de `nucleo.empresa_emissora`, na F2). */
+  /** `todas` ou o código da empresa emissora (a lista vem de `api.opcoes_filtro`). */
   empresa: string
   periodo: string
   nivel: Nivel
   setor: string | null
   pessoa: string | null
+  /** Só os filtros escolhidos: chave ausente = sem filtro. */
+  filtros?: Readonly<Partial<Record<OutroFiltro, string>>>
 }
 
-const ehPeriodo = (id: string | null): id is (typeof PERIODOS)[number]['id'] => PERIODOS.some((p) => p.id === id)
+const ehPeriodo = (id: string | null): id is Periodo => PERIODOS.some((p) => p.id === id)
 
 /** Lê o recorte dos parâmetros do endereço. Valor ausente ou estranho cai no padrão. */
 export function recorteDe(parametros: URLSearchParams): Recorte {
   const setor = parametros.get('setor') || null
-  // Pessoa só existe dentro de um departamento.
-  const pessoa = setor ? parametros.get('pessoa') || null : null
+  const pessoa = parametros.get('pessoa') || null
   const periodo = parametros.get('periodo')
+  const filtros: Partial<Record<OutroFiltro, string>> = {}
+  for (const filtro of OUTROS_FILTROS) {
+    const valor = parametros.get(filtro)
+    if (valor) filtros[filtro] = valor
+  }
   return {
     empresa: parametros.get('empresa') || TODAS_AS_EMPRESAS,
     periodo: ehPeriodo(periodo) ? periodo : PERIODO_PADRAO,
     nivel: pessoa ? 'pessoa' : setor ? 'departamento' : 'empresa',
     setor,
     pessoa,
+    filtros,
   }
 }
 
 /** Escreve o recorte nos parâmetros, sem mexer nos demais. Valor padrão não suja o endereço. */
 export function comRecorte(atuais: URLSearchParams, recorte: Recorte): URLSearchParams {
   const proximos = new URLSearchParams(atuais)
-  const escrever = (chave: string, valor: string | null, padrao?: string) => {
-    if (valor === null || valor === padrao) proximos.delete(chave)
+  const escrever = (chave: string, valor: string | null | undefined, padrao?: string) => {
+    if (!valor || valor === padrao) proximos.delete(chave)
     else proximos.set(chave, valor)
   }
   escrever('empresa', recorte.empresa, TODAS_AS_EMPRESAS)
   escrever('periodo', recorte.periodo, PERIODO_PADRAO)
   escrever('setor', recorte.setor)
-  escrever('pessoa', recorte.setor ? recorte.pessoa : null)
-  escrever('nivel', recorte.pessoa && recorte.setor ? 'pessoa' : recorte.setor ? 'departamento' : null)
+  escrever('pessoa', recorte.pessoa)
+  escrever('nivel', recorte.pessoa ? 'pessoa' : recorte.setor ? 'departamento' : null)
+  for (const filtro of OUTROS_FILTROS) escrever(filtro, recorte.filtros?.[filtro])
   return proximos
 }
 
 /**
- * O recorte que acompanha a troca de painel (`?empresa=…&periodo=…`, ou nada no padrão). Setor e
- * pessoa ficam para trás: valem só para o painel de origem.
+ * O recorte como ele vale num painel: filtro que não existe ali não é aplicado. A empresa continua
+ * no endereço (é do topo, como o período), mas os painéis sem empresa leem o consolidado.
  */
-export function buscaDoRecorte(atuais: URLSearchParams): string {
-  const busca = comRecorte(new URLSearchParams(), { ...recorteDe(atuais), setor: null, pessoa: null, nivel: 'empresa' }).toString()
+export function recorteNoPainel(recorte: Recorte, painel: number): Recorte {
+  const filtros: Partial<Record<OutroFiltro, string>> = {}
+  for (const filtro of OUTROS_FILTROS) {
+    const valor = recorte.filtros?.[filtro]
+    if (valor && valeNoPainel(filtro, painel)) filtros[filtro] = valor
+  }
+  return { ...recorte, empresa: valeNoPainel('empresa', painel) ? recorte.empresa : TODAS_AS_EMPRESAS, filtros }
+}
+
+/** Há algum filtro aplicado além do período? */
+export function temFiltro(recorte: Recorte): boolean {
+  return recorte.empresa !== TODAS_AS_EMPRESAS || !!recorte.setor || !!recorte.pessoa || Object.keys(recorte.filtros ?? {}).length > 0
+}
+
+/** Tira todos os filtros; o período fica. */
+export const semFiltros = (recorte: Recorte): Recorte => ({
+  empresa: TODAS_AS_EMPRESAS,
+  periodo: recorte.periodo,
+  nivel: 'empresa',
+  setor: null,
+  pessoa: null,
+  filtros: {},
+})
+
+/** Aplica a escolha de um filtro (`null` = tirar). Trocar o departamento solta a pessoa e o cargo. */
+export function comFiltro(recorte: Recorte, filtro: Filtro, valor: string | null): Recorte {
+  if (filtro === 'empresa') return { ...recorte, empresa: valor || TODAS_AS_EMPRESAS }
+  if (filtro === 'pessoa') return { ...recorte, pessoa: valor || null }
+  const filtros = { ...recorte.filtros }
+  if (filtro === 'setor') {
+    delete filtros.cargo
+    return { ...recorte, setor: valor || null, pessoa: null, filtros }
+  }
+  if (valor) filtros[filtro] = valor
+  else delete filtros[filtro]
+  return { ...recorte, filtros }
+}
+
+/**
+ * O recorte que acompanha a troca de painel: período e empresa sempre; os demais filtros só quando
+ * valem no painel de destino. Sem destino conhecido, vai tudo.
+ */
+export function buscaDoRecorte(atuais: URLSearchParams, destino?: number): string {
+  const recorte = recorteDe(atuais)
+  const filtros = destino === undefined ? recorte.filtros : recorteNoPainel(recorte, destino).filtros
+  const busca = comRecorte(new URLSearchParams(), { ...recorte, filtros }).toString()
   return busca && `?${busca}`
 }
 
-export function useBuscaDoRecorte(): string {
-  return buscaDoRecorte(useSearchParams()[0])
+export function useBuscaDoRecorte(): (destino?: number) => string {
+  const [parametros] = useSearchParams()
+  return useCallback((destino?: number) => buscaDoRecorte(parametros, destino), [parametros])
 }
 
 export function useRecorte() {
@@ -82,6 +186,22 @@ export function useRecorte() {
     },
     [setParametros],
   )
+
+  /** Escolhe ou tira um filtro. Na pessoa, o departamento dela vem junto. Entra no histórico. */
+  const filtrar = useCallback(
+    (filtro: Filtro, valor: string | null, departamento?: string | null) => {
+      setParametros((atuais) => {
+        const atual = recorteDe(atuais)
+        const proximo = comFiltro(atual, filtro, valor)
+        return comRecorte(atuais, filtro === 'pessoa' && valor && departamento ? { ...proximo, setor: departamento } : proximo)
+      })
+    },
+    [setParametros],
+  )
+
+  const limpar = useCallback(() => {
+    setParametros((atuais) => comRecorte(atuais, semFiltros(recorteDe(atuais))))
+  }, [setParametros])
 
   /** Desce de nível (clique no item da tela). Cria entrada no histórico: "voltar" sobe de novo. */
   const descer = useCallback(
@@ -108,7 +228,7 @@ export function useRecorte() {
     [setParametros],
   )
 
-  return { recorte, mudar, descer, subirPara }
+  return { recorte, mudar, filtrar, limpar, descer, subirPara }
 }
 
 export const rotuloDe = (lista: readonly { id: string; rotulo: string }[], id: string): string =>
