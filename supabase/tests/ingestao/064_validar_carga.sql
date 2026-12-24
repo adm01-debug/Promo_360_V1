@@ -6,7 +6,8 @@ select plan(15);
 
 insert into medida.indicador (codigo, painel, familia, nome, unidade) values
   ('P07.F1.I01', 7, 'F1', 'indicador de teste com unidade', 'ordens'),
-  ('P07.F1.I02', 7, 'F1', 'indicador de teste sem unidade', null);
+  ('P07.F1.I02', 7, 'F1', 'indicador de teste sem unidade', null)
+ on conflict (codigo) do update set nome = excluded.nome, unidade = excluded.unidade, ativo = true;
 
 -- Monta uma resposta da porta com os itens dados; gerado_em = agora menos alguns segundos.
 create function pg_temp.carga(p_itens jsonb, p_gerado text default null) returns jsonb

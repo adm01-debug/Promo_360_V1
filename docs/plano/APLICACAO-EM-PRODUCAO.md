@@ -1,8 +1,8 @@
 # Aplicação de migrations em produção
 
 Banco oficial do Promo 360: projeto Supabase `kpekxndkmnrpectktpbz`. Nenhuma migration chega lá fora
-deste roteiro. **Estado em 23/12/2026: nenhum lote aplicado; os três lotes da F2 estão prontos e
-aguardando o dono.**
+deste roteiro. **Estado em 23/12/2026: lotes F2-1 a F2-4 e F3-1 a F3-3 aplicados (40 migrations, liberadas pelo dono
+no chat; registro em `docs/operacao/PUBLICACAO.md`); os lotes F4-1 a F4-4 (25 migrations) estão prontos e aguardando o dono.**
 
 ## Quem aplica
 
@@ -52,7 +52,7 @@ tudo, confere que não sobrou objeto, reaplica e verifica.
 
 ---
 
-## Lote F2-1 — fundação e núcleo (etapa 043) · **aguardando o dono**
+## Lote F2-1 — fundação e núcleo (etapa 043) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F2-1`.
 
@@ -80,7 +80,7 @@ Liberação esperada: `APROVADO lote F2-1`.
 **Desfaz:** as sete reversões, da última para a primeira, e voltar "Esquemas expostos" ao que era.
 A reversão não remove as extensões (podem servir a outros objetos do projeto).
 
-## Lote F2-2 — acesso (etapa 049) · **aguardando o dono**
+## Lote F2-2 — acesso (etapa 049) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F2-2`, com o dono dizendo **quem é o desenvolvedor**.
 
@@ -117,7 +117,7 @@ acesso, pedido de troca do autenticador e `api.minhas_permissoes()`.
 **Desfaz:** as cinco reversões, da última para a primeira. **Perde** as linhas de `acesso.*` (permissões
 e registro de acesso): só com cópia externa feita.
 
-## Lote F2-3 — configuração (etapa 062) · **aguardando o dono**
+## Lote F2-3 — configuração (etapa 062) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F2-3`.
 
@@ -151,7 +151,7 @@ chave do colaborador, quando a pessoa tiver usuário no painel. O nome não entr
 **Desfaz:** as nove reversões, da última para a primeira. **Perde** o que o dono já tiver ajustado em
 `config.*` (o histórico também sai com a tabela): só com cópia externa feita.
 
-## Lote F2-4 — fichas pelo banco (etapa 010) · **aguardando o dono**
+## Lote F2-4 — fichas pelo banco (etapa 010) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F2-4`. Depende dos lotes F2-1, F2-2 e F2-3 já aplicados.
 
@@ -187,7 +187,7 @@ painel agora" em todo painel, porque a função ainda não existe.
 cujo arquivo mudou) e aplicar como lote próprio. `npm run fichas:conferir` reprova a PR que mudar uma
 ficha sem a carga correspondente.
 
-## Lote F3-1 — entrada de dados pela porta `indicadores-360` (etapas 064 a 073) · **aguardando o dono**
+## Lote F3-1 — entrada de dados pela porta `indicadores-360` (etapas 064 a 073) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F3-1`. Depende dos lotes F2-1, F2-2 e F2-3 já aplicados.
 As migrations deste lote têm data anterior às do lote F2-4 (`20261224…`), que já pode estar aplicado:
@@ -229,7 +229,7 @@ primeira (etapas 109 a 111).
 tabelas de passagem (coletas, recusados, fila de itens, memória de repetição). Os números já
 aplicados pelo motor não moram aqui.
 
-## Lote F3-2 — avisos, saúde das fontes e mapa de chaves (etapas 074 a 079) · **aguardando o dono**
+## Lote F3-2 — avisos, saúde das fontes e mapa de chaves (etapas 074 a 079) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F3-2`. Depende do lote F3-1.
 
@@ -266,7 +266,7 @@ implantação".
 **Desfaz:** as quatro reversões, da última para a primeira (e despublicar a função, se publicada).
 **Perde** os avisos recebidos e ainda não processados e as ligações de chave informadas.
 
-## Lote F3-3 — uso do plano, limpeza e saúde na tela (etapas 082 a 084) · **aguardando o dono**
+## Lote F3-3 — uso do plano, limpeza e saúde na tela (etapas 082 a 084) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F3-3`. Depende dos lotes F3-1 e F3-2. O dono aprova junto os
 prazos de retenção abaixo (propostas iniciais, ajustáveis depois em `config.politica_retencao`).
@@ -303,3 +303,140 @@ do próprio Promo 360, nas respostas do `pg_net` e no histórico das rotinas do 
 
 **Desfaz:** as três reversões, da última para a primeira. **Perde** o histórico diário de uso e o
 resumo diário das coletas; o que a limpeza já tiver removido não volta.
+
+## Lote F4-1 — motor de indicadores (etapas 085 a 093 e o transporte da coleta) · **aguardando o dono**
+
+Liberação esperada: `APROVADO lote F4-1`. Depende dos lotes F3-1 a F3-3 (já aplicados).
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261225100000_medida_indicador_catalogo.sql` | 085 | `965db177b452dd0a12b3885946c0e54a` |
+| 2 | `20261225100100_carga_catalogo_indicadores.sql` | 085 | `5232fc2e2fa604847f9d86d2e77a706e` |
+| 3 | `20261225100200_medida_recorte.sql` | 086 | `7d0eb8137d790d28af8a8fe079aeee12` |
+| 4 | `20261225100300_medida_valor_atual.sql` | 087 | `c9e1528d81eba467891518e9c94f97c5` |
+| 5 | `20261225100400_medida_serie_diaria.sql` | 088 | `c28c3713eadae386769f8f45b7db6954` |
+| 6 | `20261225100500_medida_mediana.sql` | 089 | `604986629b478aad2e920bd7053795c3` |
+| 7 | `20261225100600_nucleo_horas_uteis_setor.sql` | 090 | `4a7bb269da8a62d20ed7aa70f65a06d3` |
+| 8 | `20261225100700_medida_comparacao.sql` | 091 | `196fde9582446ac25cd23efecaae42da` |
+| 9 | `20261225100800_medida_recalcular.sql` | 092 | `db086b9bb7645f8c9ea9c82e942bda9a` |
+| 10 | `20261225100900_ingestao_transporte.sql` | 068 | `cdfbfcd64242f3718d15e6a6df7febc4` |
+| 11 | `20261225101000_medida_semaforo.sql` | 093 | `2c032788eb9803200607f195c8420fc0` |
+
+**O que entra:** o catálogo de indicadores com unidade, sentido, fonte e forma de agregar; os recortes
+(empresa, departamento, pessoa e os de negócio); o valor vigente e a série diária de cada indicador;
+mediana e pior caso; horas úteis pela escala do setor; comparação com o período anterior e com a meta;
+as rotinas `recalculo-medidas` (a cada minuto) e `semaforo-envelhecer` (uma vez por dia); o semáforo das
+áreas; e o transporte configurável da coleta (a chave de leitura no cabeçalho que cada fonte cadastra).
+**O que não muda:** nenhuma fonte é ligada. Com todas desligadas, as rotinas rodam sem nada para
+aplicar e as 12 áreas ficam cinza ("sem dado"). Nenhuma meta é criada.
+
+**Conferência própria do lote:**
+
+- `select count(*) from medida.indicador` → 719 (642 indicadores e 77 números de entrada); `select count(*) from medida.valor_atual` → só os números do painel Sistemas (fonte `promo360`).
+- `select jobname, schedule from cron.job where jobname in ('recalculo-medidas', 'semaforo-envelhecer') order by 1` → `* * * * *` e `5 3 * * *`.
+- `select count(*) from medida.estado_semaforo where cor <> 'cinza'` → 0.
+- `select count(*) from ingestao.fonte where ativa` → 0 (o lote não liga fonte).
+- Depois de 15 minutos: `select status, count(*) from cron.job_run_details d join cron.job j using (jobid) where j.jobname = 'recalculo-medidas' group by 1` → só `succeeded`.
+
+**Desfaz:** as 11 reversões, da última para a primeira. **Perde** os valores e a série já
+medidos (voltam a ser calculados quando o lote for reaplicado, a partir do que as fontes mandarem).
+
+## Lote F4-2 — regras e alertas (etapas 094 a 100) · **aguardando o dono**
+
+Liberação esperada: `APROVADO lote F4-2`. Depende do lote F4-1.
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261225101100_alerta_regra.sql` | 094 | `9dff71ce96f170fb31ad9c16beab5957` |
+| 2 | `20261225101200_carga_alerta_regras.sql` | 094 | `77a6a1b017b5a65575daaaf59cc82931` |
+| 3 | `20261225101300_alerta_ocorrencia.sql` | 095 | `42d482bba4c911ac4f63b6851c4a4658` |
+| 4 | `20261225101400_alerta_segundo_sinal.sql` | 096 | `f1053e7d01207f909637536f2b9bb1b2` |
+| 5 | `20261225101500_alerta_supressao.sql` | 097 | `97a6abcfc10e560dd4452dfd36ded9f8` |
+| 6 | `20261225101600_alerta_fase_silencio.sql` | 098 | `c3488bec5ad8b44eb06156fbfc11b99c` |
+| 7 | `20261225101700_alerta_atencao.sql` | 099 | `6cb9b590c08a89af0f6eb0599ded3171` |
+| 8 | `20261225101800_alerta_entrega.sql` | 100 | `171e885e9ae36946b1223853ffe4d784` |
+
+**O que entra:** as 274 regras de alerta das fichas, com o tipo de cada uma; as ocorrências e a rotina
+`avaliar-alertas` (a cada minuto); o segundo sinal de outro sistema; a supressão por contexto (saída
+curta, intervalo, fora da escala, feriado, afastamento); a fase de silêncio; a lista "Precisa da sua
+atenção"; os destinatários e a fila de avisos.
+**O que não muda:** ninguém recebe mensagem. Das 274 regras, 272 nascem em silêncio (Q67): aparecem só
+no painel até o dono liberar uma a uma. As 2 de segurança física (máquina de gravação em uso sem
+operador e acionamento de pânico) nascem liberadas, mas só avisam quando a fonte delas for ligada e a
+porta de envio existir. Hoje só 4 regras têm indicador ligado; as outras 270 não são avaliadas.
+
+**Conferência própria do lote:**
+
+- `select count(*) from alerta.regra` → 274; `select estado, count(*) from alerta.fase_silencio group by 1` → `liberada` 2, `silencio` 272.
+- `select jobname, schedule from cron.job where jobname = 'avaliar-alertas'` → `* * * * *`.
+- `select count(*) from alerta.entrega` → 0.
+- `select count(*) from alerta.regra where indicador is not null` → 4.
+
+**Desfaz:** as 8 reversões, da última para a primeira. **Perde** as ocorrências, a lista de atenção
+e a fila de avisos; as decisões de silêncio ficam no histórico de `config.historico_alteracao`.
+
+## Lote F4-3 — avisos, rotinas e desfecho (etapas 101 a 105) · **aguardando o dono**
+
+Liberação esperada: `APROVADO lote F4-3`. Depende do lote F4-2. **O dono aprova junto o texto do resumo
+das 8h** (modelo em `supabase/functions/resumo-diario/texto.ts`, teste ao lado).
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261225101900_alerta_despacho.sql` | 101 | `165545b304ba44fe6d382dd06f395198` |
+| 2 | `20261225102000_alerta_resumo.sql` | 102 | `405ee843d4ec7e5c8bfe1479918ffe17` |
+| 3 | `20261225102100_alerta_lista_presenca.sql` | 103 | `91c053dcf61ce41ccc297f714a405e5a` |
+| 4 | `20261225102200_alerta_vigia.sql` | 104 | `e4a9306a93ed3053d36383cdede5e470` |
+| 5 | `20261225102300_alerta_desfecho.sql` | 105 | `61a480aaf3eded7b90563349e63b73f4` |
+
+**O que entra:** as rotinas `enviar-avisos` (a cada minuto), `resumo-8h` (dias úteis, 08:00 de São
+Paulo), `lista-presenca` (a cada 5 minutos) e `vigia-avisos` (a cada 15 minutos); os modelos de texto;
+o desfecho lido do sistema dono e a medição de cada regra (`alerta.qualidade_regra`).
+**O que não muda:** nenhuma mensagem sai. A porta de envio do Zapp ainda não existe: com
+`motor.enviar_aviso_url` vazio, a rotina não chama nada e o aviso fica `aguardando_porta` ("sem canal"),
+só no painel. Nenhum canal alternativo é usado. A lista de presença só sai quando o DP abrir a porta de
+ponto, faltas e afastamentos. O resumo das 8h não traz "mensagens", "contatos ativos" nem "execuções
+de automação" (Q80); número sem fonte sai "sem dado".
+
+**Passos do dono fora do banco (só com `APROVADO` próprio, depois das migrations e quando a porta do Zapp existir):**
+
+1. Publicar as edge functions `enviar-aviso` e `resumo-diario` (`verify_jwt = false`, já declarado em
+   `supabase/config.toml`). **Não estão publicadas.**
+2. Gravar os segredos das funções (só os nomes; os valores nunca entram no repositório):
+   `ENVIAR_AVISO_CHAVE`, `ZAPP_ALERTAS_URL`, `ZAPP_ALERTAS_SEGREDO` e `RESUMO_DIARIO_CHAVE`.
+3. Gravar no Vault o segredo `promo360_edge_enviar_aviso` (o mesmo valor de `ENVIAR_AVISO_CHAVE`) e
+   preencher `motor.enviar_aviso_url` na administração. Só então a rotina passa a chamar a função.
+4. Cadastrar em `config.destinatario_aviso` o substituto do aviso de furto (Q78) e quem recebe o resumo
+   e a lista de presença. Sem cadastro, vai só ao dono; o dono precisa ter a conta ligada à pessoa do DP.
+
+**Conferência própria do lote:**
+
+- `select jobname, schedule from cron.job where jobname in ('enviar-avisos', 'resumo-8h', 'lista-presenca', 'vigia-avisos') order by 1` → `* * * * *`, `*/5 * * * *`, `0 11 * * 1-5`, `*/15 * * * *`.
+- `select valor from config.parametro where chave = 'motor.enviar_aviso_url'` → `null`.
+- `select count(*) from net.http_request_queue` não cresce por causa destas rotinas (nenhuma chamada sem a porta).
+- `select count(*) from alerta.entrega where estado = 'entregue'` → 0.
+
+**Desfaz:** as 5 reversões, da última para a primeira (e despublicar as funções, se publicadas).
+**Perde** o registro dos resumos e listas já enfileirados e as colunas `olhado_em` e `prova_preservada`.
+
+## Lote F4-4 — o que a tela lê do motor (etapa 106) · **aguardando o dono**
+
+Liberação esperada: `APROVADO lote F4-4`. Depende dos lotes F4-1 a F4-3. Depois dele, republicar a tela
+(a versão desta PR já chama as funções novas; sem o lote, os painéis continuam em "aguardando implantação").
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261225102400_api_motor.sql` | 106 | `69876861077d99b7fe7fd6297bc046a5` |
+
+**O que entra:** `api.indicadores`, `api.entrada`, `api.alertas`, `api.atencao`, `api.semaforo`,
+`api.situacao_do_motor`, as ações `api.marcar_atencao_vista` e `api.decidir_silencio` (só o dono) e o
+canal em tempo real do alerta crítico (`alerta.sinal_critico`, só identificador e painel).
+**O que não muda:** os esquemas expostos continuam sendo só `api`. `alerta.ocorrencia` não entra no
+canal em tempo real. Sem as duas etapas as leituras devolvem 0 linhas; sem o painel, recusam.
+
+**Conferência própria do lote:**
+
+- `select tablename from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'alerta'` → só `sinal_critico`.
+- Pela API pública, sem sessão: `POST /rest/v1/rpc/indicadores` → 401.
+- Com o dono logado, na tela: os painéis abrem; cada cartão mostra "aguardando implantação" até a primeira fonte ser ligada.
+
+**Desfaz:** a reversão única. A tela volta a mostrar só as silhuetas; nenhum dado medido se perde.
