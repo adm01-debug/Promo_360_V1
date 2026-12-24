@@ -129,7 +129,7 @@ export function CartaoDeTendencia({ ficha, estado, className = '' }: { ficha: Fi
           {principal.nome}
         </p>
       )}
-      <div className="relative mt-4 flex min-h-[129px] flex-1 flex-col justify-end gap-3">
+      <div className="relative mt-4 flex min-h-24 flex-1 flex-col justify-end gap-3">
         {exemplo && numero && principal ? (
           <Tendencia
             pontos={exemplo.serieDeExemplo(`${codigoDaEntrada(ficha.n, 0)}:${janela}`, pontos, numero.valor)}

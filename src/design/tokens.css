@@ -628,7 +628,7 @@
   /* Primeira linha: cartão largo + dois cartões de gráfico. */
   .grade-1 {
     grid-template-columns: 1.586fr 0.981fr 0.933fr;
-    grid-auto-rows: minmax(376px, auto);
+    grid-auto-rows: minmax(320px, auto);
   }
   .grade-1 > [data-largo] {
     grid-column: auto;
@@ -636,7 +636,7 @@
   /* Segunda linha: três cartões. */
   .grade-2 {
     grid-template-columns: 1fr 1fr 1.03fr;
-    grid-auto-rows: minmax(302px, auto);
+    grid-auto-rows: minmax(280px, auto);
   }
   /* Linha de dois cartões. */
   .grade-3 {
