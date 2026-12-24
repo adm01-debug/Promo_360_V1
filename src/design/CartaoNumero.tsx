@@ -48,7 +48,7 @@ interface Propriedades {
 export function Valor({ texto }: { texto: string }) {
   const { prefixo, numero, unidade } = partesDoValor(texto)
   return (
-    <p className="numero flex min-w-0 flex-wrap items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
+    <p className="numero flex min-w-0 items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
       {prefixo && <span className="text-base font-normal text-suave">{prefixo}</span>}
       <span data-valor>{numero}</span>
       {unidade && <span className="text-base font-normal text-suave">{unidade}</span>}
@@ -144,7 +144,7 @@ export function CartaoNumero({
 
       {temValor ? (
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pt-3">
-          <div className="flex min-w-fit flex-col gap-1.5">
+          <div className="flex min-w-min flex-1 basis-0 flex-col gap-1.5">
             <Valor texto={formatar(valor, formato)} />
             {mediana != null && (
               <p className="text-rotulo text-suave">

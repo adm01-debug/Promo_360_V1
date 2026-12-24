@@ -66,7 +66,7 @@ describe('CartaoNumero', () => {
       <CartaoNumero codigo="P01.E.01" rotulo="Faturamento" valor={123456789} formato="moeda" estado="ok" meta={{ alvo: 100, atingido: 50 }} />,
     )
     const coluna = container.querySelector('[data-valor]')!.closest('p')!.parentElement!
-    expect(coluna.className).toContain('min-w-fit')
+    expect(coluna.className).toContain('min-w-min')
     expect(coluna.parentElement!.className).toContain('flex-wrap')
     expect(coluna.parentElement!.contains(container.querySelector('[data-meta]'))).toBe(true)
   })
