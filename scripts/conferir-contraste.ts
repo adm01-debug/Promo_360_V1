@@ -62,6 +62,7 @@ const naoTexto = (frente: string, fundo: string, uso: string): Par => ({ frente,
 /** Os pares que a tela usa. Par novo na tela entra aqui. */
 export const PARES: Par[] = [
   texto('texto', 'fundo', 'texto sobre o fundo da página'),
+  naoTexto('barra', 'trilha', 'preenchimento da barra de progresso'),
   texto('texto', 'superficie', 'texto e número no cartão'),
   texto('texto', 'relevo', 'texto em bloco dentro do cartão'),
   texto('suave', 'fundo', 'legenda sobre o fundo'),
