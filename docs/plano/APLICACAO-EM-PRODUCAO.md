@@ -501,3 +501,13 @@ Liberado pelo dono em 24/12. Verificação de cada uma ok; 80 migrations, 56 de 
 | 3 | `20270101000200_fila_porta_do_zapp.sql` | 101 | `6420d9a642eeff866c2df631affee47b` |
 
 Duas fontes no mesmo número passam a respeitar a fonte dona (a outra fica em `medida.valor_preterido`); item com setor ou outra chave fora do cadastro fica registrado e avisa na atenção; a fila entende o "duplicado" da porta do Zapp. A `enviar-aviso` nova exige a 3ª migration: aplicar antes de publicar a função. Desfaz: as 3 reversões, da última para a primeira (perde só as leituras preteridas e a marca de duplicado).
+
+## Setor, fontes e porta de envio (PR #42) · **aplicado em 24/12/2026**
+
+| Migration | md5 |
+|---|---|
+| `20270101000000_medida_fonte_dona.sql` | `b7479b79eb46b1a23453b731afdb380c` |
+| `20270101000100_motor_chave_desconhecida.sql` | `419fac7b8c818129eeaaa12c472f7c06` |
+| `20270101000200_fila_porta_do_zapp.sql` | `6420d9a642eeff866c2df631affee47b` |
+
+Liberado pelo dono em 24/12. Verificação de cada uma ok.
