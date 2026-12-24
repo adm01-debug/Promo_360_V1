@@ -3,7 +3,7 @@
 -- Segunda 04/01/2027, 10h de São Paulo.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(14);
+select plan(13);
 delete from alerta.atencao; delete from alerta.condicao_pendente; delete from alerta.ocorrencia; delete from alerta.entrega;
 delete from medida.serie_diaria; delete from medida.valor_atual;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
