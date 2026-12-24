@@ -1,0 +1,8 @@
+# Cabeçalhos de proteção do site publicado (Cloudflare Workers, arquivos estáticos).
+# Conferidos por scripts/cabecalhos.test.ts. Origem nova na tela (outro servidor, fonte, imagem) entra aqui.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://kpekxndkmnrpectktpbz.supabase.co wss://kpekxndkmnrpectktpbz.supabase.co; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
