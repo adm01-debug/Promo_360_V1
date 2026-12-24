@@ -384,6 +384,13 @@
       "lote": "F4-2",
       "etapa": "096",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101500_alerta_supressao.sql",
+      "md5": "97a6abcfc10e560dd4452dfd36ded9f8",
+      "lote": "F4-2",
+      "etapa": "097",
+      "aplicada_em_producao": null
     }
   ]
 }
