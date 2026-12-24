@@ -440,6 +440,13 @@
       "lote": "F4-3",
       "etapa": "104",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102300_alerta_desfecho.sql",
+      "md5": "eb8dbd437758c39c0ff20d5ba24249c5",
+      "lote": "F4-2",
+      "etapa": "105",
+      "aplicada_em_producao": null
     }
   ]
 }
