@@ -13,7 +13,8 @@ import { useEntrada } from '../dados/useEntrada'
 import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
 import { PERIODOS, rotuloDe, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
-import { CartaoNumero } from '../design/CartaoNumero'
+import { CartaoNumero, Valor } from '../design/CartaoNumero'
+import { Comparacao } from '../design/Comparacao'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
 import { tomDoEstado } from '../design/estado'
@@ -214,6 +215,27 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     { icone: 'sino', rotulo: 'Alertas', total: totalDeAlertas, inteiro: contagemDeAlertas(totalDeAlertas) },
   ]
 
+  /** O número clicado, do mesmo jeito que o cartão (ou a linha da tabela) o mostra. Sem valor, `null`. */
+  function numeroDaGaveta(codigo: string) {
+    const entrada = ficha.entrada.findIndex((_, i) => codigoDaEntrada(ficha.n, i) === codigo)
+    const nome =
+      entrada >= 0
+        ? ficha.entrada[entrada]?.nome
+        : ficha.familias
+            .flatMap((familia, f) => familia.indicadores.map((texto, i) => ({ codigo: codigoDoIndicador(ficha.n, f, i), nome: separarIndicador(texto).nome })))
+            .find((item) => item.codigo === codigo)?.nome
+    if (nome === undefined) return null
+    if (exemplo) {
+      const dado = exemplo.numeroDeExemplo(codigo, naturezaDoNumero(nome))
+      return { ...dado, estado: 'ok' as const, meta: entrada >= 0 ? dado.meta : ('sua-meta' as const), deExemplo: true }
+    }
+    const lido = (entrada >= 0 ? entradaReal : indicadoresReais).get(codigo)
+    if (!lido) return null
+    const real = numeroNaTela(lido)
+    return real.estado === 'ok' && real.valor !== null ? { ...real, deExemplo: false } : null
+  }
+  const aberto = detalhe ? numeroDaGaveta(detalhe.codigo) : null
+
   const cartao = (numero: NumeroDeEntrada, i: number, grande: boolean) => {
     const codigo = codigoDaEntrada(ficha.n, i)
     const silhueta = silhuetaDoNumero(numero.nome)
@@ -400,20 +422,34 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         titulo={detalhe?.nome ?? ficha.nome}
         subtitulo={detalhe ? `${detalhe.codigo} · ${detalhe.grupo}` : (gaveta.codigo ?? undefined)}
         aoFechar={gaveta.fechar}
-        rodape={<SeloOrigem />}
+        rodape={<SeloOrigem {...aberto?.origem} />}
       >
         {detalhe ? (
           <div className="flex flex-col gap-6">
+            {aberto && aberto.valor !== null && (
+              <div data-valor-da-gaveta className="flex flex-col items-start gap-1.5">
+                <Valor texto={formatar(aberto.valor, aberto.formato)} />
+                {aberto.comparacao && <Comparacao {...aberto.comparacao} />}
+                {aberto.deExemplo && <MarcaDeExemplo />}
+              </div>
+            )}
             {detalhe.definicao && (
               <div className="flex flex-col gap-1">
                 <h3 className="text-legenda font-medium uppercase tracking-[0.08em] text-suave">Definição</h3>
                 <p className="text-corpo">{detalhe.definicao}</p>
               </div>
             )}
-            {vazio && <EstadoVazio tipo={vazio} tamanho="cartao" />}
+            {vazio && !aberto && <EstadoVazio tipo={vazio} tamanho="cartao" />}
             <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-3 text-corpo">
               <dt className="text-suave">Meta</dt>
-              <dd className="text-right font-semibold text-cinza-texto">{SUA_META}</dd>
+              {aberto?.meta && aberto.meta !== 'sua-meta' ? (
+                <dd className="numero text-right font-semibold">
+                  {formatar(aberto.meta.alvo, aberto.formato)}
+                  {aberto.meta.atingido !== null && ` · ${percentual(aberto.meta.atingido, 0)} atingido`}
+                </dd>
+              ) : (
+                <dd className="text-right font-semibold text-cinza-texto">{SUA_META}</dd>
+              )}
               <dt className="text-suave">Painel</dt>
               <dd className="text-right">{ficha.nome}</dd>
               <dt className="text-suave">Recorte</dt>
