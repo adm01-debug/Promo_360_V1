@@ -82,9 +82,9 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
           </div>
         </Superficie>
 
-        <Superficie como="section" aria-labelledby="capa-areas" className="flex flex-col gap-3">
+        <Superficie como="section" aria-labelledby="capa-areas" className="flex flex-col gap-3 [container-type:inline-size]">
           <Cabecalho id="capa-areas" icone="visao-geral" titulo={TITULO_DAS_AREAS} estado={estado} deExemplo={exemplo !== null} />
-          <ul data-areas className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          <ul data-areas className="grid flex-1 grid-cols-2 gap-2 [@container(min-width:420px)]:grid-cols-3">
             {areas.map((area) => (
               <li key={area.slug} className="flex">
                 <Link
