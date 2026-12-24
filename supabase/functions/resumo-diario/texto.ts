@@ -1,5 +1,5 @@
 /**
- * Texto do resumo diário das 8h (etapa 102). Função pura: recebe o que `alerta.dados_do_resumo(dia)`
+ * Texto do resumo diário das 7h (etapa 102). Função pura: recebe o que `alerta.dados_do_resumo(dia)`
  * devolveu e monta o texto. Resume, não inventa número: o que não tem fonte sai "sem dado", nunca zero
  * nem o valor da véspera. Decisão Q80: o resumo NÃO traz "mensagens", "contatos ativos" nem
  * "execuções de automação".
