@@ -113,6 +113,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('api.admin_historico(integer,integer,text)', 'linhas', $$select 1 from api.admin_historico(100, 0, 'config.meta')$$, 'negado negado negado negado negado responde vazio negado'),
   ('api.admin_registro_acesso(integer,integer,uuid)', 'linhas', $$select 1 from api.admin_registro_acesso()$$, 'negado negado negado negado negado responde responde negado'),
   ('api.admin_pedidos_recuperacao(integer,integer)', 'linhas', $$select 1 from api.admin_pedidos_recuperacao()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.dados_do_resumo()', 'autoriza', $$select api.dados_do_resumo()$$, 'negado negado negado negado negado negado negado negado'),
   ('api.proximo_lote_de_avisos(integer)', 'autoriza', $$select api.proximo_lote_de_avisos(0)$$, 'negado negado negado negado negado negado negado negado'),
   ('api.registrar_envio_de_aviso(bigint,text,text)', 'autoriza', $$select api.registrar_envio_de_aviso(0, 'entregue')$$, 'negado negado negado negado negado negado negado negado'),
   ('api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)', 'autoriza', $$select api.registrar_evento(null, null, null, null, null)$$, 'negado negado negado negado negado negado negado negado'),

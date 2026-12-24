@@ -18,3 +18,7 @@ verify_jwt = false
 # Chamada só pela rotina enviar-avisos do banco, com chave própria no cabeçalho (etapa 101).
 [functions.enviar-aviso]
 verify_jwt = false
+
+# Prévia do texto do resumo das 8h, com chave própria no cabeçalho (etapa 102).
+[functions.resumo-diario]
+verify_jwt = false
