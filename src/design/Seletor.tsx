@@ -26,7 +26,7 @@ export function Seletor({ rotulo, icone, valor, opcoes, aoMudar, nota }: Proprie
           value={valor}
           onChange={(evento) => aoMudar(evento.target.value)}
           aria-describedby={nota ? idDaNota : undefined}
-          className="pilula-seletor h-9 max-w-full appearance-none truncate py-0 pl-[2.375rem] pr-8 text-corpo font-medium hover:text-texto"
+          className="pilula-seletor h-9 appearance-none py-0 pl-[2.375rem] pr-8 text-corpo font-medium hover:text-texto"
         >
           {opcoes.map((opcao) => (
             <option key={opcao.id} value={opcao.id}>
