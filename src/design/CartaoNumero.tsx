@@ -48,7 +48,7 @@ interface Propriedades {
 export function Valor({ texto }: { texto: string }) {
   const { prefixo, numero, unidade } = partesDoValor(texto)
   return (
-    <p className="numero flex min-w-0 items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
+    <p className="numero flex w-max min-w-0 max-w-full flex-wrap items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
       {prefixo && <span className="text-base font-normal text-suave">{prefixo}</span>}
       <span data-valor>{numero}</span>
       {unidade && <span className="text-base font-normal text-suave">{unidade}</span>}
