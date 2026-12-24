@@ -164,7 +164,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <p className="text-corpo text-suave">Promo 360 · sistema de design</p>
-            <h1 className="text-3xl font-semibold tracking-tight">Catálogo de componentes</h1>
+            <h1 className="text-cabecalho font-semibold tracking-tight">Catálogo de componentes</h1>
             <p className="text-corpo text-suave">Cada componente, em cada estado. Página interna de desenvolvimento.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
