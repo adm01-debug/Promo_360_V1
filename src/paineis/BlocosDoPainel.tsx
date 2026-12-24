@@ -19,6 +19,7 @@ import { useExemplo } from '../exemplo/contexto'
 import { codigoDaEntrada } from './codigos'
 import { gruposDeAlerta, type Ficha } from './fichas'
 import { naturezaDoNumero, nomeDaFonte } from './natureza'
+import { alertasAtivosAgora } from './dadosReais'
 import {
   contagemDeAlertas,
   contagemDeFontes,
@@ -48,7 +49,7 @@ function Titulo(props: { id: string; icone: NomeDoIcone; children: string; deExe
 const MAXIMO_DE_ALERTAS = 4
 
 /** Os alertas que este painel vai disparar, pelo nome. As regras ficam na seção "Alertas previstos". */
-export function AlertasDoPainel({ ficha, className = '' }: { ficha: Ficha; className?: string }) {
+export function AlertasDoPainel({ ficha, ativos = null, className = '' }: { ficha: Ficha; /** Alertas ativos agora, lidos do motor. `null` = sem leitura. */ ativos?: number | null; className?: string }) {
   const alertas = gruposDeAlerta(ficha).flatMap((grupo) => grupo.alertas)
   const id = `alertas-do-painel-${ficha.n}`
   return (
@@ -77,7 +78,7 @@ export function AlertasDoPainel({ ficha, className = '' }: { ficha: Ficha; class
             ))}
           </ul>
           <p className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-borda pt-3 text-legenda text-suave">
-            <span>{NENHUM_ALERTA_ATIVO}</span>
+            <span data-alertas-ativos={ativos ?? undefined}>{ativos !== null && ativos > 0 ? alertasAtivosAgora(ativos) : NENHUM_ALERTA_ATIVO}</span>
             <a
               href={`#alertas-${ficha.n}`}
               className="inline-flex min-h-10 items-center gap-1 rounded-controle font-semibold text-destaque-texto underline-offset-2 hover:underline"

@@ -1,5 +1,6 @@
 // A capa do painel 01: a barra do mês, o semáforo das áreas e a jornada do pedido.
 // Enquanto nenhuma fonte está ligada, os três aparecem em traço fantasma — nenhum número é escrito.
+import { corDoPainel, useSemaforo } from '../dados/useSemaforo'
 import { Link } from 'react-router-dom'
 import { BarraDeMeta } from '../design/BarraDeMeta'
 import { ChipDeIcone } from '../design/ChipDeIcone'
@@ -46,6 +47,8 @@ function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; esta
 export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
   const exemplo = useExemplo()
   const efetivo: EstadoDoDado = exemplo ? 'ok' : estado
+  // Cor de cada área lida do motor; no modo de exemplo nada é consultado. Sem linha, o semáforo fica cinza ("sem dado").
+  const semaforo = useSemaforo(exemplo === null)
   const etapas = etapasDaJornada(ficha)
   const mes = exemplo?.barraDoMesDeExemplo()
   const jornada = exemplo?.jornadaDeExemplo(etapas.length)
@@ -91,7 +94,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
                 >
                   <span className="flex items-center justify-between gap-2">
                     <ChipDeIcone icone={iconeDoPainel(area.slug)} tamanho="medio" />
-                    <Semaforo cor={exemplo?.semaforoDeExemplo(area.slug)} />
+                    <Semaforo cor={exemplo ? exemplo.semaforoDeExemplo(area.slug) : corDoPainel(semaforo.dados.cores, area.n)?.cor} />
                   </span>
                   <span className="flex items-center justify-between gap-1 px-1 text-[0.90625rem] font-medium leading-tight">
                     <span className="min-w-0 truncate">{area.nome}</span>

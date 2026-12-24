@@ -2,10 +2,15 @@
 // os números de entrada em grade variada (o primeiro maior); a linha do meio com "precisa da sua
 // atenção" (Visão geral) ou os alertas do painel, a tendência e a saúde das fontes; as famílias em
 // forma de pergunta e os alertas previstos.
-// Hoje nenhum número existe: cada lugar mostra a silhueta do gráfico que vai ter, em traço fantasma.
+// Sem leitura do motor (src/dados/), cada lugar mostra a silhueta do gráfico que vai ter, em traço fantasma;
+// com leitura, o cartão mostra o valor, a fonte e a hora.
 // O modo de exemplo (só o perfil master, src/exemplo/) preenche os desenhos com valores de demonstração.
 import { useMemo, useState, type ReactNode } from 'react'
 import { saudacao } from '../casca/saudacao'
+import { useAlertas } from '../dados/useAlertas'
+import { useAtencao } from '../dados/useAtencao'
+import { useEntrada } from '../dados/useEntrada'
+import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
 import { PERIODOS, rotuloDe, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
 import { CartaoNumero } from '../design/CartaoNumero'
@@ -32,6 +37,7 @@ import { useExemplo, type Exemplo } from '../exemplo/contexto'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
+import { alertasAtivos, itensDeAtencao, numeroNaTela, porCodigo } from './dadosReais'
 import { gruposDeAlerta, PAINEIS, separarIndicador, type Familia, type Ficha, type NumeroDeEntrada, type PainelDoCatalogo } from './fichas'
 import { fontePrevista, naturezaDoNumero, silhuetaDoNumero } from './natureza'
 import {
@@ -131,6 +137,8 @@ function FamiliaDeIndicadores(props: {
   indice: number
   familia: Familia
   estado: EstadoDoDado
+  /** Números lidos do motor, por código. Vazio no modo de exemplo e enquanto não há leitura. */
+  reais: ReadonlyMap<string, NumeroDoPainel>
   aoAbrir: (codigo: string) => void
 }) {
   const exemplo = useExemplo()
@@ -140,9 +148,11 @@ function FamiliaDeIndicadores(props: {
     const codigo = codigoDoIndicador(props.painel, props.indice, i)
     const partes = separarIndicador(texto)
     const dado = exemplo && aberta ? exemplo.numeroDeExemplo(codigo, naturezaDoNumero(partes.nome)) : null
-    return dado
-      ? { codigo, ...partes, valor: dado.valor, formato: dado.formato, comparacao: dado.comparacao, meta: 'sua-meta', tendencia: dado.serie, origem: dado.origem, estado: 'ok' }
-      : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
+    if (dado) {
+      return { codigo, ...partes, valor: dado.valor, formato: dado.formato, comparacao: dado.comparacao, meta: 'sua-meta', tendencia: dado.serie, origem: dado.origem, estado: 'ok' }
+    }
+    const real = props.reais.get(codigo)
+    return real ? { codigo, ...partes, ...numeroNaTela(real) } : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
   })
 
   return (
@@ -178,6 +188,15 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   const gaveta = useGaveta()
   const exemplo = useExemplo()
   const [todos, setTodos] = useState(false)
+  // Leitura do motor. No modo de exemplo nada é consultado: valor real e de exemplo não se misturam.
+  // Enquanto a leitura não é aproveitável (carregando, erro, ambiente sem banco), vale o estado do painel.
+  const aoVivo = exemplo === null
+  const entradaLida = useEntrada(ficha.n, aoVivo)
+  const indicadoresLidos = useIndicadores(ficha.n, aoVivo, recorte)
+  const atencaoLida = useAtencao(aoVivo && ficha.n === 1)
+  const alertasLidos = useAlertas(ficha.n, aoVivo && ficha.n !== 1)
+  const entradaReal = useMemo(() => porCodigo(aoVivo ? entradaLida.dados : []), [aoVivo, entradaLida.dados])
+  const indicadoresReais = useMemo(() => porCodigo(aoVivo ? indicadoresLidos.dados : []), [aoVivo, indicadoresLidos.dados])
   const itens = useMemo(() => itensDaFicha(ficha), [ficha])
   const grupos = gruposDeAlerta(ficha)
   const totalDeAlertas = grupos.reduce((soma, grupo) => soma + grupo.alertas.length, 0)
@@ -199,18 +218,20 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     const codigo = codigoDaEntrada(ficha.n, i)
     const silhueta = silhuetaDoNumero(numero.nome)
     const desenhos = exemplo ? desenhosDoNumero(exemplo, codigo, numero, silhueta, grande) : null
+    const lido = entradaReal.get(codigo)
+    const real = lido ? numeroNaTela(lido) : null
     return (
       <CartaoNumero
         key={codigo}
         codigo={codigo}
         rotulo={numero.nome}
         legenda={numero.o_que_e}
-        valor={desenhos?.dado.valor ?? null}
-        formato={desenhos?.dado.formato ?? 'inteiro'}
-        comparacao={desenhos?.dado.comparacao}
-        meta={desenhos ? desenhos.dado.meta : 'sua-meta'}
-        origem={desenhos?.dado.origem}
-        estado={desenhos ? 'ok' : estado}
+        valor={desenhos?.dado.valor ?? real?.valor ?? null}
+        formato={desenhos?.dado.formato ?? real?.formato ?? 'inteiro'}
+        comparacao={desenhos?.dado.comparacao ?? real?.comparacao}
+        meta={desenhos ? desenhos.dado.meta : (real?.meta ?? 'sua-meta')}
+        origem={desenhos?.dado.origem ?? real?.origem}
+        estado={desenhos ? 'ok' : (real?.estado ?? estado)}
         tamanho={grande ? 'destaque' : 'padrao'}
         icone={ICONES_DA_ENTRADA[i % ICONES_DA_ENTRADA.length]}
         silhueta={silhueta}
@@ -315,13 +336,13 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
           {ficha.n === 1 ? (
             // Sem hora de avaliação a lista não diz "tudo certo": mostra o lugar reservado, em cinza.
             <ListaAtencao
-              itens={exemplo ? exemplo.atencaoDeExemplo(outrasAreas.map((area) => area.nome)) : []}
-              avaliadoEm={exemplo ? new Date() : undefined}
-              estado={exemplo ? 'ok' : estado}
+              itens={exemplo ? exemplo.atencaoDeExemplo(outrasAreas.map((area) => area.nome)) : itensDeAtencao(atencaoLida.dados.itens)}
+              avaliadoEm={exemplo ? new Date() : (atencaoLida.dados.motor?.avaliadoEm ?? undefined)}
+              estado={exemplo || atencaoLida.situacao === 'pronto' ? 'ok' : estado}
               deExemplo={exemplo !== null}
             />
           ) : (
-            <AlertasDoPainel ficha={ficha} />
+            <AlertasDoPainel ficha={ficha} ativos={alertasLidos.situacao === 'pronto' ? alertasAtivos(alertasLidos.dados.alertas) : null} />
           )}
           <CartaoDeTendencia ficha={ficha} estado={estado} />
           <SaudeDasFontes ficha={ficha} />
@@ -336,6 +357,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 indice={f}
                 familia={familia}
                 estado={estado}
+                reais={indicadoresReais}
                 aoAbrir={gaveta.abrir}
               />
             ))}
