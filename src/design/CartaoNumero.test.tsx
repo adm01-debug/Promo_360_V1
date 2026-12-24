@@ -61,6 +61,16 @@ describe('CartaoNumero', () => {
     expect(container.querySelector('[data-meta]')?.textContent).toContain('50% atingido')
   })
 
+  it('valor longo: a linha quebra e a coluna do valor não encolhe, para não cobrir a meta', () => {
+    const { container } = render(
+      <CartaoNumero codigo="P01.E.01" rotulo="Faturamento" valor={123456789} formato="moeda" estado="ok" meta={{ alvo: 100, atingido: 50 }} />,
+    )
+    const coluna = container.querySelector('[data-valor]')!.closest('p')!.parentElement!
+    expect(coluna.className).toContain('min-w-fit')
+    expect(coluna.parentElement!.className).toContain('flex-wrap')
+    expect(coluna.parentElement!.contains(container.querySelector('[data-meta]'))).toBe(true)
+  })
+
   it('sentido="menor-melhor" com alta usa tom crítico', () => {
     const { container } = render(
       <CartaoNumero
