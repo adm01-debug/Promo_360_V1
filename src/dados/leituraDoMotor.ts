@@ -30,6 +30,9 @@ export interface Leitura<T> {
 
 export const INTERVALO_MS = 60_000
 
+/** Sem o endereço do banco não há o que ler: a tela mostra o painel, não um erro em cada cartão. */
+export const temBanco = supabase !== null
+
 /** Falha de leitura com o motivo: o banco responder 42501 é "sem permissão", não erro. */
 export class FalhaDeLeitura extends Error {
   constructor(

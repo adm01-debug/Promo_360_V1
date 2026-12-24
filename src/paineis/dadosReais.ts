@@ -2,13 +2,17 @@
 // Vale só fora do modo de exemplo: valor real e valor de exemplo nunca se misturam.
 import type { AlertaAberto } from '../dados/useAlertas'
 import type { ItemPrecisaDeAtencao } from '../dados/useAtencao'
+import type { SituacaoDaLeitura } from '../dados/leituraDoMotor'
 import type { NumeroDoPainel } from '../dados/useIndicadores'
+import { PERIODOS, rotuloDe, TODAS_AS_EMPRESAS, valeNoPainel, type Recorte } from '../dados/useRecorte'
+import { NOME_DO_FILTRO } from '../casca/textosDosFiltros'
 import type { Meta } from '../design/CartaoNumero'
 import type { DadosDaComparacao } from '../design/Comparacao'
 import type { EstadoDoDado, Gravidade } from '../design/estado'
 import type { Formato, Sentido } from '../design/formato'
 import type { ItemDeAtencao } from '../design/ListaAtencao'
 import type { Origem } from '../design/SeloOrigem'
+import { TODAS_AS_EMPRESAS_ROTULO } from '../design/textosDeEstado'
 import { PAINEIS } from './fichas'
 
 const SENTIDO: Record<string, Sentido> = { maior_melhor: 'maior-melhor', menor_melhor: 'menor-melhor', neutro: 'neutro' }
@@ -92,3 +96,24 @@ export function alertasAtivos(alertas: readonly AlertaAberto[]): number {
 }
 
 export const alertasAtivosAgora = (n: number) => (n === 1 ? '1 alerta ativo agora' : `${n} alertas ativos agora`)
+
+/**
+ * O que um número sem leitura mostra: enquanto carrega, quando falha e quando o banco recusa, isso;
+ * senão, o estado do painel. Sem ambiente de banco não há leitura: vale o painel.
+ */
+export function estadoSemNumero(situacao: SituacaoDaLeitura, doPainel: EstadoDoDado, temBanco: boolean): EstadoDoDado {
+  if (!temBanco) return doPainel
+  if (situacao === 'carregando' || situacao === 'erro') return situacao
+  return situacao === 'sem_permissao' ? 'sem-permissao' : doPainel
+}
+
+/** O recorte em uma linha, para o cabeçalho e a gaveta: nunca dizer "todas" quando há filtro. */
+export function descricaoDoRecorte(recorte: Recorte, painel: number): string {
+  const empresa = !valeNoPainel('empresa', painel) || recorte.empresa === TODAS_AS_EMPRESAS ? TODAS_AS_EMPRESAS_ROTULO : 'Só a empresa escolhida'
+  const filtros = [
+    ...(recorte.setor ? [NOME_DO_FILTRO.setor] : []),
+    ...(recorte.pessoa ? [NOME_DO_FILTRO.pessoa] : []),
+    ...Object.keys(recorte.filtros ?? {}).map((f) => NOME_DO_FILTRO[f as keyof typeof NOME_DO_FILTRO]),
+  ]
+  return [empresa, rotuloDe(PERIODOS, recorte.periodo), ...(filtros.length ? [`filtrado por ${filtros.join(', ').toLowerCase()}`] : [])].join(' · ')
+}

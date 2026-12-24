@@ -1,6 +1,6 @@
 // A capa do painel 01: a barra do mês, o semáforo das áreas e a jornada do pedido.
 // Enquanto nenhuma fonte está ligada, os três aparecem em traço fantasma — nenhum número é escrito.
-import { useBuscaDoRecorte } from '../dados/useRecorte'
+import { useBuscaDoRecorte, useRecorte } from '../dados/useRecorte'
 import { corDoPainel, useSemaforo } from '../dados/useSemaforo'
 import { Link } from 'react-router-dom'
 import { BarraDeMeta } from '../design/BarraDeMeta'
@@ -48,6 +48,7 @@ function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; esta
 export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
   const exemplo = useExemplo()
   const recorteNaUrl = useBuscaDoRecorte()
+  const { empresa } = useRecorte().recorte
   const efetivo: EstadoDoDado = exemplo ? 'ok' : estado
   // Cor de cada área lida do motor; no modo de exemplo nada é consultado. Sem linha, o semáforo fica cinza ("sem dado").
   const semaforo = useSemaforo(exemplo === null)
@@ -90,13 +91,13 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
             {areas.map((area) => (
               <li key={area.slug} className="flex">
                 <Link
-                  to={`/painel/${area.slug}${recorteNaUrl}`}
+                  to={`/painel/${area.slug}${recorteNaUrl(area.n)}`}
                   data-area={area.slug}
                   className="linha-de-lista group flex min-h-[5.25rem] flex-1 flex-col justify-between gap-3 p-2.5 hover:bg-realce"
                 >
                   <span className="flex items-center justify-between gap-2">
                     <ChipDeIcone icone={iconeDoPainel(area.slug)} tamanho="medio" />
-                    <Semaforo cor={exemplo ? exemplo.semaforoDeExemplo(area.slug) : corDoPainel(semaforo.dados.cores, area.n)?.cor} />
+                    <Semaforo cor={exemplo ? exemplo.semaforoDeExemplo(area.slug) : corDoPainel(semaforo.dados.cores, area.n, empresa)?.cor} />
                   </span>
                   <span className="flex items-center justify-between gap-1 px-1 text-[0.90625rem] font-medium leading-tight">
                     <span className="min-w-0 truncate">{area.nome}</span>

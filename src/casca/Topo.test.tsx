@@ -148,16 +148,17 @@ describe('Topo', () => {
 })
 
 describe('recorte no endereço', () => {
-  it('valor ausente ou estranho cai no padrão; pessoa só existe dentro de departamento', () => {
+  it('valor ausente ou estranho cai no padrão; pessoa vale mesmo sem departamento', () => {
     expect(recorteDe(new URLSearchParams(''))).toEqual({
       empresa: 'todas',
       periodo: 'este-mes',
       nivel: 'empresa',
       setor: null,
       pessoa: null,
+      filtros: {},
     })
     expect(recorteDe(new URLSearchParams('periodo=sempre&pessoa=x')).periodo).toBe('este-mes')
-    expect(recorteDe(new URLSearchParams('pessoa=x')).pessoa).toBeNull()
+    expect(recorteDe(new URLSearchParams('pessoa=x')).nivel).toBe('pessoa')
     expect(recorteDe(new URLSearchParams('setor=a&pessoa=x')).nivel).toBe('pessoa')
   })
 
