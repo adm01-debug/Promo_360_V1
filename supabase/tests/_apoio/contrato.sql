@@ -23,7 +23,7 @@ begin
   insert into medida.indicador (codigo, painel, familia, nome, unidade) values
     ('P07.F1.I01', 7, 'F1', 'indicador do caso de contrato', 'ordens'),
     ('P07.E.01', 7, 'E', 'entrada do caso de contrato', null)
-  on conflict (codigo) do nothing;
+  on conflict (codigo) do update set unidade = excluded.unidade;
   insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
   values ('simulador', 'Simulador: casos de contrato', 'teste', 'http://127.0.0.1:9/caso', true, clock_timestamp(), 'em_implantacao')
   on conflict (codigo) do nothing;

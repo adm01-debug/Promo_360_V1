@@ -5,7 +5,8 @@ set local search_path = extensions, pg_catalog;
 select plan(15);
 
 select teste.criar_personagens();
-insert into medida.indicador (codigo, painel, familia, nome) values ('P07.F1.I01', 7, 'F1', 'indicador de teste');
+insert into medida.indicador (codigo, painel, familia, nome) values ('P07.F1.I01', 7, 'F1', 'indicador de teste')
+ on conflict (codigo) do update set nome = excluded.nome, unidade = excluded.unidade, ativo = true;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
 values ('simulador', 'Simulador local', 'teste', 'http://127.0.0.1:9/x', true, now(), 'em_implantacao');
 insert into ingestao.contrato (fonte, versao, esquema, vigente_desde) values ('simulador', '1', 'indicadores-360.v1', current_date);

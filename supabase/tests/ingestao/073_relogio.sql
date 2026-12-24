@@ -3,6 +3,9 @@ begin;
 set local search_path = extensions, pg_catalog;
 
 select plan(10);
+-- Com o catálogo carregado (etapa 085) a rotina saude-fontes grava itens próprios (fonte promo360); saem do caminho deste teste.
+delete from ingestao.item_aceito where fonte = 'promo360';
+delete from ingestao.ultimo_aplicado where fonte = 'promo360';
 
 select is(ingestao.dia_sp(timestamptz '2027-01-06 02:30:00+00'), date '2027-01-05',
           'evento às 23:30 de São Paulo cai no dia 05, não no dia 06 de UTC');
@@ -21,7 +24,8 @@ select is(pg_temp.motivo(to_char(now() + interval '60 seconds', 'YYYY-MM-DD"T"HH
 select is(pg_temp.motivo('2026-12-01T10:00:00Z'), 'aceito', 'instante com fuso Z é aceito');
 
 -- Item atrasado: o período (ontem) já fechou quando o item chega.
-insert into medida.indicador (codigo, painel, familia, nome) values ('P07.F1.I01', 7, 'F1', 'indicador de teste');
+insert into medida.indicador (codigo, painel, familia, nome) values ('P07.F1.I01', 7, 'F1', 'indicador de teste')
+ on conflict (codigo) do update set nome = excluded.nome, unidade = excluded.unidade, ativo = true;
 insert into ingestao.item_aceito (fonte, codigo, recorte, periodo, valor, unidade, gerado_em) values
   ('fast', 'P07.F1.I01', '{}', jsonb_build_object('tipo', 'dia', 'inicio', ingestao.dia_sp(now()) - 1, 'fim', ingestao.dia_sp(now()) - 1), 1, 'ordens', now()),
   ('fast', 'P07.F1.I01', '{}', jsonb_build_object('tipo', 'dia', 'inicio', ingestao.dia_sp(now()), 'fim', ingestao.dia_sp(now())), 2, 'ordens', now()),

@@ -18,11 +18,18 @@ import { RotaDoPainel } from './paineis/registro'
 // vira `false`, o empacotador descarta os dois e `scripts/conferir-pacote.ts` confere.
 const Catalogo = import.meta.env.DEV ? lazy(() => import('./design/catalogo/Catalogo')) : null
 const PreviaDaCasca = import.meta.env.DEV ? lazy(() => import('./casca/previa/PreviaDaCasca')) : null
+const EstadosDoMotor = import.meta.env.DEV ? lazy(() => import('./paginas/EstadosDoMotor')) : null
 
 /** O catálogo de componentes é do perfil desenvolvedor; os demais veem "sem permissão". */
 function CatalogoDoDev() {
   const { permissoes } = useAcesso()
   return Catalogo ? <Catalogo podeVer={ehDev(permissoes?.permissoes)} /> : null
+}
+
+/** Os estados dos hooks do motor: página interna do perfil desenvolvedor (etapa 107). */
+function EstadosDoMotorDoDev() {
+  const { permissoes } = useAcesso()
+  return EstadosDoMotor ? <EstadosDoMotor podeVer={ehDev(permissoes?.permissoes)} /> : null
 }
 
 const NaoEncontrada = () => <p className="p-8 text-sm text-suave">Página não encontrada.</p>
@@ -51,6 +58,7 @@ export function App() {
                 <Suspense fallback={<Carregando />}>
                   <Routes>
                     <Route path="componentes" element={<CatalogoDoDev />} />
+                    <Route path="motor" element={<EstadosDoMotorDoDev />} />
                     <Route path="*" element={<NaoEncontrada />} />
                   </Routes>
                 </Suspense>

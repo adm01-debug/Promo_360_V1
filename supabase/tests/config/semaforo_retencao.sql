@@ -32,7 +32,9 @@ select is(
   4::bigint, '059: os quatro parâmetros do semáforo existem com fonte');
 
 -- 060
-select is((select count(*) from config.politica_retencao where btrim(fonte) <> ''), 14::bigint, '060: sete objetos com política de retenção, mais sete da limpeza da ingestão (etapa 083), todos com fonte');
+-- O prazo de medida.rodada (F4) é conferido no teste da etapa 092.
+-- O de alerta.sinal_critico (F4), na verificação da etapa 106.
+select is((select count(*) from config.politica_retencao where btrim(fonte) <> '' and objeto not in ('medida.rodada', 'alerta.sinal_critico')), 14::bigint, '060: sete objetos com política de retenção, mais sete da limpeza da ingestão (etapa 083), todos com fonte');
 select is((select manter_dias from config.politica_retencao where objeto = 'acesso.registro_acesso'), 1825, '060: registro de acesso guardado por 1825 dias');
 update config.politica_retencao set manter_dias = 20 where objeto = 'ingestao.execucao_coleta';
 select is(

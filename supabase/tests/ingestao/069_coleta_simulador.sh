@@ -54,6 +54,9 @@ select codigo, '1', 'indicadores-360.v1', current_date from ingestao.fonte where
 select vault.create_secret(:'chave', nome_segredo_vault, 'segredo local de teste')
 from ingestao.fonte where tipo = 'teste' and codigo <> 'simuladorsemacesso';
 select vault.create_secret('chave-errada-de-teste', 'promo360_leitura_simuladorsemacesso', 'segredo local de teste');
+-- Fonte ativa ganha a rotina coleta-<fonte> (etapa 071); aqui a coleta é disparada à mão, uma vez:
+-- sem tirar a rotina, a virada do minuto dispararia uma segunda coleta no meio do teste.
+select cron.unschedule(jobname) from cron.job where jobname like 'coleta-simulador%';
 select ingestao.coletar(codigo) from ingestao.fonte where tipo = 'teste';
 SQL
 
