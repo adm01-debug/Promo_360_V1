@@ -1,5 +1,6 @@
 // A capa do painel 01: a barra do mês, o semáforo das áreas e a jornada do pedido.
 // Enquanto nenhuma fonte está ligada, os três aparecem em traço fantasma — nenhum número é escrito.
+import { useBuscaDoRecorte } from '../dados/useRecorte'
 import { corDoPainel, useSemaforo } from '../dados/useSemaforo'
 import { Link } from 'react-router-dom'
 import { BarraDeMeta } from '../design/BarraDeMeta'
@@ -46,6 +47,7 @@ function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; esta
 
 export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
   const exemplo = useExemplo()
+  const recorteNaUrl = useBuscaDoRecorte()
   const efetivo: EstadoDoDado = exemplo ? 'ok' : estado
   // Cor de cada área lida do motor; no modo de exemplo nada é consultado. Sem linha, o semáforo fica cinza ("sem dado").
   const semaforo = useSemaforo(exemplo === null)
@@ -70,7 +72,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
             estado={efetivo}
           />
           {/* O dia a dia do mês, por baixo da rosca. */}
-          <div className="relative mt-auto flex min-h-[72px] flex-1 flex-col justify-end gap-2">
+          <div className="relative mt-auto flex min-h-16 flex-1 flex-col justify-end gap-2">
             {exemplo && mes ? (
               <Tendencia pontos={exemplo.serieDeExemplo('dia-a-dia-do-mes', 23, mes.faturado / 12)} rotulo="Faturado por dia" formato="moeda-curta" variante="barras" preencher grade />
             ) : (
@@ -82,13 +84,13 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
           </div>
         </Superficie>
 
-        <Superficie como="section" aria-labelledby="capa-areas" className="flex flex-col gap-3">
+        <Superficie como="section" aria-labelledby="capa-areas" className="flex flex-col gap-3 [container-type:inline-size]">
           <Cabecalho id="capa-areas" icone="visao-geral" titulo={TITULO_DAS_AREAS} estado={estado} deExemplo={exemplo !== null} />
-          <ul data-areas className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          <ul data-areas className="grid flex-1 grid-cols-2 gap-2 [@container(min-width:420px)]:grid-cols-3">
             {areas.map((area) => (
               <li key={area.slug} className="flex">
                 <Link
-                  to={`/painel/${area.slug}`}
+                  to={`/painel/${area.slug}${recorteNaUrl}`}
                   data-area={area.slug}
                   className="linha-de-lista group flex min-h-[5.25rem] flex-1 flex-col justify-between gap-3 p-2.5 hover:bg-realce"
                 >

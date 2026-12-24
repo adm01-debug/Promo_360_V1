@@ -45,10 +45,10 @@ interface Propriedades {
   className?: string
 }
 
-function Valor({ texto }: { texto: string }) {
+export function Valor({ texto }: { texto: string }) {
   const { prefixo, numero, unidade } = partesDoValor(texto)
   return (
-    <p className="numero flex min-w-0 flex-wrap items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
+    <p className="numero flex w-max min-w-0 max-w-full flex-wrap items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
       {prefixo && <span className="text-base font-normal text-suave">{prefixo}</span>}
       <span data-valor>{numero}</span>
       {unidade && <span className="text-base font-normal text-suave">{unidade}</span>}
@@ -112,21 +112,21 @@ export function CartaoNumero({
       {/* A largura que conta é a do cartão, não a da janela: estreito, o minigráfico desce para baixo do texto. */}
       <div data-cabecalho className="flex flex-wrap items-start gap-x-2.5 gap-y-2 [container-type:inline-size]">
         {!grande && <ChipDeIcone icone={icone} tamanho="medio" className="shrink-0" />}
-        <div className="flex min-h-9 min-w-0 flex-1 items-center">
-          <h3 className="text-titulo font-semibold text-texto">
+        <div className="flex min-h-11 min-w-0 flex-1 items-start">
+          <h3 className="text-subtitulo font-semibold text-texto">
             {aoAbrir ? (
               <button
                 type="button"
                 onClick={aoAbrir}
                 className="block rounded-sm text-left after:absolute after:inset-0 after:rounded-cartao"
               >
-                <span data-rotulo title={rotulo} className="line-clamp-2">
+                <span data-rotulo title={rotulo} className="line-clamp-2 [overflow-wrap:anywhere]">
                   {rotulo}
                 </span>
                 <span className="sr-only"> — abrir o detalhe</span>
               </button>
             ) : (
-              <span data-rotulo title={rotulo} className="line-clamp-2">
+              <span data-rotulo title={rotulo} className="line-clamp-2 [overflow-wrap:anywhere]">
                 {rotulo}
               </span>
             )}
@@ -143,8 +143,8 @@ export function CartaoNumero({
       </div>
 
       {temValor ? (
-        <div className="flex items-start justify-between gap-4 pt-3">
-          <div className="flex min-w-0 flex-col gap-1.5">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pt-3">
+          <div className="flex min-w-min flex-1 basis-0 flex-col gap-1.5">
             <Valor texto={formatar(valor, formato)} />
             {mediana != null && (
               <p className="text-rotulo text-suave">
@@ -182,7 +182,7 @@ export function CartaoNumero({
 
       {/* O gráfico ocupa o que sobra do cartão. */}
       {temValor && grafico && (
-        <div data-grafico className={`flex flex-1 flex-col justify-end pt-4 ${grande ? 'min-h-[150px]' : 'min-h-[112px]'}`}>
+        <div data-grafico className={`flex flex-1 flex-col justify-end pt-4 ${grande ? 'min-h-16' : 'min-h-12'}`}>
           {grafico}
         </div>
       )}
@@ -190,7 +190,7 @@ export function CartaoNumero({
       {reservado && silhueta && (
         <div
           data-lugar-reservado
-          className={`flex flex-1 flex-col gap-3 pt-4 ${redondo ? 'items-center justify-center' : 'justify-end'} ${grande ? 'min-h-[150px]' : 'min-h-[112px]'}`}
+          className={`flex flex-1 flex-col gap-3 pt-4 ${redondo ? 'items-center justify-center' : 'justify-end'} ${grande ? 'min-h-16' : 'min-h-12'}`}
         >
           {/* A barra contra a meta vem com a linha do período por cima. */}
           {silhueta === 'barra-meta' && <Silhueta tipo="linha" className="min-h-0 w-full flex-1" />}
