@@ -58,6 +58,19 @@ export function comRecorte(atuais: URLSearchParams, recorte: Recorte): URLSearch
   return proximos
 }
 
+/**
+ * O recorte que acompanha a troca de painel (`?empresa=…&periodo=…`, ou nada no padrão). Setor e
+ * pessoa ficam para trás: valem só para o painel de origem.
+ */
+export function buscaDoRecorte(atuais: URLSearchParams): string {
+  const busca = comRecorte(new URLSearchParams(), { ...recorteDe(atuais), setor: null, pessoa: null, nivel: 'empresa' }).toString()
+  return busca && `?${busca}`
+}
+
+export function useBuscaDoRecorte(): string {
+  return buscaDoRecorte(useSearchParams()[0])
+}
+
 export function useRecorte() {
   const [parametros, setParametros] = useSearchParams()
   const recorte = useMemo(() => recorteDe(parametros), [parametros])
