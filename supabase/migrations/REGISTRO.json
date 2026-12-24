@@ -289,7 +289,7 @@
     },
     {
       "nome": "20261225100100_carga_catalogo_indicadores.sql",
-      "md5": "d92c4f566bca76a315fb6c40fda603ba",
+      "md5": "5232fc2e2fa604847f9d86d2e77a706e",
       "lote": "F4-1",
       "etapa": "085",
       "aplicada_em_producao": null
@@ -373,7 +373,7 @@
     },
     {
       "nome": "20261225101300_alerta_ocorrencia.sql",
-      "md5": "d99d9ce3d6421a04ba11d0a71f93cc7d",
+      "md5": "42d482bba4c911ac4f63b6851c4a4658",
       "lote": "F4-2",
       "etapa": "095",
       "aplicada_em_producao": null
@@ -390,6 +390,69 @@
       "md5": "97a6abcfc10e560dd4452dfd36ded9f8",
       "lote": "F4-2",
       "etapa": "097",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101600_alerta_fase_silencio.sql",
+      "md5": "c3488bec5ad8b44eb06156fbfc11b99c",
+      "lote": "F4-2",
+      "etapa": "098",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101700_alerta_atencao.sql",
+      "md5": "6cb9b590c08a89af0f6eb0599ded3171",
+      "lote": "F4-2",
+      "etapa": "099",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101800_alerta_entrega.sql",
+      "md5": "171e885e9ae36946b1223853ffe4d784",
+      "lote": "F4-2",
+      "etapa": "100",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101900_alerta_despacho.sql",
+      "md5": "165545b304ba44fe6d382dd06f395198",
+      "lote": "F4-3",
+      "etapa": "101",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102000_alerta_resumo.sql",
+      "md5": "405ee843d4ec7e5c8bfe1479918ffe17",
+      "lote": "F4-3",
+      "etapa": "102",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102100_alerta_lista_presenca.sql",
+      "md5": "91c053dcf61ce41ccc297f714a405e5a",
+      "lote": "F4-3",
+      "etapa": "103",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102200_alerta_vigia.sql",
+      "md5": "e4a9306a93ed3053d36383cdede5e470",
+      "lote": "F4-3",
+      "etapa": "104",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102300_alerta_desfecho.sql",
+      "md5": "61a480aaf3eded7b90563349e63b73f4",
+      "lote": "F4-3",
+      "etapa": "105",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102400_api_motor.sql",
+      "md5": "69876861077d99b7fe7fd6297bc046a5",
+      "lote": "F4-4",
+      "etapa": "106",
       "aplicada_em_producao": null
     }
   ]

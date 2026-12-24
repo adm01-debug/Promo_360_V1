@@ -27,6 +27,9 @@ O axe roda no jsdom, que não desenha: por isso o contraste é calculado à part
 
 A cor de destaque como **série de gráfico** no tema claro tem 1,5:1 contra o cartão branco (é o verde-limão da referência, decisão Q92). Não é a única forma de ler o dado: todo gráfico tem texto alternativo com primeiro valor, último valor e período, e o número está escrito ao lado. No escuro o contraste é 12,4:1. O par é impresso pelo `conferir-contraste.ts` em "Só informados".
 
+- A busca do topo não tem borda de 3:1 contra o fundo (como na referência): o campo é reconhecido pelo ícone de lupa e pelo rótulo. Fica em "só informados" no `conferir-contraste`. Com `prefers-contrast: more` o campo ganha contorno.
+- O desenho dentro do disco de ícone é enfeite (`aria-hidden`); o nome vem sempre escrito ao lado.
+
 ## Roteiro manual só com teclado
 
 Conferido no navegador de verdade (Chromium, pelo `scripts/capturar-telas.ts`) na prévia local da casca. Resultado de cada passo em `docs/design/conferencia-visual/CONFERENCIA.md`, seção "Teclado".

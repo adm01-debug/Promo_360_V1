@@ -5,6 +5,8 @@ import { useSyncExternalStore } from 'react'
 
 export const AVISO_DE_EXEMPLO = 'DADOS DE EXEMPLO — não são números da empresa'
 export const ROTULO_DA_CHAVE = 'ver com dados de exemplo'
+/** Forma curta, para o topo caber em uma linha a 1440 px. */
+export const ROTULO_CURTO_DA_CHAVE = 'dados de exemplo'
 
 let ligado = false
 const ouvintes = new Set<() => void>()

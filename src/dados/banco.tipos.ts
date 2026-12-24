@@ -103,6 +103,35 @@ export type Database = {
               "ativo": boolean,"criado_em": string,"dados_sensiveis": (string)[],"eh_coordenador_comercial": boolean,"motivo_inativo": string,"nome_exibicao": string,"paineis": (number)[],"perfil": string,"pessoa_id": string,"usuario_id": string
             }[]
                            },
+"alertas":
+{ Args: { "p_painel": number }; Returns: {
+              "aberta_em": string,"atualizada_em": string,"desfecho": string,"em_silencio": boolean,"estado": string,"fonte": string,"gravidade": string,"id": number,"limite_usado": number,"nivel": string,"nome": string,"olhado_em": string,"referencia_abrir": string,"regra": string,"segundo_sinal_estado": string,"setor": string,"valor_observado": number
+            }[]
+                           },
+"atencao":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "atualizado_em": string,"desde": string,"fonte": string,"gravidade": string,"id": number,"mais": number,"painel": number,"posicao": number,"quantidade": number,"referencia_abrir": string,"titulo": string,"visto_em": string
+            }[]
+                           },
+"dados_do_resumo":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"decidir_silencio":
+{ Args: { "p_decisao": string,"p_motivo": string,"p_regra": string }; Returns: undefined
+                           },
+"entrada":
+{ Args: { "p_painel": number }; Returns: {
+              "codigo": string,"comparacao": Json,"estado": string,"familia": string,"fonte": string,"gerado_em": string,"meta": Json,"n_amostra": number,"na_entrada": boolean,"nome": string,"periodo_fim": string,"periodo_inicio": string,"periodo_tipo": string,"referencia_abrir": string,"sentido": string,"unidade": string,"valor": number
+            }[]
+                           },
+"indicadores":
+{ Args: { "p_painel": number,"p_periodo"?: Json,"p_recorte"?: Json }; Returns: {
+              "codigo": string,"comparacao": Json,"estado": string,"familia": string,"fonte": string,"gerado_em": string,"meta": Json,"n_amostra": number,"na_entrada": boolean,"nome": string,"periodo_fim": string,"periodo_inicio": string,"periodo_tipo": string,"referencia_abrir": string,"sentido": string,"unidade": string,"valor": number
+            }[]
+                           },
+"marcar_atencao_vista":
+{ Args: { "p_item": number }; Returns: undefined
+                           },
 "minhas_permissoes":
 { Args: Record<PropertyKey, never>; Returns: {
               "ativo": boolean,"dados_sensiveis": (string)[],"paineis": (number)[],"perfil": string,"pode_administrar": boolean
@@ -114,11 +143,27 @@ export type Database = {
 "pedir_troca_autenticador":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"proximo_lote_de_avisos":
+{ Args: { "p_limite"?: number }; Returns: Json
+                           },
 "registrar_acesso":
 { Args: { "p_alvo"?: string,"p_painel"?: number,"p_tipo": string }; Returns: undefined
                            },
+"registrar_envio_de_aviso":
+{ Args: { "p_entrega": number,"p_erro"?: string,"p_resultado": string }; Returns: string
+                           },
 "registrar_evento":
 { Args: { "p_corpo"?: Json,"p_correlacao_id"?: string,"p_dialeto"?: string,"p_evento_id": string,"p_fonte": string,"p_ocorrido_em": string,"p_tipo": string,"p_versao": string }; Returns: string
+                           },
+"semaforo":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "atualizado_em": string,"cor": string,"desde": string,"empresa": string,"fonte": string,"meta": number,"motivo": string,"numero_chave": string,"painel": number,"valor": number
+            }[]
+                           },
+"situacao_do_motor":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "avaliado_em": string,"fontes_ligadas": number,"recalculado_em": string,"regras_em_silencio": number,"regras_liberadas": number
+            }[]
                            }
           }
           Enums: {

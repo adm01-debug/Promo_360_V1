@@ -82,6 +82,7 @@ Quem entra, com qual perfil, e o que o dono liberou.
 | `acesso.pode_ver_painel(integer)` | `select acesso.pode_ver_painel(13)` (bool) | negado | não | não | não | não | sim | sim | não |
 | `acesso.pode_ver_dado_sensivel(text)` | `select acesso.pode_ver_dado_sensivel('margem')` (bool) | negado | não | não | não | sim | sim | não | não |
 | `acesso.pode_ver_dado_sensivel(text)` | `select acesso.pode_ver_dado_sensivel('salario')` (bool) | negado | não | não | não | não | sim | não | não |
+| `acesso.registrar_leitura_sensivel(integer,uuid)` | `select acesso.registrar_leitura_sensivel(7, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
 ## config
 
@@ -144,6 +145,17 @@ A única superfície que a tela enxerga.
 | `api.admin_historico(integer,integer,text)` | `select 1 from api.admin_historico(100, 0, 'config.meta')` (linhas) | negado | negado | negado | negado | negado | responde | vazio | negado |
 | `api.admin_registro_acesso(integer,integer,uuid)` | `select 1 from api.admin_registro_acesso()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_pedidos_recuperacao(integer,integer)` | `select 1 from api.admin_pedidos_recuperacao()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.indicadores(integer,jsonb,jsonb)` | `select 1 from api.indicadores(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
+| `api.entrada(integer)` | `select 1 from api.entrada(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
+| `api.alertas(integer)` | `select 1 from api.alertas(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
+| `api.atencao()` | `select 1 from api.atencao()` (linhas) | negado | vazio | negado | negado | negado | responde | negado | negado |
+| `api.semaforo()` | `select 1 from api.semaforo() where painel = 7` (linhas) | negado | vazio | vazio | responde | vazio | responde | vazio | vazio |
+| `api.situacao_do_motor()` | `select 1 from api.situacao_do_motor()` (linhas) | negado | vazio | responde | responde | responde | responde | responde | vazio |
+| `api.marcar_atencao_vista(bigint)` | `select api.marcar_atencao_vista(0)` (autoriza) | negado | negado | negado | negado | negado | responde | negado | negado |
+| `api.decidir_silencio(text,text,text)` | `select api.decidir_silencio(null, null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | negado | negado |
+| `api.dados_do_resumo()` | `select api.dados_do_resumo()` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
+| `api.proximo_lote_de_avisos(integer)` | `select api.proximo_lote_de_avisos(0)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
+| `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 91 sondas × 8 personagens.
+Total: 103 sondas × 8 personagens.

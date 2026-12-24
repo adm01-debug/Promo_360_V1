@@ -27,6 +27,12 @@ insert into nucleo.feriado_ref (data, nome, ambito, sistema_origem) values (date
 insert into acesso.registro_acesso (usuario_id, tipo, nivel_aal) values (teste.personagem('leitor_com'), 'entrada', 'aal2');
 insert into acesso.pedido_recuperacao (usuario_id) values (teste.personagem('leitor_com'));
 insert into config.meta (indicador_codigo, tipo, periodo, valor) values ('P07.F2.I03', 'kpi', '2027-T1', 10);
+-- Motor (etapa 106): um alerta aberto, um item de atenção e uma cor no painel 7, para "vazio" provar a regra.
+delete from alerta.atencao; delete from alerta.ocorrencia; delete from medida.estado_semaforo;
+insert into alerta.ocorrencia (regra, recorte_id, painel, nivel, valor_observado, limite_usado, gravidade, estado, causa, fonte)
+values ('A-P07-G0-01', medida.obter_recorte(), 7, 'empresa', 9, 5, 'resumo', 'ativo', 'causa-ficticia', 'fast');
+insert into alerta.atencao (causa, titulo, painel, quantidade, desde, gravidade, posicao) values ('causa-ficticia', 'Item fictício', 7, 1, now(), 'resumo', 1);
+insert into medida.estado_semaforo (painel, empresa, cor, numero_chave, motivo, desde, fonte) values (7, 'todas', 'cinza', 'P01.F5.I07', 'sem meta cadastrada', now(), 'promo360');
 insert into config.limite_alerta (regra_codigo, nome_limite, valor, fonte) values ('A-P07-G0-03', 'limite fictício', 3, 'teste');
 insert into config.regra_posto (setor_id, alerta_apos_min, vigente_de) values ('bbbbbbbb-0000-4000-8000-000000000001', 20, date '2026-01-01');
 insert into config.excecao_pessoa (pessoa_id, alerta_apos_min, motivo, vigente_de)
@@ -113,6 +119,18 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('api.admin_historico(integer,integer,text)', 'linhas', $$select 1 from api.admin_historico(100, 0, 'config.meta')$$, 'negado negado negado negado negado responde vazio negado'),
   ('api.admin_registro_acesso(integer,integer,uuid)', 'linhas', $$select 1 from api.admin_registro_acesso()$$, 'negado negado negado negado negado responde responde negado'),
   ('api.admin_pedidos_recuperacao(integer,integer)', 'linhas', $$select 1 from api.admin_pedidos_recuperacao()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.indicadores(integer,jsonb,jsonb)', 'linhas', $$select 1 from api.indicadores(7)$$, 'negado vazio negado responde negado responde negado negado'),
+  ('api.entrada(integer)', 'linhas', $$select 1 from api.entrada(7)$$, 'negado vazio negado responde negado responde negado negado'),
+  ('api.alertas(integer)', 'linhas', $$select 1 from api.alertas(7)$$, 'negado vazio negado responde negado responde negado negado'),
+  ('api.atencao()', 'linhas', $$select 1 from api.atencao()$$, 'negado vazio negado negado negado responde negado negado'),
+  ('api.semaforo()', 'linhas', $$select 1 from api.semaforo() where painel = 7$$, 'negado vazio vazio responde vazio responde vazio vazio'),
+  ('api.situacao_do_motor()', 'linhas', $$select 1 from api.situacao_do_motor()$$, 'negado vazio responde responde responde responde responde vazio'),
+  ('api.marcar_atencao_vista(bigint)', 'autoriza', $$select api.marcar_atencao_vista(0)$$, 'negado negado negado negado negado responde negado negado'),
+  ('api.decidir_silencio(text,text,text)', 'autoriza', $$select api.decidir_silencio(null, null, null)$$, 'negado negado negado negado negado responde negado negado'),
+  ('acesso.registrar_leitura_sensivel(integer,uuid)', 'autoriza', $$select acesso.registrar_leitura_sensivel(7, null)$$, 'negado negado negado negado negado negado negado negado'),
+  ('api.dados_do_resumo()', 'autoriza', $$select api.dados_do_resumo()$$, 'negado negado negado negado negado negado negado negado'),
+  ('api.proximo_lote_de_avisos(integer)', 'autoriza', $$select api.proximo_lote_de_avisos(0)$$, 'negado negado negado negado negado negado negado negado'),
+  ('api.registrar_envio_de_aviso(bigint,text,text)', 'autoriza', $$select api.registrar_envio_de_aviso(0, 'entregue')$$, 'negado negado negado negado negado negado negado negado'),
   ('api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)', 'autoriza', $$select api.registrar_evento(null, null, null, null, null)$$, 'negado negado negado negado negado negado negado negado'),
   ('config.calcular_cor(boolean,numeric,numeric,text,numeric,boolean,boolean)', 'exec', $$select config.calcular_cor(true, 1, 1, 'maior_melhor', 10, false, false)$$, 'negado responde responde responde responde responde responde responde'),
   ('config.chave_ligada(text)', 'bool', $$select config.chave_ligada('pessoa_onde_esteve')$$, 'negado nao nao nao nao nao nao nao'),

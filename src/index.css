@@ -10,7 +10,7 @@
 
 @layer base {
   body {
-    @apply bg-fundo font-sans text-texto antialiased;
+    @apply bg-pagina font-sans text-texto antialiased;
   }
   /* Foco: anel de 2 px, afastado, visível nos dois temas (o tom vem de --foco). */
   :focus-visible {
@@ -29,13 +29,7 @@
 
 @layer components {
   .cartao {
-    @apply rounded-cartao;
-    border: 1px solid transparent;
-    background:
-      var(--vidro-preenchimento) padding-box,
-      linear-gradient(rgb(var(--superficie)), rgb(var(--superficie))) padding-box,
-      var(--vidro-aresta) border-box;
-    box-shadow: var(--vidro-sombra);
+    @apply vidro;
   }
   .campo {
     @apply min-h-11 w-full rounded-controle border border-borda-controle bg-superficie px-3 text-sm text-texto placeholder:text-suave;
@@ -43,13 +37,16 @@
   .botao {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle bg-destaque px-5 text-sm font-semibold text-sobre-destaque disabled:opacity-50;
   }
-  /* Números: algarismos tabulares e espaçamento apertado, para alinhar coluna pela direita. */
+  /* Números: algarismos tabulares, para alinhar coluna pela direita. */
   .numero {
     font-variant-numeric: tabular-nums lining-nums;
     font-feature-settings: 'tnum' 1, 'lnum' 1;
-    letter-spacing: -0.02em;
   }
   .botao-leve {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle border border-borda-controle bg-superficie px-4 text-sm font-medium text-texto hover:bg-relevo;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle border border-borda-controle bg-superficie px-4 text-sm font-medium text-texto hover:bg-realce;
+  }
+  /* Botão só de ícone do topo: 40 px, canto de controle, sem fundo até passar o ponteiro. */
+  .botao-de-icone {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-controle text-texto hover:bg-realce;
   }
 }

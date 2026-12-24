@@ -65,7 +65,7 @@ select pg_temp.ler('P07.F1.I01', 2, timestamptz '2027-01-04 22:00-03');
 select alerta.avaliar(timestamptz '2027-01-04 22:01-03');
 select is(pg_temp.abertas('A-P07-G0-02'), 1, 'fora do expediente a regra de horário não abre nem encerra');
 select is(pg_temp.abertas('A-P07-G0-03'), 1, 'indicador que ficou sem dado não encerra a ocorrência');
-select is((select estado || '/' || (encerrada_em is not null)::text from alerta.ocorrencia where regra = 'A-P07-G0-01'), 'desfecho/true',
+select is((select (encerrada_em is not null)::text from alerta.ocorrencia where regra = 'A-P07-G0-01'), 'true',
           'valor de volta ao normal encerra a ocorrência');
 
 select teste.entrar('leitor_sem');

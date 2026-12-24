@@ -16,17 +16,17 @@ interface Propriedades {
 export function Seletor({ rotulo, icone, valor, opcoes, aoMudar, nota }: Propriedades) {
   const idDaNota = useId()
   return (
-    <div className="flex items-center gap-2">
-      <label className="relative flex items-center">
+    <div className="flex min-w-0 items-center gap-2">
+      <label className="relative flex min-w-0 items-center">
         <span className="sr-only">{rotulo}</span>
-        <span aria-hidden="true" className="pointer-events-none absolute left-3 text-suave">
+        <span aria-hidden="true" className="pointer-events-none absolute left-3.5 text-texto-secundario">
           <Icone nome={icone} tamanho={16} />
         </span>
         <select
           value={valor}
           onChange={(evento) => aoMudar(evento.target.value)}
           aria-describedby={nota ? idDaNota : undefined}
-          className="min-h-10 appearance-none rounded-pilula border border-borda-controle bg-superficie/70 py-0 pl-9 pr-8 text-corpo font-medium text-texto hover:bg-relevo"
+          className="pilula-seletor h-9 max-w-full appearance-none truncate py-0 pl-[2.375rem] pr-8 text-corpo font-medium hover:text-texto"
         >
           {opcoes.map((opcao) => (
             <option key={opcao.id} value={opcao.id}>
@@ -34,7 +34,7 @@ export function Seletor({ rotulo, icone, valor, opcoes, aoMudar, nota }: Proprie
             </option>
           ))}
         </select>
-        <span aria-hidden="true" className="pointer-events-none absolute right-2.5 text-suave">
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 text-texto-secundario">
           <Icone nome="abaixo" tamanho={16} />
         </span>
       </label>

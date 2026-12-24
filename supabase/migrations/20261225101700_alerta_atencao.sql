@@ -34,6 +34,24 @@ create policy duas_etapas on alerta.atencao as restrictive for all
 create policy leitura_por_painel on alerta.atencao for select to authenticated
   using (acesso.pode_ver_painel(1) or acesso.pode_ver_painel(painel));
 
+-- Pendência que não nasce de regra do catálogo (ex.: o vigia dos avisos, etapa 104). Entra na lista como item.
+create table alerta.pendencia (
+  causa text primary key,
+  titulo text not null,
+  painel integer not null check (painel between 1 and 13),
+  gravidade text not null default 'resumo' check (gravidade in ('critico', 'resumo')),
+  desde timestamptz not null default clock_timestamp(),
+  resolvida_em timestamptz
+);
+comment on table alerta.pendencia is 'Item de atenção que não vem de regra do catálogo: aberto e resolvido pelas rotinas do próprio painel (ex.: vigia dos avisos).';
+alter table alerta.pendencia enable row level security;
+grant select on table alerta.pendencia to authenticated;
+grant select on table alerta.pendencia to service_role;
+create policy duas_etapas on alerta.pendencia as restrictive for all
+  using (acesso.exige_aal2()) with check (acesso.exige_aal2());
+create policy leitura_por_painel on alerta.pendencia for select to authenticated
+  using (acesso.pode_ver_painel(1) or acesso.pode_ver_painel(painel));
+
 create or replace function alerta.montar_atencao() returns integer
 language plpgsql
 security definer
@@ -66,6 +84,10 @@ begin
          f.fim_maximo::timestamptz, 'resumo', null
   from alerta.fase_silencio f join alerta.regra r on r.codigo = f.regra
   where f.estado = 'silencio' and f.fim_maximo is not null and f.fim_maximo < v_hoje
+  on conflict (causa) do nothing;
+
+  insert into _atencao_candidatos
+  select p.causa, p.titulo, p.painel, '{}', 0, p.desde, p.gravidade, null from alerta.pendencia p where p.resolvida_em is null
   on conflict (causa) do nothing;
 
   update alerta.atencao a set resolvido_em = clock_timestamp(), posicao = null, atualizado_em = clock_timestamp()

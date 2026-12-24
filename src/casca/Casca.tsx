@@ -50,7 +50,7 @@ function Moldura(props: {
   }
 
   return (
-    <div className="flex min-h-screen">
+    <div data-casca className="flex min-h-screen p-[var(--moldura-borda)]">
       <Fundo />
       <TrilhoLateral
         podeVer={props.podeVer}
@@ -60,16 +60,17 @@ function Moldura(props: {
         email={props.email}
         recolhido={recolhido}
         semaforos={semaforos}
+        aoSair={props.aoSair}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topo aoSair={props.aoSair} trilhoRecolhido={recolhido} aoAlternarTrilho={alternarTrilho} paineis={liberados} />
+        <Topo trilhoRecolhido={recolhido} aoAlternarTrilho={alternarTrilho} paineis={liberados} />
         {props.erro && (
-          <p role="alert" className="mx-8 mt-4 rounded-controle bg-erro-fundo px-3 py-2 text-sm text-erro-texto">
+          <p role="alert" className="mx-4 mt-4 rounded-controle bg-erro-fundo px-3 py-2 text-sm text-erro-texto">
             {props.erro}
           </p>
         )}
-        <main className="flex-1 px-8 py-7">
+        <main className="mx-auto w-full max-w-[var(--largura-conteudo)] flex-1 px-4 py-4">
           <Outlet />
         </main>
         <FaixaDeExemplo />

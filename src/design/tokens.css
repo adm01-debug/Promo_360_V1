@@ -1,5 +1,7 @@
 /* Tokens de design do Promo 360 — fonte única de cor, raio, sombra, espaçamento e texto.
-   Referência visual: docs/design/REFERENCIA-VISUAL.md (Q91 e Q92). Valores escritos à mão.
+   Referência visual: docs/design/REFERENCIA-VISUAL.md (Q91 e Q92). Os VALORES foram medidos na
+   demonstração pública do modelo de referência (docs/design/TOKENS.md, "Medidas adotadas");
+   os nomes, as classes e os componentes são nossos.
    Cores em canais RGB ("R G B") para o Tailwind aplicar transparência: rgb(var(--token) / alfa).
    Tabela token × claro × escuro × uso: docs/design/TOKENS.md.
    O teste src/design/tokens.test.ts confere que os dois temas têm a mesma lista. */
@@ -7,7 +9,10 @@
 /* O que não muda com o tema. */
 :root {
   --raio-cartao: 20px;
-  --raio-controle: 10px;
+  --raio-painel: 16px;
+  --raio-controle: 12px;
+  --raio-item: 11px;
+  --raio-bolha: 8px;
   --raio-pilula: 999px;
 
   --espaco-1: 4px;
@@ -19,40 +24,77 @@
   --espaco-8: 32px;
   --espaco-10: 40px;
   --espaco-12: 48px;
+  /* Vão entre os cartões da grade do painel. */
+  --vao-da-grade: 14px;
 
-  /* Escala de texto (etapa 014): tamanho / altura de linha. */
-  --texto-numero-grande: 2.5rem;
-  --texto-numero: 1.75rem;
-  --texto-titulo: 1.0625rem;
-  --texto-corpo: 0.875rem;
-  --texto-legenda: 0.75rem;
+  /* Escala de texto: tamanho / altura de linha. */
+  --texto-pagina: 2.125rem; /* 34 px — título do painel */
+  --texto-numero-grande: 1.75rem; /* 28 px — número do cartão de gráfico */
+  --texto-numero: 1.3125rem; /* 21 px — número ao lado do disco de ícone */
+  --texto-titulo: 1.125rem; /* 18 px — título de cartão */
+  --texto-corpo: 0.875rem; /* 14 px */
+  --texto-rotulo: 0.8125rem; /* 13 px — rótulo e unidade */
+  --texto-legenda: 0.75rem; /* 12 px */
 
-  --largura-trilho: 232px;
+  /* Moldura da janela: a página inteira fica dentro de um quadro arredondado com aro de 1 px. */
+  --moldura-recuo: 1rem;
+  --moldura-raio: 22px;
+  --moldura-borda: calc(var(--moldura-recuo) + 1px);
+  --largura-trilho: 248px;
   --largura-trilho-recolhido: 76px;
-  --altura-topo: 68px;
+  --altura-topo: 70px;
+  --largura-conteudo: 1600px;
+}
+@media (max-width: 1499.98px) {
+  :root {
+    --moldura-recuo: 0.5rem;
+  }
+}
+@media (max-width: 1440px) {
+  :root {
+    --largura-trilho: 216px;
+  }
 }
 
 /* Tema claro (padrão). */
 :root,
 [data-tema='claro'] {
-  --fundo: 241 243 245;
+  /* Fundo e superfícies. */
+  --pagina: 228 232 234;
+  --fundo: 245 247 248;
   --superficie: 255 255 255;
-  --relevo: 245 246 248;
-  --borda: 226 229 233;
-  /* Borda de campo, seletor e botão leve: 3:1 contra a superfície (etapa 029). */
+  --relevo: 242 244 245;
+  --realce: 240 242 243;
+  --borda: 229 231 235;
+  /* Borda de campo de formulário e botão leve: 3:1 contra a superfície (etapa 029). */
   --borda-controle: 128 135 145;
-  --texto: 10 12 14;
-  --suave: 92 98 108;
-  /* Barra lateral: um degrau entre o fundo e o cartão. */
-  --lateral: 247 248 250;
+  --lateral: 238 241 242;
+  --campo: 238 241 242;
+  --ativo-base: 255 255 255;
 
-  /* Uma cor de destaque só (Q92). Sobre ela o texto é sempre escuro. */
+  /* Texto em três níveis, mais o tom de rótulo. */
+  --texto: 10 10 10;
+  --texto-secundario: 64 67 63;
+  --sutil: 99 103 104;
+  /* Medido: 109 110 110. Um degrau mais fechado para dar 4,5:1 também sobre a barra lateral. */
+  --suave: 104 105 105;
+
+  /* Uma cor de destaque só (Q92) e os derivados dela. Sobre ela o texto é sempre escuro. */
   --destaque: 154 230 0;
-  --sobre-destaque: 18 24 4;
-  /* Texto e ícone na cor de destaque: tom fechado no claro, para passar no contraste. */
-  --destaque-texto: 58 102 0;
+  --sobre-destaque: 16 20 1;
+  --destaque-texto: 76 122 2;
+  --destaque-forte: 180 255 0;
+  --destaque-brilho: 219 255 0;
+  --destaque-profundo: 76 122 2;
+  --destaque-medio: 126 188 11;
+  --destaque-lima: 100 160 3;
+  --destaque-verde: 13 181 14;
   --destaque-suave: 236 249 208;
-  --foco: 58 102 0;
+  --destaque-translucido: rgb(154 230 0 / 0.16);
+  --halo: transparent;
+  --halo-suave: transparent;
+  --ambar: 217 164 0;
+  --foco: 76 122 2;
 
   /* Estado (semáforo) — separado do destaque; nunca vem só pela cor. */
   --cinza-fundo: 233 236 240;
@@ -66,28 +108,96 @@
   --erro-fundo: 253 226 226;
   --erro-texto: 153 27 27;
 
-  /* Cartão (os nomes "vidro" vêm do plano; o valor é o cartão sólido do Kinora, sem desfoque). */
-  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255) 0%, rgb(251 252 253) 100%);
-  --vidro-borda: rgb(10 12 14 / 0.07);
-  /* Aresta do cartão: a borda de 1 px é um degradê (mais marcada embaixo no claro, mais clara no alto no escuro). */
-  --vidro-aresta: linear-gradient(180deg, rgb(10 12 14 / 0.05) 0%, rgb(10 12 14 / 0.1) 100%);
-  --vidro-sombra: 0 1px 2px rgb(16 24 40 / 0.04), 0 16px 32px -20px rgb(16 24 40 / 0.18);
+  /* Gráficos: seis cores de série, trilhas, grade pontilhada e rótulo flutuante. */
+  --serie-1: 143 191 0;
+  --serie-2: 92 158 10;
+  --serie-3: 47 143 63;
+  --serie-4: 15 125 110;
+  --serie-5: 18 103 143;
+  --serie-6: 47 79 150;
+  --trilha: 230 233 230;
+  --trilha-fraca: 239 241 239;
+  --grade: rgb(0 0 0 / 0.07);
+  --bolha: 49 51 52;
+  --bolha-texto: 255 255 255;
+  --barra-degrade: linear-gradient(180deg, rgb(154 230 0) 0%, rgb(205 243 128) 55%, rgb(154 230 0 / 0.16) 100%);
+  --barra-degrade-ambar: linear-gradient(180deg, rgb(217 164 0) 0%, rgb(184 129 26) 55%, rgb(58 42 6) 100%);
+
+  /* Cartão: degradê vertical + aro em degradê na borda de 1 px + brilho e reflexos de canto + halo
+     (os nomes "vidro" vêm do plano; o cartão é sólido, sem desfoque). */
+  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255) 0%, rgb(250 251 250) 100%);
+  --vidro-aresta: linear-gradient(
+    140deg,
+    rgb(0 0 0 / 0.086) 0%,
+    rgb(0 0 0 / 0.07) 10%,
+    rgb(0 0 0 / 0.055) 22%,
+    rgb(0 0 0 / 0.04) 36%,
+    rgb(0 0 0 / 0.03) 52%,
+    rgb(0 0 0 / 0.027) 68%,
+    rgb(0 0 0 / 0.04) 82%,
+    rgb(0 0 0 / 0.05) 92%,
+    rgb(0 0 0 / 0.06) 100%
+  );
+  --vidro-brilho: linear-gradient(transparent, transparent);
+  --vidro-reflexo-alto: linear-gradient(transparent, transparent);
+  --vidro-reflexo-baixo: linear-gradient(transparent, transparent);
+  --vidro-sombra: none;
+  --vidro-borda: rgb(0 0 0 / 0.07);
   --vidro-desfoque: 0px;
 
-  /* Chip de ícone: fundo na cor de destaque translúcida e anel fino. */
-  --chip-fundo: rgb(154 230 0 / 0.16);
-  --chip-anel: 0 0 0 1px rgb(58 102 0 / 0.24);
-  /* Item ativo da barra lateral: pílula branca, como no Kinora claro. */
-  --ativo-fundo: linear-gradient(90deg, rgb(255 255 255) 0%, rgb(255 255 255) 100%);
-  --ativo-anel: 0 0 0 1px rgb(58 102 0 / 0.22), 0 6px 14px -8px rgb(16 24 40 / 0.25);
+  /* Painel dentro do cartão (o bloco dos três números do cabeçalho). */
+  --painel-vidro: linear-gradient(180deg, rgb(250 251 251 / 0.72) 0%, rgb(243 245 246 / 0.78) 100%);
+  --painel-aro: linear-gradient(180deg, rgb(0 0 0 / 0.09) 0%, rgb(0 0 0 / 0.05) 55%, rgb(0 0 0 / 0.06) 100%);
+  --painel-halo: none;
+
+  /* Disco de ícone: degradê de três paradas, brilho, anel e desenho em degradê com sombra. */
+  --chip-disco-alto: rgb(255 255 255);
+  --chip-disco-meio: rgb(243 245 241);
+  --chip-disco-baixo: rgb(229 233 225);
+  --chip-brilho: rgb(255 255 255 / 0.7);
+  --chip-anel: rgb(76 122 2 / 0.34);
+  --chip-anel-vivo: rgb(76 122 2 / 0.6);
+  --chip-anel-ambar: rgb(180 110 0 / 0.34);
+  --chip-anel-ambar-vivo: rgb(180 110 0 / 0.6);
+  --chip-anel-neutro: rgb(0 0 0 / 0.16);
+  --chip-anel-neutro-vivo: rgb(0 0 0 / 0.28);
+  --chip-glifo-alto: rgb(143 212 0);
+  --chip-glifo-baixo: rgb(76 122 2);
+  --chip-glifo-ambar-alto: rgb(240 165 0);
+  --chip-glifo-ambar-baixo: rgb(181 106 0);
+  --chip-glifo-neutro-alto: rgb(109 114 112);
+  --chip-glifo-neutro-baixo: rgb(75 78 77);
+  --chip-glifo-sombra: rgb(0 0 0 / 0.14);
+
+  /* Barra lateral. */
+  --lateral-fundo: linear-gradient(
+    135deg,
+    rgb(238 241 242) 0%,
+    rgb(238 241 242) 10%,
+    rgb(249 251 251) 12.5%,
+    rgb(238 241 242) 15%,
+    rgb(238 241 242) 100%
+  );
+  --lateral-halo: none;
+  --lateral-divisor: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.14) 50%, transparent 100%);
+  --lateral-cartao: linear-gradient(180deg, rgb(255 255 255) 0%, rgb(247 249 249) 55%, rgb(242 244 245) 100%);
+  --lateral-cartao-aro: inset 0 1px 0 0 rgb(255 255 255 / 0.9);
+  /* Item ativo: lavagem na cor de destaque vinda da esquerda, brilho em diagonal e aro em degradê. */
+  --ativo-lavagem: linear-gradient(90deg, rgb(154 230 0 / 0.16) 0%, rgb(154 230 0 / 0.05) 38%, transparent 76%);
+  --ativo-brilho: linear-gradient(160deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.15) 34%, rgb(255 255 255 / 0) 62%);
+  --ativo-aro: linear-gradient(120deg, rgb(106 148 18 / 0.45) 0%, rgb(0 0 0 / 0.05) 40%, rgb(0 0 0 / 0.02) 100%);
+
+  /* Moldura da janela e topo. */
+  --moldura-aro: linear-gradient(150deg, rgb(0 0 0 / 0.12) 0%, rgb(0 0 0 / 0.09) 16%, rgb(0 0 0 / 0.06) 42%, rgb(0 0 0 / 0.04) 100%);
+  --moldura-brilho: none;
+  --moldura-borda-vertical: linear-gradient(180deg, rgb(0 0 0 / 0.12) 0%, rgb(0 0 0 / 0.04) 100%);
+  --moldura-borda-horizontal: linear-gradient(90deg, rgb(0 0 0 / 0.12) 0%, rgb(0 0 0 / 0.03) 100%);
+  --campo-degrade: linear-gradient(90deg, rgb(241 244 245) 0%, rgb(238 241 242) 55%, rgb(235 238 240) 100%);
+  --campo-aro: inset 0 0 0 1px rgb(0 0 0 / 0.04);
 
   --sombra-1: 0 1px 2px rgb(16 24 40 / 0.05);
   --sombra-2: 0 6px 16px -6px rgb(16 24 40 / 0.12);
   --sombra-3: 0 24px 48px -16px rgb(16 24 40 / 0.22);
-
-  --fundo-mancha-1: rgb(255 255 255 / 0.95);
-  --fundo-mancha-2: rgb(154 230 0 / 0.14);
-  --fundo-mancha-3: rgb(154 230 0 / 0.07);
   --veu: rgb(10 12 14 / 0.32);
 
   color-scheme: light;
@@ -95,19 +205,36 @@
 
 /* Tema escuro. */
 [data-tema='escuro'] {
+  --pagina: 0 0 0;
   --fundo: 5 5 6;
   --superficie: 14 16 17;
-  --relevo: 24 27 29;
-  --borda: 38 41 43;
+  --relevo: 18 20 21;
+  --realce: 28 29 31;
+  --borda: 30 30 31;
   --borda-controle: 112 118 126;
-  --texto: 244 245 246;
-  --suave: 160 166 174;
-  --lateral: 9 10 11;
+  --lateral: 0 0 0;
+  --campo: 23 24 24;
+  --ativo-base: 28 29 31;
+
+  --texto: 255 255 255;
+  --texto-secundario: 213 216 215;
+  --sutil: 178 180 182;
+  --suave: 142 142 142;
 
   --destaque: 154 230 0;
-  --sobre-destaque: 18 24 4;
+  --sobre-destaque: 16 20 1;
   --destaque-texto: 154 230 0;
+  --destaque-forte: 180 255 0;
+  --destaque-brilho: 219 255 0;
+  --destaque-profundo: 76 122 2;
+  --destaque-medio: 126 188 11;
+  --destaque-lima: 100 160 3;
+  --destaque-verde: 13 181 14;
   --destaque-suave: 30 44 8;
+  --destaque-translucido: rgb(154 230 0 / 0.14);
+  --halo: rgb(154 230 0 / 0.45);
+  --halo-suave: rgb(154 230 0 / 0.2);
+  --ambar: 250 171 2;
   --foco: 154 230 0;
 
   --cinza-fundo: 36 39 42;
@@ -121,61 +248,148 @@
   --erro-fundo: 80 24 24;
   --erro-texto: 254 202 202;
 
-  /* Degradê vertical leve, aresta mais clara no alto e sombra macia: o cartão sai do fundo. */
-  --vidro-preenchimento: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.018) 42%, rgb(255 255 255 / 0) 100%);
-  --vidro-borda: rgb(255 255 255 / 0.09);
-  --vidro-aresta: linear-gradient(180deg, rgb(255 255 255 / 0.24) 0%, rgb(255 255 255 / 0.08) 18%, rgb(255 255 255 / 0.05) 100%);
-  --vidro-sombra: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.6), 0 22px 44px -22px rgb(0 0 0 / 0.95);
+  --serie-1: 212 255 77;
+  --serie-2: 154 230 0;
+  --serie-3: 95 190 26;
+  --serie-4: 31 157 85;
+  --serie-5: 18 133 127;
+  --serie-6: 43 108 168;
+  --trilha: 35 35 37;
+  --trilha-fraca: 24 24 25;
+  --grade: rgb(255 255 255 / 0.05);
+  --bolha: 49 51 52;
+  --bolha-texto: 255 255 255;
+  --barra-degrade: linear-gradient(180deg, rgb(154 230 0) 0%, rgb(76 122 2) 55%, rgb(154 230 0 / 0.14) 100%);
+  --barra-degrade-ambar: linear-gradient(180deg, rgb(250 171 2) 0%, rgb(180 128 28) 55%, rgb(243 226 189) 100%);
+
+  --vidro-preenchimento: linear-gradient(180deg, rgb(8 9 10) 0%, rgb(1 1 2) 40%, rgb(0 0 0) 100%);
+  --vidro-aresta: linear-gradient(
+    140deg,
+    rgb(255 255 255 / 0.4) 0%,
+    rgb(255 255 255 / 0.26) 12%,
+    rgb(255 255 255 / 0.18) 26%,
+    rgb(255 255 255 / 0.14) 42%,
+    rgb(255 255 255 / 0.12) 58%,
+    rgb(255 255 255 / 0.12) 72%,
+    rgb(255 255 255 / 0.14) 84%,
+    rgb(255 255 255 / 0.17) 100%
+  );
+  --vidro-brilho: linear-gradient(
+    128deg,
+    rgb(255 255 255 / 0.14) 0%,
+    rgb(255 255 255 / 0.07) 12%,
+    rgb(255 255 255 / 0.03) 28%,
+    rgb(255 255 255 / 0.012) 38%,
+    transparent 50%
+  );
+  --vidro-reflexo-alto: radial-gradient(48% 52% at 100% 0%, rgb(200 205 210 / 0.12) 0%, rgb(200 205 210 / 0.043) 45%, transparent 72%);
+  --vidro-reflexo-baixo: radial-gradient(52% 56% at 100% 100%, rgb(200 205 210 / 0.11) 0%, rgb(200 205 210 / 0.04) 45%, transparent 72%);
+  --vidro-sombra: inset 0 0 46px rgb(200 205 210 / 0.05), inset 0 0 13px rgb(200 205 210 / 0.04);
+  --vidro-borda: rgb(255 255 255 / 0.1);
   --vidro-desfoque: 0px;
 
-  --chip-fundo: rgb(154 230 0 / 0.13);
-  --chip-anel: 0 0 0 1px rgb(154 230 0 / 0.3), 0 0 18px -5px rgb(154 230 0 / 0.55);
-  --ativo-fundo: linear-gradient(90deg, rgb(154 230 0 / 0.2) 0%, rgb(154 230 0 / 0.06) 100%);
-  --ativo-anel: 0 0 0 1px rgb(154 230 0 / 0.28), 0 0 22px -8px rgb(154 230 0 / 0.5);
+  --painel-vidro: linear-gradient(180deg, rgb(10 12 13 / 0.3) 0%, rgb(5 6 7 / 0.34) 100%);
+  --painel-aro: linear-gradient(180deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0.05) 55%, rgb(255 255 255 / 0.07) 100%);
+  --painel-halo: inset 0 0 22px rgb(200 205 210 / 0.043);
+
+  --chip-disco-alto: rgb(28 31 31);
+  --chip-disco-meio: rgb(11 14 13);
+  --chip-disco-baixo: rgb(8 10 9);
+  --chip-brilho: rgb(255 255 255 / 0.05);
+  --chip-anel: rgb(154 230 0 / 0.26);
+  --chip-anel-vivo: rgb(154 230 0 / 0.42);
+  --chip-anel-ambar: rgb(250 171 2 / 0.26);
+  --chip-anel-ambar-vivo: rgb(250 171 2 / 0.42);
+  --chip-anel-neutro: rgb(255 255 255 / 0.14);
+  --chip-anel-neutro-vivo: rgb(255 255 255 / 0.24);
+  --chip-glifo-alto: rgb(184 235 20);
+  --chip-glifo-baixo: rgb(106 162 4);
+  --chip-glifo-ambar-alto: rgb(255 207 77);
+  --chip-glifo-ambar-baixo: rgb(196 125 0);
+  --chip-glifo-neutro-alto: rgb(180 183 182);
+  --chip-glifo-neutro-baixo: rgb(142 142 142);
+  --chip-glifo-sombra: rgb(0 0 0 / 0.6);
+
+  --lateral-fundo: linear-gradient(
+    135deg,
+    rgb(0 0 0) 0%,
+    rgb(0 0 0) 10%,
+    rgb(200 205 210 / 0.12) 12.5%,
+    rgb(0 0 0) 15%,
+    rgb(0 0 0) 100%
+  );
+  --lateral-halo: inset 0 0 36px rgb(200 205 210 / 0.03);
+  --lateral-divisor: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.2) 50%, transparent 100%);
+  --lateral-cartao: linear-gradient(180deg, rgb(28 30 32) 0%, rgb(16 17 18) 45%, rgb(7 8 9) 100%);
+  --lateral-cartao-aro: inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+  --ativo-lavagem: linear-gradient(90deg, rgb(154 230 0 / 0.2) 0%, rgb(154 230 0 / 0.07) 38%, transparent 76%);
+  --ativo-brilho: linear-gradient(160deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0.03) 34%, rgb(255 255 255 / 0) 62%);
+  --ativo-aro: linear-gradient(120deg, rgb(200 240 120 / 0.25) 0%, rgb(255 255 255 / 0.09) 40%, rgb(255 255 255 / 0.04) 100%);
+
+  --moldura-aro: linear-gradient(150deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.2) 16%, rgb(255 255 255 / 0.07) 42%, rgb(255 255 255 / 0.035) 100%);
+  --moldura-brilho: radial-gradient(58% 46% at 0% 0%, rgb(255 255 255 / 0.055) 0%, transparent 72%);
+  --moldura-borda-vertical: linear-gradient(180deg, rgb(255 255 255 / 0.15) 0%, rgb(255 255 255 / 0.06) 100%);
+  --moldura-borda-horizontal: linear-gradient(90deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.05) 100%);
+  --campo-degrade: linear-gradient(90deg, rgb(15 16 17) 0%, rgb(19 20 21) 50%, rgb(22 23 24) 80%, rgb(33 35 38) 100%);
+  --campo-aro: inset 0 0 0 1px rgb(255 255 255 / 0.05);
 
   --sombra-1: 0 1px 2px rgb(0 0 0 / 0.5);
   --sombra-2: 0 8px 20px -8px rgb(0 0 0 / 0.7);
   --sombra-3: 0 28px 56px -16px rgb(0 0 0 / 0.85);
-
-  --fundo-mancha-1: rgb(255 255 255 / 0.05);
-  --fundo-mancha-2: rgb(154 230 0 / 0.11);
-  --fundo-mancha-3: rgb(154 230 0 / 0.045);
   --veu: rgb(0 0 0 / 0.62);
 
   color-scheme: dark;
 }
 
-/* ---------- Fundo e superfícies (etapa 015) ---------- */
+/* ---------- Moldura da janela, fundo e superfícies ---------- */
 
-/* Camada fixa atrás de tudo: profundidade discreta, com um halo verde-limão no canto.
-   Texto sobre ela só o cabeçalho da página (os pares estão em scripts/conferir-contraste.ts). */
+/* Camada fixa atrás de tudo: a cor do fundo e, no escuro, um brilho no canto de cima. */
 .fundo-profundo {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background-color: rgb(var(--fundo));
-  background-image:
-    radial-gradient(46rem 30rem at 100% -6%, var(--fundo-mancha-2), transparent 68%),
-    radial-gradient(60rem 36rem at 14% -12%, var(--fundo-mancha-1), transparent 70%),
-    radial-gradient(44rem 30rem at -6% 108%, var(--fundo-mancha-3), transparent 70%);
+  background-image: var(--moldura-brilho);
 }
 
-/* O cartão da casa. O plano chama de "vidro"; o valor é o cartão sólido do Kinora (Q91):
-   degradê vertical leve, borda de 1 px em degradê (a aresta) e sombra macia. */
+/* O quadro: tudo o que fica fora dele leva a cor da página; a borda de 1 px é um aro em degradê. */
+.moldura {
+  position: fixed;
+  inset: var(--moldura-recuo);
+  border-radius: var(--moldura-raio);
+  pointer-events: none;
+}
+.moldura-mascara {
+  z-index: 40;
+  /* Só o bastante para cobrir o recuo e os cantos da janela. */
+  box-shadow: 0 0 0 calc(var(--moldura-recuo) * 1.5 + 12px) rgb(var(--pagina));
+}
+.moldura-aro {
+  z-index: 41;
+  padding: 1px;
+  background: var(--moldura-aro);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* O cartão da casa (o plano chama de "vidro"): degradê vertical, aro em degradê na borda de 1 px
+   (fundo em `border-box`), brilho em diagonal, reflexo nos dois cantos de um lado e halo de borda. */
 .vidro {
   border: 1px solid transparent;
   border-radius: var(--raio-cartao);
-  background:
-    var(--vidro-preenchimento) padding-box,
-    linear-gradient(rgb(var(--superficie)), rgb(var(--superficie))) padding-box,
-    var(--vidro-aresta) border-box;
+  background-image: var(--vidro-brilho), var(--vidro-reflexo-alto), var(--vidro-reflexo-baixo), var(--vidro-preenchimento), var(--vidro-aresta);
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
   box-shadow: var(--vidro-sombra);
-  -webkit-backdrop-filter: blur(var(--vidro-desfoque));
-  backdrop-filter: blur(var(--vidro-desfoque));
 }
 
-/* Sem brilho nem sombra: máquina lenta, impressão de tela, preferência "desempenho". */
+/* Sem brilho nem halo: máquina lenta, preferência "desempenho". */
 .superficie-solida {
   background-color: rgb(var(--superficie));
   border: 1px solid rgb(var(--borda));
@@ -189,35 +403,242 @@
   border-radius: var(--raio-cartao);
 }
 
-/* Chip de ícone: decoração na cor da casa (não diz estado). */
+/* Painel dentro do cartão: vidro leve com aro em degradê. */
+.painel-vidro {
+  border: 1px solid transparent;
+  border-radius: var(--raio-painel);
+  background-image: var(--painel-vidro), var(--painel-aro);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--painel-halo);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Linha de lista dentro do cartão. */
+.linha-de-lista {
+  border-radius: var(--raio-item);
+  background-color: rgb(var(--relevo));
+}
+
+/* Disco de ícone: decoração na cor da casa (não diz estado). O anel é a borda de 1 px, pintada
+   por um degradê cônico em `border-box`; o desenho leva degradê e sombra (src/design/ChipDeIcone.tsx). */
 .chip-icone {
+  --anel: var(--chip-anel);
+  --anel-vivo: var(--chip-anel-vivo);
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  border: 1px solid transparent;
   border-radius: var(--raio-pilula);
-  background: var(--chip-fundo);
+  background:
+    radial-gradient(ellipse 90% 55% at 62% -8%, var(--chip-brilho) 0%, transparent 100%) padding-box,
+    linear-gradient(180deg, var(--chip-disco-alto) 0%, var(--chip-disco-meio) 52%, var(--chip-disco-baixo) 100%) padding-box,
+    conic-gradient(
+        from 0deg,
+        var(--anel) 0deg,
+        var(--anel-vivo) 45deg,
+        var(--anel) 120deg,
+        var(--anel) 180deg,
+        var(--anel-vivo) 225deg,
+        var(--anel) 300deg,
+        var(--anel) 360deg
+      )
+      border-box;
   color: rgb(var(--destaque-texto));
-  box-shadow: var(--chip-anel);
+}
+.chip-icone[data-tom='ambar'] {
+  --anel: var(--chip-anel-ambar);
+  --anel-vivo: var(--chip-anel-ambar-vivo);
+}
+.chip-icone[data-tom='neutro'] {
+  --anel: var(--chip-anel-neutro);
+  --anel-vivo: var(--chip-anel-neutro-vivo);
+  color: rgb(var(--suave));
+}
+.chip-icone > [data-glifo-caixa] > svg {
+  filter: drop-shadow(0 2px 3px var(--chip-glifo-sombra));
 }
 
-/* Item ativo da barra lateral. */
-.item-ativo {
-  background: var(--ativo-fundo);
-  color: rgb(var(--destaque-texto));
-  box-shadow: var(--ativo-anel);
+/* Ponto focal do cartão largo: o disco de ícone em tamanho grande, com halo e dois aros de eco. Só enfeite. */
+.emblema {
+  position: absolute;
+  right: 30px;
+  top: 34px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.emblema::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  border-radius: var(--raio-pilula);
+  background: radial-gradient(closest-side, var(--halo-suave) 0%, transparent 72%);
+}
+.emblema > .chip-icone {
+  position: relative;
+  box-shadow:
+    0 0 0 14px rgb(var(--texto) / 0.022),
+    0 0 0 30px rgb(var(--texto) / 0.012);
+}
+[data-vidro='desligado'] .emblema::before {
+  display: none;
 }
 
-/* Barra lateral e topo: mais leves que o cartão. */
+/* Selo quadrado ao lado do título da página. */
+.selo-icone {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: var(--raio-controle);
+  background: var(--destaque-translucido);
+  color: rgb(var(--destaque-texto));
+}
+
+/* Barra lateral: fundo em degradê com um risco de luz em diagonal e, no escuro, halo por dentro. */
 .lateral {
   background-color: rgb(var(--lateral));
-  border-right: 1px solid var(--vidro-borda);
+  background-image: var(--lateral-fundo);
+  box-shadow: var(--lateral-halo);
 }
+.lateral-borda {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  pointer-events: none;
+  background-image: var(--moldura-borda-vertical);
+}
+.lateral-divisor {
+  height: 1px;
+  flex-shrink: 0;
+  border: 0;
+  background-image: var(--lateral-divisor);
+}
+.lateral-cartao {
+  border: 1px solid rgb(var(--borda));
+  border-radius: var(--raio-painel);
+  background-image: var(--lateral-cartao);
+  box-shadow: var(--lateral-cartao-aro);
+}
+
+/* Item da barra lateral; o ativo leva a lavagem de destaque, o brilho e o aro em degradê. */
+.item-do-trilho {
+  position: relative;
+  border-radius: var(--raio-controle);
+  color: rgb(var(--texto-secundario));
+}
+.item-do-trilho:hover {
+  background-color: rgb(var(--superficie));
+  color: rgb(var(--texto));
+}
+.item-ativo,
+.item-ativo:hover {
+  background-color: rgb(var(--ativo-base));
+  background-image: var(--ativo-lavagem), var(--ativo-brilho);
+  color: rgb(var(--destaque-texto));
+}
+.item-ativo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--ativo-aro);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Topo: fundo da página e um fio em degradê por baixo. */
 .topo {
-  background-color: rgb(var(--fundo) / 0.74);
-  border-bottom: 1px solid var(--vidro-borda);
-  -webkit-backdrop-filter: saturate(150%) blur(14px);
-  backdrop-filter: saturate(150%) blur(14px);
+  background-color: rgb(var(--fundo));
+}
+.topo-borda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background-image: var(--moldura-borda-horizontal);
+}
+/* Campo de busca do topo. */
+.campo-do-topo {
+  border-radius: var(--raio-controle);
+  background-color: rgb(var(--campo));
+  background-image: var(--campo-degrade);
+  box-shadow: var(--campo-aro);
+}
+.campo-do-topo:hover {
+  background-image: none;
+  background-color: rgb(var(--realce));
+}
+/* Seletor em pílula (recorte do topo e janela do gráfico dentro do cartão). */
+.pilula-seletor {
+  border-radius: var(--raio-pilula);
+  background-color: rgb(var(--realce));
+  color: rgb(var(--texto-secundario));
+}
+
+/* ---------- Grade do painel ---------- */
+
+/* A largura que conta é a do conteúdo (a barra lateral abre e fecha), não a da janela. */
+.grades-do-painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vao-da-grade);
+  container-type: inline-size;
+}
+.grade-1,
+.grade-2,
+.grade-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--vao-da-grade);
+}
+.grade-1 > *,
+.grade-2 > *,
+.grade-3 > * {
+  min-width: 0;
+}
+@container (min-width: 680px) {
+  .grade-1,
+  .grade-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grade-1 > [data-largo] {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 1080px) {
+  /* Primeira linha: cartão largo + dois cartões de gráfico. */
+  .grade-1 {
+    grid-template-columns: 1.586fr 0.981fr 0.933fr;
+    grid-auto-rows: minmax(376px, auto);
+  }
+  .grade-1 > [data-largo] {
+    grid-column: auto;
+  }
+  /* Segunda linha: três cartões. */
+  .grade-2 {
+    grid-template-columns: 1fr 1fr 1.03fr;
+    grid-auto-rows: minmax(302px, auto);
+  }
+  /* Linha de dois cartões. */
+  .grade-3 {
+    grid-template-columns: 0.786fr 1fr;
+    grid-auto-rows: minmax(245px, auto);
+  }
 }
 
 /* Lugar reservado: contorno pontilhado. É o desenho de quem ainda não tem dado. */
@@ -227,6 +648,11 @@
   background-image: repeating-linear-gradient(135deg, rgb(var(--suave) / 0.07) 0 1px, transparent 1px 9px);
 }
 
+/* Com a faixa do modo de exemplo no pé da janela, a barra lateral termina antes dela. */
+:root:has([data-faixa-de-exemplo]) {
+  --pe-ocupado: 2.75rem;
+}
+
 /* Faixa do modo de exemplo: listras, para não se confundir com nada da tela. */
 .faixa-exemplo {
   background-color: rgb(var(--destaque));
@@ -234,38 +660,57 @@
   color: rgb(var(--sobre-destaque));
 }
 
-/* Preferência "desempenho" (src/design/tema.ts) e navegador sem suporte: tudo sólido. */
+/* Preferência "desempenho" (src/design/tema.ts): tudo sólido, sem degradê, brilho nem halo. */
 [data-vidro='desligado'] .vidro {
   background: rgb(var(--superficie));
+  border-color: rgb(var(--borda));
+  box-shadow: none;
+}
+[data-vidro='desligado'] .fundo-profundo {
+  background-image: none;
+}
+[data-vidro='desligado'] .painel-vidro {
+  background: rgb(var(--relevo));
   border-color: rgb(var(--borda));
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-[data-vidro='desligado'] .fundo-profundo {
+[data-vidro='desligado'] .chip-icone {
+  background: rgb(var(--relevo));
+  border-color: var(--anel);
+}
+[data-vidro='desligado'] .chip-icone > [data-glifo-caixa] > svg {
+  filter: none;
+}
+[data-vidro='desligado'] .lateral {
   background-image: none;
+  box-shadow: none;
 }
-[data-vidro='desligado'] .topo {
-  background-color: rgb(var(--fundo));
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-[data-vidro='desligado'] .chip-icone,
-[data-vidro='desligado'] .item-ativo {
+[data-vidro='desligado'] .lateral-cartao {
+  background: rgb(var(--superficie));
   box-shadow: none;
 }
 [data-vidro='desligado'] .item-ativo {
-  background: rgb(var(--destaque-suave));
+  background-image: none;
+  background-color: rgb(var(--destaque-suave));
+}
+[data-vidro='desligado'] .campo-do-topo {
+  background-image: none;
+  box-shadow: none;
 }
 [data-vidro='desligado'] .reservado {
   background-image: none;
 }
 
-/* Sem desfoque (Q91), não há o que trocar em navegador sem `backdrop-filter`: o cartão já é sólido. */
-
 @media (prefers-reduced-transparency: reduce) {
   .vidro {
     background: rgb(var(--superficie));
+    border-color: rgb(var(--borda));
+    box-shadow: none;
+  }
+  .painel-vidro {
+    background: rgb(var(--relevo));
     border-color: rgb(var(--borda));
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -273,18 +718,15 @@
   .fundo-profundo {
     background-image: none;
   }
-  .topo {
-    background-color: rgb(var(--fundo));
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
 }
 
 /* Quem pede mais contraste recebe borda forte e nenhum brilho. */
 @media (prefers-contrast: more) {
   .vidro,
   .superficie-solida,
-  .superficie-relevo {
+  .superficie-relevo,
+  .painel-vidro,
+  .lateral-cartao {
     background: rgb(var(--superficie));
     border-color: rgb(var(--texto) / 0.6);
     box-shadow: none;
@@ -292,24 +734,65 @@
   .fundo-profundo {
     background-image: none;
   }
-  .topo {
-    background-color: rgb(var(--fundo));
-    border-bottom-color: rgb(var(--texto) / 0.6);
+  .topo-borda,
+  .lateral-borda {
+    background: rgb(var(--texto) / 0.6);
   }
-  .chip-icone,
+  .chip-icone {
+    border-color: rgb(var(--texto) / 0.6);
+  }
   .item-ativo {
     box-shadow: 0 0 0 1px rgb(var(--texto) / 0.6);
   }
+  .campo-do-topo,
+  .pilula-seletor {
+    box-shadow: inset 0 0 0 1px rgb(var(--texto) / 0.6);
+  }
 }
 
-/* ---------- Gráficos (etapa 020) ---------- */
+/* ---------- Gráficos ---------- */
 
-/* No escuro, linha e anel ganham um brilho leve, como na referência. */
-[data-tema='escuro'] .grafico-brilho {
-  filter: drop-shadow(0 0 6px rgb(var(--destaque) / 0.5));
+/* Anel e linha ganham, no escuro, o brilho da cor de destaque (no claro o halo é transparente). */
+.grafico-brilho {
+  filter: drop-shadow(0 0 6px var(--halo-suave));
 }
 [data-vidro='desligado'] .grafico-brilho {
   filter: none;
+}
+/* Linha da grade pontilhada dos gráficos. */
+.linha-da-grade {
+  border-top: 1px dashed var(--grade);
+}
+/* Barra de série: topo arredondado, degradê do destaque ao translúcido; a barra em foco leva o degradê cheio. */
+.barra-de-serie {
+  border-radius: var(--raio-pilula);
+  background: linear-gradient(180deg, rgb(var(--destaque-medio)) 0%, var(--destaque-translucido) 100%);
+}
+.barra-de-serie[data-em-foco] {
+  background: var(--barra-degrade);
+}
+/* Rótulo flutuante sobre o ponto em foco. */
+.bolha {
+  position: relative;
+  border-radius: var(--raio-bolha);
+  background-color: rgb(var(--bolha));
+  color: rgb(var(--bolha-texto));
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.bolha::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  background-color: rgb(var(--bolha));
+  transform: translateX(-50%) rotate(45deg);
 }
 
 /* ---------- Tabela (etapa 022) ---------- */

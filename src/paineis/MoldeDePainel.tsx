@@ -2,10 +2,15 @@
 // os números de entrada em grade variada (o primeiro maior); a linha do meio com "precisa da sua
 // atenção" (Visão geral) ou os alertas do painel, a tendência e a saúde das fontes; as famílias em
 // forma de pergunta e os alertas previstos.
-// Hoje nenhum número existe: cada lugar mostra a silhueta do gráfico que vai ter, em traço fantasma.
+// Sem leitura do motor (src/dados/), cada lugar mostra a silhueta do gráfico que vai ter, em traço fantasma;
+// com leitura, o cartão mostra o valor, a fonte e a hora.
 // O modo de exemplo (só o perfil master, src/exemplo/) preenche os desenhos com valores de demonstração.
 import { useMemo, useState, type ReactNode } from 'react'
 import { saudacao } from '../casca/saudacao'
+import { useAlertas } from '../dados/useAlertas'
+import { useAtencao } from '../dados/useAtencao'
+import { useEntrada } from '../dados/useEntrada'
+import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
 import { PERIODOS, rotuloDe, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
 import { CartaoNumero } from '../design/CartaoNumero'
@@ -32,6 +37,7 @@ import { useExemplo, type Exemplo } from '../exemplo/contexto'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
+import { alertasAtivos, itensDeAtencao, numeroNaTela, porCodigo } from './dadosReais'
 import { gruposDeAlerta, PAINEIS, separarIndicador, type Familia, type Ficha, type NumeroDeEntrada, type PainelDoCatalogo } from './fichas'
 import { fontePrevista, naturezaDoNumero, silhuetaDoNumero } from './natureza'
 import {
@@ -71,14 +77,14 @@ interface Propriedades {
 
 function Secao({ id, titulo, nota, icone, children }: { id: string; titulo: string; nota?: string; icone: NomeDoIcone; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex scroll-mt-24 flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <ChipDeIcone icone={icone} tamanho="pequeno" quadrado />
+    <section aria-labelledby={id} className="flex scroll-mt-24 flex-col gap-[var(--vao-da-grade)] pt-3">
+      <div className="flex items-center gap-2.5">
+        <ChipDeIcone icone={icone} tamanho="medio" />
         <div className="flex min-w-0 flex-col">
-          <h2 id={id} className="text-xl font-semibold tracking-tight">
+          <h2 id={id} className="text-titulo font-semibold">
             {titulo}
           </h2>
-          {nota && <p className="text-corpo text-suave">{nota}</p>}
+          {nota && <p className="text-rotulo text-suave">{nota}</p>}
         </div>
       </div>
       {children}
@@ -86,55 +92,44 @@ function Secao({ id, titulo, nota, icone, children }: { id: string; titulo: stri
   )
 }
 
-/** O desenho do cartão quando há valor (hoje, só no modo de exemplo): o gráfico que a silhueta anunciava. */
-function desenhosDoNumero(
-  exemplo: Exemplo,
-  codigo: string,
-  numero: NumeroDeEntrada,
-  silhueta: TipoDeSilhueta,
-  grande: boolean,
-) {
+/** O gráfico do cartão quando há valor (hoje, só no modo de exemplo): o desenho que a silhueta anunciava, ocupando o resto do cartão. */
+function desenhosDoNumero(exemplo: Exemplo, codigo: string, numero: NumeroDeEntrada, silhueta: TipoDeSilhueta, grande: boolean) {
   const dado = exemplo.numeroDeExemplo(codigo, naturezaDoNumero(numero.nome))
   const redondo = silhueta === 'anel' || silhueta === 'medidor' || silhueta === 'rosca'
   const parte = percentual(dado.proporcao * 100, 0)
-  const anel = (tamanho: number) => (
-    <Anel
-      proporcao={dado.proporcao}
-      forma={silhueta === 'medidor' ? 'medidor' : 'anel'}
-      tamanho={tamanho}
-      rotulo={`${numero.nome}: ${parte} preenchido`}
-    />
-  )
-  const serie = (largura: number, altura: number, variante: 'linha' | 'barras') => (
-    <Tendencia
-      pontos={dado.serie}
-      rotulo={numero.nome}
-      formato={dado.formato}
-      sentido={dado.comparacao.sentido}
-      variante={variante}
-      largura={largura}
-      altura={altura}
-    />
-  )
-  const barra = (
-    <div role="img" aria-label={`${numero.nome}: ${parte} da meta de ${formatar(dado.meta.alvo, dado.formato)}`} className="flex flex-col gap-1.5">
-      <div className="h-2.5 overflow-hidden rounded-pilula bg-suave/15">
-        <div className="h-full rounded-pilula bg-destaque" style={{ width: `${Math.min(100, dado.proporcao * 100)}%` }} />
-      </div>
+  const serie = (variante: 'linha' | 'barras') => (
+    <div className="relative min-h-0 flex-1">
+      <Tendencia pontos={dado.serie} rotulo={numero.nome} formato={dado.formato} sentido={dado.comparacao.sentido} variante={variante} preencher grade bolha />
     </div>
   )
-  return {
-    dado,
-    miniatura: grande ? (redondo ? anel(72) : undefined) : redondo ? anel(silhueta === 'medidor' ? 88 : 64) : silhueta === 'barra-meta' ? undefined : serie(120, 44, silhueta === 'barras' ? 'barras' : 'linha'),
-    grafico: grande ? (
-      <div className="flex flex-col gap-4">
-        {serie(420, 210, silhueta === 'barras' ? 'barras' : 'linha')}
-        {silhueta === 'barra-meta' && barra}
+  const grafico = redondo ? (
+    <div className="flex flex-1 items-center justify-center">
+      <Anel
+        proporcao={dado.proporcao}
+        forma={silhueta === 'medidor' ? 'medidor' : 'anel'}
+        tamanho={silhueta === 'medidor' ? (grande ? 208 : 168) : grande ? 160 : 124}
+        rotulo={`${numero.nome}: ${parte} preenchido`}
+      >
+        <span aria-hidden="true" className="numero text-numero font-semibold">
+          {parte}
+        </span>
+      </Anel>
+    </div>
+  ) : silhueta === 'barra-meta' ? (
+    <>
+      {serie('linha')}
+      <div
+        role="img"
+        aria-label={`${numero.nome}: ${parte} da meta de ${formatar(dado.meta.alvo, dado.formato)}`}
+        className="mt-3 h-2.5 shrink-0 overflow-hidden rounded-pilula bg-trilha"
+      >
+        <div className="h-full rounded-pilula bg-destaque" style={{ width: `${Math.min(100, dado.proporcao * 100)}%` }} />
       </div>
-    ) : silhueta === 'barra-meta' ? (
-      barra
-    ) : undefined,
-  }
+    </>
+  ) : (
+    serie(silhueta === 'barras' ? 'barras' : 'linha')
+  )
+  return { dado, grafico }
 }
 
 function FamiliaDeIndicadores(props: {
@@ -142,6 +137,8 @@ function FamiliaDeIndicadores(props: {
   indice: number
   familia: Familia
   estado: EstadoDoDado
+  /** Números lidos do motor, por código. Vazio no modo de exemplo e enquanto não há leitura. */
+  reais: ReadonlyMap<string, NumeroDoPainel>
   aoAbrir: (codigo: string) => void
 }) {
   const exemplo = useExemplo()
@@ -151,9 +148,11 @@ function FamiliaDeIndicadores(props: {
     const codigo = codigoDoIndicador(props.painel, props.indice, i)
     const partes = separarIndicador(texto)
     const dado = exemplo && aberta ? exemplo.numeroDeExemplo(codigo, naturezaDoNumero(partes.nome)) : null
-    return dado
-      ? { codigo, ...partes, valor: dado.valor, formato: dado.formato, comparacao: dado.comparacao, meta: 'sua-meta', tendencia: dado.serie, origem: dado.origem, estado: 'ok' }
-      : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
+    if (dado) {
+      return { codigo, ...partes, valor: dado.valor, formato: dado.formato, comparacao: dado.comparacao, meta: 'sua-meta', tendencia: dado.serie, origem: dado.origem, estado: 'ok' }
+    }
+    const real = props.reais.get(codigo)
+    return real ? { codigo, ...partes, ...numeroNaTela(real) } : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
   })
 
   return (
@@ -164,13 +163,13 @@ function FamiliaDeIndicadores(props: {
           aria-expanded={aberta}
           aria-controls={id}
           onClick={() => setAberta((atual) => !atual)}
-          className="flex min-h-[4.5rem] w-full items-center gap-4 rounded-cartao px-5 py-4 text-left hover:bg-texto/[0.03]"
+          className="flex min-h-[4.25rem] w-full items-center gap-3 rounded-cartao px-5 py-3.5 text-left hover:bg-texto/[0.03]"
         >
-          <ChipDeIcone icone="pergunta" tamanho="pequeno" />
-          <span className="min-w-0 flex-1 text-titulo font-semibold">{props.familia.pergunta}</span>
+          <ChipDeIcone icone="pergunta" tamanho="medio" />
+          <span className="min-w-0 flex-1 text-[0.9375rem] font-medium leading-snug">{props.familia.pergunta}</span>
           <span className="flex shrink-0 items-center gap-3 text-legenda text-suave">
             {exemplo && <MarcaDeExemplo />}
-            <span className="rounded-pilula border border-borda bg-relevo px-2.5 py-1 font-semibold">{contagemDeIndicadores(linhas.length)}</span>
+            <span className="pilula-seletor px-3 py-1.5 font-medium">{contagemDeIndicadores(linhas.length)}</span>
             <Icone nome={aberta ? 'acima' : 'abaixo'} tamanho={20} />
           </span>
         </button>
@@ -189,6 +188,15 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   const gaveta = useGaveta()
   const exemplo = useExemplo()
   const [todos, setTodos] = useState(false)
+  // Leitura do motor. No modo de exemplo nada é consultado: valor real e de exemplo não se misturam.
+  // Enquanto a leitura não é aproveitável (carregando, erro, ambiente sem banco), vale o estado do painel.
+  const aoVivo = exemplo === null
+  const entradaLida = useEntrada(ficha.n, aoVivo)
+  const indicadoresLidos = useIndicadores(ficha.n, aoVivo, recorte)
+  const atencaoLida = useAtencao(aoVivo && ficha.n === 1)
+  const alertasLidos = useAlertas(ficha.n, aoVivo && ficha.n !== 1)
+  const entradaReal = useMemo(() => porCodigo(aoVivo ? entradaLida.dados : []), [aoVivo, entradaLida.dados])
+  const indicadoresReais = useMemo(() => porCodigo(aoVivo ? indicadoresLidos.dados : []), [aoVivo, indicadoresLidos.dados])
   const itens = useMemo(() => itensDaFicha(ficha), [ficha])
   const grupos = gruposDeAlerta(ficha)
   const totalDeAlertas = grupos.reduce((soma, grupo) => soma + grupo.alertas.length, 0)
@@ -197,172 +205,194 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   const vazio = vazioDoEstado(estado)
   const slug = PAINEIS.find((painel) => painel.n === ficha.n)?.slug ?? ''
   const outrasAreas = (areas ?? PAINEIS).filter((painel) => painel.n !== ficha.n)
+  const idDaEntrada = `entrada-${ficha.n}`
+
+  /** O que o painel traz, no painel de vidro do cabeçalho: contagens da própria ficha, não números do negócio. */
+  const conteudo: { icone: NomeDoIcone; rotulo: string; total: number; nota: string; inteiro: string }[] = [
+    { icone: 'atividade', rotulo: 'Números', total: ficha.entrada.length, nota: 'de entrada', inteiro: contagemDeNumeros(ficha.entrada.length) },
+    { icone: 'pergunta', rotulo: 'Perguntas', total: ficha.familias.length, nota: 'com indicadores', inteiro: contagemDePerguntas(ficha.familias.length) },
+    { icone: 'sino', rotulo: 'Alertas', total: totalDeAlertas, nota: totalDeAlertas === 1 ? 'previsto' : 'previstos', inteiro: contagemDeAlertas(totalDeAlertas) },
+  ]
+
+  const cartao = (numero: NumeroDeEntrada, i: number, grande: boolean) => {
+    const codigo = codigoDaEntrada(ficha.n, i)
+    const silhueta = silhuetaDoNumero(numero.nome)
+    const desenhos = exemplo ? desenhosDoNumero(exemplo, codigo, numero, silhueta, grande) : null
+    const lido = entradaReal.get(codigo)
+    const real = lido ? numeroNaTela(lido) : null
+    return (
+      <CartaoNumero
+        key={codigo}
+        codigo={codigo}
+        rotulo={numero.nome}
+        legenda={numero.o_que_e}
+        valor={desenhos?.dado.valor ?? real?.valor ?? null}
+        formato={desenhos?.dado.formato ?? real?.formato ?? 'inteiro'}
+        comparacao={desenhos?.dado.comparacao ?? real?.comparacao}
+        meta={desenhos ? desenhos.dado.meta : (real?.meta ?? 'sua-meta')}
+        origem={desenhos?.dado.origem ?? real?.origem}
+        estado={desenhos ? 'ok' : (real?.estado ?? estado)}
+        tamanho={grande ? 'destaque' : 'padrao'}
+        icone={ICONES_DA_ENTRADA[i % ICONES_DA_ENTRADA.length]}
+        silhueta={silhueta}
+        fontePrevista={fontePrevista(ficha)}
+        grafico={desenhos?.grafico}
+        deExemplo={desenhos !== null}
+        aoAbrir={() => gaveta.abrir(codigo)}
+      />
+    )
+  }
 
   return (
-    <article data-painel={ficha.n} className="mx-auto flex w-full max-w-[1400px] flex-col gap-8">
-      <header className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <div className="flex min-w-0 flex-col gap-2">
-            <p data-saudacao className="text-corpo text-suave">
-              {saudacao()}
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="grande" quadrado />
-              <h1 className="text-4xl font-semibold tracking-tight">{ficha.nome}</h1>
-              <Pilula tom={tomDoEstado(ficha.estado)}>{ficha.estado}</Pilula>
-            </div>
-            <p className="max-w-3xl text-lg text-suave">{ficha.pergunta}</p>
+    <article data-painel={ficha.n} className="flex w-full flex-col">
+      {/* A grade mede a largura deste bloco; a gaveta fica fora dele, presa à janela. */}
+      <div className="grades-do-painel">
+        {/* Primeira linha: o cabeçalho em cartão largo e os dois primeiros números em cartão de gráfico. */}
+        <div data-entrada className="contents">
+          <div className="grade-1">
+            <Superficie como="header" respiro="amplo" data-largo data-cabecalho-do-painel className="relative flex min-h-[320px] flex-col overflow-hidden">
+              {/* Ponto focal do cartão largo: o ícone do painel em disco grande. Só enfeite. */}
+              <span aria-hidden="true" data-emblema className="emblema hidden md:flex">
+                <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="emblema" />
+              </span>
+              <div className="relative flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <p data-saudacao className="text-base text-sutil">
+                  {saudacao()}
+                </p>
+                <Pilula tom={tomDoEstado(ficha.estado)}>{ficha.estado}</Pilula>
+              </div>
+              <div className="relative mt-[0.8rem] flex max-w-full items-center gap-3 md:max-w-[66%]">
+                <h1 className="min-w-0 text-cabecalho font-medium">{ficha.nome}</h1>
+                <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="medio" quadrado className="shrink-0" />
+              </div>
+              <p className="relative mt-4 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:max-w-[62%]">{ficha.pergunta}</p>
+              <div className="relative mt-auto flex flex-col gap-2 pt-4">
+                <ul aria-label="O que este painel traz" className="painel-vidro flex max-w-full flex-col items-stretch p-[19px] sm:flex-row md:max-w-[74%]">
+                  {conteudo.map((item, i) => (
+                    <li
+                      key={item.rotulo}
+                      title={item.inteiro}
+                      className={`flex min-w-0 flex-1 flex-col items-start gap-2.5 ${i > 0 ? 'border-borda max-sm:mt-3 max-sm:border-t max-sm:pt-3 sm:ml-3.5 sm:border-l sm:pl-3.5' : ''}`}
+                    >
+                      <ChipDeIcone icone={item.icone} tamanho="medio" />
+                      <span className="text-rotulo font-medium text-suave">{item.rotulo}</span>
+                      <span className="numero text-[1.6875rem] font-medium leading-none">{item.total}</span>
+                      <span className="text-corpo font-medium text-texto-secundario">{item.nota}</span>
+                    </li>
+                  ))}
+                </ul>
+                <details className="group text-corpo">
+                  <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-controle text-legenda font-medium text-suave hover:text-texto">
+                    <Icone nome="info" tamanho={16} />
+                    {SOBRE_O_PAINEL}
+                    <span className="flex transition-transform group-open:rotate-180">
+                      <Icone nome="abaixo" tamanho={16} />
+                    </span>
+                  </summary>
+                  <dl className="grid gap-x-8 gap-y-1.5 pb-1 pt-2 sm:grid-cols-[max-content_1fr]">
+                    <dt className="font-medium">{NOTA_DO_ESTADO}</dt>
+                    <dd className="text-suave">{ficha.estado_nota}</dd>
+                    <dt className="font-medium">Recorte</dt>
+                    <dd className="text-suave">
+                      {TODAS_AS_EMPRESAS_ROTULO} · {rotuloDe(PERIODOS, recorte.periodo)}
+                    </dd>
+                    <dt className="font-medium">Quem vê</dt>
+                    <dd className="text-suave">{ficha.quem_ve}</dd>
+                    <dt className="font-medium">Fontes previstas</dt>
+                    <dd className="text-suave">{ficha.fontes.join(' · ')}</dd>
+                  </dl>
+                </details>
+              </div>
+            </Superficie>
+            <h2 id={idDaEntrada} className="sr-only">
+              {TITULO_DA_ENTRADA}
+            </h2>
+            {visiveis.slice(0, 2).map((numero, i) => cartao(numero, i, true))}
           </div>
-          <ul aria-label="O que este painel traz" className="flex flex-wrap items-center gap-2">
-            <li>
-              <Pilula tom="neutro" icone="atividade">
-                {contagemDeNumeros(ficha.entrada.length)}
-              </Pilula>
-            </li>
-            <li>
-              <Pilula tom="neutro" icone="pergunta">
-                {contagemDePerguntas(ficha.familias.length)}
-              </Pilula>
-            </li>
-            <li>
-              <Pilula tom="neutro" icone="sino">
-                {contagemDeAlertas(totalDeAlertas)}
-              </Pilula>
-            </li>
-          </ul>
-        </div>
-        <details className="group max-w-4xl text-corpo">
-          <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-controle text-legenda font-medium text-suave hover:text-texto">
-            <Icone nome="info" tamanho={16} />
-            {SOBRE_O_PAINEL}
-            <span className="flex transition-transform group-open:rotate-180">
-              <Icone nome="abaixo" tamanho={16} />
-            </span>
-          </summary>
-          <dl className="grid gap-x-8 gap-y-1.5 pb-1 pt-2 sm:grid-cols-[max-content_1fr]">
-            <dt className="font-medium">{NOTA_DO_ESTADO}</dt>
-            <dd className="text-suave">{ficha.estado_nota}</dd>
-            <dt className="font-medium">Recorte</dt>
-            <dd className="text-suave">
-              {TODAS_AS_EMPRESAS_ROTULO} · {rotuloDe(PERIODOS, recorte.periodo)}
-            </dd>
-            <dt className="font-medium">Quem vê</dt>
-            <dd className="text-suave">{ficha.quem_ve}</dd>
-            <dt className="font-medium">Fontes previstas</dt>
-            <dd className="text-suave">{ficha.fontes.join(' · ')}</dd>
-          </dl>
-        </details>
-      </header>
 
-      {ficha.n === 1 && <CapaDaVisaoGeral ficha={ficha} areas={outrasAreas} estado={estado} />}
-
-      <Secao id={`entrada-${ficha.n}`} titulo={TITULO_DA_ENTRADA} icone="atividade">
-        {/* Grade variada: o primeiro número é o maior (duas linhas de altura), os outros quatro ao lado. */}
-        <div data-entrada className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {visiveis.map((numero, i) => {
-            const codigo = codigoDaEntrada(ficha.n, i)
-            const silhueta = silhuetaDoNumero(numero.nome)
-            const grande = i === 0
-            const desenhos = exemplo ? desenhosDoNumero(exemplo, codigo, numero, silhueta, grande) : null
-            return (
-              <CartaoNumero
-                key={codigo}
-                codigo={codigo}
-                rotulo={numero.nome}
-                legenda={numero.o_que_e}
-                valor={desenhos?.dado.valor ?? null}
-                formato={desenhos?.dado.formato ?? 'inteiro'}
-                comparacao={desenhos?.dado.comparacao}
-                meta={desenhos ? desenhos.dado.meta : 'sua-meta'}
-                origem={desenhos?.dado.origem}
-                estado={desenhos ? 'ok' : estado}
-                tamanho={grande ? 'destaque' : 'padrao'}
-                className={grande ? 'md:col-span-2 xl:col-span-1 xl:row-span-2' : ''}
-                icone={ICONES_DA_ENTRADA[i % ICONES_DA_ENTRADA.length]}
-                silhueta={silhueta}
-                fontePrevista={fontePrevista(ficha)}
-                miniatura={desenhos?.miniatura}
-                grafico={desenhos?.grafico}
-                deExemplo={desenhos !== null}
-                aoAbrir={() => gaveta.abrir(codigo)}
-              />
-            )
-          })}
+          {/* Segunda linha: três cartões. Os que passam disso (e "ver todos") seguem na mesma grade. */}
+          {visiveis.length > 2 && (
+            <div className="grade-2">
+              {visiveis.slice(2).map((numero, i) => cartao(numero, i + 2, false))}
+            </div>
+          )}
           {ficha.entrada.length > MAXIMO_DE_ENTRADA && (
             <button
               type="button"
               aria-expanded={todos}
               onClick={() => setTodos((atual) => !atual)}
-              className="col-span-full flex min-h-12 items-center justify-center gap-2 rounded-cartao border border-dashed border-borda-controle/70 px-6 text-corpo font-semibold text-suave hover:bg-texto/[0.03] hover:text-texto"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-cartao border border-dashed border-borda-controle/70 px-6 text-corpo font-semibold text-suave hover:bg-texto/[0.03] hover:text-texto"
             >
               <Icone nome={todos ? 'acima' : 'abaixo'} tamanho={20} />
               {todos ? VER_SO_OS_PRIMEIROS : verTodos(ficha.entrada.length)}
             </button>
           )}
         </div>
-      </Secao>
 
-      {/* Linha do meio: o bloco largo é "precisa da sua atenção" na Visão geral e os alertas do painel nos demais. */}
-      <div data-linha-do-meio className="grid gap-4 xl:grid-cols-12">
-        {ficha.n === 1 ? (
-          // Sem hora de avaliação a lista não diz "tudo certo": mostra o lugar reservado, em cinza.
-          <ListaAtencao
-            itens={exemplo ? exemplo.atencaoDeExemplo(outrasAreas.map((area) => area.nome)) : []}
-            avaliadoEm={exemplo ? new Date() : undefined}
-            estado={exemplo ? 'ok' : estado}
-            deExemplo={exemplo !== null}
-            className="xl:col-span-6"
-          />
-        ) : (
-          <AlertasDoPainel ficha={ficha} className="xl:col-span-6" />
-        )}
-        <CartaoDeTendencia ficha={ficha} estado={estado} className="xl:col-span-3" />
-        <SaudeDasFontes ficha={ficha} className="xl:col-span-3" />
-      </div>
+        {ficha.n === 1 && <CapaDaVisaoGeral ficha={ficha} areas={outrasAreas} estado={estado} />}
 
-      <Secao id={`familias-${ficha.n}`} titulo={TITULO_DAS_FAMILIAS} nota={NOTA_DAS_FAMILIAS} icone="pergunta">
-        <div className="grid items-start gap-3 lg:grid-cols-2">
-          {ficha.familias.map((familia, f) => (
-            <FamiliaDeIndicadores
-              key={familia.pergunta}
-              painel={ficha.n}
-              indice={f}
-              familia={familia}
-              estado={estado}
-              aoAbrir={gaveta.abrir}
+        {/* Linha do meio: o primeiro bloco é "precisa da sua atenção" na Visão geral e os alertas do painel nos demais. */}
+        <div data-linha-do-meio className="grade-2">
+          {ficha.n === 1 ? (
+            // Sem hora de avaliação a lista não diz "tudo certo": mostra o lugar reservado, em cinza.
+            <ListaAtencao
+              itens={exemplo ? exemplo.atencaoDeExemplo(outrasAreas.map((area) => area.nome)) : itensDeAtencao(atencaoLida.dados.itens)}
+              avaliadoEm={exemplo ? new Date() : (atencaoLida.dados.motor?.avaliadoEm ?? undefined)}
+              estado={exemplo || atencaoLida.situacao === 'pronto' ? 'ok' : estado}
+              deExemplo={exemplo !== null}
             />
-          ))}
+          ) : (
+            <AlertasDoPainel ficha={ficha} ativos={alertasLidos.situacao === 'pronto' ? alertasAtivos(alertasLidos.dados.alertas) : null} />
+          )}
+          <CartaoDeTendencia ficha={ficha} estado={estado} />
+          <SaudeDasFontes ficha={ficha} />
         </div>
-      </Secao>
 
-      <Secao id={`alertas-${ficha.n}`} titulo={TITULO_DOS_ALERTAS} nota={NOTA_DOS_ALERTAS} icone="sino">
-        {grupos.length === 0 && (
-          <Superficie>
-            <p className="text-corpo text-suave">{SEM_ALERTA_PREVISTO}</p>
-          </Superficie>
-        )}
-        {grupos.map((grupo) => (
-          <Superficie key={grupo.grupo} respiro="nenhum" data-alertas className="overflow-hidden">
-            {grupo.grupo && <h3 className="border-b border-borda px-6 py-4 text-titulo font-semibold">{grupo.grupo}</h3>}
-            <ul className="divide-y divide-borda">
-              {grupo.alertas.map((alerta) => (
-                <li key={alerta.nome} className="flex flex-col gap-1.5 px-6 py-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-corpo font-semibold">{alerta.nome}</p>
-                    <Pilula tom="cinza" icone="sino">{`Chega: ${alerta.quando}`}</Pilula>
-                  </div>
-                  <p className="text-corpo text-suave">{alerta.regra}</p>
-                  {alerta.segundo_sinal && (
-                    <p className="text-corpo text-suave">
-                      <span className="font-medium text-texto">Segundo sinal:</span> {alerta.segundo_sinal}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Superficie>
-        ))}
-      </Secao>
+        <Secao id={`familias-${ficha.n}`} titulo={TITULO_DAS_FAMILIAS} nota={NOTA_DAS_FAMILIAS} icone="pergunta">
+          <div className="grid items-start gap-[var(--vao-da-grade)] lg:grid-cols-2">
+            {ficha.familias.map((familia, f) => (
+              <FamiliaDeIndicadores
+                key={familia.pergunta}
+                painel={ficha.n}
+                indice={f}
+                familia={familia}
+                estado={estado}
+                reais={indicadoresReais}
+                aoAbrir={gaveta.abrir}
+              />
+            ))}
+          </div>
+        </Secao>
+
+        <Secao id={`alertas-${ficha.n}`} titulo={TITULO_DOS_ALERTAS} nota={NOTA_DOS_ALERTAS} icone="sino">
+          {grupos.length === 0 && (
+            <Superficie>
+              <p className="text-corpo text-suave">{SEM_ALERTA_PREVISTO}</p>
+            </Superficie>
+          )}
+          {grupos.map((grupo) => (
+            <Superficie key={grupo.grupo} respiro="nenhum" data-alertas className="overflow-hidden">
+              {grupo.grupo && <h3 className="border-b border-borda px-5 py-4 text-titulo font-semibold">{grupo.grupo}</h3>}
+              <ul className="divide-y divide-borda">
+                {grupo.alertas.map((alerta) => (
+                  <li key={alerta.nome} className="flex flex-col gap-1.5 px-5 py-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[0.90625rem] font-medium">{alerta.nome}</p>
+                      <Pilula tom="cinza" icone="sino">{`Chega: ${alerta.quando}`}</Pilula>
+                    </div>
+                    <p className="text-corpo text-suave">{alerta.regra}</p>
+                    {alerta.segundo_sinal && (
+                      <p className="text-corpo text-suave">
+                        <span className="font-medium text-texto">Segundo sinal:</span> {alerta.segundo_sinal}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Superficie>
+          ))}
+        </Secao>
+      </div>
 
       <Gaveta
         aberta={gaveta.aberta}

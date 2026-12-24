@@ -16,7 +16,6 @@ import { ChaveDeExemplo } from '../exemplo/ChaveDeExemplo'
 import type { PainelDoCatalogo } from '../paineis/fichas'
 
 interface Propriedades {
-  aoSair: () => void
   trilhoRecolhido: boolean
   aoAlternarTrilho: () => void
   /** Painéis liberados para a pessoa: é neles que a busca procura. */
@@ -53,17 +52,15 @@ function BotaoDeIcone(props: {
       aria-pressed={props.pressionado}
       aria-expanded={props.expandido}
       aria-controls={props.controla}
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-pilula border hover:bg-relevo hover:text-texto ${
-        props.pressionado ? 'border-borda bg-relevo text-texto' : 'border-transparent text-suave'
-      }`}
+      className={`botao-de-icone ${props.pressionado ? 'bg-realce' : ''}`.trim()}
     >
-      <Icone nome={props.icone} />
+      <Icone nome={props.icone} tamanho={24} />
     </button>
   )
 }
 
 /** Um topo só para todos os painéis. O recorte fica no endereço; nenhuma saída de dado. */
-export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atualizadoEm, agora }: Propriedades) {
+export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atualizadoEm, agora }: Propriedades) {
   const { recorte, mudar, subirPara } = useRecorte()
   const navegar = useNavigate()
   const tema = useTema()
@@ -93,8 +90,10 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
   }
 
   return (
-    <header className="topo sticky top-0 z-30">
-      <div className="flex min-h-[var(--altura-topo)] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-2">
+    <header className="topo sticky top-[var(--moldura-borda)] z-30">
+      <span aria-hidden="true" className="topo-borda" />
+      {/* Uma linha só: o que não couber encolhe (o recorte trunca), nada quebra para a linha de baixo. */}
+      <div className="flex h-[var(--altura-topo)] items-center gap-2 px-4">
         <BotaoDeIcone
           icone="recolher-trilho"
           rotulo={trilhoRecolhido ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
@@ -103,19 +102,19 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
         />
 
         {/* O recorte vale para a tela inteira: empresa, período e o nível em que a pessoa está. */}
-        <div data-recorte className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+        <div data-recorte className="flex min-w-0 items-center gap-2">
           <SeletorEmpresa valor={recorte.empresa} todas={TODAS_AS_EMPRESAS} empresas={empresas} aoMudar={(empresa) => mudar({ empresa })} />
           <SeletorPeriodo valor={recorte.periodo} opcoes={PERIODOS} aoMudar={(periodo) => mudar({ periodo })} />
           {/* No nível da empresa a migalha repete o seletor ao lado: fica só para leitor de tela. */}
-          <div className={recorte.setor ? undefined : 'sr-only'}>
+          <div className={recorte.setor ? 'min-w-0' : 'sr-only'}>
             <MigalhasNivel empresa={nomeDaEmpresa} setor={recorte.setor} pessoa={recorte.pessoa} aoSubir={subirPara} />
           </div>
         </div>
 
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-3">
           <span data-ultima-atualizacao className="flex items-center">
             {atualizadoEm ? (
-              <span className="flex items-center gap-1.5 text-legenda text-suave">
+              <span className="flex items-center gap-1.5 whitespace-nowrap text-legenda text-suave">
                 <Icone nome="relogio" tamanho={16} />
                 atualizado {haQuantoTempo(atualizadoEm, agora)}
               </span>
@@ -126,8 +125,8 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
             )}
           </span>
           <ChaveDeExemplo />
-          <form role="search" onSubmit={aoBuscar} className="relative hidden items-center md:flex">
-            <span aria-hidden="true" className="pointer-events-none absolute left-3 text-suave">
+          <form role="search" onSubmit={aoBuscar} className="campo-do-topo relative hidden h-[42px] w-[204px] items-center min-[1500px]:w-[228px] md:flex">
+            <span aria-hidden="true" className="pointer-events-none absolute left-[17px] text-suave">
               <Icone nome="busca" tamanho={16} />
             </span>
             <input
@@ -140,7 +139,7 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
                 setBusca(evento.target.value)
                 irParaOPainel(evento.target.value, true)
               }}
-              className="min-h-10 w-48 rounded-pilula border border-borda-controle bg-superficie/70 pl-9 pr-3 text-corpo text-texto placeholder:text-suave"
+              className="h-full w-full rounded-controle bg-transparent pl-[45px] pr-3 text-corpo text-texto placeholder:text-suave"
             />
             <datalist id={idDaLista}>
               {paineis.map((painel) => (
@@ -185,11 +184,6 @@ export function Topo({ aoSair, trilhoRecolhido, aoAlternarTrilho, paineis, empre
               )}
             </div>
           </div>
-
-          <button type="button" className="botao-leve min-h-10 rounded-pilula" onClick={aoSair}>
-            <Icone nome="sair" tamanho={16} />
-            Sair
-          </button>
         </div>
       </div>
     </header>
