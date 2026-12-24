@@ -55,6 +55,46 @@ comment on function alerta.expirar_fila() is 'Expira o aviso que passou do prazo
 revoke execute on function alerta.expirar_fila() from public;
 grant execute on function alerta.expirar_fila() to service_role;
 
+alter table alerta.entrega add column reenviada_em timestamptz;
+comment on column alerta.entrega.reenviada_em is 'Quando o aviso vencido por falta de canal voltou à fila. Só volta uma vez.';
+
+-- Aviso crítico que venceu esperando canal volta à fila quando o canal passa a existir. A prova de que existe é
+-- uma entrega confirmada no mesmo canal depois que o aviso nasceu (o resumo diário serve). Só ocorrência aberta,
+-- não suprimida, fora do silêncio, confirmada por leitura recente e ainda não lida; um reenvio por destinatário.
+create function alerta.reenfileirar_sem_canal() returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_validade integer := config.valor_numerico('motor.validade_alerta_min')::integer;
+  v_n integer;
+begin
+  perform ingestao.exigir_rotina();
+  with volta as (
+    select distinct on (e.ocorrencia, e.destinatario) e.id
+    from alerta.entrega e
+    join alerta.ocorrencia o on o.id = e.ocorrencia
+    where e.tipo = 'alerta' and e.estado = 'expirado' and e.erro like 'sem canal%'
+      and o.gravidade = 'critico' and o.estado = 'ativo' and o.encerrada_em is null and o.suprimida_por is null
+      and o.atualizada_em >= clock_timestamp() - make_interval(mins => v_validade)
+      and exists (select 1 from alerta.entrega x where x.canal = e.canal and x.estado = 'entregue' and x.entregue_em > e.criada_em)
+      -- Quem já recebeu, vai receber ou já teve o reenvio desta ocorrência fica de fora.
+      and not exists (select 1 from alerta.entrega y where y.ocorrencia = e.ocorrencia and y.destinatario = e.destinatario
+                      and (y.estado <> 'expirado' or y.reenviada_em is not null or y.lida_em is not null))
+    order by e.ocorrencia, e.destinatario, e.id desc
+  )
+  update alerta.entrega e set estado = 'pendente', erro = null, tentativas = 0, criada_em = clock_timestamp(),
+         proxima_tentativa_em = clock_timestamp(), reenviada_em = clock_timestamp()
+  from volta v where v.id = e.id and e.estado = 'expirado';
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+comment on function alerta.reenfileirar_sem_canal() is 'Devolve à fila, uma única vez, o aviso crítico vencido por falta de canal cuja ocorrência continua valendo.';
+revoke execute on function alerta.reenfileirar_sem_canal() from public;
+grant execute on function alerta.reenfileirar_sem_canal() to service_role;
+
 create or replace function alerta.proximo_lote(p_limite integer default 20) returns jsonb
 language plpgsql
 security definer
@@ -201,6 +241,7 @@ begin
   -- Envio que ficou "enviando" por mais de 5 minutos (a edge caiu no meio) volta para a fila.
   update alerta.entrega e set estado = 'pendente' where e.estado = 'enviando' and coalesce(e.proxima_tentativa_em, e.criada_em) < clock_timestamp() - interval '5 minutes';
   perform alerta.expirar_fila();
+  perform alerta.reenfileirar_sem_canal();
 
   select count(*) into v_vencidas from alerta.entrega e
   where e.estado in ('pendente', 'aguardando_porta') and coalesce(e.proxima_tentativa_em, e.criada_em) <= clock_timestamp();
