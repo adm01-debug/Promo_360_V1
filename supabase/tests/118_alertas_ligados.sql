@@ -2,6 +2,12 @@
 -- do catálogo (nada é religado aqui), e nenhuma avisa: todas nascem em silêncio e a de pessoa segue atrás da chave.
 -- Segunda 04/01/2027, 10h de São Paulo (horário útil).
 begin;
+-- A rotina do banco roda a cada minuto e, se estiver no meio de uma rodada, alerta.avaliar e medida.recalcular
+-- respondem 'ocupada' sem fazer nada. O teste toma as duas travas antes (reentrantes na própria sessão).
+do $$ begin
+  perform pg_advisory_xact_lock(hashtextextended('alerta.avaliar', 0));
+  perform pg_advisory_xact_lock(hashtextextended('medida.recalcular', 0));
+end $$;
 set local search_path = extensions, pg_catalog;
 select plan(16);
 delete from alerta.atencao; delete from alerta.condicao_pendente; delete from alerta.ocorrencia; delete from alerta.entrega;

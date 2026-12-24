@@ -1,6 +1,12 @@
 -- Etapa 095: alerta.ocorrencia e alerta.avaliar. Um caso por tipo de regra, em regras de teste ligadas a
 -- indicadores reais do catálogo. Segunda 04/01/2027 10h (São Paulo) é horário útil; 22h não é.
 begin;
+-- A rotina do banco roda a cada minuto e, se estiver no meio de uma rodada, alerta.avaliar e medida.recalcular
+-- respondem 'ocupada' sem fazer nada. O teste toma as duas travas antes (reentrantes na própria sessão).
+do $$ begin
+  perform pg_advisory_xact_lock(hashtextextended('alerta.avaliar', 0));
+  perform pg_advisory_xact_lock(hashtextextended('medida.recalcular', 0));
+end $$;
 set local search_path = extensions, pg_catalog;
 select plan(15);
 select teste.criar_personagens();
