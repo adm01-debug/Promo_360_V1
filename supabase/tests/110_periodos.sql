@@ -6,7 +6,7 @@ select teste.criar_personagens();
 delete from medida.serie_diaria; delete from medida.valor_atual;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
 values ('simulador', 'Simulador local', 'teste', 'http://127.0.0.1:9/x', true, timestamptz '2020-01-01 08:00-03', 'em_implantacao');
-update medida.indicador set fonte = 'simulador', tipo_agregacao = 'contagem' where codigo = 'P07.E.01';
+update medida.indicador set fonte = 'simulador', tipo_agregacao = 'contagem', soma_no_periodo = true where codigo = 'P07.E.01';
 update medida.indicador set fonte = 'simulador', tipo_agregacao = 'mediana' where codigo = 'P07.E.02';
 
 select results_eq($$
