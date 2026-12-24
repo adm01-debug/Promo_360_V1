@@ -41,6 +41,7 @@ import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
 import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo } from './dadosReais'
 import { AvisoDosNumeros } from './AvisoDosNumeros'
+import { PessoasDoPainel } from './PessoasDoPainel'
 import { gruposDeAlerta, PAINEIS, separarIndicador, type Familia, type Ficha, type NumeroDeEntrada, type PainelDoCatalogo } from './fichas'
 import { fontePrevista, naturezaDoNumero, silhuetaDoNumero } from './natureza'
 import {
@@ -401,6 +402,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
           </div>
         </Secao>
 
+        <PessoasDoPainel painel={ficha.n} recorte={recorte} ativo={aoVivo} />
 
         <Secao id={`alertas-${ficha.n}`} titulo={TITULO_DOS_ALERTAS} nota={NOTA_DOS_ALERTAS} icone="sino">
           {grupos.length === 0 && (
