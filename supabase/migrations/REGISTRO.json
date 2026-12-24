@@ -377,6 +377,13 @@
       "lote": "F4-2",
       "etapa": "095",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101400_alerta_segundo_sinal.sql",
+      "md5": "f1053e7d01207f909637536f2b9bb1b2",
+      "lote": "F4-2",
+      "etapa": "096",
+      "aplicada_em_producao": null
     }
   ]
 }
