@@ -84,6 +84,8 @@
   --destaque: 154 230 0;
   --sobre-destaque: 16 20 1;
   --destaque-texto: 76 122 2;
+  /* Preenchimento de barra de progresso sobre a trilha: 3:1. */
+  --barra: 76 122 2;
   --destaque-forte: 180 255 0;
   --destaque-brilho: 219 255 0;
   --destaque-profundo: 76 122 2;
@@ -225,6 +227,7 @@
   --destaque: 154 230 0;
   --sobre-destaque: 16 20 1;
   --destaque-texto: 154 230 0;
+  --barra: 154 230 0;
   --destaque-forte: 180 255 0;
   --destaque-brilho: 219 255 0;
   --destaque-profundo: 76 122 2;

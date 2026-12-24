@@ -123,7 +123,7 @@ function desenhosDoNumero(exemplo: Exemplo, codigo: string, numero: NumeroDeEntr
         aria-label={`${numero.nome}: ${parte} da meta de ${formatar(dado.meta.alvo, dado.formato)}`}
         className="mt-3 h-2.5 shrink-0 overflow-hidden rounded-pilula bg-trilha"
       >
-        <div className="h-full rounded-pilula bg-destaque" style={{ width: `${Math.min(100, dado.proporcao * 100)}%` }} />
+        <div className="h-full rounded-pilula bg-barra" style={{ width: `${Math.min(100, dado.proporcao * 100)}%` }} />
       </div>
     </>
   ) : (
