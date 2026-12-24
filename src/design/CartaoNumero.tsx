@@ -112,8 +112,8 @@ export function CartaoNumero({
       {/* A largura que conta é a do cartão, não a da janela: estreito, o minigráfico desce para baixo do texto. */}
       <div data-cabecalho className="flex flex-wrap items-start gap-x-2.5 gap-y-2 [container-type:inline-size]">
         {!grande && <ChipDeIcone icone={icone} tamanho="medio" className="shrink-0" />}
-        <div className="flex min-h-9 min-w-0 flex-1 items-center">
-          <h3 className="text-titulo font-semibold text-texto">
+        <div className="flex min-h-11 min-w-0 flex-1 items-start">
+          <h3 className="text-subtitulo font-semibold text-texto">
             {aoAbrir ? (
               <button
                 type="button"
