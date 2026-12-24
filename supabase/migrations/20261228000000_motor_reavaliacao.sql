@@ -248,7 +248,9 @@ begin
 
     select s.* into v_anterior from medida.estado_semaforo s where s.painel = v_a.painel and s.empresa = v_a.empresa;
     -- Envelhecimento: amarelo que não voltou ao verde no prazo vira vermelho.
-    v_amarelo_desde := case when v_cor = 'amarelo' then coalesce(v_anterior.amarelo_desde, v_agora) end;
+    -- Sem dado confiável (cinza) não é volta ao verde: a contagem do amarelo continua guardada.
+    v_amarelo_desde := case when v_cor = 'amarelo' then coalesce(v_anterior.amarelo_desde, v_agora)
+                            when v_cor = 'cinza' then v_anterior.amarelo_desde end;
     if v_cor = 'amarelo' and config.amarelo_venceu(v_amarelo_desde, v_agora) then
       v_cor := 'vermelho';
       v_motivo := 'amarelo há mais de ' || config.valor_numerico('semaforo.amarelo_vira_vermelho_dias_uteis')::integer || ' dias úteis';
