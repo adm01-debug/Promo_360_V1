@@ -1,6 +1,12 @@
 -- Etapa 097: supressão por contexto. Regra de teste: A-P12-G3-01 (posto ou setor descoberto) ligada a um
 -- indicador em minutos, por pessoa. Segunda 04/01/2027; escala da pessoa 08h–18h com almoço 12h–13h.
 begin;
+-- A rotina do banco roda a cada minuto e, se estiver no meio de uma rodada, alerta.avaliar e medida.recalcular
+-- respondem 'ocupada' sem fazer nada. O teste toma as duas travas antes (reentrantes na própria sessão).
+do $$ begin
+  perform pg_advisory_xact_lock(hashtextextended('alerta.avaliar', 0));
+  perform pg_advisory_xact_lock(hashtextextended('medida.recalcular', 0));
+end $$;
 set local search_path = extensions, pg_catalog;
 select plan(13);
 select teste.criar_personagens();

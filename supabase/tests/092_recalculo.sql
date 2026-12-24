@@ -1,5 +1,11 @@
 -- Etapa 092: medida.recalcular e a rotina recalculo-medidas.
 begin;
+-- A rotina do banco roda a cada minuto e, se estiver no meio de uma rodada, alerta.avaliar e medida.recalcular
+-- respondem 'ocupada' sem fazer nada. O teste toma as duas travas antes (reentrantes na própria sessão).
+do $$ begin
+  perform pg_advisory_xact_lock(hashtextextended('alerta.avaliar', 0));
+  perform pg_advisory_xact_lock(hashtextextended('medida.recalcular', 0));
+end $$;
 set local search_path = extensions, pg_catalog;
 select plan(12);
 update ingestao.item_aceito set aplicado_em = now(), serie_reaberta_em = now() where aplicado_em is null or chegou_atrasado;
