@@ -362,7 +362,8 @@
 }
 .moldura-mascara {
   z-index: 40;
-  box-shadow: 0 0 0 100vmax rgb(var(--pagina));
+  /* Só o bastante para cobrir o recuo e os cantos da janela. */
+  box-shadow: 0 0 0 calc(var(--moldura-recuo) * 1.5 + 12px) rgb(var(--pagina));
 }
 .moldura-aro {
   z-index: 41;
