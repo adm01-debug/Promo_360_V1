@@ -491,3 +491,13 @@ Cria `config.okr_meta` (3 metas já escritas pelo dono) e `api.okr_metas(n)`. A 
 | `20261231000000_alertas_decisoes_do_dono.sql` | `0dd426024c5eb8b0b7e40318348b5d04` |
 
 Liberado pelo dono em 24/12. Verificação de cada uma ok; 80 migrations, 56 de 274 regras ligadas.
+
+## Correções dos defeitos de 24/12 — **não aplicado: aguarda liberação do dono**
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20270101000000_medida_fonte_dona.sql` | 087 | `b7479b79eb46b1a23453b731afdb380c` |
+| 2 | `20270101000100_motor_chave_desconhecida.sql` | 087 | `419fac7b8c818129eeaaa12c472f7c06` |
+| 3 | `20270101000200_fila_porta_do_zapp.sql` | 101 | `6420d9a642eeff866c2df631affee47b` |
+
+Duas fontes no mesmo número passam a respeitar a fonte dona (a outra fica em `medida.valor_preterido`); item com setor ou outra chave fora do cadastro fica registrado e avisa na atenção; a fila entende o "duplicado" da porta do Zapp. A `enviar-aviso` nova exige a 3ª migration: aplicar antes de publicar a função. Desfaz: as 3 reversões, da última para a primeira (perde só as leituras preteridas e a marca de duplicado).

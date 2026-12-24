@@ -37,6 +37,14 @@ Cada item:
 | `n_amostra` | não | Inteiro: quantos casos sustentam o número |
 | `referencia_abrir` | não | Endereço `https` do item ou da lista no sistema dono |
 
+Um número, uma fonte: se duas fontes mandam o mesmo código no mesmo recorte, vale a fonte dona declarada no
+catálogo; sem dona, fica a que já estava até a leitura dela vencer. Nada é somado; a outra leitura é guardada à
+parte e, sem dona, o painel avisa.
+
+Item com `setor`, `pessoa`, `empresa`, `unidade` ou `cargo` que o cadastro do painel ainda não tem não vira
+valor (nem entra no total): fica recusado com `chave_nao_casa`, avisa na lista de atenção e é aplicado quando o
+cadastro chegar. Os setores vêm do DP; mande sempre também o total sem detalhe.
+
 Chaves do recorte: `pessoa` = `dp_colaborador_id` (DP); `cliente` = `singu_empresa_id` (Singu);
 `empresa` = chave da empresa emissora no Finance. Chave que o Promo 360 não reconhece faz o item ser
 recusado com `chave_nao_casa`; nada é casado por nome.

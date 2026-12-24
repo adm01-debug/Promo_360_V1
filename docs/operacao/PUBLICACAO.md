@@ -41,7 +41,9 @@ npm run build && npx tsx scripts/conferir-pacote.ts && npx wrangler deploy
 - **Migrations:** 25, lotes F4-1 a F4-4, com o md5 conferido e a verificação de cada uma. Conferido no banco depois: 65 migrations, 719 indicadores, 274 regras, 55 tabelas e nenhuma sem RLS, nada em `public`, 9 rotinas ativas, nenhuma fonte ligada, nenhum aviso enviado.
 - **Tela:** republicada com o motor (PR #24). Sem login, `api.semaforo` responde 401.
 - **Edge functions `enviar-aviso` e `resumo-diario`:** código e teste em `supabase/functions/`; **não publicadas** (faltam a porta do Zapp e o aval do dono ao texto do resumo). Segredos que elas leem (só os nomes): `ENVIAR_AVISO_CHAVE`, `ZAPP_ALERTAS_URL`, `ZAPP_ALERTAS_SEGREDO`, `RESUMO_DIARIO_CHAVE`; no Vault do banco, `promo360_edge_enviar_aviso`.
-- **Porta de envio do Zapp:** não existe. Até existir, todo aviso fica só no painel, com a entrega marcada `aguardando_porta` ("sem canal"). Nenhum canal alternativo é usado.
+- **Porta de envio do Zapp:** existe no repositório do Zapp (`external-send-message`; contrato em `docs/integracoes/canal-mensagens-zapp.md` de lá) e a `enviar-aviso` fala esse contrato. `ZAPP_ALERTAS_URL` é o endereço dela e `ZAPP_ALERTAS_SEGREDO` é a chave do projeto do Promo 360 (cabeçalho `x-cron-secret`). Falta o dono: cadastrar o projeto e gerar a chave no Zapp, gravar os segredos e publicar. Até lá todo aviso fica só no painel (`aguardando_porta`, "sem canal"). Não verificado: chamada real à porta e telefone dos destinatários no espelho do Zapp.
+- **E-mail:** a porta só manda WhatsApp. Aviso do canal e-mail não é entregue a ela e fica "sem canal"; o envio por e-mail ainda não existe.
+- **Decisão a confirmar pelo dono:** o texto enviado não leva valores (o resumo vai só como aviso com o link do painel), porque a porta copia a mensagem para a caixa de atendimento do Zapp. Mandar os números por WhatsApp exige o aval do dono.
 
 ## Não verificado
 
