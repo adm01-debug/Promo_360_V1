@@ -489,6 +489,55 @@
       "lote": "F4-6",
       "etapa": "106",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000000_motor_reavaliacao.sql",
+      "md5": "1df07fca27f109e338c98890a1047555",
+      "lote": "F4-2",
+      "etapa": "095",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000100_fila_validade.sql",
+      "md5": "8b55c403acc670d8a2ae12e33a133ac5",
+      "lote": "F4-3",
+      "etapa": "101",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000200_resumo_periodo.sql",
+      "md5": "2282298d4dd08a380d9d625c2d5efee4",
+      "lote": "F4-3",
+      "etapa": "102",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000300_lista_presenca_meia_noite.sql",
+      "md5": "961cacc5af0428d3cb5c5b122009ac12",
+      "lote": "F4-3",
+      "etapa": "103",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000400_coleta_pede_recusado.sql",
+      "md5": "a7e8e02b9de220be50e972043df27670",
+      "lote": "F4-1",
+      "etapa": "068",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000500_consumidor_de_avisos.sql",
+      "md5": "3ce383755e31f43085d1c727a7aa0e24",
+      "lote": "F3-2",
+      "etapa": "074",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000600_api_estado_da_fonte.sql",
+      "md5": "1ccdd81a5fcf0d47581f1ac48cc9ba32",
+      "lote": "F4-6",
+      "etapa": "106",
+      "aplicada_em_producao": null
     }
   ]
 }
