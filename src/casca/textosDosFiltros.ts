@@ -9,7 +9,7 @@ export const FALHA_NAS_OPCOES = 'não foi possível ler as opções'
 export const FALHA_NAS_EMPRESAS = 'não foi possível ler as empresas'
 export const NAO_SE_APLICA = 'não se aplica a este painel'
 export const O_QUE_NAO_SEGUE =
-  'Os filtros valem para os números principais e os indicadores. Alertas, atenção, jornada e fontes mostram o conjunto todo.'
+  'Os filtros valem para os números principais e os indicadores. Alertas, atenção, jornada e fontes mostram o conjunto todo; a cor das áreas segue só a empresa.'
 export const EXEMPLO_NAO_MUDA = 'Os dados de exemplo não mudam com os filtros.'
 export const EMPRESA_ESCOLHIDA = 'Empresa escolhida'
 
