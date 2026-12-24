@@ -30,11 +30,11 @@ interface Propriedades {
   aoSair?: () => void
 }
 
-/** Item do trilho: 44 px de altura (32 entre 800 e 959 px de janela, 28 abaixo de 800), canto de controle, ícone de 20 e texto de 14. */
+/** Item do trilho: 44 px de altura (32 entre 832 e 959 px de janela, 28 abaixo de 832), canto de controle, ícone de 20 e texto de 14. */
 const classeDoItem =
   (recolhido: boolean) =>
   ({ isActive }: { isActive: boolean }) =>
-    `item-do-trilho group flex min-h-11 shrink-0 items-center gap-2 text-[0.875rem] leading-snug [@media(min-height:800px)_and_(max-height:959px)]:min-h-8 [@media(max-height:799px)]:min-h-7 ${
+    `item-do-trilho group flex min-h-11 shrink-0 items-center gap-2 text-[0.875rem] leading-snug [@media(min-height:832px)_and_(max-height:959px)]:min-h-8 [@media(max-height:831px)]:min-h-7 ${
       recolhido ? 'w-12 justify-center self-center px-0' : 'px-3'
     } ${isActive ? 'item-ativo' : ''}`
 
@@ -105,7 +105,7 @@ export function TrilhoLateral({
         <Marca compacta={recolhido} />
       </div>
 
-      <nav aria-label="Painéis" onKeyDown={aoTeclar} className={`flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pb-3 pt-2 [@media(max-height:799px)]:gap-0 ${recuo}`}>
+      <nav aria-label="Painéis" onKeyDown={aoTeclar} className={`flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pb-3 pt-2 [@media(max-height:831px)]:gap-0 ${recuo}`}>
         {estado === 'carregando' && (
           <div className="flex flex-col gap-2 pt-2">
             <Esqueleto forma="numero" rotulo="Carregando os painéis liberados" className="[&>span:first-child]:w-full" />
@@ -115,20 +115,20 @@ export function TrilhoLateral({
         )}
         {estado === 'erro' && <EstadoVazio tipo="erro" tamanho="cartao" titulo="não foi possível ler as suas permissões" />}
         {grupos.map(({ grupo, paineis }) => (
-          <div key={grupo.id} role="group" aria-label={grupo.titulo} data-grupo={grupo.id} className="flex flex-col gap-0.5 [@media(max-height:799px)]:gap-0">
+          <div key={grupo.id} role="group" aria-label={grupo.titulo} data-grupo={grupo.id} className="flex flex-col gap-0.5 [@media(max-height:831px)]:gap-0">
             {/* Grupo de um painel só não repete o título; recolhido, o título vira uma divisória em degradê. */}
             {grupo.paineis.length > 1 &&
               (recolhido ? (
                 <hr className="lateral-divisor my-2" />
               ) : (
-                <p aria-hidden="true" className="truncate px-1 pb-1 pt-3 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-suave [@media(max-height:799px)]:pb-0 [@media(max-height:799px)]:pt-2">
+                <p aria-hidden="true" className="truncate px-1 pb-1 pt-3 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-suave [@media(max-height:831px)]:pb-0 [@media(max-height:831px)]:pt-2">
                   {grupo.titulo}
                 </p>
               ))}
             {paineis.map((painel) => (
               <Item
                 key={painel.slug}
-                para={`/painel/${painel.slug}${recorteNaUrl}`}
+                para={`/painel/${painel.slug}${recorteNaUrl(painel.n)}`}
                 icone={iconeDoPainel(painel.slug)}
                 nome={painel.nome}
                 recolhido={recolhido}
@@ -153,11 +153,11 @@ export function TrilhoLateral({
           <div
             data-cartao-do-rodape
             title={email}
-            className={recolhido ? 'flex justify-center' : 'lateral-cartao flex items-center gap-2.5 px-3 py-2.5 [@media(max-height:799px)]:py-1'}
+            className={recolhido ? 'flex justify-center' : 'lateral-cartao flex items-center gap-2.5 px-3 py-2.5 [@media(max-height:831px)]:py-1'}
           >
             <ChipDeIcone icone="usuario" tamanho="pequeno" tom="neutro" />
             <p className={recolhido ? 'sr-only' : 'flex min-w-0 flex-col'}>
-              <span className="text-legenda text-suave [@media(max-height:799px)]:sr-only">Conectado como</span>
+              <span className="text-legenda text-suave [@media(max-height:831px)]:sr-only">Conectado como</span>
               <span className="truncate text-rotulo font-medium text-texto">{email}</span>
             </p>
           </div>
@@ -170,7 +170,7 @@ export function TrilhoLateral({
             type="button"
             onClick={aoSair}
             title={recolhido ? 'Sair' : undefined}
-            className={`item-do-trilho flex min-h-11 items-center gap-2 text-[0.875rem] [@media(max-height:799px)]:min-h-7 ${recolhido ? 'w-12 justify-center self-center px-0' : 'px-3'}`}
+            className={`item-do-trilho flex min-h-11 items-center gap-2 text-[0.875rem] [@media(max-height:831px)]:min-h-7 ${recolhido ? 'w-12 justify-center self-center px-0' : 'px-3'}`}
           >
             <Icone nome="sair" />
             <span className={recolhido ? 'sr-only' : undefined}>Sair</span>
