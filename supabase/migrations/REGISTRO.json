@@ -433,6 +433,13 @@
       "lote": "F4-3",
       "etapa": "103",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102200_alerta_vigia.sql",
+      "md5": "e4a9306a93ed3053d36383cdede5e470",
+      "lote": "F4-3",
+      "etapa": "104",
+      "aplicada_em_producao": null
     }
   ]
 }
