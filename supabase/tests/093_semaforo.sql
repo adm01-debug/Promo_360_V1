@@ -1,7 +1,7 @@
 -- Etapa 093: medida.estado_semaforo. Janeiro de 2027: dia 4 é segunda, 8 é sexta, 11 é segunda.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(15);
+select plan(16);
 select teste.criar_personagens();
 delete from medida.estado_semaforo;
 delete from medida.serie_diaria;
@@ -39,8 +39,14 @@ select medida.calcular_semaforo(timestamptz '2027-01-04 10:00-03');
 select is(pg_temp.cor(7), 'amarelo', 'valor 10,5: fora da meta dentro da tolerância, amarelo (segunda, 04/01)');
 
 -- Envelhecimento: sexta (5º dia em amarelo) ainda não; segunda seguinte (6º dia útil) vira vermelho.
+-- Fim de semana sem leitura: cinza, mas a contagem do amarelo não zera.
+select medida.calcular_semaforo(timestamptz '2027-01-06 10:00-03');
+select is(pg_temp.cor(7) || '/' || ((select amarelo_desde from medida.estado_semaforo where painel = 7) is not null)::text, 'cinza/true',
+          'leitura vencida: cinza, sem perder desde quando está amarelo');
+select pg_temp.ler(10.5, timestamptz '2027-01-08 09:00-03');
 select medida.calcular_semaforo(timestamptz '2027-01-08 10:00-03');
 select is(pg_temp.cor(7), 'amarelo', 'no 5º dia útil em amarelo continua amarelo');
+select pg_temp.ler(10.5, timestamptz '2027-01-11 09:00-03');
 select medida.calcular_semaforo(timestamptz '2027-01-11 10:00-03');
 select is(pg_temp.cor(7) || ' · ' || (select motivo from medida.estado_semaforo where painel = 7), 'vermelho · amarelo há mais de 5 dias úteis',
           'no 6º dia útil vira vermelho, com o motivo');

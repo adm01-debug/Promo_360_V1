@@ -471,21 +471,70 @@
     },
     {
       "nome": "20261227000100_medida_periodos.sql",
-      "md5": "855c68b066aa9e080ea73de875616585",
+      "md5": "06528f7cb4fca66b22944ba49660ce9e",
       "lote": "F4-6",
       "etapa": "091",
       "aplicada_em_producao": null
     },
     {
       "nome": "20261227000200_medida_dimensoes.sql",
-      "md5": "aaa205bdd27485538516e5bc29f2a50a",
+      "md5": "a0f0b46493ed535c95243974be1fcf56",
       "lote": "F4-6",
       "etapa": "106",
       "aplicada_em_producao": null
     },
     {
       "nome": "20261227000300_api_filtros.sql",
-      "md5": "459da54ccfbb90f0b5975965deff00ae",
+      "md5": "853b673b78b9fd2a7a9e41d98372e5b7",
+      "lote": "F4-6",
+      "etapa": "106",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000000_motor_reavaliacao.sql",
+      "md5": "697876bbdcff72345c64a77d1aa59c52",
+      "lote": "F4-2",
+      "etapa": "095",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000100_fila_validade.sql",
+      "md5": "ba65b9f6d0f73b9ee43298e216cb16c7",
+      "lote": "F4-3",
+      "etapa": "101",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000200_resumo_periodo.sql",
+      "md5": "b8400dc902d205ab535cdb9eb7cf9400",
+      "lote": "F4-3",
+      "etapa": "102",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000300_lista_presenca_meia_noite.sql",
+      "md5": "961cacc5af0428d3cb5c5b122009ac12",
+      "lote": "F4-3",
+      "etapa": "103",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000400_coleta_pede_recusado.sql",
+      "md5": "7a598388104d8d61bfdd75c4c72652b5",
+      "lote": "F4-1",
+      "etapa": "068",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000500_consumidor_de_avisos.sql",
+      "md5": "dea8ff52dd3088bf5b62d5caab82459b",
+      "lote": "F3-2",
+      "etapa": "074",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261228000600_api_estado_da_fonte.sql",
+      "md5": "1ccdd81a5fcf0d47581f1ac48cc9ba32",
       "lote": "F4-6",
       "etapa": "106",
       "aplicada_em_producao": null

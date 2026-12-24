@@ -54,10 +54,10 @@ select pg_temp.critico('A-P13-G0-08', timestamptz '2027-01-05 10:10-03', null);
 select is((select (alerta.vigiar(timestamptz '2027-01-05 10:20-03') ->> 'nao_chegou')::integer), 1, 'sem entrega há 10 minutos: ainda no prazo de 15');
 select is((select (alerta.vigiar(timestamptz '2027-01-05 10:30-03') ->> 'nao_chegou')::integer), 2, 'sem entrega há 20 minutos: conta');
 
--- Resumo: não registrado até 08:15 em dia útil abre pendência; antes das 08:15 e em feriado, não.
+-- Resumo: não registrado até 07:15 em dia útil abre pendência; antes das 07:15 e em feriado, não.
 delete from alerta.resumo_enviado; delete from alerta.entrega where tipo = 'resumo';
-select is((select (alerta.vigiar(timestamptz '2027-01-06 08:10-03') ->> 'resumo_nao_enviado')::boolean), false, '08:10: ainda dentro da tolerância');
-select is((select (alerta.vigiar(timestamptz '2027-01-06 08:20-03') ->> 'resumo_nao_enviado')::boolean), true, '08:20 de dia útil sem resumo: abre a pendência');
+select is((select (alerta.vigiar(timestamptz '2027-01-06 07:10-03') ->> 'resumo_nao_enviado')::boolean), false, '07:10: ainda dentro da tolerância');
+select is((select (alerta.vigiar(timestamptz '2027-01-06 07:20-03') ->> 'resumo_nao_enviado')::boolean), true, '07:20 de dia útil sem resumo: abre a pendência');
 select is((select (alerta.vigiar(timestamptz '2027-01-01 09:00-03') ->> 'resumo_nao_enviado')::boolean), false, 'em feriado não abre');
 
 select * from finish();

@@ -54,8 +54,16 @@ Campos opcionais; quem não manda nada continua valendo como está.
   `dimensao` é uma de `cliente`, `ramo`, `produto`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`,
   `transportadora`, `rota`, `camera`, `sistema`, `turno`. Só chave e rótulo: nenhum cadastro é copiado. **Nunca** nome
   de pessoa (departamento, cargo, unidade, empresa e pessoa vêm do cadastro espelhado). Sem carga, o filtro fica vazio.
-- **`periodo.tipo`** aceita também `trimestre` e `ano`. Se a fonte não mandar, o Promo 360 soma os meses, só para
-  indicador de soma ou contagem.
+- **`periodo.tipo`** aceita também `trimestre` e `ano`. Se a fonte não mandar, o Promo 360 só soma os meses nos
+  indicadores marcados como acontecimento (hoje, só `P13.F2.I08`); foto do momento (em risco, aguardando, abertos) não é somada.
+
+## Período corrente (obrigatório)
+
+Cada sistema dono manda o **período corrente**, como retrato atual: `agora`, ou o dia, a semana ou o mês que contém
+o momento da resposta. Por quê: o Promo 360 só dispara alerta, pinta o semáforo e monta o resumo diário com o período
+em curso e com leitura recente (até 24 horas). Dado só de um período encerrado (ontem, o mês passado) entra no
+histórico, mas a regra não dispara e o número aparece como "sem dado". Enquanto a situação durar, o item continua na
+resposta à leitura completa (sem `desde`), mesmo sem mudança de valor.
 
 ## 2. Versões
 
