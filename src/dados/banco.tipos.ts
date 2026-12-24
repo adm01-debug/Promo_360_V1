@@ -152,6 +152,11 @@ export type Database = {
               "ativo": boolean,"dados_sensiveis": (string)[],"paineis": (number)[],"perfil": string,"pode_administrar": boolean
             }[]
                            },
+"okr_metas":
+{ Args: { "p_painel": number }; Returns: {
+              "indicador_codigo": string,"meta": number,"sentido": string,"trecho": string,"unidade": string
+            }[]
+                           },
 "opcoes_filtro":
 { Args: { "p_dimensao"?: string,"p_painel": number,"p_recorte"?: Json }; Returns: {
               "chave": string,"departamento": string,"dimensao": string,"rotulo": string

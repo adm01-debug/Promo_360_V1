@@ -68,3 +68,13 @@ export const NOTA_DA_LINHA_DO_DIA = 'Escolha a pessoa e o dia. Cada consulta fic
 export const VER_O_DIA = 'Ver o dia'
 export const SEM_NOMES_PARA_O_DIA = 'Ainda não há nomes para escolher: o Departamento Pessoal precisa enviar o cadastro.'
 export const SEM_TRECHOS = 'nenhuma fonte entregou trechos desse dia'
+
+export const TITULO_DOS_OKRS = 'Objetivos do trimestre (OKRs)'
+export const NOTA_DOS_OKRS = '[SUA META] é meta ainda em branco: sem meta, não há percentual atingido.'
+export const SEM_OKR = 'Nenhum objetivo previsto na ficha.'
+export const META_DO_OKR = 'Meta'
+export const SEM_NUMERO_AINDA = 'sem número para comparar ainda'
+export const PERCENTUAL_SO_DO_TOTAL = 'percentual só no total da empresa, neste mês'
+export const METAS_NAO_LIDAS = 'Não foi possível ler as metas agora. Os objetivos abaixo estão completos.'
+export const atingidoDaMeta = (valor: string, parte: string, dentro: boolean) =>
+  `${valor} · ${parte} da meta · ${dentro ? 'dentro' : 'fora'} da meta`
