@@ -40,7 +40,8 @@ export const JANELAS_DA_TENDENCIA = [
 ] as const
 export const NOTA_DO_ESTADO = 'Situação da ligação'
 
-export const FALHA_AO_ATUALIZAR = 'Não foi possível ler os números agora. O que está na tela é a última leitura que chegou.'
+export const FALHA_AO_LER = 'Não foi possível ler os números agora.'
+export const FALHA_AO_ATUALIZAR = 'Não foi possível atualizar os números. O que está na tela é a última leitura que chegou.'
 export const RECORTE_RESTRITO = 'Você não tem acesso a este recorte: os números não são mostrados.'
 export const SEM_NUMERO_NO_FILTRO = 'Nenhum número para esta combinação de filtros. O total não é mostrado no lugar.'
 

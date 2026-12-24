@@ -265,7 +265,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         tamanho={grande ? 'destaque' : 'padrao'}
         icone={ICONES_DA_ENTRADA[i % ICONES_DA_ENTRADA.length]}
         silhueta={silhueta}
-        fontePrevista={desenhos || real || semEntrada === estado ? fontePrevista(ficha) : null}
+        fontePrevista={fontePrevista(ficha)}
         grafico={desenhos?.grafico}
         deExemplo={desenhos !== null}
         aoAbrir={() => gaveta.abrir(codigo)}

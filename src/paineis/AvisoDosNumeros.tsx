@@ -4,7 +4,7 @@ import type { NumeroDoPainel } from '../dados/useIndicadores'
 import { Icone } from '../design/Icone'
 import { TENTAR_DE_NOVO } from '../design/textosDeEstado'
 import { LIMPAR_FILTROS } from '../casca/textosDosFiltros'
-import { FALHA_AO_ATUALIZAR, RECORTE_RESTRITO, SEM_NUMERO_NO_FILTRO } from './textos'
+import { FALHA_AO_ATUALIZAR, FALHA_AO_LER, RECORTE_RESTRITO, SEM_NUMERO_NO_FILTRO } from './textos'
 
 interface Propriedades {
   leituras: readonly (Leitura<NumeroDoPainel[]> & { recarregar: () => void })[]
@@ -17,7 +17,8 @@ export function AvisoDosNumeros({ leituras, filtrado, aoLimpar }: Propriedades) 
   const restrito = leituras.every((l) => l.situacao === 'sem_permissao')
   const semNumero =
     filtrado && leituras.every((l) => l.situacao !== 'carregando' && l.situacao !== 'erro' && l.dados.every((n) => n.valor === null))
-  const texto = falhou ? FALHA_AO_ATUALIZAR : restrito ? RECORTE_RESTRITO : semNumero ? SEM_NUMERO_NO_FILTRO : null
+  const temLeitura = leituras.some((l) => l.dados.length > 0)
+  const texto = falhou ? (temLeitura ? FALHA_AO_ATUALIZAR : FALHA_AO_LER) : restrito ? RECORTE_RESTRITO : semNumero ? SEM_NUMERO_NO_FILTRO : null
   if (!texto) return null
 
   return (

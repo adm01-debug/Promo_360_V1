@@ -59,6 +59,8 @@ export function Valor({ texto }: { texto: string }) {
 /** Estados em que o cartão guarda o lugar do gráfico: há o que esperar. Erro e falta de acesso não desenham nada. */
 const COM_LUGAR_RESERVADO = new Set(['sem-dado', 'aguardando-implantacao', 'historico-em-formacao'])
 
+const COM_SELO = new Set(['aguardando-implantacao', 'historico-em-formacao'])
+
 /** Em janela baixa (até 900 px) o cartão encolhe para a segunda fileira caber na dobra. */
 const BAIXA_ANEL = '[@media(max-height:900px)]:h-28 [@media(max-height:900px)]:w-28'
 
@@ -203,7 +205,8 @@ export function CartaoNumero({
       )}
 
       <div className={`mt-4 flex items-center justify-between gap-3 border-t border-borda pt-3 [@media(max-height:900px)]:mt-2 [@media(max-height:900px)]:pt-2 ${(temValor && grafico) || reservado ? '' : 'mt-auto'}`}>
-        <SeloOrigem {...origem} prevista={fontePrevista} className="min-w-0" />
+        {/* Sem leitura (carregando, erro, sem acesso ou sem dado) nada se afirma sobre a fonte. */}
+        {temValor || COM_SELO.has(vazio ?? '') ? <SeloOrigem {...origem} prevista={fontePrevista} className="min-w-0" /> : <span />}
         {deExemplo && temValor && <MarcaDeExemplo />}
       </div>
     </Superficie>
