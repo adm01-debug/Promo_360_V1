@@ -208,10 +208,10 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   const idDaEntrada = `entrada-${ficha.n}`
 
   /** O que o painel traz, no painel de vidro do cabeçalho: contagens da própria ficha, não números do negócio. */
-  const conteudo: { icone: NomeDoIcone; rotulo: string; total: number; nota: string; inteiro: string }[] = [
-    { icone: 'atividade', rotulo: 'Números', total: ficha.entrada.length, nota: 'de entrada', inteiro: contagemDeNumeros(ficha.entrada.length) },
-    { icone: 'pergunta', rotulo: 'Perguntas', total: ficha.familias.length, nota: 'com indicadores', inteiro: contagemDePerguntas(ficha.familias.length) },
-    { icone: 'sino', rotulo: 'Alertas', total: totalDeAlertas, nota: totalDeAlertas === 1 ? 'previsto' : 'previstos', inteiro: contagemDeAlertas(totalDeAlertas) },
+  const conteudo: { icone: NomeDoIcone; rotulo: string; total: number; inteiro: string }[] = [
+    { icone: 'atividade', rotulo: 'Números', total: ficha.entrada.length, inteiro: contagemDeNumeros(ficha.entrada.length) },
+    { icone: 'pergunta', rotulo: 'Perguntas', total: ficha.familias.length, inteiro: `${contagemDePerguntas(ficha.familias.length)} com indicadores` },
+    { icone: 'sino', rotulo: 'Alertas', total: totalDeAlertas, inteiro: contagemDeAlertas(totalDeAlertas) },
   ]
 
   const cartao = (numero: NumeroDeEntrada, i: number, grande: boolean) => {
@@ -267,17 +267,16 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
               </div>
               <p className="relative mt-4 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:max-w-[62%]">{ficha.pergunta}</p>
               <div className="relative mt-auto flex flex-col gap-2 pt-4">
-                <ul aria-label="O que este painel traz" className="painel-vidro flex max-w-full flex-col items-stretch p-[19px] sm:flex-row md:max-w-[74%]">
+                <ul aria-label="O que este painel traz" className="painel-vidro flex max-w-full flex-col items-stretch px-4 py-3 sm:flex-row">
                   {conteudo.map((item, i) => (
                     <li
                       key={item.rotulo}
                       title={item.inteiro}
-                      className={`flex min-w-0 flex-1 flex-col items-start gap-2.5 ${i > 0 ? 'border-borda max-sm:mt-3 max-sm:border-t max-sm:pt-3 sm:ml-3.5 sm:border-l sm:pl-3.5' : ''}`}
+                      className={`flex flex-1 flex-row items-center gap-2 whitespace-nowrap ${i > 0 ? 'border-borda max-sm:mt-3 max-sm:border-t max-sm:pt-3 sm:ml-3.5 sm:border-l sm:pl-3.5' : ''}`}
                     >
-                      <ChipDeIcone icone={item.icone} tamanho="medio" />
-                      <span className="text-rotulo font-medium text-suave">{item.rotulo}</span>
-                      <span className="numero text-[1.6875rem] font-medium leading-none">{item.total}</span>
-                      <span className="text-corpo font-medium text-texto-secundario">{item.nota}</span>
+                      <Icone nome={item.icone} tamanho={16} />
+                      <span className="numero text-numero font-semibold">{item.total}</span>
+                      <span className="text-legenda text-suave">{item.rotulo}</span>
                     </li>
                   ))}
                 </ul>
