@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { ContextoDeAcesso, type Acesso } from '../auth/contexto'
 import { leitorCom, TUDO_LIBERADO } from '../auth/teste/permissoes'
@@ -101,5 +101,17 @@ describe('casca do painel', () => {
     const dev = { perfil: 'dev' as const, paineis: [13], dadosSensiveis: [], podeAdministrar: true, ativo: true }
     abrir('/painel/sistemas', { ...acesso, permissoes: { situacao: 'pronto', permissoes: dev } })
     expect(screen.getByRole('link', { name: /Componentes/ })).toBeTruthy()
+  })
+})
+
+describe('recorte ao trocar de painel', () => {
+  it('o período escolhido vai junto e o seletor continua nele; setor e pessoa ficam', async () => {
+    abrir('/painel/visao-geral?periodo=este-trimestre&setor=vendas')
+    await screen.findByRole('heading', { level: 1, name: 'Visão geral' })
+    const link = within(screen.getByRole('navigation', { name: 'Painéis' })).getByRole('link', { name: /^Comercial/ })
+    expect(link.getAttribute('href')).toBe('/painel/comercial?periodo=este-trimestre')
+    fireEvent.click(link)
+    await screen.findByRole('heading', { level: 1, name: 'Comercial' })
+    expect((screen.getByRole('combobox', { name: 'Período' }) as HTMLSelectElement).value).toBe('este-trimestre')
   })
 })

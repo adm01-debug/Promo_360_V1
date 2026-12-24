@@ -1,5 +1,6 @@
 // A capa do painel 01: a barra do mês, o semáforo das áreas e a jornada do pedido.
 // Enquanto nenhuma fonte está ligada, os três aparecem em traço fantasma — nenhum número é escrito.
+import { useBuscaDoRecorte } from '../dados/useRecorte'
 import { corDoPainel, useSemaforo } from '../dados/useSemaforo'
 import { Link } from 'react-router-dom'
 import { BarraDeMeta } from '../design/BarraDeMeta'
@@ -46,6 +47,7 @@ function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; esta
 
 export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
   const exemplo = useExemplo()
+  const recorteNaUrl = useBuscaDoRecorte()
   const efetivo: EstadoDoDado = exemplo ? 'ok' : estado
   // Cor de cada área lida do motor; no modo de exemplo nada é consultado. Sem linha, o semáforo fica cinza ("sem dado").
   const semaforo = useSemaforo(exemplo === null)
@@ -88,7 +90,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
             {areas.map((area) => (
               <li key={area.slug} className="flex">
                 <Link
-                  to={`/painel/${area.slug}`}
+                  to={`/painel/${area.slug}${recorteNaUrl}`}
                   data-area={area.slug}
                   className="linha-de-lista group flex min-h-[5.25rem] flex-1 flex-col justify-between gap-3 p-2.5 hover:bg-realce"
                 >
