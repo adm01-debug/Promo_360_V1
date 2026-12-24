@@ -77,7 +77,9 @@ export function Tendencia({
   const valores = comValor.map((p) => p.valor as number)
   const minimo = Math.min(...valores)
   const maximo = Math.max(...valores)
-  const alto = bolha ? 26 : 8
+  // Desenho que preenche o lugar guarda a faixa do rótulo em pixels (abaixo); em percentual, num gráfico
+  // baixo ele saía por cima e encostava na legenda.
+  const alto = bolha && !preencher ? 26 : 8
   const baixo = 8
   const lado = variante === 'barras' ? 0 : 3
   const daBase = variante === 'barras' && minimo >= 0
@@ -103,7 +105,7 @@ export function Tendencia({
       aria-label={descricao}
       title={descricao}
       data-tendencia={variante}
-      className={`text-destaque ${preencher ? 'absolute inset-0' : 'relative w-full'}`}
+      className={`text-destaque ${preencher ? `absolute inset-x-0 bottom-0 ${bolha ? 'top-9' : 'top-0'}` : 'relative w-full'}`}
       style={preencher ? undefined : { aspectRatio: `${largura} / ${altura}` }}
     >
       {grade && (
