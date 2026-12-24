@@ -391,6 +391,27 @@
       "lote": "F4-2",
       "etapa": "097",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101600_alerta_fase_silencio.sql",
+      "md5": "c3488bec5ad8b44eb06156fbfc11b99c",
+      "lote": "F4-2",
+      "etapa": "098",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101700_alerta_atencao.sql",
+      "md5": "9b25d50c5d6c5e677c5d47e161cc4247",
+      "lote": "F4-2",
+      "etapa": "099",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101800_alerta_entrega.sql",
+      "md5": "1774687282ca4ed72ba546afefdb8ae2",
+      "lote": "F4-2",
+      "etapa": "100",
+      "aplicada_em_producao": null
     }
   ]
 }
