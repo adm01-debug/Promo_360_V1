@@ -182,7 +182,7 @@ export function CartaoNumero({
 
       {/* O gráfico ocupa o que sobra do cartão. */}
       {temValor && grafico && (
-        <div data-grafico className={`flex flex-1 flex-col justify-end pt-4 ${grande ? 'min-h-[150px]' : 'min-h-[112px]'}`}>
+        <div data-grafico className={`flex flex-1 flex-col justify-end pt-4 ${grande ? 'min-h-16' : 'min-h-12'}`}>
           {grafico}
         </div>
       )}
@@ -190,7 +190,7 @@ export function CartaoNumero({
       {reservado && silhueta && (
         <div
           data-lugar-reservado
-          className={`flex flex-1 flex-col gap-3 pt-4 ${redondo ? 'items-center justify-center' : 'justify-end'} ${grande ? 'min-h-[150px]' : 'min-h-[112px]'}`}
+          className={`flex flex-1 flex-col gap-3 pt-4 ${redondo ? 'items-center justify-center' : 'justify-end'} ${grande ? 'min-h-16' : 'min-h-12'}`}
         >
           {/* A barra contra a meta vem com a linha do período por cima. */}
           {silhueta === 'barra-meta' && <Silhueta tipo="linha" className="min-h-0 w-full flex-1" />}

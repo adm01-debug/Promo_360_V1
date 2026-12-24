@@ -70,7 +70,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
             estado={efetivo}
           />
           {/* O dia a dia do mês, por baixo da rosca. */}
-          <div className="relative mt-auto flex min-h-[72px] flex-1 flex-col justify-end gap-2">
+          <div className="relative mt-auto flex min-h-16 flex-1 flex-col justify-end gap-2">
             {exemplo && mes ? (
               <Tendencia pontos={exemplo.serieDeExemplo('dia-a-dia-do-mes', 23, mes.faturado / 12)} rotulo="Faturado por dia" formato="moeda-curta" variante="barras" preencher grade />
             ) : (
