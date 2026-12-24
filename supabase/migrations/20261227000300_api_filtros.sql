@@ -292,7 +292,10 @@ comment on function api.dimensoes(integer) is 'Filtros que valem no painel N, o 
 -- Comparação lado a lado (Q41). Fora dela: Sentinela e Visão, presença, tempo ativo e volume de mensagens e ligações.
 alter table medida.indicador add column fora_da_comparacao boolean not null default false;
 update medida.indicador set fora_da_comparacao = true
-where painel in (11, 12) or codigo ~ '^P10\.(F1|F6)\.' or codigo ~ '^P09\.F2\.' or codigo in ('P10.F5.I07', 'P10.E.01', 'P10.E.02', 'P10.E.05');
+where painel in (11, 12) or codigo ~ '^P10\.(F1|F6|F7|F8|F11)\.' or codigo ~ '^P09\.F2\.'
+  or codigo in ('P10.F3.I06', 'P10.F5.I07', 'P10.F9.I04', 'P10.F9.I05', 'P10.F10.I05', 'P10.F12.I01', 'P10.F13.I02', 'P10.F13.I03',
+                'P10.F13.I04', 'P10.F14.I01', 'P10.F14.I02', 'P10.F14.I10', 'P10.E.01', 'P10.E.02', 'P10.E.05',
+                'P09.E.03', 'P09.F1.I05', 'P09.F3.I03', 'P09.F6.I04');
 
 create function api.comparar_pessoas(p_painel integer, p_pessoas text[], p_periodo jsonb default null, p_recorte jsonb default '{}'::jsonb)
 returns table (

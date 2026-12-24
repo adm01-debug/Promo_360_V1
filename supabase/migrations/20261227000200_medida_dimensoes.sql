@@ -655,6 +655,7 @@ begin
     left join ingestao.saude_fonte s on s.fonte = v.fonte
     where v.indicador = v_a.indicador and r.nivel = 'empresa' and r.empresa = v_a.empresa
       and r.cliente is null and r.ramo is null and r.produto is null and r.unidade is null and r.extras = '{}'
+      and v.periodo_tipo not in ('trimestre', 'ano')
     order by v.gerado_em desc limit 1;
 
     select m.valor into v_meta from config.meta m
@@ -718,6 +719,7 @@ as $$
     from medida.valor_atual a join medida.recorte r on r.id = a.recorte_id
     where not s.restrito and a.indicador = p_codigo and r.nivel = 'empresa' and r.empresa = 'todas' and r.cliente is null and r.ramo is null and r.produto is null and r.unidade is null and r.extras = '{}'
       and a.gerado_em > p_agora - interval '24 hours' and a.gerado_em <= p_agora
+      and a.periodo_tipo not in ('trimestre', 'ano')
     order by a.gerado_em desc limit 1
   ) v on true;
 $$;
@@ -754,7 +756,7 @@ begin
     join medida.recorte r on r.id = a.recorte_id
     join ingestao.fonte f on f.codigo = a.fonte and f.ligada_em is not null
     where a.indicador = k.codigo and r.nivel = 'departamento' and r.setor = v_setor.chave_origem and r.unidade is null and r.extras = '{}'
-      and (a.gerado_em at time zone 'America/Sao_Paulo')::date = p_dia
+      and (a.gerado_em at time zone 'America/Sao_Paulo')::date = p_dia and a.periodo_tipo not in ('trimestre', 'ano')
     order by a.gerado_em desc limit 1
   ) v on true
   cross join lateral (select k.rotulo, v.valor) x;
@@ -816,7 +818,7 @@ begin
       from medida.valor_atual v
       join medida.recorte r on r.id = v.recorte_id and r.extras = '{}'
       left join ingestao.saude_fonte s on s.fonte = v.fonte
-      where v.indicador = v_r.indicador and ((v_r.nivel = 'pessoa') = (v.nivel = 'pessoa'))
+      where v.indicador = v_r.indicador and ((v_r.nivel = 'pessoa') = (v.nivel = 'pessoa')) and v.periodo_tipo not in ('trimestre', 'ano')
       order by v.recorte_id, v.gerado_em desc
     loop
       v_avaliadas := v_avaliadas + 1;
@@ -827,8 +829,8 @@ begin
         -- N dias com ocorrência dentro de M dias (M em config.limite_alerta, "janela em dias"; padrão 10).
         select coalesce((select l.valor::integer from config.limite_alerta l where l.regra_codigo = v_r.codigo and l.nome_limite = 'janela em dias'), 10)
           into v_janela;
-        select count(*) into v_observado from medida.serie_diaria s
-        where s.indicador = v_r.indicador and s.recorte_id = v_v.recorte_id and s.dia > v_hoje - v_janela and s.valor > 0;
+        select count(distinct s.dia) into v_observado from medida.serie_diaria s
+        where s.periodo_tipo not in ('trimestre', 'ano') and s.indicador = v_r.indicador and s.recorte_id = v_v.recorte_id and s.dia > v_hoje - v_janela and s.valor > 0;
         v_bateu := v_observado >= v_r.limite;
       else
         v_observado := v_v.valor;
@@ -946,5 +948,66 @@ begin
       when v_ind.sentido = 'neutro' then 'sem_direcao'
       when v_atual = v_meta or (v_atual > v_meta) = (v_ind.sentido = 'maior_melhor') then 'dentro'
       else 'fora' end);
+end;
+$$;
+
+create or replace function alerta.buscar_segundo_sinal(p_ocorrencia bigint) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_o alerta.ocorrencia;
+  v_r alerta.regra;
+  v_sinal record;
+  v_tem_mapa boolean;
+  v_alguma_ligada boolean;
+begin
+  perform ingestao.exigir_rotina();
+  select o.* into v_o from alerta.ocorrencia o where o.id = p_ocorrencia for update;
+  if not found or v_o.encerrada_em is not null or v_o.segundo_sinal_em is not null then
+    return false;
+  end if;
+  select r.* into v_r from alerta.regra r where r.codigo = v_o.regra;
+
+  -- "Ligada" = a fonte declarada no catálogo está ativa, ou o indicador já recebeu leitura de alguma fonte ligada.
+  select count(*) > 0,
+         coalesce(bool_or(coalesce(f.ativa or f.tipo <> 'externa', false) or exists (
+           select 1 from medida.valor_atual v join ingestao.fonte fv on fv.codigo = v.fonte
+           where v.indicador = s.indicador and v.periodo_tipo not in ('trimestre', 'ano') and (fv.ativa or fv.tipo <> 'externa'))), false)
+    into v_tem_mapa, v_alguma_ligada
+  from alerta.regra_segundo_sinal s
+  join medida.indicador i on i.codigo = s.indicador
+  left join ingestao.fonte f on f.codigo = i.fonte
+  where s.regra = v_o.regra;
+  if not v_tem_mapa then
+    update alerta.ocorrencia o set segundo_sinal_estado = 'nao_mapeado' where o.id = v_o.id;
+    return false;
+  end if;
+
+  -- O sinal tem de vir de fonte diferente da que abriu a ocorrência, dentro da janela.
+  select v.indicador, v.fonte, v.gerado_em into v_sinal
+  from alerta.regra_segundo_sinal s
+  join medida.valor_atual v on v.indicador = s.indicador
+  join ingestao.fonte f on f.codigo = v.fonte
+  join medida.recorte r on r.id = v.recorte_id and r.extras = '{}'
+  where v.periodo_tipo not in ('trimestre', 'ano') and s.regra = v_o.regra and v.fonte <> v_o.fonte and v.valor is not null
+    and (f.ativa or f.tipo <> 'externa')
+    and alerta.compara(v.valor, s.comparacao, s.limite)
+    and v.gerado_em >= clock_timestamp() - make_interval(hours => s.janela_horas)
+    and v.gerado_em >= v_o.aberta_em - make_interval(hours => s.janela_horas)
+  order by v.gerado_em desc limit 1;
+
+  if v_sinal.indicador is null then
+    update alerta.ocorrencia o set segundo_sinal_estado = case when v_alguma_ligada then 'nao_encontrado' else 'aguardando_implantacao' end
+    where o.id = v_o.id;
+    return false;
+  end if;
+  update alerta.ocorrencia o set
+    segundo_sinal_em = v_sinal.gerado_em, segundo_sinal_fonte = v_sinal.fonte, segundo_sinal_codigo = v_sinal.indicador,
+    segundo_sinal_estado = 'confirmado',
+    gravidade = case o.gravidade when 'painel' then 'resumo' else 'critico' end
+  where o.id = v_o.id;
+  return true;
 end;
 $$;
