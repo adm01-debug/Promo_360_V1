@@ -1,8 +1,10 @@
+import { AvisoDeFrescor } from './AvisoDeFrescor'
 import { ChipDeIcone } from './ChipDeIcone'
 import { EstadoVazio } from './EstadoVazio'
 import { Icone } from './Icone'
 import { CLASSE_DO_TOM, TEXTO_DO_TOM, TOM_DA_GRAVIDADE, type EstadoDoDado, type Gravidade } from './estado'
 import { dataHora, haQuantoTempo } from './formato'
+import { avaliacaoParada, naoAtualizado, semAvaliacaoDesde } from './frescor'
 import type { NomeDoIcone } from './icones'
 import { umPorChave } from './ordenacao'
 import { MarcaDeExemplo } from './MarcaDeExemplo'
@@ -33,6 +35,8 @@ interface Propriedades {
   /** Abre a lista completa de alertas. */
   aoVerAlertas?: () => void
   agora?: Date
+  /** A releitura falhou: hora da última que deu certo. */
+  semAtualizacaoDesde?: Date | null
   /** Itens do modo de exemplo: o bloco leva a marca "exemplo". */
   deExemplo?: boolean
   className?: string
@@ -69,7 +73,10 @@ const PALAVRA: Record<Gravidade, string> = { critica: 'crítico', atencao: 'aten
 const ORDEM: Gravidade[] = ['critica', 'atencao', 'informativa']
 
 /** "Precisa da sua atenção": no máximo 7 itens, um por causa. */
-export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, agora, deExemplo = false, className = '' }: Propriedades) {
+export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, agora, semAtualizacaoDesde, deExemplo = false, className = '' }: Propriedades) {
+  // Exemplo não envelhece; sem acesso ou sem leitura nenhuma, o próprio estado já diz.
+  const parada = !deExemplo && estado !== 'erro' && estado !== 'sem-permissao' && avaliacaoParada(avaliadoEm, agora)
+  const semFrescor = parada || Boolean(semAtualizacaoDesde)
   const vazio = vazioDoEstado(estado)
   // Há o que esperar (a fonte ainda não foi ligada): guarda o lugar da lista em traço fantasma.
   const reservado = vazio === 'aguardando-implantacao' || vazio === 'historico-em-formacao' || vazio === 'sem-dado'
@@ -94,6 +101,9 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
         )}
       </div>
 
+      {semAtualizacaoDesde && <AvisoDeFrescor>{naoAtualizado(semAtualizacaoDesde)}</AvisoDeFrescor>}
+      {parada && avaliadoEm && <AvisoDeFrescor>{semAvaliacaoDesde(avaliadoEm)}</AvisoDeFrescor>}
+
       {reservado ? (
         <>
           <ListaFantasma />
@@ -102,7 +112,8 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
       ) : vazio !== null ? (
         <EstadoVazio tipo={vazio} tamanho="secao" />
       ) : unicos.length === 0 ? (
-        avaliadoEm ? (
+        // Lista vazia só é "nada pede atenção" com leitura e avaliação em dia.
+        semFrescor ? null : avaliadoEm ? (
           <p data-lista-vazia className="flex flex-wrap items-center gap-2 py-4 text-corpo text-suave">
             <Icone nome="info" tamanho={16} />
             {NADA_PEDE_ATENCAO}

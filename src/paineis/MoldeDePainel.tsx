@@ -8,10 +8,11 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { saudacao } from '../casca/saudacao'
 import { useAlertas } from '../dados/useAlertas'
-import { useAtencao } from '../dados/useAtencao'
+import { situacaoDaAtencao, useAtencao } from '../dados/useAtencao'
 import { useEntrada } from '../dados/useEntrada'
+import { temBanco, ultimaBoaDeQuemFalhou } from '../dados/leituraDoMotor'
 import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
-import { PERIODOS, rotuloDe, useRecorte } from '../dados/useRecorte'
+import { recorteNoPainel, temFiltro, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
 import { CartaoNumero, Valor } from '../design/CartaoNumero'
 import { Comparacao } from '../design/Comparacao'
@@ -32,13 +33,15 @@ import type { TipoDeSilhueta } from '../design/Silhueta'
 import { Superficie } from '../design/Superficie'
 import { TabelaIndicadores, type LinhaDeIndicador } from '../design/TabelaIndicadores'
 import { Tendencia } from '../design/Tendencia'
-import { SUA_META, TITULO_DO_VAZIO, TODAS_AS_EMPRESAS_ROTULO, vazioDoEstado } from '../design/textosDeEstado'
+import { SUA_META, TITULO_DO_VAZIO, vazioDoEstado } from '../design/textosDeEstado'
 import { useGaveta } from '../design/useGaveta'
 import { useExemplo, type Exemplo } from '../exemplo/contexto'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
-import { alertasAtivos, itensDeAtencao, numeroNaTela, porCodigo } from './dadosReais'
+import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo, type ContextoDaLeitura } from './dadosReais'
+import { AvisoDosNumeros } from './AvisoDosNumeros'
+import { PessoasDoPainel } from './PessoasDoPainel'
 import { gruposDeAlerta, PAINEIS, separarIndicador, type Familia, type Ficha, type NumeroDeEntrada, type PainelDoCatalogo } from './fichas'
 import { fontePrevista, naturezaDoNumero, silhuetaDoNumero } from './natureza'
 import {
@@ -140,6 +143,7 @@ function FamiliaDeIndicadores(props: {
   estado: EstadoDoDado
   /** Números lidos do motor, por código. Vazio no modo de exemplo e enquanto não há leitura. */
   reais: ReadonlyMap<string, NumeroDoPainel>
+  leitura: ContextoDaLeitura
   aoAbrir: (codigo: string) => void
 }) {
   const exemplo = useExemplo()
@@ -153,7 +157,7 @@ function FamiliaDeIndicadores(props: {
       return { codigo, ...partes, valor: dado.valor, formato: dado.formato, comparacao: dado.comparacao, meta: 'sua-meta', tendencia: dado.serie, origem: dado.origem, estado: 'ok' }
     }
     const real = props.reais.get(codigo)
-    return real ? { codigo, ...partes, ...numeroNaTela(real) } : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
+    return real ? { codigo, ...partes, ...numeroNaTela(real, props.leitura) } : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
   })
 
   return (
@@ -185,25 +189,36 @@ function FamiliaDeIndicadores(props: {
 }
 
 export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas }: Propriedades) {
-  const { recorte } = useRecorte()
+  const { recorte: doEndereco, limpar } = useRecorte()
+  // Filtro que não existe neste painel não é aplicado nem anunciado.
+  const recorte = recorteNoPainel(doEndereco, ficha.n)
   const gaveta = useGaveta()
   const exemplo = useExemplo()
   const [todos, setTodos] = useState(false)
   // Leitura do motor. No modo de exemplo nada é consultado: valor real e de exemplo não se misturam.
   // Enquanto a leitura não é aproveitável (carregando, erro, ambiente sem banco), vale o estado do painel.
   const aoVivo = exemplo === null
-  const entradaLida = useEntrada(ficha.n, aoVivo)
+  const entradaLida = useEntrada(ficha.n, aoVivo, recorte)
   const indicadoresLidos = useIndicadores(ficha.n, aoVivo, recorte)
   const atencaoLida = useAtencao(aoVivo && ficha.n === 1)
   const alertasLidos = useAlertas(ficha.n, aoVivo && ficha.n !== 1)
   const entradaReal = useMemo(() => porCodigo(aoVivo ? entradaLida.dados : []), [aoVivo, entradaLida.dados])
   const indicadoresReais = useMemo(() => porCodigo(aoVivo ? indicadoresLidos.dados : []), [aoVivo, indicadoresLidos.dados])
+  // O que aparece no lugar do número que não veio: carregando, erro, sem acesso ou o estado do painel.
+  const semEntrada = aoVivo ? estadoSemNumero(entradaLida.situacao, estado, temBanco) : estado
+  const semDetalhe = aoVivo ? estadoSemNumero(indicadoresLidos.situacao, estado, temBanco) : estado
+  const periodoEncerrado = recorte.periodo === 'mes-anterior'
+  const leituraDaEntrada = { periodoEncerrado, semAtualizacaoDesde: ultimaBoaDeQuemFalhou(entradaLida) }
+  const leituraDoDetalhe = { periodoEncerrado, semAtualizacaoDesde: ultimaBoaDeQuemFalhou(indicadoresLidos) }
+  // Releitura que falha mantém o que a última boa mostrava, com a marca; primeira que falha é erro.
+  const atencaoSituacao = atencaoLida.situacao === 'erro' && atencaoLida.lidoEm ? situacaoDaAtencao(atencaoLida.dados) : atencaoLida.situacao
+  const alertasComLeitura = alertasLidos.lidoEm !== null
   const itens = useMemo(() => itensDaFicha(ficha), [ficha])
   const grupos = gruposDeAlerta(ficha)
   const totalDeAlertas = grupos.reduce((soma, grupo) => soma + grupo.alertas.length, 0)
   const visiveis = todos ? ficha.entrada : ficha.entrada.slice(0, MAXIMO_DE_ENTRADA)
   const detalhe = gaveta.codigo ? itens.get(gaveta.codigo) : undefined
-  const vazio = vazioDoEstado(estado)
+  const vazio = vazioDoEstado(detalhe && ficha.entrada.some((_, i) => codigoDaEntrada(ficha.n, i) === detalhe.codigo) ? semEntrada : semDetalhe)
   const slug = PAINEIS.find((painel) => painel.n === ficha.n)?.slug ?? ''
   const outrasAreas = (areas ?? PAINEIS).filter((painel) => painel.n !== ficha.n)
   const idDaEntrada = `entrada-${ficha.n}`
@@ -231,7 +246,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     }
     const lido = (entrada >= 0 ? entradaReal : indicadoresReais).get(codigo)
     if (!lido) return null
-    const real = numeroNaTela(lido)
+    const real = numeroNaTela(lido, entrada >= 0 ? leituraDaEntrada : leituraDoDetalhe)
     return real.estado === 'ok' && real.valor !== null ? { ...real, deExemplo: false } : null
   }
   const aberto = detalhe ? numeroDaGaveta(detalhe.codigo) : null
@@ -241,7 +256,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     const silhueta = silhuetaDoNumero(numero.nome)
     const desenhos = exemplo ? desenhosDoNumero(exemplo, codigo, numero, silhueta, grande) : null
     const lido = entradaReal.get(codigo)
-    const real = lido ? numeroNaTela(lido) : null
+    const real = lido ? numeroNaTela(lido, leituraDaEntrada) : null
     return (
       <CartaoNumero
         key={codigo}
@@ -253,7 +268,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         comparacao={desenhos?.dado.comparacao ?? real?.comparacao}
         meta={desenhos ? desenhos.dado.meta : (real?.meta ?? 'sua-meta')}
         origem={desenhos?.dado.origem ?? real?.origem}
-        estado={desenhos ? 'ok' : (real?.estado ?? estado)}
+        estado={desenhos ? 'ok' : (real?.estado ?? semEntrada)}
         tamanho={grande ? 'destaque' : 'padrao'}
         icone={ICONES_DA_ENTRADA[i % ICONES_DA_ENTRADA.length]}
         silhueta={silhueta}
@@ -269,6 +284,13 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     <article data-painel={ficha.n} className="flex w-full flex-col">
       {/* A grade mede a largura deste bloco; a gaveta fica fora dele, presa à janela. */}
       <div className="grades-do-painel">
+        {aoVivo && temBanco && (
+          <AvisoDosNumeros
+            leituras={[entradaLida, indicadoresLidos]}
+            filtrado={temFiltro(recorte)}
+            aoLimpar={limpar}
+          />
+        )}
         {/* Primeira linha: o cabeçalho em cartão largo e os dois primeiros números em cartão de gráfico. */}
         <div data-entrada className="contents">
           <div className="grade-1">
@@ -317,7 +339,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                     <dd className="text-suave">{ficha.estado_nota}</dd>
                     <dt className="font-medium">Recorte</dt>
                     <dd className="text-suave">
-                      {TODAS_AS_EMPRESAS_ROTULO} · {rotuloDe(PERIODOS, recorte.periodo)}
+                      {descricaoDoRecorte(recorte, ficha.n)}
                     </dd>
                     <dt className="font-medium">Quem vê</dt>
                     <dd className="text-suave">{ficha.quem_ve}</dd>
@@ -361,14 +383,24 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
             <ListaAtencao
               itens={exemplo ? exemplo.atencaoDeExemplo(outrasAreas.map((area) => area.nome)) : itensDeAtencao(atencaoLida.dados.itens)}
               avaliadoEm={exemplo ? new Date() : (atencaoLida.dados.motor?.avaliadoEm ?? undefined)}
-              estado={exemplo || atencaoLida.situacao === 'pronto' ? 'ok' : estado}
+              estado={exemplo || atencaoSituacao === 'pronto' ? 'ok' : estadoSemNumero(atencaoSituacao, estado, temBanco)}
+              semAtualizacaoDesde={exemplo ? null : ultimaBoaDeQuemFalhou(atencaoLida)}
               deExemplo={exemplo !== null}
             />
           ) : (
-            <AlertasDoPainel ficha={ficha} ativos={alertasLidos.situacao === 'pronto' ? alertasAtivos(alertasLidos.dados.alertas) : null} />
+            <AlertasDoPainel
+              ficha={ficha}
+              ativos={aoVivo && alertasComLeitura ? alertasAtivos(alertasLidos.dados.alertas) : null}
+              falhou={aoVivo && temBanco && alertasLidos.situacao === 'erro' && !alertasComLeitura}
+              semAtualizacaoDesde={aoVivo ? ultimaBoaDeQuemFalhou(alertasLidos) : null}
+              avaliadoEm={aoVivo ? alertasLidos.dados.motor?.avaliadoEm : null}
+            />
           )}
           <CartaoDeTendencia ficha={ficha} estado={estado} />
-          <SaudeDasFontes ficha={ficha} />
+          <SaudeDasFontes
+            ficha={ficha}
+            fontesLigadasNoMotor={(ficha.n === 1 ? atencaoLida.dados.motor : alertasLidos.dados.motor)?.fontesLigadas}
+          />
         </div>
 
         <Secao id={`familias-${ficha.n}`} titulo={TITULO_DAS_FAMILIAS} nota={NOTA_DAS_FAMILIAS} icone="pergunta">
@@ -379,13 +411,16 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 painel={ficha.n}
                 indice={f}
                 familia={familia}
-                estado={estado}
+                estado={semDetalhe}
                 reais={indicadoresReais}
+                leitura={leituraDoDetalhe}
                 aoAbrir={gaveta.abrir}
               />
             ))}
           </div>
         </Secao>
+
+        <PessoasDoPainel painel={ficha.n} recorte={recorte} ativo={aoVivo} />
 
         <Secao id={`alertas-${ficha.n}`} titulo={TITULO_DOS_ALERTAS} nota={NOTA_DOS_ALERTAS} icone="sino">
           {grupos.length === 0 && (
@@ -454,7 +489,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
               <dd className="text-right">{ficha.nome}</dd>
               <dt className="text-suave">Recorte</dt>
               <dd className="text-right">
-                {TODAS_AS_EMPRESAS_ROTULO} · {rotuloDe(PERIODOS, recorte.periodo)}
+                {descricaoDoRecorte(recorte, ficha.n)}
               </dd>
             </dl>
             <div className="flex flex-col gap-2">

@@ -33,9 +33,10 @@ interface Propriedades {
   rotulo: string
   trilhas: readonly Trilha[]
   /** Escala do dia. Sem ela aparece a marca "escala não cadastrada" (Q60). */
-  escala: { inicio: string; fim: string } | null
-  /** "% do dia explicado", recebido pronto do banco (em pontos percentuais). */
-  explicado: number | null
+  /** `undefined`: a leitura não informa a escala, então nada é dito sobre ela. */
+  escala?: { inicio: string; fim: string } | null
+  /** "% do dia explicado", recebido pronto do banco (em pontos percentuais). `undefined`: não informado. */
+  explicado?: number | null
   estado?: EstadoDoDado
   aoAbrir?: (trilha: string, trecho: Trecho) => void
 }
@@ -70,11 +71,13 @@ export function LinhaDoDia({ rotulo, trilhas, escala, explicado, estado = 'ok', 
   return (
     <figure aria-label={rotulo} className="flex flex-col gap-4">
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p data-explicado className="flex items-baseline gap-2">
-          <span className="numero text-numero font-semibold">{percentual(explicado, 0)}</span>
-          <span className="text-legenda text-suave">do dia explicado</span>
-        </p>
-        {!escala && (
+        {explicado !== undefined && (
+          <p data-explicado className="flex items-baseline gap-2">
+            <span className="numero text-numero font-semibold">{percentual(explicado, 0)}</span>
+            <span className="text-legenda text-suave">do dia explicado</span>
+          </p>
+        )}
+        {escala === null && (
           <Pilula tom="cinza" icone="calendario">
             {ESCALA_NAO_CADASTRADA}
           </Pilula>
