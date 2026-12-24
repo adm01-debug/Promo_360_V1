@@ -1,4 +1,4 @@
-# Contrato `indicadores-360` — versão 1
+# Contrato `indicadores-360` — versão 1.1
 
 O que cada sistema dono entrega na porta somente-leitura `indicadores-360` e como o Promo 360 a lê.
 Decisão do dono: Q70 (23/12/2026). Formato: seção 3.4 da espinha (`docs/plano/PLANO.md`).
@@ -23,14 +23,15 @@ Resposta (`200`, JSON):
 | `sinal_de_vida` | sim | Instante da última vez em que o sistema esteve de pé lendo a própria base, com fuso. Anda mesmo sem movimento |
 | `data_de_estreia` | não | Data (`AAAA-MM-DD`) a partir da qual o dado é real (Q55) |
 | `itens` | sim | Lista; pode vir vazia (fonte viva, sem movimento) |
+| `dimensoes` | não | Rótulos das opções de filtro (ver "Filtros") |
 
 Cada item:
 
 | Campo | Obrigatório | Regra |
 |---|---|---|
 | `codigo` | sim | Código do catálogo do Promo 360 (`Pnn.Fx.Iyy` ou `Pnn.E.yy`), em `docs/paineis/catalogo/` |
-| `recorte` | sim | Objeto só com `empresa`, `setor`, `pessoa`, `cliente`, `ramo`, `produto`. O que não se aplica vai `null`. Um item por combinação |
-| `periodo` | sim | `tipo` (`agora`, `dia`, `semana`, `mes`), `inicio` e `fim` explícitos, no fuso de São Paulo: data (`AAAA-MM-DD`) ou instante com fuso |
+| `recorte` | sim | Objeto só com `empresa`, `setor`, `pessoa`, `cliente`, `ramo`, `produto` e as chaves da seção "Filtros". O que não se aplica vai `null`. Um item por combinação |
+| `periodo` | sim | `tipo` (`agora`, `dia`, `semana`, `mes`, `trimestre`, `ano`), `inicio` e `fim` explícitos, no fuso de São Paulo: data (`AAAA-MM-DD`) ou instante com fuso |
 | `valor` | sim | Número. Sem dado: **omitir o item**; `null` é aceito e vira "sem dado". Nunca zero no lugar de "não sei" |
 | `unidade` | sim | Texto curto (`ordens`, `min`, `R$`, `%`) |
 | `n_amostra` | não | Inteiro: quantos casos sustentam o número |
@@ -41,6 +42,20 @@ Chaves do recorte: `pessoa` = `dp_colaborador_id` (DP); `cliente` = `singu_empre
 recusado com `chave_nao_casa`; nada é casado por nome.
 
 Erros: chave inválida `401`; fora do ar `503`. Nunca `200` com lista vazia para esconder erro.
+
+## Filtros (dimensões) — versão 1.1
+
+Campos opcionais; quem não manda nada continua valendo como está.
+
+- **No `recorte`**, além das seis chaves: `unidade`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`, `transportadora`, `rota`, `camera`, `sistema`, `turno`, `cargo`. Cada combinação é um item próprio; o item
+  detalhado **não** entra no total, então o total continua sendo mandado num item sem essas chaves. Texto de até 120
+  caracteres. `unidade` e `cargo` são as chaves do cadastro do DP; `pedido` é a chave única do pedido.
+- **No topo**, `dimensoes`: lista de `{ "dimensao", "chave", "rotulo" }` para o filtro mostrar o nome de cada chave.
+  `dimensao` é uma de `cliente`, `ramo`, `produto`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`,
+  `transportadora`, `rota`, `camera`, `sistema`, `turno`. Só chave e rótulo: nenhum cadastro é copiado. **Nunca** nome
+  de pessoa (departamento, cargo, unidade, empresa e pessoa vêm do cadastro espelhado). Sem carga, o filtro fica vazio.
+- **`periodo.tipo`** aceita também `trimestre` e `ano`. Se a fonte não mandar, o Promo 360 soma os meses, só para
+  indicador de soma ou contagem.
 
 ## 2. Versões
 

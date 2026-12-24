@@ -113,14 +113,24 @@ export type Database = {
               "atualizado_em": string,"desde": string,"fonte": string,"gravidade": string,"id": number,"mais": number,"painel": number,"posicao": number,"quantidade": number,"referencia_abrir": string,"titulo": string,"visto_em": string
             }[]
                            },
+"comparar_pessoas":
+{ Args: { "p_painel": number,"p_periodo"?: Json,"p_pessoas": (string)[],"p_recorte"?: Json }; Returns: {
+              "codigo": string,"estado": string,"fonte": string,"gerado_em": string,"grupo": string,"grupo_tamanho": number,"media_grupo": number,"melhor_grupo": number,"n_amostra": number,"nome": string,"periodo_inicio": string,"pessoa": string,"pessoa_nome": string,"posicao": number,"sentido": string,"unidade": string,"valor": number
+            }[]
+                           },
 "dados_do_resumo":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "decidir_silencio":
 { Args: { "p_decisao": string,"p_motivo": string,"p_regra": string }; Returns: undefined
                            },
-"entrada":
+"dimensoes":
 { Args: { "p_painel": number }; Returns: {
+              "dimensao": string,"dono": string,"nome": string,"opcoes": number
+            }[]
+                           },
+"entrada":
+{ Args: { "p_painel": number,"p_periodo"?: Json,"p_recorte"?: Json }; Returns: {
               "codigo": string,"comparacao": Json,"estado": string,"familia": string,"fonte": string,"gerado_em": string,"meta": Json,"n_amostra": number,"na_entrada": boolean,"nome": string,"periodo_fim": string,"periodo_inicio": string,"periodo_tipo": string,"referencia_abrir": string,"sentido": string,"unidade": string,"valor": number
             }[]
                            },
@@ -129,12 +139,22 @@ export type Database = {
               "codigo": string,"comparacao": Json,"estado": string,"familia": string,"fonte": string,"gerado_em": string,"meta": Json,"n_amostra": number,"na_entrada": boolean,"nome": string,"periodo_fim": string,"periodo_inicio": string,"periodo_tipo": string,"referencia_abrir": string,"sentido": string,"unidade": string,"valor": number
             }[]
                            },
+"linha_do_dia":
+{ Args: { "p_dia"?: string,"p_pessoa": string }; Returns: {
+              "estado": string,"fim": string,"fonte": string,"gerado_em": string,"inicio": string,"trilha": string
+            }[]
+                           },
 "marcar_atencao_vista":
 { Args: { "p_item": number }; Returns: undefined
                            },
 "minhas_permissoes":
 { Args: Record<PropertyKey, never>; Returns: {
               "ativo": boolean,"dados_sensiveis": (string)[],"paineis": (number)[],"perfil": string,"pode_administrar": boolean
+            }[]
+                           },
+"opcoes_filtro":
+{ Args: { "p_dimensao"?: string,"p_painel": number,"p_recorte"?: Json }; Returns: {
+              "chave": string,"departamento": string,"dimensao": string,"rotulo": string
             }[]
                            },
 "painel":
