@@ -101,6 +101,7 @@ Valores ajustáveis, metas, limites, chaves jurídicas e o histórico de altera�
 | `config.historico_alteracao` | `select 1 from config.historico_alteracao` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.politica_retencao` | `select 1 from config.politica_retencao` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.ficha_painel` | `select 1 from config.ficha_painel` (linhas) | negado | negado | negado | negado | negado | negado | negado | negado |
+| `config.okr_meta` | `select 1 from config.okr_meta` (linhas) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.amarelo_venceu(timestamp with time zone,timestamp with time zone)` | `select config.amarelo_venceu(now(), now())` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.valor_numerico(text)` | `select config.valor_numerico('banco.teto_mb')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.exigir_motivo(text)` | `select config.exigir_motivo('x')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
@@ -126,6 +127,7 @@ A única superfície que a tela enxerga.
 | `api.painel(integer)` | `select api.painel(7)` (exec) | negado | negado | negado | responde | negado | responde | negado | negado |
 | `api.painel(integer)` | `select api.painel(3)` (exec) | negado | negado | negado | negado | responde | responde | negado | negado |
 | `api.painel(integer)` | `select api.painel(13)` (exec) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.okr_metas(integer)` | `select 1 from api.okr_metas(2)` (linhas) | negado | negado | negado | negado | responde | responde | negado | negado |
 | `api.admin_definir_parametro(text,jsonb,text)` | `select api.admin_definir_parametro(null, null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_definir_limite(text,text,numeric,text,text)` | `select api.admin_definir_limite(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_definir_destinatario(jsonb,text)` | `select api.admin_definir_destinatario(null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | responde | negado |
@@ -162,4 +164,4 @@ A única superfície que a tela enxerga.
 | `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 107 sondas × 8 personagens.
+Total: 109 sondas × 8 personagens.
