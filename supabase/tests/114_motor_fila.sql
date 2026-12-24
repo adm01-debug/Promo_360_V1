@@ -2,7 +2,7 @@
 -- hora do resumo e o que o vigia conta.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(13);
+select plan(12);
 select teste.criar_personagens();
 delete from alerta.atencao; delete from alerta.pendencia; delete from alerta.entrega; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
