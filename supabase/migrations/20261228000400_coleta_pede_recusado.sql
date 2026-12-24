@@ -1,4 +1,6 @@
--- Etapa 068 · lote F4-1 · item recusado é pedido de novo, numa leitura completa periódica.
+-- Etapa 068 · lote F4-1 · item recusado é pedido de novo, numa leitura completa periódica. A porta que atende o
+-- `desde` só com o que mudou também recebe uma leitura completa a cada meia validade da leitura: sem ela, o
+-- número parado venceria e o alerta deixaria de ser avaliado.
 -- Verificação: 20261228000400_coleta_pede_recusado.verify.sql · Reversão: supabase/rollback/20261228000400_coleta_pede_recusado.down.sql
 
 select set_config('p360.motivo', 'carga inicial: releitura completa por item recusado', false);
@@ -23,6 +25,7 @@ declare
   v_id bigint;
   v_completa timestamptz;
   v_releitura integer := config.valor_numerico('ingestao.releitura_completa_min')::integer;
+  v_renovar integer := config.valor_numerico('motor.idade_maxima_leitura_min')::integer / 2;
 begin
   perform ingestao.exigir_rotina();
 
@@ -55,10 +58,11 @@ begin
   if v_desde is not null then
     select coalesce(max(e.disparada_em), '-infinity') into v_completa
     from ingestao.execucao_coleta e where e.fonte = p_fonte and e.resultado = 'ok' and e.desde is null;
-    if v_completa < clock_timestamp() - make_interval(mins => v_releitura) and exists (
-      select 1 from ingestao.rejeitado r
-      where r.fonte = p_fonte and r.execucao_id is not null and r.recebido_em >= v_completa and r.motivo <> 'mais_velho_que_aplicado'
-    ) then
+    if v_completa < clock_timestamp() - make_interval(mins => v_renovar)
+       or (v_completa < clock_timestamp() - make_interval(mins => v_releitura) and exists (
+         select 1 from ingestao.rejeitado r
+         where r.fonte = p_fonte and r.execucao_id is not null and r.recebido_em >= v_completa and r.motivo <> 'mais_velho_que_aplicado'
+       )) then
       v_desde := null;
     end if;
   end if;

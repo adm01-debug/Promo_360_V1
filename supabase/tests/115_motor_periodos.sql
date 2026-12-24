@@ -1,7 +1,7 @@
 -- Correções: o resumo não mistura valor do dia com o do mês; a lista de presença sai em escala perto da meia-noite.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(6);
+select plan(7);
 select teste.criar_personagens();
 delete from alerta.entrega; delete from alerta.lista_presenca_enviada; delete from medida.serie_diaria; delete from medida.valor_atual;
 delete from nucleo.escala_ref; update nucleo.setor set ativo = false;
@@ -14,6 +14,9 @@ select medida.gravar_valor('P01.F2.I01', medida.obter_recorte(), 'dia', date '20
 select is((select alerta.numero_do_resumo('Faturamento', 'P01.F2.I01', timestamptz '2027-01-05 07:00-03') ->> 'valor'), '1200', 'o resumo traz o número do mês');
 delete from medida.valor_atual where periodo_tipo = 'mes';
 select is((select alerta.numero_do_resumo('Faturamento', 'P01.F2.I01', timestamptz '2027-01-05 07:00-03') ->> 'estado'), 'sem_dado', 'sem o mês, sem dado: o do dia não o substitui');
+
+select medida.gravar_valor('P04.E.04', medida.obter_recorte(), 'semana', date '2027-01-04', date '2027-01-10', 70, null, 'BRL', 'simulador', timestamptz '2027-01-05 06:00-03');
+select is((select alerta.numero_do_resumo('Contas da semana', 'P04.E.04', timestamptz '2027-01-05 07:00-03') ->> 'valor'), '70', 'retrato enviado por semana entra no resumo');
 
 -- 18. Escalas que começam 23:00 e 23:45.
 insert into nucleo.setor (chave_origem, nome_exibicao, sistema_origem) values

@@ -72,7 +72,7 @@ begin
     v_idade := coalesce((select l.valor::integer from config.limite_alerta l
                          where l.regra_codigo = v_r.codigo and l.nome_limite = 'idade máxima em minutos'), v_idade_padrao);
     for v_v in
-      select distinct on (v.recorte_id) v.recorte_id, v.valor, v.estado, v.fonte, v.referencia_abrir, v.nivel, s.estado as saude
+      select distinct on (v.recorte_id) v.recorte_id, v.valor, v.gerado_em, v.estado, v.fonte, v.referencia_abrir, v.nivel, s.estado as saude
       from medida.valor_atual v
       join medida.recorte r on r.id = v.recorte_id and r.extras = '{}'
       left join ingestao.saude_fonte s on s.fonte = v.fonte
@@ -116,10 +116,12 @@ begin
 
       if v_aberta.id is not null then
         -- Enquanto aberta, a supressão é revista (só cai ou troca de motivo: alerta que já valia não some) e a
-        -- regra liberada tira a ocorrência do silêncio.
+        -- regra liberada tira a ocorrência do silêncio. Só leitura de hoje derruba a supressão: a condição
+        -- vista ontem à noite, fora da escala, não vira aviso na manhã seguinte sem ser confirmada.
         update alerta.ocorrencia o set atualizada_em = v_agora, valor_observado = v_observado, limite_usado = v_r.limite,
-               suprimida_por = case when o.suprimida_por is not null
-                                    then alerta.contexto_suprime(o.regra, o.recorte_id, v_agora, v_observado) end,
+               suprimida_por = case when o.suprimida_por is null then null
+                                    when (v_v.gerado_em at time zone 'America/Sao_Paulo')::date < v_hoje then o.suprimida_por
+                                    else alerta.contexto_suprime(o.regra, o.recorte_id, v_agora, v_observado) end,
                estado = case when o.estado = 'silencio' and not alerta.em_silencio(o.regra) then 'ativo' else o.estado end
         where o.id = v_aberta.id;
         v_id := v_aberta.id;

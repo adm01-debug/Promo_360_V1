@@ -14,7 +14,7 @@ as $$
            'estado', case when s.restrito then 'restrito' else coalesce(v.estado, 'sem_dado') end, 'fonte', v.fonte, 'gerado_em', v.gerado_em)
   from (select exists (select 1 from medida.indicador i where i.codigo = p_codigo and i.sigilo <> '{}') as restrito,
                case when p_codigo in ('P01.F2.I01', 'P02.F3.I03', 'P04.F5.I01') then array['mes', 'agora']
-                    else array['agora', 'dia', 'mes'] end as periodos) s
+                    else array['agora', 'dia', 'semana', 'mes'] end as periodos) s
   left join lateral (
     select a.valor, a.unidade, a.estado, a.fonte, a.gerado_em
     from medida.valor_atual a join medida.recorte r on r.id = a.recorte_id

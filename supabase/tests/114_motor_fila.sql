@@ -2,7 +2,7 @@
 -- hora do resumo e o que o vigia conta.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(12);
+select plan(13);
 select teste.criar_personagens();
 delete from alerta.atencao; delete from alerta.pendencia; delete from alerta.entrega; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
@@ -31,6 +31,12 @@ select 'resumo', current_date - 2, u.pessoa_id, 'dono', 'email', 'pendente', now
 from acesso.usuario u where u.perfil_codigo = 'master';
 select is(jsonb_array_length(alerta.proximo_lote(10)), 0, 'aviso velho e de ocorrência encerrada não entram no lote');
 select is((select string_agg(estado, ',' order by id) from alerta.entrega), 'expirado,expirado,expirado', 'ficam expirados, com registro');
+
+-- Risco físico ou furto que já passou ainda avisa.
+delete from alerta.entrega; delete from alerta.ocorrencia;
+select pg_temp.fila(pg_temp.abrir('A-P11-G1-01'), now() - interval '1 minute');
+update alerta.ocorrencia set encerrada_em = now();
+select is(jsonb_array_length(alerta.proximo_lote(10)), 1, 'furto encerrado antes do envio ainda é avisado');
 
 -- 8. Envio em andamento não volta à fila antes de 5 minutos.
 delete from alerta.entrega; delete from alerta.ocorrencia;
