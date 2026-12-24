@@ -12,7 +12,8 @@
     "gerado_em": { "$ref": "#/$defs/instante" },
     "sinal_de_vida": { "$ref": "#/$defs/instante" },
     "data_de_estreia": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/data" }] },
-    "itens": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+    "itens": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+    "dimensoes": { "type": "array", "items": { "$ref": "#/$defs/dimensao" } }
   },
   "$defs": {
     "instante": {
@@ -26,6 +27,16 @@
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
     },
     "chave": { "anyOf": [{ "type": "null" }, { "type": "string", "minLength": 1 }] },
+    "dimensao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimensao", "chave", "rotulo"],
+      "properties": {
+        "dimensao": { "enum": ["cliente", "ramo", "produto", "fornecedor", "pedido", "canal", "tecnica", "maquina", "transportadora", "rota", "camera", "sistema", "turno"] },
+        "chave": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rotulo": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
     "item": {
       "type": "object",
       "additionalProperties": false,
@@ -41,7 +52,19 @@
             "pessoa": { "$ref": "#/$defs/chave" },
             "cliente": { "$ref": "#/$defs/chave" },
             "ramo": { "$ref": "#/$defs/chave" },
-            "produto": { "$ref": "#/$defs/chave" }
+            "produto": { "$ref": "#/$defs/chave" },
+            "unidade": { "$ref": "#/$defs/chave" },
+            "fornecedor": { "$ref": "#/$defs/chave" },
+            "pedido": { "$ref": "#/$defs/chave" },
+            "canal": { "$ref": "#/$defs/chave" },
+            "tecnica": { "$ref": "#/$defs/chave" },
+            "maquina": { "$ref": "#/$defs/chave" },
+            "transportadora": { "$ref": "#/$defs/chave" },
+            "rota": { "$ref": "#/$defs/chave" },
+            "camera": { "$ref": "#/$defs/chave" },
+            "sistema": { "$ref": "#/$defs/chave" },
+            "turno": { "$ref": "#/$defs/chave" },
+            "cargo": { "$ref": "#/$defs/chave" }
           }
         },
         "periodo": {
@@ -49,7 +72,7 @@
           "additionalProperties": false,
           "required": ["tipo", "inicio", "fim"],
           "properties": {
-            "tipo": { "enum": ["agora", "dia", "semana", "mes"] },
+            "tipo": { "enum": ["agora", "dia", "semana", "mes", "trimestre", "ano"] },
             "inicio": { "anyOf": [{ "$ref": "#/$defs/data" }, { "$ref": "#/$defs/instante" }] },
             "fim": { "anyOf": [{ "$ref": "#/$defs/data" }, { "$ref": "#/$defs/instante" }] }
           }

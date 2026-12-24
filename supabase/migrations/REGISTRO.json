@@ -461,6 +461,34 @@
       "lote": "F4-5",
       "etapa": "102",
       "aplicada_em_producao": "2026-12-24"
+    },
+    {
+      "nome": "20261227000000_medida_sigilo.sql",
+      "md5": "90a8bb1a783f4bc92e5f29ab0d973182",
+      "lote": "F4-6",
+      "etapa": "087",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261227000100_medida_periodos.sql",
+      "md5": "855c68b066aa9e080ea73de875616585",
+      "lote": "F4-6",
+      "etapa": "091",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261227000200_medida_dimensoes.sql",
+      "md5": "aaa205bdd27485538516e5bc29f2a50a",
+      "lote": "F4-6",
+      "etapa": "106",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261227000300_api_filtros.sql",
+      "md5": "459da54ccfbb90f0b5975965deff00ae",
+      "lote": "F4-6",
+      "etapa": "106",
+      "aplicada_em_producao": null
     }
   ]
 }
