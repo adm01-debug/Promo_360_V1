@@ -447,6 +447,13 @@
       "lote": "F4-2",
       "etapa": "105",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225102400_api_motor.sql",
+      "md5": "69876861077d99b7fe7fd6297bc046a5",
+      "lote": "F4-4",
+      "etapa": "106",
+      "aplicada_em_producao": null
     }
   ]
 }
