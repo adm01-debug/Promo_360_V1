@@ -1,13 +1,15 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, conferirAssinatura } from '../_shared/promo-tarefas/assinatura.ts';
-import { enviarAviso, pedidoParaOZapp, type Aviso, type Resultado } from './handler.ts';
+import { enviarAviso, pedidoParaOZapp, textoDoAviso, type Aviso, type Resultado } from './handler.ts';
 
 // Valores fictícios, só deste teste.
 const CHAVE = 'chave-ficticia-da-rotina';
-const SEGREDO = 'segredo-ficticio-do-zapp';
-const ZAPP = 'https://zapp.invalid/alertas';
-const AGORA = 1_800_000_000_000;
+const SEGREDO = 'chave-ficticia-do-projeto';
+const ZAPP = 'https://zapp.invalid/external-send-message';
+
+/** Resposta da porta do Zapp: 200 com o desfecho de cada destinatário. */
+const zapp = (itens: object[] = [{ ref: 'dp-ficticio-1', status: 'sent' }], status = 200) =>
+  new Response(JSON.stringify({ ok: itens.every((i) => (i as { status: string }).status !== 'failed'), results: itens }), { status });
 
 function aviso(troca: Partial<Aviso> = {}): Aviso {
   return {
@@ -17,6 +19,7 @@ function aviso(troca: Partial<Aviso> = {}): Aviso {
     dp_colaborador_id: 'dp-ficticio-1',
     modelo: 'alerta_critico',
     variaveis: { alerta: 'Ordem que vai estourar a data', setor: 'Gravação', hora: '04/01 10:00', link: 'https://painel.invalid/abrir' },
+    modelo_texto: 'Promo 360 · {alerta} · {setor} · {hora}. Abrir: {link}',
     carga: null,
     ...troca,
   };
@@ -48,48 +51,91 @@ function pedido(chave: string | null = CHAVE, metodo = 'POST') {
 }
 
 describe('enviar-aviso', () => {
-  it('com o Zapp simulado respondendo 200, o aviso pendente vira entregue', async () => {
-    const f = fila([aviso()]);
-    const recebidos: { url: string; corpo: string; cabecalhos: Headers }[] = [];
-    const resposta = await enviarAviso(pedido(), {
+  /** Roda um aviso contra uma porta simulada e devolve o que foi enviado e registrado. */
+  async function rodar(a: Aviso, resposta: () => Response) {
+    const f = fila([a]);
+    const recebidos: { url: string; corpo: Record<string, unknown>; cabecalhos: Headers }[] = [];
+    const saida = await enviarAviso(pedido(), {
       chaveDaRotina: CHAVE,
       zappUrl: ZAPP,
       zappSegredo: SEGREDO,
       ...f,
-      agoraMs: () => AGORA,
       buscar: (async (url: string, init: RequestInit) => {
-        recebidos.push({ url, corpo: String(init.body), cabecalhos: new Headers(init.headers) });
-        return new Response('{}', { status: 200 });
+        recebidos.push({ url, corpo: JSON.parse(String(init.body)), cabecalhos: new Headers(init.headers) });
+        return resposta();
       }) as unknown as typeof fetch,
     });
-    expect(resposta.status).toBe(200);
-    expect(await resposta.json()).toEqual({ avisos: 1, entregue: 1, falhou: 0, sem_canal: 0 });
-    expect(f.estados.get(1)?.resultado).toBe('entregue');
+    return { recebidos, estado: f.estados.get(a.entrega_id), contagem: (await saida.json()) as Record<string, number> };
+  }
+
+  it('fala o contrato da porta do Zapp e o enviado vira entregue', async () => {
+    const { recebidos, estado, contagem } = await rodar(aviso(), () => zapp());
+    expect(contagem).toEqual({ avisos: 1, entregue: 1, falhou: 0, sem_canal: 0 });
+    expect(estado?.resultado).toBe('entregue');
     expect(recebidos).toHaveLength(1);
     expect(recebidos[0]?.url).toBe(ZAPP);
-    // O pedido vai assinado com o kit de eventos.
-    const conferencia = await conferirAssinatura({
-      segredos: [SEGREDO],
-      assinatura: recebidos[0]?.cabecalhos.get(CABECALHO_ASSINATURA) ?? null,
-      timestamp: recebidos[0]?.cabecalhos.get(CABECALHO_TIMESTAMP) ?? null,
-      corpo: recebidos[0]?.corpo ?? '',
-      agoraMs: AGORA,
+    expect(recebidos[0]?.cabecalhos.get('x-cron-secret')).toBe(SEGREDO);
+    expect(recebidos[0]?.corpo).toEqual({
+      action: 'send',
+      audience: 'collaborator',
+      recipients: [{ dp_colaborador_id: 'dp-ficticio-1' }],
+      text: 'Promo 360 · Ordem que vai estourar a data · Gravação · 04/01 10:00. Abrir: https://painel.invalid/abrir',
+      request_id: 'promo360-entrega-1',
     });
-    expect(conferencia.ok).toBe(true);
   });
 
-  it('o que vai ao Zapp é só chave do colaborador, canal, modelo e variáveis', () => {
-    const corpo = pedidoParaOZapp(aviso());
-    expect(Object.keys(corpo).sort()).toEqual(['canal', 'dp_colaborador_id', 'modelo', 'referencia', 'variaveis']);
-    expect(JSON.stringify(corpo)).not.toMatch(/telefone|email|@|nome/i);
+  it('o que vai ao Zapp não leva telefone, e-mail nem nome', () => {
+    expect(JSON.stringify(pedidoParaOZapp(aviso(), 'texto'))).not.toMatch(/phone|telefone|email|@|nome/i);
   });
 
-  it('regra por pessoa vai sem nome e sem setor', () => {
-    const corpo = pedidoParaOZapp(
-      aviso({ modelo: 'alerta_pessoa', variaveis: { alerta: 'Ausência longa', hora: '04/01 10:00', link: 'https://painel.invalid/abrir' } }),
+  it('regra por pessoa vai sem setor', () => {
+    const texto = textoDoAviso(
+      aviso({
+        modelo: 'alerta_pessoa',
+        modelo_texto: 'Promo 360 · {alerta} · {hora}. Detalhe só no painel: {link}',
+        variaveis: { alerta: 'Ausência longa', hora: '04/01 10:00', link: 'https://painel.invalid/abrir' },
+      }),
     );
-    expect(corpo.modelo).toBe('alerta_pessoa');
-    expect(Object.keys(corpo.variaveis as object).sort()).toEqual(['alerta', 'hora', 'link']);
+    expect(texto).toBe('Promo 360 · Ausência longa · 04/01 10:00. Detalhe só no painel: https://painel.invalid/abrir');
+  });
+
+  it('o resumo vai só como aviso com link: nenhum número do resumo sai no texto', async () => {
+    const carga = { dia: '2027-01-05', numeros: [{ rotulo: 'Faturamento', valor: 987654, unidade: 'R$', estado: 'com_dado' }] };
+    const { recebidos } = await rodar(
+      aviso({ tipo: 'resumo', modelo: 'resumo_8h', modelo_texto: '{texto}', variaveis: { link: 'https://painel.invalid' }, carga }),
+      () => zapp(),
+    );
+    expect(recebidos[0]?.corpo.text).toBe('Promo 360 · resumo de 05/01/2027 disponível no painel. Abrir: https://painel.invalid');
+  });
+
+  it('canal e-mail nunca é entregue à porta (viraria um segundo WhatsApp)', async () => {
+    const { recebidos, estado } = await rodar(aviso({ canal: 'email' }), () => zapp());
+    expect(recebidos).toHaveLength(0);
+    expect(estado?.resultado).toBe('sem_canal');
+  });
+
+  it.each([
+    ['200 com ok:false', () => zapp([{ status: 'failed', error_code: 'colaborador_sem_whatsapp' }]), 'zapp_colaborador_sem_whatsapp'],
+    ['falha parcial', () => zapp([{ status: 'sent' }, { status: 'failed', error_code: 'provider_500' }]), 'zapp_provider_500'],
+    ['recusa com 400', () => zapp([{ status: 'failed', error_code: 'colaborador_desconhecido' }], 400), 'zapp_colaborador_desconhecido'],
+    ['200 sem resultados', () => new Response('{}'), 'zapp_resposta_inesperada'],
+    ['200 que não é JSON', () => new Response('<html>'), 'zapp_resposta_inesperada'],
+  ])('%s não vira entregue', async (_nome, resposta, erro) => {
+    const { estado } = await rodar(aviso(), resposta);
+    expect(estado).toEqual({ resultado: 'falhou', erro });
+  });
+
+  it.each([
+    ['status duplicate / sent_before', { status: 'duplicate', error_code: 'sent_before' }],
+    ['status duplicate sem código', { status: 'duplicate' }],
+  ])('duplicado já enviado conta como entregue (%s)', async (_nome, item) => {
+    expect((await rodar(aviso(), () => zapp([item]))).estado?.resultado).toBe('entregue');
+  });
+
+  it.each(['duplicate', 'in_flight'])('failed/%s ambíguo volta ao banco como duplicado, sem dar por entregue', async (codigo) => {
+    const { estado, contagem } = await rodar(aviso(), () => zapp([{ status: 'failed', error_code: codigo }]));
+    expect(estado?.resultado).toBe('duplicado');
+    expect(contagem).toEqual({ avisos: 1, entregue: 0, falhou: 0, sem_canal: 0, duplicado: 1 });
   });
 
   it('Zapp respondendo 500 registra falhou com o código, para a nova tentativa do banco', async () => {
@@ -179,7 +225,7 @@ describe('enviar-aviso', () => {
       },
       buscar: (async () => {
         chamadas++;
-        return new Response('{}');
+        return zapp();
       }) as unknown as typeof fetch,
     });
     expect(pedidos).toEqual(['entregue', 'entregue']);
@@ -199,7 +245,7 @@ describe('enviar-aviso', () => {
         pedidos.push([id, resultado]);
         if (id === 1) throw new Error('rest_503');
       },
-      buscar: (async () => new Response('{}')) as unknown as typeof fetch,
+      buscar: (async () => zapp()) as unknown as typeof fetch,
       logErro: (...args) => void logs.push(args),
     });
     expect(resposta.status).toBe(200);
