@@ -32,7 +32,7 @@ export function Administracao() {
   return (
     <article className="flex max-w-3xl flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight">Administração</h1>
+        <h1 className="text-cabecalho font-semibold tracking-tight">Administração</h1>
         <p className="text-sm text-suave">
           Área só do dono e do desenvolvedor. Ainda não há nada para ajustar: as configurações abaixo passam a
           existir quando a estrutura do banco for criada. Toda alteração ficará registrada (quem, quando e o
