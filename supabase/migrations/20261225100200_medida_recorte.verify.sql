@@ -6,7 +6,8 @@ select case when count(*) = 2 then 'ok: medida.recorte com as policies duas_etap
             else 'FALHOU: policies de medida.recorte, achadas ' || count(*) end
 from pg_policies where schemaname = 'medida' and tablename = 'recorte' and policyname in ('duas_etapas', 'leitura');
 
-select case when not has_function_privilege('authenticated', 'medida.obter_recorte(text, text, text, text, text, text, text)', 'execute')
+select case when not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                             where n.nspname = 'medida' and p.proname = 'obter_recorte' and has_function_privilege('authenticated', p.oid, 'execute'))
              and not has_function_privilege('anon', 'medida.pode_ver_pessoa()', 'execute')
             then 'ok: obter_recorte fechada para sessão de usuário; pode_ver_pessoa fechada para anon'
             else 'FALHOU: permissão de execução aberta demais em medida.obter_recorte ou medida.pode_ver_pessoa' end;
