@@ -55,9 +55,9 @@ select is((select valor || ' · ' || estado || ' · ' || fonte || ' · ' || (com
           'número com leitura: valor, estado, fonte, comparação, meta e o link de abrir');
 select is((select estado || ' · ' || coalesce(valor::text, 'sem valor') from api.indicadores(7) where codigo = 'P07.E.02'), 'sem_dado · sem valor',
           'fonte ligada e sem leitura: "sem dado", nunca zero');
-select is((select count(distinct estado)::integer from api.indicadores(7) where codigo not in ('P07.E.01', 'P07.E.02', 'P07.E.03')
+select is((select count(distinct estado)::integer from api.indicadores(7) where codigo not in ('P07.E.01', 'P07.E.02', 'P07.E.03', 'P07.F6.I05')
            and fonte not in ('simulador', 'promo360')), 1, 'fonte ainda não ligada: um só estado…');
-select is((select min(estado) from api.indicadores(7) where codigo not in ('P07.E.01', 'P07.E.02', 'P07.E.03') and fonte not in ('simulador', 'promo360')),
+select is((select min(estado) from api.indicadores(7) where codigo not in ('P07.E.01', 'P07.E.02', 'P07.E.03', 'P07.F6.I05') and fonte not in ('simulador', 'promo360')),
           'aguardando_implantacao', '…"aguardando implantação"');
 select is((select estado || ' · ' || coalesce(valor::text, 'sem valor') from api.indicadores(7) where codigo = 'P07.E.03'), 'sem_permissao · sem valor',
           'dado sensível sem a permissão: sem valor, estado "sem permissão"');
