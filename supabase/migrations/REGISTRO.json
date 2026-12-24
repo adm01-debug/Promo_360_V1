@@ -565,21 +565,21 @@
       "md5": "b7479b79eb46b1a23453b731afdb380c",
       "lote": "F4-1",
       "etapa": "087",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-24"
     },
     {
       "nome": "20270101000100_motor_chave_desconhecida.sql",
       "md5": "419fac7b8c818129eeaaa12c472f7c06",
       "lote": "F4-1",
       "etapa": "087",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-24"
     },
     {
       "nome": "20270101000200_fila_porta_do_zapp.sql",
       "md5": "6420d9a642eeff866c2df631affee47b",
       "lote": "F4-3",
       "etapa": "101",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-24"
     }
   ]
 }
