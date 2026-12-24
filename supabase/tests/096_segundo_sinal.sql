@@ -53,7 +53,7 @@ select is((select gravidade from alerta.ocorrencia where regra = 'A-P07-G0-03'),
 select is((select count(*)::integer from alerta.situacao_segundo_sinal where painel in (11, 12)), 109, 'as 109 regras das fichas 11 e 12 têm situação de segundo sinal');
 select is((select count(*)::integer from alerta.situacao_segundo_sinal where painel in (11, 12) and situacao is null), 0, 'nenhuma sem situação');
 select is((select string_agg(situacao || '=' || n, ', ' order by situacao) from (select situacao, count(*) n from alerta.situacao_segundo_sinal where painel in (11, 12) group by 1) x),
-          'a_mapear=70, nao_precisa=39', 'hoje: 39 não precisam e 70 esperam o cadastro do indicador que confirma');
+          'a_mapear=68, nao_precisa=41', 'hoje: 41 não precisam (A-P11-G1-09 e G1-16 entre elas, Q107/Q108) e 68 esperam o indicador que confirma');
 
 select * from finish();
 rollback;

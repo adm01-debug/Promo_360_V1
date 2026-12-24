@@ -1,35 +1,10 @@
 # Ligação das regras de alerta aos números
 
-As 274 regras das fichas: **4** já ligadas, **40** ligadas agora (a), **20** esperando uma resposta do dono (b) e **210** que dependem de número novo ou de mudança no motor (c).
+As 274 regras das fichas: **4** já ligadas, **40** ligadas no primeiro lote (a), **12** ligadas pelas decisões do dono de 24/12 (b), **8** decididas mas esperando número ou valor (b) e **210** que dependem de número novo ou de mudança no motor (c).
 
-Ligar não faz aviso sair: todas as regras ligadas agora nascem em **silêncio** (aparecem só no painel até o dono liberar uma a uma) e nenhuma é de segurança física. A regra por pessoa continua atrás da chave jurídica `tempo_fora_por_pessoa`, desligada. Nenhuma chave nem limite foi alterado. Uma regra só dispara quando o sistema de origem mandar o número.
+Ligar não faz aviso sair: todas as regras ligadas agora nascem em **silêncio** (aparecem só no painel até o dono liberar uma a uma) e nenhuma é de segurança física. A regra por pessoa continua atrás da chave jurídica `tempo_fora_por_pessoa`, desligada. Nenhuma chave foi alterada; o único limite alterado é o de A-P13-G0-11, por decisão do dono. Uma regra só dispara quando o sistema de origem mandar o número.
 
-## Para o dono responder de uma vez
-
-Responder "aceito as sugestões" já basta; ou só o número da linha que quiser mudar.
-
-| Nº | Assunto | Pergunta | Sugestão | Regras |
-|---|---|---|---|---|
-| 1 | Caixa | Qual é o caixa mínimo, em reais? E pode valer para a pior semana das próximas 13 (o número que existe), em vez de só das próximas 4? | Uma folha mais os impostos do mês (sugestão da própria ficha), informada em reais; aceitar as 13 semanas. | A-P01-G0-02, A-P04-G0-01 |
-| 2 | Caixa | Pedido novo de cliente em atraso ou acima do limite: avisar mesmo quando alguém já autorizou? | Sim, avisar todos; o número atual não separa os autorizados. | A-P04-G0-07 |
-| 3 | Margem | Cliente grande e magro: usar "margem abaixo da média da empresa" (o número que existe) em vez de "abaixo do piso"? | Sim. | A-P03-G0-09 |
-| 4 | Margem | A perda de margem do mês deve ser medida em pontos percentuais (e não em reais)? | Sim, em pontos; o sistema de origem passa a mandar assim. | A-P03-G0-11 |
-| 5 | Estoque e produção | Material parado: avisar já quando passar do prazo da etapa, em vez de só no dobro do prazo? | Sim; o aviso é só no resumo diário. | A-P06-G0-07 |
-| 6 | Estoque e produção | Ligar já só a parte "área acima de 85% ocupada", deixando a embalagem para depois? | Sim. | A-P06-G0-11 |
-| 7 | Estoque e produção | Ligar já só "aprovação na primeira vez abaixo de 95% na semana", sem a queda de 3 pontos por técnica? | Sim. | A-P07-G0-08 |
-| 8 | Entregas | Entrega sem comprovante: confirma 5 dias como limite (o sistema de origem conta a partir dele)? | Sim, 5 dias. | A-P08-G0-09 |
-| 9 | Clientes | Avisar toda reclamação detectada, mesmo de cliente sem pedido em andamento? | Sim. | A-P09-G0-03 |
-| 10 | Pessoas | O aviso de jornada pode incluir também "menos de 11 horas de descanso"? O número existente junta os três casos. | Sim. | A-P10-G0-16 |
-| 11 | Pessoas | Atividade fora do expediente: avisar mesmo quando há hora extra lançada? | Não; pedir ao sistema de origem que desconte a hora extra antes de ligar. | A-P10-G0-22 |
-| 12 | Pessoas | Ausência repetida: ligar já só "3 dias com ausência longa em 10", sem o "tempo fora somado"? (continua atrás da liberação do advogado) | Sim. | A-P12-G5-03 |
-| 13 | Segurança e furto | Desligado ou ausente com conta ativa ou sinal de presença: o número já cruza as duas informações. Pode tratar como confirmado e avisar na hora (depois do período de silêncio)? Para o caso de presença, o número cobre usuário, ramal e máquina, não a batida de ponto. | Sim para conta de desligado; para presença, pedir a batida de ponto no mesmo número. | A-P11-G1-09, A-P12-G7-09 |
-| 14 | Segurança e furto | Pedido sem rastro do cliente: usar "pedidos sem aprovação do cliente localizável", sem exigir 30 dias sem conversa? | Sim, só no resumo diário. | A-P11-G1-16 |
-| 15 | Sistemas | "Sistema fora do ar": vale também para sistema ainda em construção? | Não; só os em uso (pedir o número assim). | A-P13-G0-01 |
-| 16 | Sistemas | "Backup há mais de 26 horas": vale para todos os bancos ou só os em uso real? | Só os em uso real. | A-P13-G0-04 |
-| 17 | Sistemas | "Login suspeito": avisar qualquer conta, não só administrador? | Só administrador (pedir o número separado) para não virar ruído. | A-P13-G0-05 |
-| 18 | Sistemas | Falha grave de segurança aberta: contar 14 dias corridos em vez de 10 dias úteis? | Sim. | A-P13-G0-11 |
-
-## (a) Ligadas agora
+## (a) Ligadas no primeiro lote
 
 "Qualquer caso" = o número já vem do sistema de origem contando só o que a regra descreve; qualquer valor acima de zero dispara. Nessas, o prazo escrito na regra é aplicado na origem: mudar o limite na administração **não** tem efeito.
 
@@ -85,6 +60,48 @@ Responder "aceito as sugestões" já basta; ou só o número da linha que quiser
 ### Já ligadas antes
 
 A-P01-G0-01, A-P07-G0-01, A-P13-G0-02, A-P13-G0-08. Observação: em A-P07-G0-01 o limite "1 dia" é comparado com a **quantidade** de ordens; se alguém mudar para 2 dias na administração, passa a exigir 2 ordens. Não foi alterada.
+
+## (b) Decisões do dono de 24/12
+
+O dono aceitou as sugestões das 18 perguntas (Q95 a Q112 em `docs/MELHORIAS-E-DECISOES.md`). Migration `20261231000000_alertas_decisoes_do_dono`, ainda não aplicada em produção.
+
+### Ligadas (12)
+
+Nascem em silêncio, como as demais.
+
+| Regra | Nome | Número vigiado | Dispara quando |
+|---|---|---|---|
+| A-P03-G0-09 | Cliente grande e magro | P03.F5.I06 Clientes grandes e magros | qualquer caso |
+| A-P04-G0-07 | Pedido novo para cliente em atraso | P04.F3.I04 Clientes acima do limite ou em atraso com pedido novo | qualquer caso |
+| A-P06-G0-07 | Material parado além do prazo da etapa | P06.E.04 Pedidos com material parado além do prazo da etapa | qualquer caso |
+| A-P06-G0-11 | Espaço (só ocupação) | P06.F5.I01 Ocupação do espaço | acima de 85% |
+| A-P07-G0-08 | Aprovação na primeira vez | P07.F2.I01 Aprovação na primeira vez | abaixo de 95% (na semana) |
+| A-P08-G0-09 | Entregas sem comprovante | P08.E.06 Entregas sem comprovante | qualquer caso |
+| A-P09-G0-03 | Reclamação | P09.F4.I04 Reclamações detectadas | qualquer caso |
+| A-P10-G0-16 | Jornada fora da regra | P10.F3.I06 Jornada fora da regra | qualquer caso |
+| A-P11-G1-09 | Conta de desligado ativa | P13.F5.I04 Contas de ex-colaboradores ativas | qualquer caso |
+| A-P11-G1-16 | Pedido sem rastro do cliente | P11.F7.I04 Pedidos sem lastro | qualquer caso |
+| A-P12-G5-03 | Ausência repetida (atrás do advogado) | P12.F14.I03 Dias com ausência longa | 3 dias ou mais |
+| A-P13-G0-11 | Falha grave de segurança | P13.F5.I02 Idade da pior falha conhecida | acima de 14 dias |
+
+- A-P11-G1-09 e A-P11-G1-16 deixam de esperar o segundo sinal: o número já vem cruzado. A primeira avisa na hora; a segunda, só no resumo diário.
+- A-P12-G5-03 usa a contagem pronta dos últimos 10 dias úteis e continua por pessoa, atrás da chave `tempo_fora_por_pessoa`.
+- A-P06-G0-11: a origem manda a ocupação de cada área como recorte de setor; área só em detalhe não é avaliada.
+
+### Decididas, ainda não ligadas (8)
+
+O que falta pedir está em [NUMEROS-POR-SISTEMA.md](NUMEROS-POR-SISTEMA.md#esperando-número-depois-das-decisões-de-2412--8).
+
+| Regra | Nome | Falta |
+|---|---|---|
+| A-P01-G0-02 | Caixa abaixo do mínimo | O valor do caixa mínimo, em reais (dono) |
+| A-P04-G0-01 | Caixa abaixo do mínimo | O valor do caixa mínimo, em reais (dono) |
+| A-P03-G0-11 | Perda de margem alta | A perda em pontos percentuais |
+| A-P10-G0-22 | Atividade fora do expediente | A contagem já sem os dias com hora extra lançada |
+| A-P12-G7-09 | Ausente com sinal de presença | A batida de ponto no mesmo número |
+| A-P13-G0-01 | Sistema fora do ar | Só os sistemas em uso |
+| A-P13-G0-04 | Backup atrasado | Só os bancos em uso real |
+| A-P13-G0-05 | Login suspeito | Só contas de administrador |
 
 ## (c) Falta número no catálogo ou o motor não sabe avaliar
 
