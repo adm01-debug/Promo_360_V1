@@ -47,7 +47,7 @@ describe('ListaAtencao', () => {
   })
 
   it('lista vazia com hora da avaliação: "nada pede a sua atenção agora", em cinza neutro', () => {
-    const { container } = render(<ListaAtencao itens={[]} avaliadoEm="2026-12-23T17:05:00Z" />)
+    const { container } = render(<ListaAtencao itens={[]} avaliadoEm="2026-12-23T17:05:00Z" agora={new Date('2026-12-23T17:06:00Z')} />)
     const vazia = container.querySelector('[data-lista-vazia]')
     expect(vazia?.textContent).toContain('nada pede a sua atenção agora')
     expect(vazia?.textContent).toContain('última avaliação 23/12/2026 14:05')

@@ -61,9 +61,9 @@ export function situacaoDoSemaforo(dados: SemaforoDasAreas): SituacaoDaLeitura {
   return 'sem_dado'
 }
 
-/** A cor de um painel na visão consolidada (`todas`). Sem linha: `undefined` (a tela mostra cinza, "sem dado"). */
-export function corDoPainel(cores: readonly CorDoPainel[], painel: number): CorDoPainel | undefined {
-  return cores.find((c) => c.painel === painel && c.empresa === 'todas')
+/** A cor de um painel na empresa escolhida. Sem linha: `undefined` (cinza, "sem dado"), nunca a do consolidado. */
+export function corDoPainel(cores: readonly CorDoPainel[], painel: number, empresa = 'todas'): CorDoPainel | undefined {
+  return cores.find((c) => c.painel === painel && c.empresa === empresa)
 }
 
 const VAZIO: SemaforoDasAreas = { cores: [], motor: null }

@@ -5,9 +5,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { abrirCanalCritico, aoSinalCritico, sinalizarCritico, type ClienteDoCanal } from './canalCritico'
 import { FalhaDeLeitura, type SituacaoDoMotor } from './leituraDoMotor'
 import { useAlertas, type AlertaAberto, type AlertasDoPainel } from './useAlertas'
+import { PERIODO_DO_MOTOR } from './useRecorte'
 import { useAtencao, type ItemPrecisaDeAtencao, type ListaDeAtencao } from './useAtencao'
 import { useEntrada } from './useEntrada'
-import { numerosDe, useIndicadores, type EstadoDoNumero, type NumeroDoPainel } from './useIndicadores'
+import { numerosDe, recorteParaOBanco, useIndicadores, type EstadoDoNumero, type NumeroDoPainel } from './useIndicadores'
 import { corDoPainel, useSemaforo, type CorDaArea, type CorDoPainel, type SemaforoDasAreas } from './useSemaforo'
 
 const RECORTE = { empresa: 'todas', periodo: 'este-mes', setor: null, pessoa: null }
@@ -99,7 +100,7 @@ afterEach(() => {
 
 describe.each([
   ['useIndicadores', (ler: () => Promise<NumeroDoPainel[]>, podeVer = true) => renderHook(() => useIndicadores(7, podeVer, RECORTE, ler))],
-  ['useEntrada', (ler: () => Promise<NumeroDoPainel[]>, podeVer = true) => renderHook(() => useEntrada(7, podeVer, ler))],
+  ['useEntrada', (ler: () => Promise<NumeroDoPainel[]>, podeVer = true) => renderHook(() => useEntrada(7, podeVer, RECORTE, ler))],
 ] as const)('%s', (_nome, montar) => {
   it('carregando: enquanto a primeira leitura não volta', () => {
     const { result } = montar(vi.fn(() => nunca<NumeroDoPainel[]>()))
@@ -147,11 +148,42 @@ describe.each([
 })
 
 describe('useIndicadores: recorte e conversão', () => {
-  it('período que o motor ainda não calcula não é consultado: aguardando implantação', async () => {
+  it('os seis períodos da tela vão ao banco com a palavra do motor', async () => {
+    for (const [naTela, noMotor] of Object.entries(PERIODO_DO_MOTOR)) {
+      const ler = vi.fn(() => Promise.resolve([numero('P07.E.01', 'com_dado', 12)]))
+      const { result, unmount } = renderHook(() => useIndicadores(7, true, { ...RECORTE, periodo: naTela }, ler))
+      await waitFor(() => expect(result.current.situacao).toBe('pronto'))
+      expect(ler).toHaveBeenCalledWith(7, { empresa: 'todas', setor: null, pessoa: null, filtros: {} }, noMotor)
+      unmount()
+    }
+  })
+
+  it('os filtros vão na leitura do detalhe e na da entrada', async () => {
+    const recorte = { ...RECORTE, empresa: 'e1', setor: 's1', filtros: { cliente: 'c1' } }
+    for (const hook of [useIndicadores, useEntrada]) {
+      const ler = vi.fn(() => Promise.resolve([numero('P07.E.01', 'sem_dado')]))
+      const { result, unmount } = renderHook(() => hook(7, true, recorte, ler))
+      await waitFor(() => expect(result.current.situacao).toBe('sem_dado'))
+      expect(ler).toHaveBeenCalledWith(7, { empresa: 'e1', setor: 's1', pessoa: null, filtros: { cliente: 'c1' } }, 'este_mes')
+      unmount()
+    }
+    expect(recorteParaOBanco(recorte)).toEqual({ empresa: 'e1', setor: 's1', cliente: 'c1' })
+  })
+
+  it('recorte novo com o mesmo conteúdo não relê', async () => {
     const ler = vi.fn(() => Promise.resolve([numero('P07.E.01', 'com_dado', 12)]))
-    const { result } = renderHook(() => useIndicadores(7, true, { ...RECORTE, periodo: 'este-ano' }, ler))
-    await waitFor(() => expect(result.current.situacao).toBe('aguardando_implantacao'))
-    expect(ler).not.toHaveBeenCalled()
+    const { result, rerender } = renderHook(() => useIndicadores(7, true, { ...RECORTE, filtros: { cliente: 'c1' } }, ler))
+    await waitFor(() => expect(result.current.situacao).toBe('pronto'))
+    rerender()
+    expect(ler).toHaveBeenCalledTimes(1)
+  })
+
+  it('"restrito" é sem permissão: nenhum valor passa', () => {
+    const linha = {
+      codigo: 'P01.E.01', nome: 'x', familia: null, na_entrada: true, unidade: null, sentido: null, valor: 9, n_amostra: null,
+      periodo_tipo: null, comparacao: null, meta: null, estado: 'restrito', fonte: 'finance', gerado_em: HORA, referencia_abrir: null,
+    }
+    expect(numerosDe([linha])).toMatchObject([{ estado: 'sem_permissao', valor: null }])
   })
 
   it('ausência nunca vira zero: linha sem valor sai com valor nulo, mesmo que o banco diga com_dado', () => {

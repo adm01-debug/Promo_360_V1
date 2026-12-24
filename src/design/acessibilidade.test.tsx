@@ -155,7 +155,7 @@ const CENAS: Record<string, ReactElement> = {
       />
     </>
   ),
-  'ListaAtencao vazia': <ListaAtencao itens={[]} avaliadoEm="2026-12-23T12:00:00Z" />,
+  'ListaAtencao vazia': <ListaAtencao itens={[]} avaliadoEm="2026-12-23T12:00:00Z" agora={new Date('2026-12-23T12:01:00Z')} />,
   'ListaAtencao sem avaliação': <ListaAtencao itens={[]} />,
   'Gaveta aberta': (
     <Gaveta aberta titulo="Detalhe de demonstração" subtitulo="subtítulo" aoFechar={nada} rodape={<button type="button">ação</button>}>
