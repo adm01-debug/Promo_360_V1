@@ -28,6 +28,18 @@ export const TITULO_DOS_ALERTAS_DO_PAINEL = 'Alertas deste painel'
 export const NENHUM_ALERTA_ATIVO = 'nenhum está ativo: os avisos começam quando a fonte de cada um for ligada'
 export const VER_AS_REGRAS = 'ver as regras de todos'
 export const NENHUMA_FONTE_LIGADA = 'nenhuma ligada ainda'
+export const sistemasLigados = (n: number, total: number) => `${n} de ${total} sistemas ligados`
+export const ligadasNaLinha = (n: number, total: number) => `${n} de ${total} ligados`
+export const FONTE_NAO_LIGADA_NA_LINHA = 'não ligada'
+export const FONTE_SEM_SINAL = 'sem sinal'
+export const FONTE_COM_ERRO = 'com erro'
+export const FONTE_SEM_CONFERENCIA = 'sem conferência'
+export const COLETA_PARADA = 'coleta parada'
+export const FONTE_SEM_MOVIMENTO = 'sem movimento'
+export const FONTE_SEM_DADO = 'sem dado'
+export const LENDO_AS_FONTES = 'lendo a situação'
+export const SEM_LEITURA_DAS_FONTES = 'situação não lida'
+export const FONTES_SO_PARA_SISTEMAS = 'situação de cada uma só para quem vê o painel Sistemas'
 export const contagemDeFontes = (n: number) => (n === 1 ? '1 fonte prevista' : `${n} fontes previstas`)
 export const contagemDeAlertas = (n: number) => (n === 1 ? '1 alerta previsto' : `${n} alertas previstos`)
 export const contagemDeNumeros = (n: number) => (n === 1 ? '1 número de entrada' : `${n} números de entrada`)

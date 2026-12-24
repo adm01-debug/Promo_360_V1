@@ -1,6 +1,10 @@
 // Os três blocos da linha do meio do painel: alertas do painel, tendência do número principal e
 // saúde das fontes. Sem fonte ligada, cada um guarda o lugar em traço fantasma.
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import { ContextoDeAcesso } from '../auth/contexto'
+import { podeVerPainel } from '../auth/permissoes'
+import { temBanco } from '../dados/leituraDoMotor'
+import { useSaudeFontes } from '../dados/useSaudeFontes'
 import { AvisoDeFrescor } from '../design/AvisoDeFrescor'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
@@ -19,12 +23,17 @@ import { Tendencia } from '../design/Tendencia'
 import { FONTE_NAO_LIGADA, LUGAR_RESERVADO, vazioDoEstado } from '../design/textosDeEstado'
 import { useExemplo } from '../exemplo/contexto'
 import { codigoDaEntrada } from './codigos'
+import { codigosDaFonte, estaLigada, situacaoDaLinha } from './fontesDaFicha'
 import { gruposDeAlerta, type Ficha } from './fichas'
 import { naturezaDoNumero, nomeDaFonte } from './natureza'
 import { alertasAtivosAgora } from './dadosReais'
 import {
   contagemDeAlertas,
   contagemDeFontes,
+  FONTES_SO_PARA_SISTEMAS,
+  LENDO_AS_FONTES,
+  SEM_LEITURA_DAS_FONTES,
+  sistemasLigados,
   JANELAS_DA_TENDENCIA,
   maisFontes,
   NENHUM_ALERTA_ATIVO,
@@ -177,45 +186,82 @@ export function CartaoDeTendencia({ ficha, estado, className = '' }: { ficha: Fi
 
 const MAXIMO_DE_FONTES = 6
 
-/** As fontes previstas na ficha, uma por linha, com a hora da última leitura quando houver. */
-export function SaudeDasFontes({ ficha, className = '' }: { ficha: Ficha; className?: string }) {
+/** As fontes previstas na ficha, uma por linha, com o que o banco informa de cada uma. */
+export function SaudeDasFontes({
+  ficha,
+  fontesLigadasNoMotor,
+  className = '',
+}: {
+  ficha: Ficha
+  /** De `api.situacao_do_motor()`: vale para quem não vê o painel Sistemas. `undefined` = sem leitura. */
+  fontesLigadasNoMotor?: number
+  className?: string
+}) {
   const exemplo = useExemplo()
+  // `api.saude_fontes` só responde a quem vê o painel Sistemas (13).
+  const acesso = useContext(ContextoDeAcesso)
+  const podeVer = !exemplo && temBanco && podeVerPainel(acesso?.permissoes?.permissoes, 13)
+  const saude = useSaudeFontes(podeVer)
   const id = `fontes-${ficha.n}`
   const nomes = ficha.fontes.map(nomeDaFonte)
   const visiveis = nomes.slice(0, MAXIMO_DE_FONTES)
   const restantes = nomes.length - visiveis.length
+  const doPainel = new Set(nomes.flatMap(codigosDaFonte).filter((codigo) => codigo !== 'promo360'))
+  const lidas = saude.fontes.filter((f) => doPainel.has(f.fonte))
+
+  // O rodapé só afirma o que uma leitura disse.
+  let ligacao: string | null
+  if (nomes.length === 0) ligacao = FONTE_NAO_LIGADA
+  else if (!temBanco) ligacao = null
+  else if (!podeVer) {
+    ligacao = fontesLigadasNoMotor === 0 ? NENHUMA_FONTE_LIGADA : fontesLigadasNoMotor === undefined ? SEM_LEITURA_DAS_FONTES : FONTES_SO_PARA_SISTEMAS
+  } else if (saude.situacao === 'carregando') ligacao = LENDO_AS_FONTES
+  else if (lidas.length === 0) ligacao = saude.situacao === 'erro' ? null : SEM_LEITURA_DAS_FONTES
+  else {
+    const ligadas = lidas.filter(estaLigada).length
+    ligacao = ligadas === 0 ? NENHUMA_FONTE_LIGADA : sistemasLigados(ligadas, doPainel.size)
+  }
 
   return (
     <Superficie como="section" aria-labelledby={id} data-saude-das-fontes className={`flex flex-col gap-3 ${className}`.trim()}>
       <Titulo id={id} icone="pulso" deExemplo={exemplo !== null}>
         {TITULO_DAS_FONTES}
       </Titulo>
+      {podeVer && saude.situacao === 'erro' && !saude.lidoEm && <EstadoVazio tipo="erro" tamanho="marca" />}
+      {podeVer && saude.situacao === 'erro' && saude.lidoEm && <AvisoDeFrescor>{naoAtualizado(saude.lidoEm)}</AvisoDeFrescor>}
       <ul className="flex flex-col gap-1.5">
-        {visiveis.map((nome) => (
-          <li key={nome} className="linha-de-lista flex min-h-9 items-center gap-2.5 px-3.5 py-1.5">
-            {exemplo ? (
-              <Semaforo cor={exemplo.semaforoDeExemplo(`fonte:${nome}`) === 'vermelho' ? 'amarelo' : 'verde'} compacto />
-            ) : (
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-pilula border border-dashed border-borda-controle" />
-            )}
-            <span className="min-w-0 flex-1 truncate text-[0.90625rem] font-medium leading-tight" title={nome}>
-              {nome}
-            </span>
-            {exemplo ? (
-              <span className="shrink-0 text-[0.84375rem] text-suave">{haQuantoTempo(exemplo.atualizacaoDeExemplo(nome))}</span>
-            ) : (
-              <TracoFantasma largura="3rem" />
-            )}
-          </li>
-        ))}
+        {visiveis.map((nome) => {
+          const linha = podeVer ? situacaoDaLinha(nome, saude.fontes) : null
+          return (
+            <li key={nome} className="linha-de-lista flex min-h-9 items-center gap-2.5 px-3.5 py-1.5">
+              {exemplo ? (
+                <Semaforo cor={exemplo.semaforoDeExemplo(`fonte:${nome}`) === 'vermelho' ? 'amarelo' : 'verde'} compacto />
+              ) : linha && linha.cor !== 'cinza' ? (
+                <Semaforo cor={linha.cor} rotulo={linha.texto} compacto />
+              ) : (
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-pilula border border-dashed border-borda-controle" />
+              )}
+              <span className="min-w-0 flex-1 truncate text-[0.90625rem] font-medium leading-tight" title={nome}>
+                {nome}
+              </span>
+              {exemplo ? (
+                <span className="shrink-0 text-[0.84375rem] text-suave">{haQuantoTempo(exemplo.atualizacaoDeExemplo(nome))}</span>
+              ) : linha ? (
+                <span className="shrink-0 text-[0.84375rem] text-suave">{linha.texto}</span>
+              ) : (
+                <TracoFantasma largura="3rem" />
+              )}
+            </li>
+          )
+        })}
         {restantes > 0 && <li className="text-legenda text-suave">{maisFontes(restantes)}</li>}
       </ul>
       <p className="mt-auto flex items-center gap-1.5 border-t border-borda pt-3 text-legenda text-suave">
         <Icone nome="fonte" tamanho={16} />
         {contagemDeFontes(nomes.length)}
-        {!exemplo && <span>· {nomes.length === 0 ? FONTE_NAO_LIGADA : NENHUMA_FONTE_LIGADA}</span>}
+        {!exemplo && ligacao && <span>· {ligacao}</span>}
       </p>
-      {!exemplo && <span className="sr-only">{LUGAR_RESERVADO}</span>}
+      {!exemplo && !podeVer && <span className="sr-only">{LUGAR_RESERVADO}</span>}
     </Superficie>
   )
 }

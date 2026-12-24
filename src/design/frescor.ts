@@ -12,6 +12,19 @@ export const LIMITE_DO_DADO_EM_MINUTOS = 15
 /** A rotina `avaliar-alertas` roda a cada minuto: 5 minutos são 5 rodadas perdidas, com folga para a releitura da tela (60 s). */
 export const LIMITE_SEM_AVALIACAO_EM_MINUTOS = 5
 
+/** A rotina `recalculo-medidas` (medidas e semáforo) também roda a cada minuto: a mesma folga. */
+export const LIMITE_SEM_RECALCULO_EM_MINUTOS = 5
+
+/** A rotina `saude-fontes` confere cada fonte a cada 5 minutos: 15 são 3 rodadas perdidas. */
+export const LIMITE_SEM_CONFERENCIA_EM_MINUTOS = 15
+
+export function recalculoParado(recalculadoEm: Date | string, agora: Date = new Date()): boolean {
+  return agora.getTime() - new Date(recalculadoEm).getTime() > LIMITE_SEM_RECALCULO_EM_MINUTOS * 60_000
+}
+
+export const semRecalculoDesde = (recalculadoEm: Date | string) => `medidas sem recálculo desde ${dataHora(recalculadoEm)}`
+export const SEM_RECALCULO_REGISTRADO = 'medidas sem recálculo registrado'
+
 export function avaliacaoParada(avaliadoEm: Date | string | null | undefined, agora: Date = new Date()): boolean {
   if (!avaliadoEm) return false
   return agora.getTime() - new Date(avaliadoEm).getTime() > LIMITE_SEM_AVALIACAO_EM_MINUTOS * 60_000
