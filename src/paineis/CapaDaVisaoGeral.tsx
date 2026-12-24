@@ -1,12 +1,15 @@
 // A capa do painel 01: a barra do mês, o semáforo das áreas e a jornada do pedido.
 // Enquanto nenhuma fonte está ligada, os três aparecem em traço fantasma — nenhum número é escrito.
 import { useBuscaDoRecorte, useRecorte } from '../dados/useRecorte'
-import { corDoPainel, useSemaforo } from '../dados/useSemaforo'
+import { temBanco, ultimaBoaDeQuemFalhou } from '../dados/leituraDoMotor'
+import { corDoPainel, situacaoDoSemaforo, useSemaforo } from '../dados/useSemaforo'
 import { Link } from 'react-router-dom'
+import { AvisoDeFrescor } from '../design/AvisoDeFrescor'
 import { BarraDeMeta } from '../design/BarraDeMeta'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
 import { EstadoVazio } from '../design/EstadoVazio'
+import { naoAtualizado } from '../design/frescor'
 import { Icone } from '../design/Icone'
 import type { NomeDoIcone } from '../design/icones'
 import { iconeDoPainel } from '../design/iconesDosPaineis'
@@ -18,6 +21,7 @@ import { Tendencia } from '../design/Tendencia'
 import { LUGAR_RESERVADO, vazioDoEstado } from '../design/textosDeEstado'
 import { TrilhaDeEtapas } from '../design/TrilhaDeEtapas'
 import { useExemplo } from '../exemplo/contexto'
+import { estadoSemNumero } from './dadosReais'
 import type { Ficha, PainelDoCatalogo } from './fichas'
 import { etapasDaJornada } from './natureza'
 import { ABRIR_O_PAINEL, TITULO_DA_JORNADA, TITULO_DAS_AREAS, TITULO_DO_MES } from './textos'
@@ -29,7 +33,7 @@ interface Propriedades {
   estado: EstadoDoDado
 }
 
-function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; estado: EstadoDoDado; deExemplo: boolean }) {
+function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; estado: EstadoDoDado; deExemplo: boolean; aviso?: string | null }) {
   const vazio = vazioDoEstado(props.estado)
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -41,6 +45,7 @@ function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; esta
         {props.deExemplo && <MarcaDeExemplo />}
       </div>
       {!props.deExemplo && vazio && <EstadoVazio tipo={vazio} tamanho="marca" />}
+      {props.aviso && <AvisoDeFrescor>{props.aviso}</AvisoDeFrescor>}
     </div>
   )
 }
@@ -52,6 +57,10 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
   const efetivo: EstadoDoDado = exemplo ? 'ok' : estado
   // Cor de cada área lida do motor; no modo de exemplo nada é consultado. Sem linha, o semáforo fica cinza ("sem dado").
   const semaforo = useSemaforo(exemplo === null)
+  // O selo do cabeçalho diz o que houve com a leitura das cores, e não o estado geral do painel.
+  const ultimaBoa = exemplo ? null : ultimaBoaDeQuemFalhou(semaforo)
+  const situacaoDasCores = ultimaBoa ? situacaoDoSemaforo(semaforo.dados) : semaforo.situacao
+  const estadoDasAreas = situacaoDasCores === 'pronto' ? 'ok' : estadoSemNumero(situacaoDasCores, estado, temBanco)
   const etapas = etapasDaJornada(ficha)
   const mes = exemplo?.barraDoMesDeExemplo()
   const jornada = exemplo?.jornadaDeExemplo(etapas.length)
@@ -86,7 +95,14 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
         </Superficie>
 
         <Superficie como="section" aria-labelledby="capa-areas" className="flex flex-col gap-3 [container-type:inline-size]">
-          <Cabecalho id="capa-areas" icone="visao-geral" titulo={TITULO_DAS_AREAS} estado={estado} deExemplo={exemplo !== null} />
+          <Cabecalho
+            id="capa-areas"
+            icone="visao-geral"
+            titulo={TITULO_DAS_AREAS}
+            estado={estadoDasAreas}
+            deExemplo={exemplo !== null}
+            aviso={ultimaBoa && naoAtualizado(ultimaBoa)}
+          />
           <ul data-areas className="grid flex-1 grid-cols-2 gap-2 [@container(min-width:420px)]:grid-cols-3">
             {areas.map((area) => (
               <li key={area.slug} className="flex">

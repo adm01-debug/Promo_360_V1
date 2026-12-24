@@ -1,10 +1,12 @@
 // Os três blocos da linha do meio do painel: alertas do painel, tendência do número principal e
 // saúde das fontes. Sem fonte ligada, cada um guarda o lugar em traço fantasma.
 import { useState } from 'react'
+import { AvisoDeFrescor } from '../design/AvisoDeFrescor'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
 import { EstadoVazio } from '../design/EstadoVazio'
 import { formatar, haQuantoTempo, partesDoValor } from '../design/formato'
+import { avaliacaoParada, naoAtualizado, semAvaliacaoDesde } from '../design/frescor'
 import { Icone } from '../design/Icone'
 import type { NomeDoIcone } from '../design/icones'
 import { MarcaDeExemplo } from '../design/MarcaDeExemplo'
@@ -49,7 +51,26 @@ function Titulo(props: { id: string; icone: NomeDoIcone; children: string; deExe
 const MAXIMO_DE_ALERTAS = 4
 
 /** Os alertas que este painel vai disparar, pelo nome. As regras ficam na seção "Alertas previstos". */
-export function AlertasDoPainel({ ficha, ativos = null, className = '' }: { ficha: Ficha; /** Alertas ativos agora, lidos do motor. `null` = sem leitura. */ ativos?: number | null; className?: string }) {
+export function AlertasDoPainel({
+  ficha,
+  ativos = null,
+  falhou = false,
+  semAtualizacaoDesde,
+  avaliadoEm,
+  className = '',
+}: {
+  ficha: Ficha
+  /** Alertas ativos na última leitura boa do motor. `null` = sem leitura. */
+  ativos?: number | null
+  /** A leitura falhou sem nunca ter dado certo. */
+  falhou?: boolean
+  semAtualizacaoDesde?: Date | null
+  avaliadoEm?: string | null
+  className?: string
+}) {
+  const parada = avaliacaoParada(avaliadoEm)
+  // "Nenhum ativo" só com leitura e avaliação em dia: silêncio não é saúde.
+  const semFrescor = falhou || parada || Boolean(semAtualizacaoDesde)
   const alertas = gruposDeAlerta(ficha).flatMap((grupo) => grupo.alertas)
   const id = `alertas-do-painel-${ficha.n}`
   return (
@@ -64,6 +85,9 @@ export function AlertasDoPainel({ ficha, ativos = null, className = '' }: { fich
         <p className="text-corpo text-suave">{SEM_ALERTA_PREVISTO}</p>
       ) : (
         <>
+          {falhou && <EstadoVazio tipo="erro" tamanho="marca" />}
+          {semAtualizacaoDesde && <AvisoDeFrescor>{naoAtualizado(semAtualizacaoDesde)}</AvisoDeFrescor>}
+          {parada && avaliadoEm && <AvisoDeFrescor>{semAvaliacaoDesde(avaliadoEm)}</AvisoDeFrescor>}
           <ul className="flex flex-col gap-2">
             {alertas.slice(0, MAXIMO_DE_ALERTAS).map((alerta) => (
               <li key={alerta.nome} className="linha-de-lista flex min-h-11 items-center gap-2.5 py-1 pl-1 pr-3.5">
@@ -78,7 +102,7 @@ export function AlertasDoPainel({ ficha, ativos = null, className = '' }: { fich
             ))}
           </ul>
           <p className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-borda pt-3 text-legenda text-suave">
-            <span data-alertas-ativos={ativos ?? undefined}>{ativos !== null && ativos > 0 ? alertasAtivosAgora(ativos) : NENHUM_ALERTA_ATIVO}</span>
+            <span data-alertas-ativos={ativos ?? undefined}>{ativos !== null && ativos > 0 ? alertasAtivosAgora(ativos) : semFrescor ? '' : NENHUM_ALERTA_ATIVO}</span>
             <a
               href={`#alertas-${ficha.n}`}
               className="inline-flex min-h-10 items-center gap-1 rounded-controle font-semibold text-destaque-texto underline-offset-2 hover:underline"

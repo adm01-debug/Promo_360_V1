@@ -1,5 +1,6 @@
 import { Icone } from './Icone'
 import { dataHora, haQuantoTempo } from './formato'
+import { naoAtualizado } from './frescor'
 import { DESATUALIZADO, FONTE_NAO_LIGADA, SEM_HORA, VIRA_DE } from './textosDeEstado'
 
 export interface Origem {
@@ -8,13 +9,15 @@ export interface Origem {
   atualizadoEm?: Date | string | null
   /** Endereço do item no sistema dono; abre em aba nova. O painel só enxerga (Q57). */
   referenciaAbrir?: string | null
+  /** Dado mais velho que isto ganha a marca "desatualizado". */
+  limiteEmMinutos?: number
+  /** A releitura falhou: hora da última que deu certo. */
+  semAtualizacaoDesde?: Date | null
 }
 
 interface Propriedades extends Origem {
   /** Sistema de onde o número vai vir quando a fonte for ligada. Só aparece enquanto não há fonte. */
   prevista?: string | null
-  /** Dado mais velho que isto ganha a marca "desatualizado". */
-  limiteEmMinutos?: number
   agora?: Date
   className?: string
 }
@@ -22,7 +25,7 @@ interface Propriedades extends Origem {
 const ehEnderecoSeguro = (endereco: string) => /^https?:\/\//i.test(endereco)
 
 /** De onde veio o número e quando foi atualizado. Sem fonte, não mostra hora nenhuma. */
-export function SeloOrigem({ fonte, atualizadoEm, referenciaAbrir, prevista, limiteEmMinutos, agora, className = '' }: Propriedades) {
+export function SeloOrigem({ fonte, atualizadoEm, referenciaAbrir, prevista, limiteEmMinutos, semAtualizacaoDesde, agora, className = '' }: Propriedades) {
   const base = `flex flex-wrap items-center gap-x-2 gap-y-1 text-legenda text-suave ${className}`.trim()
 
   if (!fonte) {
@@ -60,6 +63,12 @@ export function SeloOrigem({ fonte, atualizadoEm, referenciaAbrir, prevista, lim
         <span className="inline-flex items-center gap-1 font-semibold text-ambar-texto">
           <Icone nome="relogio" tamanho={16} />
           {DESATUALIZADO}
+        </span>
+      )}
+      {semAtualizacaoDesde && (
+        <span className="inline-flex items-center gap-1 font-semibold text-ambar-texto">
+          <Icone nome="erro" tamanho={16} />
+          {naoAtualizado(semAtualizacaoDesde)}
         </span>
       )}
       {referenciaAbrir && ehEnderecoSeguro(referenciaAbrir) && (

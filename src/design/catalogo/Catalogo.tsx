@@ -419,7 +419,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           <div className="grid gap-4 xl:grid-cols-2">
             <ListaAtencao itens={ITENS_DE_ATENCAO} agora={AGORA_DA_DEMONSTRACAO} aoVerAlertas={() => {}} />
             <div className="flex flex-col gap-4">
-              <ListaAtencao itens={[]} avaliadoEm={AVALIADO_HA_POUCO} />
+              <ListaAtencao itens={[]} avaliadoEm={AVALIADO_HA_POUCO} agora={AGORA_DA_DEMONSTRACAO} />
               <ListaAtencao itens={[]} />
               <ListaAtencao itens={ITENS_DE_ATENCAO} estado="sem-permissao" />
             </div>

@@ -10,6 +10,7 @@ import type { Meta } from '../design/CartaoNumero'
 import type { DadosDaComparacao } from '../design/Comparacao'
 import type { EstadoDoDado, Gravidade } from '../design/estado'
 import type { Formato, Sentido } from '../design/formato'
+import { LIMITE_DO_DADO_EM_MINUTOS } from '../design/frescor'
 import type { ItemDeAtencao } from '../design/ListaAtencao'
 import type { Origem } from '../design/SeloOrigem'
 import { TODAS_AS_EMPRESAS_ROTULO } from '../design/textosDeEstado'
@@ -44,11 +45,18 @@ export interface NumeroNaTela {
   meta: Meta
 }
 
+export interface ContextoDaLeitura {
+  /** O período escolhido já fechou (mês anterior): o valor dele não envelhece. A foto de "agora" envelhece sempre. */
+  periodoEncerrado?: boolean
+  /** A releitura falhou: hora da última que deu certo. */
+  semAtualizacaoDesde?: Date | null
+}
+
 /**
  * Um número do motor pronto para o cartão ou para a linha da tabela. Sem valor, o estado diz por quê
  * ("sem dado", "aguardando implantação", "sem permissão"): nunca zero.
  */
-export function numeroNaTela(numero: NumeroDoPainel): NumeroNaTela {
+export function numeroNaTela(numero: NumeroDoPainel, leitura: ContextoDaLeitura = {}): NumeroNaTela {
   const { formato, fator } = formatoDaUnidade(numero.unidade)
   if (numero.valor === null) {
     const estado: EstadoDoDado = numero.estado === 'sem_permissao' ? 'sem-permissao' : numero.estado === 'aguardando_implantacao' ? 'aguardando-implantacao' : 'sem-dado'
@@ -60,7 +68,13 @@ export function numeroNaTela(numero: NumeroDoPainel): NumeroNaTela {
     valor: numero.valor * fator,
     formato,
     estado: 'ok',
-    origem: { fonte: numero.fonte, atualizadoEm: numero.geradoEm, referenciaAbrir: numero.referenciaAbrir },
+    origem: {
+      fonte: numero.fonte,
+      atualizadoEm: numero.geradoEm,
+      referenciaAbrir: numero.referenciaAbrir,
+      limiteEmMinutos: leitura.periodoEncerrado && numero.periodoTipo !== 'agora' ? undefined : LIMITE_DO_DADO_EM_MINUTOS,
+      semAtualizacaoDesde: leitura.semAtualizacaoDesde,
+    },
     comparacao:
       c && c.estado === 'comparado' && c.variacaoPct !== null && numero.sentido
         ? { valor: c.variacaoPct, rotulo: 'contra o período anterior', sentido: SENTIDO[numero.sentido] ?? 'neutro' }
