@@ -23,7 +23,7 @@ function dados(troca: Partial<DadosDoResumo> = {}): DadosDoResumo {
   };
 }
 
-describe('texto do resumo das 8h', () => {
+describe('texto do resumo das 7h', () => {
   it('dia sem nenhuma fonte: só "sem dado", nenhum número', () => {
     const texto = montarResumo(dados());
     expect(texto).toBe(

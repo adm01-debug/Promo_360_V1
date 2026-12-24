@@ -12,7 +12,7 @@ update acesso.usuario set pessoa_id = (select id from nucleo.pessoa_ref where ch
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
 values ('simulador', 'Simulador local', 'teste', 'http://127.0.0.1:9/x', true, timestamptz '2026-12-01 08:00-03', 'em_implantacao');
 
-select is((select schedule from cron.job where jobname = 'resumo-8h'), '0 11 * * 1-5', 'rotina resumo-8h: dias úteis, 11:00 UTC = 08:00 de São Paulo');
+select is((select schedule from cron.job where jobname = 'resumo-8h'), '0 10 * * 1-5', 'rotina resumo-8h: dias úteis, 10:00 UTC = 07:00 de São Paulo');
 
 -- Dia sem nenhuma fonte: só "sem dado", nenhum número.
 create temp table d as select alerta.dados_do_resumo(timestamptz '2027-01-05 08:00-03') as j;

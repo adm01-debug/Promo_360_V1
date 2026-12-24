@@ -30,7 +30,7 @@ cada painel, com o motivo de cada sugestão.
 | Q12 | Sentinela e Visão | Um painel para cada um |
 | Q13 | Detalhe de Sentinela e Visão | Visão global (contagens) e detalhada (lista com quem, o quê, quando, onde) |
 | Q14 | Usuário criado | Enxerga só os painéis que o master liberar; todos com confirmação em duas etapas e registro de acesso |
-| Q15 | Frequência dos avisos | Imediato só do crítico (WhatsApp); resumo diário às 8h (WhatsApp e e-mail) |
+| Q15 | Frequência dos avisos | Imediato só do crítico (WhatsApp); resumo diário às 7h (WhatsApp e e-mail); eram 8h até o dono mudar em 24/12, quando aprovou o texto e os indicadores "Notas emitidas" = Faturamento e "Contas da semana" = A pagar em 7 e em 30 dias |
 | Q16 | Nome | "Promo 360", repositório `Promo_360_V1` |
 | Q17 | Hospedagem | Supabase próprio e tela na Vercel; custo mensal exato aprovado pelo dono antes de criar |
 | Q18 | Imagem e vídeo | Print, foto e vídeo abrem no Sentinela ou no Visão; o painel mostra só a lista |
