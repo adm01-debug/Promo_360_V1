@@ -172,3 +172,22 @@ describe('valores de exemplo', () => {
     expect(mes.faturado + mes.garantido + mes.previsto).toBeLessThan(mes.meta)
   })
 })
+
+describe('gaveta no modo de exemplo', () => {
+  it('mostra o mesmo valor do cartão clicado; sem exemplo, o estado vazio', async () => {
+    abrir(TUDO_LIBERADO)
+    await screen.findByRole('heading', { level: 1, name: 'Gravação' })
+    fireEvent.click(chave()!)
+    await waitFor(() => expect(document.querySelector('[data-cartao-numero] [data-valor]')).toBeTruthy())
+    const cartao = document.querySelector('[data-cartao-numero]')!
+    const valor = cartao.querySelector('[data-valor]')!.textContent
+    fireEvent.click(cartao.querySelector('button')!)
+    const gaveta = screen.getByRole('dialog')
+    expect(gaveta.querySelector('[data-valor]')?.textContent).toBe(valor)
+    expect(gaveta.querySelector('[data-vazio]')).toBeNull()
+
+    fireEvent.click(chave()!)
+    await waitFor(() => expect(screen.getByRole('dialog').querySelector('[data-vazio]')).toBeTruthy())
+    expect(screen.getByRole('dialog').querySelector('[data-valor]')).toBeNull()
+  })
+})

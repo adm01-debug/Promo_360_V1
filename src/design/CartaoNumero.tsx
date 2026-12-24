@@ -45,7 +45,7 @@ interface Propriedades {
   className?: string
 }
 
-function Valor({ texto }: { texto: string }) {
+export function Valor({ texto }: { texto: string }) {
   const { prefixo, numero, unidade } = partesDoValor(texto)
   return (
     <p className="numero flex min-w-0 items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
