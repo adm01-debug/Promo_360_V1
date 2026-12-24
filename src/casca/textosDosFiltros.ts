@@ -5,6 +5,8 @@ export const LIMPAR_FILTROS = 'Limpar filtros'
 export const TODOS_DO_FILTRO = 'Sem filtro'
 export const SEM_FILTRO_NESTE_PAINEL = 'Este painel não tem outros filtros.'
 export const LISTA_INCOMPLETA = 'lista longa: pode não mostrar todas as opções'
+export const FALHA_NAS_OPCOES = 'não foi possível ler as opções'
+export const FALHA_NAS_EMPRESAS = 'não foi possível ler as empresas'
 export const NAO_SE_APLICA = 'não se aplica a este painel'
 export const O_QUE_NAO_SEGUE =
   'Os filtros valem para os números principais e os indicadores. Alertas, atenção, jornada e fontes mostram o conjunto todo.'

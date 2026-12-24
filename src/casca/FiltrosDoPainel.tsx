@@ -7,6 +7,7 @@ import { valorDoFiltro, type Filtro, type Recorte } from '../dados/useRecorte'
 import { EstadoVazio } from '../design/EstadoVazio'
 import { Icone } from '../design/Icone'
 import {
+  FALHA_NAS_OPCOES,
   FILTROS,
   LIMPAR_FILTROS,
   motivoSemOpcao,
@@ -21,6 +22,8 @@ interface PropriedadesDoBotao {
   filtros: readonly FiltroDoPainel[]
   situacao: SituacaoDaLeitura
   opcoes: OpcoesPorFiltro
+  /** A leitura das listas falhou: o campo sem lista diz isso. */
+  falhaNasOpcoes: boolean
   recorte: Recorte
   aberto: boolean
   aoAbrir: (aberto: boolean) => void
@@ -86,7 +89,7 @@ export function BotaoDeFiltros(props: PropriedadesDoBotao) {
   )
 }
 
-function CamposDeFiltro({ painel, filtros, situacao, opcoes, recorte, aoFiltrar, aoLimpar, aoRecarregar, aplicados }: PropriedadesDoBotao) {
+function CamposDeFiltro({ painel, filtros, situacao, opcoes, falhaNasOpcoes, recorte, aoFiltrar, aoLimpar, aoRecarregar, aplicados }: PropriedadesDoBotao) {
   const id = useId()
   if (situacao === 'carregando') return <EstadoVazio tipo="carregando" tamanho="cartao" />
   if (situacao === 'sem_permissao') return <EstadoVazio tipo="sem-permissao" tamanho="cartao" />
@@ -107,7 +110,9 @@ function CamposDeFiltro({ painel, filtros, situacao, opcoes, recorte, aoFiltrar,
             ? motivoSemOpcao(campo.filtro, campo.dono, painel)
             : lista && lista.length >= MAXIMO_DE_OPCOES
               ? LISTA_INCOMPLETA
-              : null
+              : !lista && falhaNasOpcoes
+                ? FALHA_NAS_OPCOES
+                : null
           return (
             <div key={campo.filtro} className="flex min-w-0 flex-col gap-1">
               <label htmlFor={idDoCampo} className="text-legenda font-medium text-suave">

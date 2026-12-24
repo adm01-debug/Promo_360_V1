@@ -27,7 +27,7 @@ import { ChaveDeExemplo } from '../exemplo/ChaveDeExemplo'
 import { useExemplo } from '../exemplo/contexto'
 import type { PainelDoCatalogo } from '../paineis/fichas'
 import { BotaoDeFiltros, FiltrosAplicados } from './FiltrosDoPainel'
-import { EMPRESA_ESCOLHIDA, EXEMPLO_NAO_MUDA, NAO_SE_APLICA, NOME_DO_FILTRO, O_QUE_NAO_SEGUE } from './textosDosFiltros'
+import { EMPRESA_ESCOLHIDA, EXEMPLO_NAO_MUDA, FALHA_NAS_EMPRESAS, NAO_SE_APLICA, NOME_DO_FILTRO, O_QUE_NAO_SEGUE } from './textosDosFiltros'
 
 interface Propriedades {
   trilhoRecolhido: boolean
@@ -157,6 +157,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
             empresas={asEmpresas}
             escolhida={EMPRESA_ESCOLHIDA}
             semEfeito={painel !== null && !valeNoPainel('empresa', painel) ? NAO_SE_APLICA : undefined}
+            falha={dimensoes.situacao === 'erro' || listaDeEmpresas.situacao === 'erro' ? FALHA_NAS_EMPRESAS : undefined}
             aoMudar={(empresa) => mudar({ empresa })}
           />
           <SeletorPeriodo valor={recorte.periodo} opcoes={PERIODOS} aoMudar={(periodo) => mudar({ periodo })} />
@@ -166,6 +167,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
               filtros={dimensoes.dados}
               situacao={dimensoes.situacao}
               opcoes={opcoes}
+              falhaNasOpcoes={demais.situacao === 'erro'}
               recorte={aplicavel}
               aberto={filtrosAbertos}
               aoAbrir={abrirFiltros}

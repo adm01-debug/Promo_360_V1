@@ -144,14 +144,27 @@ export function recorteParaOBanco(recorte: FiltrosDaLeitura): Record<string, str
   return enviar
 }
 
+/** O que o banco anterior aos filtros (sem a migration 20261227) já casa. Chave fora daqui ele ignora. */
+const CHAVES_DO_BANCO_ANTERIOR = ['empresa', 'unidade', 'setor', 'pessoa', 'cliente', 'ramo', 'produto']
+/** Períodos que o banco anterior recusa com 22023. */
+const PERIODOS_NOVOS = ['mes_anterior', 'este_trimestre', 'este_ano']
+
+/** Função ou assinatura que o banco ainda não tem. */
+export const AUSENTE_NO_BANCO = 'PGRST202'
+
 /** Lê `api.indicadores(n, recorte, período)`. */
 export async function lerIndicadores(painel: number, recorte: FiltrosDaLeitura, periodo: string): Promise<NumeroDoPainel[]> {
   if (!supabase) throw new FalhaDeLeitura('ambiente não configurado', 'falha')
-  const { data, error } = await supabase.rpc('indicadores', {
-    p_painel: painel,
-    p_recorte: recorteParaOBanco(recorte),
-    p_periodo: { periodo },
-  })
+  const enviar = recorteParaOBanco(recorte)
+  // O banco anterior devolveria o total no lugar do filtrado: com filtro que ele ignora, confere antes.
+  if (Object.keys(enviar).some((chave) => !CHAVES_DO_BANCO_ANTERIOR.includes(chave))) {
+    const sonda = await supabase.rpc('dimensoes', { p_painel: painel })
+    if (sonda.error?.code === AUSENTE_NO_BANCO) return []
+    if (sonda.error) throw falhaDoBanco('leitura dos indicadores', sonda.error.code)
+  }
+  const { data, error } = await supabase.rpc('indicadores', { p_painel: painel, p_recorte: enviar, p_periodo: { periodo } })
+  // Período que este banco ainda não calcula: sem número, não é falha.
+  if (error?.code === '22023' && PERIODOS_NOVOS.includes(periodo)) return []
   if (error) throw falhaDoBanco('leitura dos indicadores', error.code)
   return numerosDe(data)
 }

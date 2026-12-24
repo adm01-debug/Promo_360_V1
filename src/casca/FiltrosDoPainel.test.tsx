@@ -19,6 +19,7 @@ function montar(busca = '', troca: Partial<Parameters<typeof BotaoDeFiltros>[0]>
     filtros: FILTROS,
     situacao: 'pronto' as const,
     opcoes: OPCOES,
+    falhaNasOpcoes: false,
     recorte: recorteDe(new URLSearchParams(busca)),
     aberto: true,
     aoAbrir: vi.fn(),

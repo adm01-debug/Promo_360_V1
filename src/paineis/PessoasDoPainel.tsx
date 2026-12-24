@@ -217,6 +217,8 @@ export function PessoasDoPainel({ painel, recorte, ativo }: { painel: number; re
   const lista = useOpcoes(compara || temDia ? painel : null, ['pessoa'], { setor: recorte.setor, cargo: recorte.filtros?.cargo, unidade: recorte.filtros?.unidade })
   const pessoas = lista.dados.pessoa ?? []
   if (!compara && !temDia) return null
+  // Trocar de painel ou de filtro descarta a escolha: pessoa fora da lista não fica marcada.
+  const escolha = JSON.stringify([painel, recorte.setor, recorte.pessoa, recorte.filtros?.cargo, recorte.filtros?.unidade])
 
   const comLista = (filhos: ReactNode) =>
     lista.situacao === 'carregando' ? (
@@ -231,12 +233,12 @@ export function PessoasDoPainel({ painel, recorte, ativo }: { painel: number; re
     <div data-pessoas-do-painel className="flex flex-col gap-[var(--vao-da-grade)] pt-3">
       {compara && (
         <Bloco titulo={TITULO_DA_COMPARACAO} nota={NOTA_DA_COMPARACAO} icone="equipe">
-          {comLista(<Comparar key={recorte.pessoa ?? ''} painel={painel} recorte={recorte} pessoas={pessoas} />)}
+          {comLista(<Comparar key={escolha} painel={painel} recorte={recorte} pessoas={pessoas} />)}
         </Bloco>
       )}
       {temDia && (
         <Bloco titulo={TITULO_DA_LINHA_DO_DIA} nota={NOTA_DA_LINHA_DO_DIA} icone="relogio">
-          {comLista(<Dia key={recorte.pessoa ?? ''} recorte={recorte} pessoas={pessoas} />)}
+          {comLista(<Dia key={escolha} recorte={recorte} pessoas={pessoas} />)}
         </Bloco>
       )}
     </div>

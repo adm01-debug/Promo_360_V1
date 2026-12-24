@@ -72,7 +72,9 @@ export function numeroNaTela(numero: NumeroDoPainel, leitura: ContextoDaLeitura 
       fonte: numero.fonte,
       atualizadoEm: numero.geradoEm,
       referenciaAbrir: numero.referenciaAbrir,
-      limiteEmMinutos: leitura.periodoEncerrado && numero.periodoTipo !== 'agora' ? undefined : LIMITE_DO_DADO_EM_MINUTOS,
+      // Banco que informa a validade manda: os 15 minutos valem só para o que não a informa.
+      limiteEmMinutos:
+        numero.validoAte !== undefined || (leitura.periodoEncerrado && numero.periodoTipo !== 'agora') ? undefined : LIMITE_DO_DADO_EM_MINUTOS,
       semAtualizacaoDesde: leitura.semAtualizacaoDesde,
       validoAte: numero.validoAte,
       fonteComProblema: numero.fonteEstado === 'muda' || numero.fonteEstado === 'com_erro',
