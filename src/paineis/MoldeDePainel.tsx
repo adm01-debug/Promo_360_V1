@@ -8,9 +8,9 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { saudacao } from '../casca/saudacao'
 import { useAlertas } from '../dados/useAlertas'
-import { useAtencao } from '../dados/useAtencao'
+import { situacaoDaAtencao, useAtencao } from '../dados/useAtencao'
 import { useEntrada } from '../dados/useEntrada'
-import { temBanco } from '../dados/leituraDoMotor'
+import { temBanco, ultimaBoaDeQuemFalhou } from '../dados/leituraDoMotor'
 import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
 import { recorteNoPainel, temFiltro, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
@@ -39,7 +39,7 @@ import { useExemplo, type Exemplo } from '../exemplo/contexto'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
-import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo } from './dadosReais'
+import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo, type ContextoDaLeitura } from './dadosReais'
 import { AvisoDosNumeros } from './AvisoDosNumeros'
 import { PessoasDoPainel } from './PessoasDoPainel'
 import { gruposDeAlerta, PAINEIS, separarIndicador, type Familia, type Ficha, type NumeroDeEntrada, type PainelDoCatalogo } from './fichas'
@@ -143,6 +143,7 @@ function FamiliaDeIndicadores(props: {
   estado: EstadoDoDado
   /** Números lidos do motor, por código. Vazio no modo de exemplo e enquanto não há leitura. */
   reais: ReadonlyMap<string, NumeroDoPainel>
+  leitura: ContextoDaLeitura
   aoAbrir: (codigo: string) => void
 }) {
   const exemplo = useExemplo()
@@ -156,7 +157,7 @@ function FamiliaDeIndicadores(props: {
       return { codigo, ...partes, valor: dado.valor, formato: dado.formato, comparacao: dado.comparacao, meta: 'sua-meta', tendencia: dado.serie, origem: dado.origem, estado: 'ok' }
     }
     const real = props.reais.get(codigo)
-    return real ? { codigo, ...partes, ...numeroNaTela(real) } : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
+    return real ? { codigo, ...partes, ...numeroNaTela(real, props.leitura) } : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
   })
 
   return (
@@ -206,6 +207,12 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   // O que aparece no lugar do número que não veio: carregando, erro, sem acesso ou o estado do painel.
   const semEntrada = aoVivo ? estadoSemNumero(entradaLida.situacao, estado, temBanco) : estado
   const semDetalhe = aoVivo ? estadoSemNumero(indicadoresLidos.situacao, estado, temBanco) : estado
+  const periodoEncerrado = recorte.periodo === 'mes-anterior'
+  const leituraDaEntrada = { periodoEncerrado, semAtualizacaoDesde: ultimaBoaDeQuemFalhou(entradaLida) }
+  const leituraDoDetalhe = { periodoEncerrado, semAtualizacaoDesde: ultimaBoaDeQuemFalhou(indicadoresLidos) }
+  // Releitura que falha mantém o que a última boa mostrava, com a marca; primeira que falha é erro.
+  const atencaoSituacao = atencaoLida.situacao === 'erro' && atencaoLida.lidoEm ? situacaoDaAtencao(atencaoLida.dados) : atencaoLida.situacao
+  const alertasComLeitura = alertasLidos.lidoEm !== null
   const itens = useMemo(() => itensDaFicha(ficha), [ficha])
   const grupos = gruposDeAlerta(ficha)
   const totalDeAlertas = grupos.reduce((soma, grupo) => soma + grupo.alertas.length, 0)
@@ -239,7 +246,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     }
     const lido = (entrada >= 0 ? entradaReal : indicadoresReais).get(codigo)
     if (!lido) return null
-    const real = numeroNaTela(lido)
+    const real = numeroNaTela(lido, entrada >= 0 ? leituraDaEntrada : leituraDoDetalhe)
     return real.estado === 'ok' && real.valor !== null ? { ...real, deExemplo: false } : null
   }
   const aberto = detalhe ? numeroDaGaveta(detalhe.codigo) : null
@@ -249,7 +256,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     const silhueta = silhuetaDoNumero(numero.nome)
     const desenhos = exemplo ? desenhosDoNumero(exemplo, codigo, numero, silhueta, grande) : null
     const lido = entradaReal.get(codigo)
-    const real = lido ? numeroNaTela(lido) : null
+    const real = lido ? numeroNaTela(lido, leituraDaEntrada) : null
     return (
       <CartaoNumero
         key={codigo}
@@ -376,11 +383,18 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
             <ListaAtencao
               itens={exemplo ? exemplo.atencaoDeExemplo(outrasAreas.map((area) => area.nome)) : itensDeAtencao(atencaoLida.dados.itens)}
               avaliadoEm={exemplo ? new Date() : (atencaoLida.dados.motor?.avaliadoEm ?? undefined)}
-              estado={exemplo || atencaoLida.situacao === 'pronto' ? 'ok' : estado}
+              estado={exemplo || atencaoSituacao === 'pronto' ? 'ok' : estadoSemNumero(atencaoSituacao, estado, temBanco)}
+              semAtualizacaoDesde={exemplo ? null : ultimaBoaDeQuemFalhou(atencaoLida)}
               deExemplo={exemplo !== null}
             />
           ) : (
-            <AlertasDoPainel ficha={ficha} ativos={alertasLidos.situacao === 'pronto' ? alertasAtivos(alertasLidos.dados.alertas) : null} />
+            <AlertasDoPainel
+              ficha={ficha}
+              ativos={aoVivo && alertasComLeitura ? alertasAtivos(alertasLidos.dados.alertas) : null}
+              falhou={aoVivo && temBanco && alertasLidos.situacao === 'erro' && !alertasComLeitura}
+              semAtualizacaoDesde={aoVivo ? ultimaBoaDeQuemFalhou(alertasLidos) : null}
+              avaliadoEm={aoVivo ? alertasLidos.dados.motor?.avaliadoEm : null}
+            />
           )}
           <CartaoDeTendencia ficha={ficha} estado={estado} />
           <SaudeDasFontes ficha={ficha} />
@@ -396,6 +410,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 familia={familia}
                 estado={semDetalhe}
                 reais={indicadoresReais}
+                leitura={leituraDoDetalhe}
                 aoAbrir={gaveta.abrir}
               />
             ))}

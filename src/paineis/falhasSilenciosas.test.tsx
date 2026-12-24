@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import { act, cleanup, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { LIMITE_DO_DADO_EM_MINUTOS } from '../design/frescor'
+import { numeroNaTela } from './dadosReais'
 import { validarFicha, type Ficha } from './fichas'
 import { MoldeDePainel } from './MoldeDePainel'
 
@@ -82,13 +84,13 @@ describe('leitura que falha', () => {
     expect(cartao(container).textContent).toContain('não atualizado · última leitura 10:00')
     expect(atencao().textContent).toContain('não atualizado · última leitura 10:00')
     expect(within(atencao()).queryByText(/nada pede/)).toBeNull()
-    expect(bloco('Como estão as áreas').textContent).toContain('não atualizado · última leitura 10:00')
+    expect(bloco('Como está cada área').textContent).toContain('não atualizado · última leitura 10:00')
   })
 
   it('primeira leitura que falha é erro, nunca "aguardando implantação"', async () => {
     banco.falhando = true
     const { container } = await abrir(1)
-    for (const regiao of [cartao(container), atencao(), bloco('Como estão as áreas')]) {
+    for (const regiao of [cartao(container), atencao(), bloco('Como está cada área')]) {
       expect(regiao.textContent).toContain('não foi possível carregar')
       expect(regiao.textContent).not.toContain('aguardando implantação')
     }
@@ -110,6 +112,21 @@ describe('dado desatualizado', () => {
     expect(cartao(container).textContent).not.toContain('desatualizado')
     await passar(120_000)
     expect(cartao(container).textContent).toContain('desatualizado')
+  })
+})
+
+describe('limite do dado', () => {
+  const numero = { codigo: 'P07.E.01', nome: 'x', familia: null, naEntrada: true, unidade: null, sentido: null, valor: 1, nAmostra: null, comparacao: null, meta: null, estado: 'com_dado' as const, fonte: 'simulador', geradoEm: AGORA.toISOString(), referenciaAbrir: null }
+
+  it('período encerrado não envelhece; a foto de "agora" envelhece mesmo com o mês anterior escolhido', () => {
+    const encerrado = { periodoEncerrado: true }
+    expect(numeroNaTela({ ...numero, periodoTipo: 'mes' }, encerrado).origem?.limiteEmMinutos).toBeUndefined()
+    expect(numeroNaTela({ ...numero, periodoTipo: 'agora' }, encerrado).origem?.limiteEmMinutos).toBe(15)
+  })
+
+  it('é o mesmo prazo com que o banco dá uma fonte como muda', () => {
+    const sql = readFileSync('supabase/migrations/20261223201100_ingestao_saude.sql', 'utf8')
+    expect(sql).toContain(`('ingestao.fonte_muda_apos_min', '${LIMITE_DO_DADO_EM_MINUTOS}'::jsonb`)
   })
 })
 
