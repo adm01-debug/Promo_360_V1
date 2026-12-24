@@ -74,6 +74,8 @@ export function numeroNaTela(numero: NumeroDoPainel, leitura: ContextoDaLeitura 
       referenciaAbrir: numero.referenciaAbrir,
       limiteEmMinutos: leitura.periodoEncerrado && numero.periodoTipo !== 'agora' ? undefined : LIMITE_DO_DADO_EM_MINUTOS,
       semAtualizacaoDesde: leitura.semAtualizacaoDesde,
+      validoAte: numero.validoAte,
+      fonteComProblema: numero.fonteEstado === 'muda' || numero.fonteEstado === 'com_erro',
     },
     comparacao:
       c && c.estado === 'comparado' && c.variacaoPct !== null && numero.sentido

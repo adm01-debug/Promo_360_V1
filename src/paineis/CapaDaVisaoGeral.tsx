@@ -9,7 +9,7 @@ import { BarraDeMeta } from '../design/BarraDeMeta'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
 import { EstadoVazio } from '../design/EstadoVazio'
-import { naoAtualizado } from '../design/frescor'
+import { naoAtualizado, recalculoParado, SEM_RECALCULO_REGISTRADO, semRecalculoDesde } from '../design/frescor'
 import { Icone } from '../design/Icone'
 import type { NomeDoIcone } from '../design/icones'
 import { iconeDoPainel } from '../design/iconesDosPaineis'
@@ -61,6 +61,17 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
   const ultimaBoa = exemplo ? null : ultimaBoaDeQuemFalhou(semaforo)
   const situacaoDasCores = ultimaBoa ? situacaoDoSemaforo(semaforo.dados) : semaforo.situacao
   const estadoDasAreas = situacaoDasCores === 'pronto' ? 'ok' : estadoSemNumero(situacaoDasCores, estado, temBanco)
+  // Cor calculada com o recálculo parado é cor velha, mesmo com a leitura da tela em dia.
+  const motor = exemplo ? null : semaforo.dados.motor
+  const semRecalculo = !motor
+    ? null
+    : motor.recalculadoEm
+      ? recalculoParado(motor.recalculadoEm)
+        ? semRecalculoDesde(motor.recalculadoEm)
+        : null
+      : semaforo.dados.cores.some((c) => c.cor !== 'cinza')
+        ? SEM_RECALCULO_REGISTRADO
+        : null
   const etapas = etapasDaJornada(ficha)
   const mes = exemplo?.barraDoMesDeExemplo()
   const jornada = exemplo?.jornadaDeExemplo(etapas.length)
@@ -101,7 +112,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
             titulo={TITULO_DAS_AREAS}
             estado={estadoDasAreas}
             deExemplo={exemplo !== null}
-            aviso={ultimaBoa && naoAtualizado(ultimaBoa)}
+            aviso={ultimaBoa ? naoAtualizado(ultimaBoa) : semRecalculo}
           />
           <ul data-areas className="grid flex-1 grid-cols-2 gap-2 [@container(min-width:420px)]:grid-cols-3">
             {areas.map((area) => (

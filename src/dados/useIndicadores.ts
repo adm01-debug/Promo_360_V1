@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { supabase } from './cliente'
 import { falhaDoBanco, FalhaDeLeitura, useLeitura, type Leitura, type SituacaoDaLeitura } from './leituraDoMotor'
+import type { EstadoDaFonte } from './useSaudeFontes'
 import { OUTROS_FILTROS, PERIODO_DO_MOTOR, type Recorte } from './useRecorte'
 
 /** Estado de um número, como o banco devolve. Só `com_dado` e `historico_em_formacao` têm valor. */
@@ -41,6 +42,9 @@ export interface NumeroDoPainel {
   fonte: string
   geradoEm: string
   referenciaAbrir: string | null
+  /** Estado da fonte e até quando o número vale. Ausentes no banco que ainda não as devolve. */
+  fonteEstado?: EstadoDaFonte | null
+  validoAte?: string | null
 }
 
 type Linha = {
@@ -59,6 +63,8 @@ type Linha = {
   fonte: string
   gerado_em: string
   referencia_abrir: string | null
+  fonte_estado?: string | null
+  valido_ate?: string | null
 }
 
 const objeto = (valor: unknown): Record<string, unknown> | null =>
@@ -107,6 +113,8 @@ export function numerosDe(linhas: readonly Linha[]): NumeroDoPainel[] {
         fonte: l.fonte,
         geradoEm: l.gerado_em,
         referenciaAbrir: l.referencia_abrir,
+        ...(l.fonte_estado !== undefined && { fonteEstado: l.fonte_estado as EstadoDaFonte | null }),
+        ...(l.valido_ate !== undefined && { validoAte: l.valido_ate }),
       },
     ]
   })

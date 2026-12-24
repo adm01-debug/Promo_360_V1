@@ -397,7 +397,10 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
             />
           )}
           <CartaoDeTendencia ficha={ficha} estado={estado} />
-          <SaudeDasFontes ficha={ficha} />
+          <SaudeDasFontes
+            ficha={ficha}
+            fontesLigadasNoMotor={(ficha.n === 1 ? atencaoLida.dados.motor : alertasLidos.dados.motor)?.fontesLigadas}
+          />
         </div>
 
         <Secao id={`familias-${ficha.n}`} titulo={TITULO_DAS_FAMILIAS} nota={NOTA_DAS_FAMILIAS} icone="pergunta">
