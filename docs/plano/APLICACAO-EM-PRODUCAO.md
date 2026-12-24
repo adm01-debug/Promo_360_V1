@@ -2,7 +2,7 @@
 
 Banco oficial do Promo 360: projeto Supabase `kpekxndkmnrpectktpbz`. Nenhuma migration chega lá fora
 deste roteiro. **Estado em 23/12/2026: lotes F2-1 a F2-4 e F3-1 a F3-3 aplicados (40 migrations, liberadas pelo dono
-no chat; registro em `docs/operacao/PUBLICACAO.md`); os lotes F4-1 a F4-4 (25 migrations) estão prontos e aguardando o dono.**
+no chat; registro em `docs/operacao/PUBLICACAO.md`); os lotes F4-1 a F4-4 (25 migrations) foram aplicados no mesmo dia, também por liberação do dono (65 migrations no total).**
 
 ## Quem aplica
 
@@ -304,7 +304,7 @@ do próprio Promo 360, nas respostas do `pg_net` e no histórico das rotinas do 
 **Desfaz:** as três reversões, da última para a primeira. **Perde** o histórico diário de uso e o
 resumo diário das coletas; o que a limpeza já tiver removido não volta.
 
-## Lote F4-1 — motor de indicadores (etapas 085 a 093 e o transporte da coleta) · **aguardando o dono**
+## Lote F4-1 — motor de indicadores (etapas 085 a 093 e o transporte da coleta) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F4-1`. Depende dos lotes F3-1 a F3-3 (já aplicados).
 
@@ -341,7 +341,7 @@ aplicar e as 12 áreas ficam cinza ("sem dado"). Nenhuma meta é criada.
 **Desfaz:** as 11 reversões, da última para a primeira. **Perde** os valores e a série já
 medidos (voltam a ser calculados quando o lote for reaplicado, a partir do que as fontes mandarem).
 
-## Lote F4-2 — regras e alertas (etapas 094 a 100) · **aguardando o dono**
+## Lote F4-2 — regras e alertas (etapas 094 a 100) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F4-2`. Depende do lote F4-1.
 
@@ -375,7 +375,7 @@ porta de envio existir. Hoje só 4 regras têm indicador ligado; as outras 270 n
 **Desfaz:** as 8 reversões, da última para a primeira. **Perde** as ocorrências, a lista de atenção
 e a fila de avisos; as decisões de silêncio ficam no histórico de `config.historico_alteracao`.
 
-## Lote F4-3 — avisos, rotinas e desfecho (etapas 101 a 105) · **aguardando o dono**
+## Lote F4-3 — avisos, rotinas e desfecho (etapas 101 a 105) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F4-3`. Depende do lote F4-2. **O dono aprova junto o texto do resumo
 das 8h** (modelo em `supabase/functions/resumo-diario/texto.ts`, teste ao lado).
@@ -418,7 +418,7 @@ de automação" (Q80); número sem fonte sai "sem dado".
 **Desfaz:** as 5 reversões, da última para a primeira (e despublicar as funções, se publicadas).
 **Perde** o registro dos resumos e listas já enfileirados e as colunas `olhado_em` e `prova_preservada`.
 
-## Lote F4-4 — o que a tela lê do motor (etapa 106) · **aguardando o dono**
+## Lote F4-4 — o que a tela lê do motor (etapa 106) · **aplicado em 23/12/2026**
 
 Liberação esperada: `APROVADO lote F4-4`. Depende dos lotes F4-1 a F4-3. Depois dele, republicar a tela
 (a versão desta PR já chama as funções novas; sem o lote, os painéis continuam em "aguardando implantação").

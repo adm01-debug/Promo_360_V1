@@ -23,7 +23,7 @@ select is(api.registrar_evento('00000000-0000-4000-8000-000000000a02', 'champion
           'repetido', 'reenvio do mesmo aviso em transição não conta duas vezes');
 select teste.sair();
 
-update ingestao.fonte set transicao_ate = current_date - 1 where codigo = 'champions';
+update ingestao.fonte set transicao_ate = ingestao.dia_sp(now()) - 1 where codigo = 'champions';
 select teste.entrar_como_servico();
 select is(api.registrar_evento('00000000-0000-4000-8000-000000000a03', 'champions', 'pedido.cancelado', '1', now(), null, '{}', 'corpo'),
           'assinatura_recusada', 'passada a data de fim da transição, volta a recusar');
