@@ -2,7 +2,7 @@
 -- uma permissão não libera os outros tipos; número por pessoa não sensível continua como estava.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(30);
+select plan(28);
 select teste.criar_personagens();
 delete from alerta.sinal_critico; delete from alerta.atencao; delete from alerta.entrega; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
 delete from medida.estado_semaforo; delete from medida.serie_diaria; delete from medida.valor_atual;

@@ -461,6 +461,13 @@
       "lote": "F4-5",
       "etapa": "102",
       "aplicada_em_producao": "2026-12-24"
+    },
+    {
+      "nome": "20261227000000_medida_sigilo.sql",
+      "md5": "90a8bb1a783f4bc92e5f29ab0d973182",
+      "lote": "F4-6",
+      "etapa": "087",
+      "aplicada_em_producao": null
     }
   ]
 }
