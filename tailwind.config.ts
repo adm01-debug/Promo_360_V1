@@ -66,6 +66,7 @@ export default {
         'numero-grande': ['var(--texto-numero-grande)', { lineHeight: '1' }],
         numero: ['var(--texto-numero)', { lineHeight: '1' }],
         titulo: ['var(--texto-titulo)', { lineHeight: '1.35' }],
+        subtitulo: ['var(--texto-subtitulo)', { lineHeight: '1.4' }],
         corpo: ['var(--texto-corpo)', { lineHeight: '1.5' }],
         rotulo: ['var(--texto-rotulo)', { lineHeight: '1.3' }],
         legenda: ['var(--texto-legenda)', { lineHeight: '1.4' }],
