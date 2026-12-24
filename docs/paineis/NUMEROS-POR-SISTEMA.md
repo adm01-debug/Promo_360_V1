@@ -377,3 +377,17 @@ As fichas não sustentam um único responsável. Falta decidir quem cruza os dad
 | Regra | Nome | Motivo |
 |---|---|---|
 | A-P10-G0-33 | Demais cruzamentos por pessoa e por setor | É o agrupamento dos outros cruzamentos; a ficha diz que não gera mensagem. |
+
+## Esperando número depois das decisões de 24/12 — 8
+
+Fora das 210 acima: o dono já decidiu (Q95 a Q112), mas a regra só liga quando o número vier como descrito. "Sistema" é quem tem o dado principal.
+
+| Regra | Sistema | Número a enviar | O que conta | Período | Unidade | Recorte |
+|---|---|---|---|---|---|---|
+| A-P01-G0-02 e A-P04-G0-01 | Dono (o número da semana mais apertada já existe: Finance) | Caixa mínimo | Uma folha mais os impostos do mês; o dono informa o valor. Vale contra a pior das próximas 13 semanas | valor fixo | R$ | empresa |
+| A-P03-G0-11 | Finance | Perda de margem em pontos | Margem prevista menos margem fechada dos pedidos entregues no mês | mês | pontos percentuais | empresa |
+| A-P10-G0-22 | Sentinela (hora extra do DP V3) | Atividade fora do expediente sem hora extra | Mais de 30 min fora da escala em 3 dias da semana, descontados os dias com hora extra lançada | semana | casos | setor |
+| A-P12-G7-09 | Visão (ponto e situação do DP V3) | Ausentes com sinal de presença | Férias, afastado ou desligado com batida de ponto, computador ativo, usuário, ramal ou crachá | agora | pessoas | setor |
+| A-P13-G0-01 | Promo 360 (monitor de sistemas) | Sistemas em uso fora do ar | Só sistemas em uso: 5 min seguidos sem responder em horário comercial | agora | sistemas | empresa |
+| A-P13-G0-04 | Promo 360 (leitura dos bancos) | Bancos em uso real sem backup | Mais de 26 h desde o último backup concluído | agora | bancos | empresa |
+| A-P13-G0-05 | Promo 360 (leitura dos acessos) | Login suspeito de administrador | Só contas de administrador | agora | casos | empresa |
