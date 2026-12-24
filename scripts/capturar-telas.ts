@@ -66,8 +66,9 @@ function acharPlaywright(): string {
  * Telas capturadas na janela de 1440 × 900. `espera` é o seletor que prova que a tela montou.
  * `exemplo`: abre a prévia como o perfil master (`?como-master`), liga a chave "ver com dados de
  * exemplo" e espera os valores de demonstração chegarem. A faixa de aviso aparece em toda imagem.
+ * `recolhido`: recolhe a barra lateral antes da captura.
  */
-const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean; exemplo?: boolean }[] = [
+const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean; exemplo?: boolean; recolhido?: boolean }[] = [
   { nome: 'entrada', endereco: '/entrar', espera: '#raiz > *' },
   { nome: 'visao-geral', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]' },
   { nome: 'visao-geral-inteira', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]', inteira: true },
@@ -83,6 +84,9 @@ const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean
   { nome: 'exemplo-gravacao-inteira', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true, inteira: true },
   { nome: 'catalogo', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]' },
   { nome: 'catalogo-inteiro', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]', inteira: true },
+  // Por último: a barra recolhida fica guardada no navegador e valeria para as telas seguintes.
+  { nome: 'trilho-recolhido', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]', recolhido: true },
+  { nome: 'exemplo-trilho-recolhido', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true, recolhido: true },
 ]
 
 async function capturar(navegador: Navegador, base: string, tema: Tema): Promise<string[]> {
@@ -107,8 +111,13 @@ async function capturar(navegador: Navegador, base: string, tema: Tema): Promise
       await pagina.waitForSelector('[data-faixa-de-exemplo]', { timeout: 5000 })
       await pagina.waitForSelector('[data-cartao-numero] [data-valor]', { timeout: 15_000 })
     }
+    if (tela.recolhido) {
+      const recolher = pagina.locator('button[aria-label="Recolher a barra lateral"]')
+      if ((await recolher.count()) > 0) await recolher.first().click()
+      await pagina.waitForSelector('button[aria-label="Abrir a barra lateral"]', { timeout: 5000 })
+    }
     await pagina.evaluate(() => document.fonts.ready.then(() => undefined))
-    await pagina.waitForTimeout(150)
+    await pagina.waitForTimeout(tela.recolhido ? 400 : 150)
     const arquivo = `${tela.nome}-${tema}.png`
     await pagina.screenshot({ path: join(DESTINO, arquivo), fullPage: tela.inteira === true })
     gravadas.push(arquivo)
