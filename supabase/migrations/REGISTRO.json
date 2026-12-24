@@ -471,9 +471,23 @@
     },
     {
       "nome": "20261227000100_medida_periodos.sql",
-      "md5": "37a6cd83e85c9d6af424a485c4665c63",
+      "md5": "855c68b066aa9e080ea73de875616585",
       "lote": "F4-6",
       "etapa": "091",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261227000200_medida_dimensoes.sql",
+      "md5": "aaa205bdd27485538516e5bc29f2a50a",
+      "lote": "F4-6",
+      "etapa": "106",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261227000300_api_filtros.sql",
+      "md5": "459da54ccfbb90f0b5975965deff00ae",
+      "lote": "F4-6",
+      "etapa": "106",
       "aplicada_em_producao": null
     }
   ]

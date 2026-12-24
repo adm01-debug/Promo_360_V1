@@ -170,8 +170,8 @@ begin
 
   v_gravados := medida.gravar_lote();
   v_consolidados := medida.consolidar(v_desde);
-  -- Na virada do dia, todos os acumulados são refeitos (o mês novo passa a ser exigido).
-  v_acumulados := medida.acumular(case when v_ultima is null or (v_ultima at time zone 'America/Sao_Paulo')::date < v_hoje
+  -- Na virada do mês, os acumulados são refeitos (o mês novo passa a ser exigido).
+  v_acumulados := medida.acumular(case when v_ultima is null or date_trunc('month', v_ultima at time zone 'America/Sao_Paulo') < date_trunc('month', v_hoje::timestamp)
                                        then '-infinity'::timestamptz else v_desde end);
   -- Virada do dia de São Paulo: fecha os dias que ficaram para trás desde a última rodada (no máximo 7).
   if v_ultima is not null and (v_ultima at time zone 'America/Sao_Paulo')::date < v_hoje then
