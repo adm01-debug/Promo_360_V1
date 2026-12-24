@@ -1,7 +1,7 @@
 -- Lote F4-6: hoje, semana, mês, mês anterior, trimestre e ano (Q29).
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(19);
+select plan(18);
 select teste.criar_personagens();
 delete from medida.serie_diaria; delete from medida.valor_atual;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
@@ -70,14 +70,14 @@ select is((select estado from medida.valor_atual where indicador = 'P07.E.01' an
 select medida.gravar_valor('P07.E.01', medida.obter_recorte(), 'mes', date_trunc('month', d)::date, (date_trunc('month', d) + interval '1 month - 1 day')::date,
        null, null, 'ordens', 'simulador', clock_timestamp()) from h;
 select medida.acumular('-infinity');
-select is((select coalesce(valor::text, '-') || ' ' || estado from medida.valor_atual where indicador = 'P07.E.01' and periodo_tipo = 'trimestre'),
+select is((select coalesce(valor::text, '-') || ' ' || estado from medida.valor_atual where indicador = 'P07.E.01' and periodo_tipo = 'trimestre' and periodo_inicio = (select date_trunc('quarter', d)::date from h)),
   '- sem_dado', 'mês sem dado: o trimestre não vira soma parcial');
 
 -- O que a fonte entrega de trimestre não é coberto.
 select medida.gravar_valor('P07.E.01', medida.obter_recorte(), 'trimestre', date_trunc('quarter', d)::date, (date_trunc('quarter', d) + interval '3 months - 1 day')::date,
        99, null, 'ordens', 'simulador', clock_timestamp()) from h;
 select medida.acumular('-infinity');
-select is((select valor::int from medida.valor_atual where indicador = 'P07.E.01' and periodo_tipo = 'trimestre'), 99, 'o valor da fonte vale sobre o acumulado');
+select is((select valor::int from medida.valor_atual where indicador = 'P07.E.01' and periodo_tipo = 'trimestre' and periodo_inicio = (select date_trunc('quarter', d)::date from h)), 99, 'o valor da fonte vale sobre o acumulado');
 select is((select medida.recalcular() ->> 'resultado'), 'ok', 'a rodada agendada roda com os novos períodos');
 
 select * from finish();

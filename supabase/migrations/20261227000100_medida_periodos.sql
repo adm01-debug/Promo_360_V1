@@ -415,3 +415,38 @@ begin
   end loop;
 end;
 $$;
+
+create or replace function medida.fechar_dia(p_dia date default null) returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_hoje date := (clock_timestamp() at time zone 'America/Sao_Paulo')::date;
+  v_dia date := coalesce(p_dia, v_hoje - 1);
+  v_n integer;
+begin
+  perform ingestao.exigir_rotina();
+  insert into medida.serie_diaria as s (indicador, recorte_id, periodo_tipo, dia, painel, nivel, dado_sensivel, valor, n_amostra, fonte, gerado_em, fechado_em)
+  select distinct on (v.indicador, v.recorte_id, v.periodo_tipo) v.indicador, v.recorte_id, v.periodo_tipo, v_dia, v.painel, v.nivel, v.dado_sensivel, v.valor, v.n_amostra, v.fonte, v.gerado_em,
+         case when v_dia < v_hoje then clock_timestamp() end
+  from medida.valor_atual v
+  join medida.indicador i on i.codigo = v.indicador
+  join ingestao.fonte f on f.codigo = v.fonte
+  where v.valor is not null
+    and medida.dia_do_valor(v.periodo_tipo, v.periodo_inicio, v.gerado_em) = v_dia
+    and (v.nivel <> 'pessoa' or i.serie_por_pessoa)
+    and f.ligada_em is not null and v_dia >= (f.ligada_em at time zone 'America/Sao_Paulo')::date
+  order by v.indicador, v.recorte_id, v.periodo_tipo, v.periodo_inicio desc
+  on conflict (indicador, recorte_id, periodo_tipo, dia) do update set
+    valor = excluded.valor, n_amostra = excluded.n_amostra, fonte = excluded.fonte, gerado_em = excluded.gerado_em,
+    fechado_em = coalesce(s.fechado_em, excluded.fechado_em)
+  where s.gerado_em <= excluded.gerado_em
+    and (s.valor, s.n_amostra, s.gerado_em, s.fechado_em is null) is distinct from (excluded.valor, excluded.n_amostra, excluded.gerado_em, excluded.fechado_em is null);
+  get diagnostics v_n = row_count;
+  -- Dia que virou e não recebeu leitura nova depois: só carimba o fechamento.
+  update medida.serie_diaria s set fechado_em = clock_timestamp()
+  where s.dia = v_dia and v_dia < v_hoje and s.fechado_em is null;
+  return v_n;
+end;
+$$;
