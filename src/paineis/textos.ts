@@ -39,3 +39,19 @@ export const JANELAS_DA_TENDENCIA = [
   { id: '12m', rotulo: '12 meses', pontos: 12 },
 ] as const
 export const NOTA_DO_ESTADO = 'Situação da ligação'
+
+export const FALHA_AO_ATUALIZAR = 'Não foi possível ler os números agora. O que está na tela é a última leitura que chegou.'
+export const RECORTE_RESTRITO = 'Você não tem acesso a este recorte: os números não são mostrados.'
+export const SEM_NUMERO_NO_FILTRO = 'Nenhum número para esta combinação de filtros. O total não é mostrado no lugar.'
+
+export const TITULO_DA_COMPARACAO = 'Comparar pessoas'
+export const NOTA_DA_COMPARACAO = 'Escolha de 2 a 4 pessoas. Vale o período e a empresa do topo; os outros filtros não entram.'
+export const COMPARAR = 'Comparar'
+export const POUCAS_PESSOAS = 'Ainda não há duas pessoas para comparar: o Departamento Pessoal precisa enviar o cadastro.'
+export const SEM_DADO_DAS_PESSOAS = 'sem número destas pessoas neste período'
+export const AMOSTRA_PEQUENA = 'amostra pequena: sem posição'
+export const TITULO_DA_LINHA_DO_DIA = 'Linha do dia'
+export const NOTA_DA_LINHA_DO_DIA = 'Escolha a pessoa e o dia. Cada consulta fica registrada.'
+export const VER_O_DIA = 'Ver o dia'
+export const SEM_NOMES_PARA_O_DIA = 'Ainda não há nomes para escolher: o Departamento Pessoal precisa enviar o cadastro.'
+export const SEM_TRECHOS = 'nenhuma fonte entregou trechos desse dia'

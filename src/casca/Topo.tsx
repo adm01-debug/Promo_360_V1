@@ -1,6 +1,17 @@
-import { useId, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { PERIODOS, TODAS_AS_EMPRESAS, useBuscaDoRecorte, useRecorte } from '../dados/useRecorte'
+import { useCallback, useId, useState, type FormEvent } from 'react'
+import { useMatch, useNavigate } from 'react-router-dom'
+import { useDimensoes, useOpcoes } from '../dados/useFiltros'
+import {
+  PERIODOS,
+  recorteNoPainel,
+  TODAS_AS_EMPRESAS,
+  temFiltro,
+  useBuscaDoRecorte,
+  useRecorte,
+  valeNoPainel,
+  valorDoFiltro,
+  type Filtro,
+} from '../dados/useRecorte'
 import { EstadoVazio } from '../design/EstadoVazio'
 import { haQuantoTempo } from '../design/formato'
 import { Icone } from '../design/Icone'
@@ -13,14 +24,17 @@ import { aplicarTema, aplicarVidro } from '../design/tema'
 import { TITULO_DO_VAZIO, TODAS_AS_EMPRESAS_ROTULO } from '../design/textosDeEstado'
 import { useTema, useVidro } from '../design/useAparencia'
 import { ChaveDeExemplo } from '../exemplo/ChaveDeExemplo'
+import { useExemplo } from '../exemplo/contexto'
 import type { PainelDoCatalogo } from '../paineis/fichas'
+import { BotaoDeFiltros, FiltrosAplicados } from './FiltrosDoPainel'
+import { EMPRESA_ESCOLHIDA, EXEMPLO_NAO_MUDA, NAO_SE_APLICA, NOME_DO_FILTRO, O_QUE_NAO_SEGUE } from './textosDosFiltros'
 
 interface Propriedades {
   trilhoRecolhido: boolean
   aoAlternarTrilho: () => void
   /** Painéis liberados para a pessoa: é neles que a busca procura. */
   paineis: readonly PainelDoCatalogo[]
-  /** Empresas emissoras lidas do banco (F2). Sem lista, só o consolidado. */
+  /** Empresas emissoras. Sem a lista pronta, o topo usa as opções do filtro do painel. */
   empresas?: readonly { id: string; nome: string }[]
   /** Hora da última coleta. Sem ela, o topo diz que os dados ainda aguardam implantação. */
   atualizadoEm?: Date | string | null
@@ -61,9 +75,33 @@ function BotaoDeIcone(props: {
 
 /** Um topo só para todos os painéis. O recorte fica no endereço; nenhuma saída de dado. */
 export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atualizadoEm, agora }: Propriedades) {
-  const { recorte, mudar, subirPara } = useRecorte()
+  const { recorte, mudar, filtrar, limpar, subirPara } = useRecorte()
   const navegar = useNavigate()
   const recorteNaUrl = useBuscaDoRecorte()
+  const exemplo = useExemplo()
+
+  // Os filtros são os do painel aberto; fora de um painel não há o que filtrar.
+  const rota = useMatch('/painel/:slug')
+  const painel = paineis.find((p) => p.slug === rota?.params.slug)?.n ?? null
+  const aplicavel = painel === null ? recorte : recorteNoPainel(recorte, painel)
+  // Guarda em qual painel a caixa foi aberta: trocar de painel a fecha.
+  const [abertosNo, setAbertosNo] = useState<number | null>(null)
+  const filtrosAbertos = painel !== null && abertosNo === painel
+  const abrirFiltros = useCallback((abrir: boolean) => setAbertosNo(abrir ? painel : null), [painel])
+  const dimensoes = useDimensoes(painel)
+  const comOpcoes = dimensoes.dados.filter((d) => d.opcoes > 0).map((d) => d.filtro)
+  const aplicados = (Object.keys(NOME_DO_FILTRO) as Filtro[]).filter((f) => valorDoFiltro(aplicavel, f) !== null)
+  const estreitar = { setor: aplicavel.setor, cargo: aplicavel.filtros?.cargo, unidade: aplicavel.filtros?.unidade }
+  const listaDeEmpresas = useOpcoes(painel, comOpcoes.filter((f) => f === 'empresa'), {})
+  // As demais listas só são lidas com a caixa aberta ou para dar nome ao que está aplicado.
+  const demais = useOpcoes(
+    painel,
+    comOpcoes.filter((f) => f !== 'empresa' && (filtrosAbertos || aplicados.includes(f))),
+    estreitar,
+  )
+  const opcoes = { ...demais.dados, ...listaDeEmpresas.dados }
+  const asEmpresas = empresas ?? opcoes.empresa?.map((o) => ({ id: o.chave, nome: o.rotulo }))
+  const nomeDe = (filtro: Filtro, valor: string | null) => valor && (opcoes[filtro]?.find((o) => o.chave === valor)?.rotulo ?? valor)
   const tema = useTema()
   const vidro = useVidro()
   const [busca, setBusca] = useState('')
@@ -74,7 +112,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
   const nomeDaEmpresa =
     recorte.empresa === TODAS_AS_EMPRESAS
       ? TODAS_AS_EMPRESAS_ROTULO
-      : (empresas?.find((e) => e.id === recorte.empresa)?.nome ?? TODAS_AS_EMPRESAS_ROTULO)
+      : (asEmpresas?.find((e) => e.id === recorte.empresa)?.nome ?? EMPRESA_ESCOLHIDA)
 
   function irParaOPainel(texto: string, exato: boolean) {
     const procurado = semAcento(texto)
@@ -82,13 +120,22 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
     const achado = paineis.find((p) => (exato ? semAcento(p.nome) === procurado : semAcento(p.nome).includes(procurado)))
     if (!achado) return
     setBusca('')
-    navegar(`/painel/${achado.slug}${recorteNaUrl}`)
+    navegar(`/painel/${achado.slug}${recorteNaUrl(achado.n)}`)
   }
 
   function aoBuscar(evento: FormEvent) {
     evento.preventDefault()
     irParaOPainel(busca, false)
   }
+
+  const migalhas = (
+    <MigalhasNivel
+      empresa={nomeDaEmpresa}
+      setor={nomeDe('setor', recorte.setor)}
+      pessoa={nomeDe('pessoa', recorte.pessoa)}
+      aoSubir={subirPara}
+    />
+  )
 
   return (
     <header className="topo sticky top-[var(--moldura-borda)] z-30">
@@ -104,12 +151,32 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
 
         {/* O recorte vale para a tela inteira: empresa, período e o nível em que a pessoa está. */}
         <div data-recorte className="flex shrink-0 items-center gap-2">
-          <SeletorEmpresa valor={recorte.empresa} todas={TODAS_AS_EMPRESAS} empresas={empresas} aoMudar={(empresa) => mudar({ empresa })} />
+          <SeletorEmpresa
+            valor={recorte.empresa}
+            todas={TODAS_AS_EMPRESAS}
+            empresas={asEmpresas}
+            escolhida={EMPRESA_ESCOLHIDA}
+            semEfeito={painel !== null && !valeNoPainel('empresa', painel) ? NAO_SE_APLICA : undefined}
+            aoMudar={(empresa) => mudar({ empresa })}
+          />
           <SeletorPeriodo valor={recorte.periodo} opcoes={PERIODOS} aoMudar={(periodo) => mudar({ periodo })} />
+          {painel !== null && (
+            <BotaoDeFiltros
+              painel={painel}
+              filtros={dimensoes.dados}
+              situacao={dimensoes.situacao}
+              opcoes={opcoes}
+              recorte={aplicavel}
+              aberto={filtrosAbertos}
+              aoAbrir={abrirFiltros}
+              aoFiltrar={filtrar}
+              aoLimpar={limpar}
+              aoRecarregar={dimensoes.recarregar}
+              aplicados={aplicados.length}
+            />
+          )}
           {/* No nível da empresa a migalha repete o seletor ao lado: fica só para leitor de tela. */}
-          <div className={recorte.setor ? 'min-w-0' : 'sr-only'}>
-            <MigalhasNivel empresa={nomeDaEmpresa} setor={recorte.setor} pessoa={recorte.pessoa} aoSubir={subirPara} />
-          </div>
+          {!recorte.setor && <div className="sr-only">{migalhas}</div>}
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-3">
@@ -191,6 +258,19 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
           </div>
         </div>
       </div>
+      {temFiltro(aplicavel) && (
+        <div data-filtros-aplicados className="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-4 pb-2">
+          {recorte.setor && migalhas}
+          <FiltrosAplicados
+            recorte={aplicavel}
+            filtros={dimensoes.dados}
+            opcoes={opcoes}
+            aoTirar={(filtro) => filtrar(filtro, null)}
+            aoLimpar={limpar}
+          />
+          <p className="basis-full text-legenda text-suave">{exemplo ? EXEMPLO_NAO_MUDA : O_QUE_NAO_SEGUE}</p>
+        </div>
+      )}
     </header>
   )
 }

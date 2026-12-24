@@ -105,11 +105,11 @@ describe('casca do painel', () => {
 })
 
 describe('recorte ao trocar de painel', () => {
-  it('o período escolhido vai junto e o seletor continua nele; setor e pessoa ficam', async () => {
+  it('o período escolhido vai junto e o seletor continua nele; departamento e pessoa também', async () => {
     abrir('/painel/visao-geral?periodo=este-trimestre&setor=vendas')
     await screen.findByRole('heading', { level: 1, name: 'Visão geral' })
     const link = within(screen.getByRole('navigation', { name: 'Painéis' })).getByRole('link', { name: /^Comercial/ })
-    expect(link.getAttribute('href')).toBe('/painel/comercial?periodo=este-trimestre')
+    expect(link.getAttribute('href')).toBe('/painel/comercial?periodo=este-trimestre&setor=vendas&nivel=departamento')
     fireEvent.click(link)
     await screen.findByRole('heading', { level: 1, name: 'Comercial' })
     expect((screen.getByRole('combobox', { name: 'Período' }) as HTMLSelectElement).value).toBe('este-trimestre')

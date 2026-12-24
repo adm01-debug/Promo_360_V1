@@ -130,6 +130,14 @@ export function recorteNoPainel(recorte: Recorte, painel: number): Recorte {
   return { ...recorte, empresa: valeNoPainel('empresa', painel) ? recorte.empresa : TODAS_AS_EMPRESAS, filtros }
 }
 
+/** O valor escolhido de um filtro, ou `null`. */
+export function valorDoFiltro(recorte: Recorte, filtro: Filtro): string | null {
+  if (filtro === 'empresa') return recorte.empresa === TODAS_AS_EMPRESAS ? null : recorte.empresa
+  if (filtro === 'setor') return recorte.setor
+  if (filtro === 'pessoa') return recorte.pessoa
+  return recorte.filtros?.[filtro] ?? null
+}
+
 /** Há algum filtro aplicado além do período? */
 export function temFiltro(recorte: Recorte): boolean {
   return recorte.empresa !== TODAS_AS_EMPRESAS || !!recorte.setor || !!recorte.pessoa || Object.keys(recorte.filtros ?? {}).length > 0

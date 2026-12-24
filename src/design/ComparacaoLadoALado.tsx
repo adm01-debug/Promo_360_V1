@@ -24,11 +24,14 @@ export interface PessoaComparada {
   posicao: number | null
   /** Faixa ("terço superior") quando a diferença de posição é ruído. */
   faixa: string | null
+  /** Ressalva do banco sobre o valor ("amostra pequena"). */
+  nota?: string
 }
 
 interface Propriedades {
   indicador: { codigo: string; nome: string; sentido: Sentido }
-  grupo: { nome: string; tamanho: number; amostra: number }
+  /** `amostra` nula: quem confere a amostra mínima é o banco (a ressalva vem em cada pessoa). */
+  grupo: { nome: string; tamanho: number; amostra: number | null }
   /** De 2 a 4 pessoas. */
   pessoas: readonly PessoaComparada[]
   media: number | null
@@ -53,7 +56,7 @@ export function ComparacaoLadoALado({ indicador, grupo, pessoas, media, melhor, 
   }
 
   const vazio = vazioDoEstado(estado)
-  const grupoPequeno = grupo.tamanho < GRUPO_MINIMO || grupo.amostra < AMOSTRA_MINIMA
+  const grupoPequeno = grupo.tamanho < GRUPO_MINIMO || (grupo.amostra !== null && grupo.amostra < AMOSTRA_MINIMA)
   // Quem não tem valor fica no fim, fora da ordem recebida; ninguém é reordenado por valor aqui.
   const ordenadas = [...pessoas.filter((p) => p.valor !== null), ...pessoas.filter((p) => p.valor === null)]
 
@@ -63,8 +66,13 @@ export function ComparacaoLadoALado({ indicador, grupo, pessoas, media, melhor, 
         <div className="flex flex-col gap-1">
           <h3 className="text-titulo font-semibold">{indicador.nome}</h3>
           <p className="text-legenda text-suave">
-            {grupo.nome} · grupo de <span className="numero">{inteiro(grupo.tamanho)}</span> · amostra de{' '}
-            <span className="numero">{inteiro(grupo.amostra)}</span> · {LEITURA[indicador.sentido]}
+            {grupo.nome} · grupo de <span className="numero">{inteiro(grupo.tamanho)}</span>
+            {grupo.amostra !== null && (
+              <>
+                {' '}· amostra de <span className="numero">{inteiro(grupo.amostra)}</span>
+              </>
+            )}{' '}
+            · {LEITURA[indicador.sentido]}
           </p>
         </div>
         <Pilula tom="neutro" icone="cadeado">
@@ -101,6 +109,7 @@ export function ComparacaoLadoALado({ indicador, grupo, pessoas, media, melhor, 
                     ) : (
                       !grupoPequeno && pessoa.faixa && <p data-faixa className="text-legenda text-suave">{pessoa.faixa}</p>
                     )}
+                    {pessoa.nota && <p className="text-legenda text-cinza-texto">{pessoa.nota}</p>}
                   </>
                 )}
               </li>
