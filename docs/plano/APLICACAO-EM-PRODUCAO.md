@@ -448,3 +448,28 @@ canal em tempo real. Sem as duas etapas as leituras devolvem 0 linhas; sem o pai
 | 1 | `20261226000000_resumo_as_7h.sql` | 102 | `4056888ce44a51b61d7ee05b89910613` |
 
 Pedido do dono no chat em 24/12. Verificação ok; rotina `resumo-8h` em `0 10 * * 1-5` (07:00 de São Paulo).
+
+## Lote F4-6 — sigilo por tipo, filtros e períodos · **aplicado em 24/12/2026**
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261227000000_medida_sigilo.sql` | 087 | `90a8bb1a783f4bc92e5f29ab0d973182` |
+| 2 | `20261227000100_medida_periodos.sql` | 091 | `06528f7cb4fca66b22944ba49660ce9e` |
+| 3 | `20261227000200_medida_dimensoes.sql` | 106 | `a0f0b46493ed535c95243974be1fcf56` |
+| 4 | `20261227000300_api_filtros.sql` | 106 | `853b673b78b9fd2a7a9e41d98372e5b7` |
+
+Liberado pelo dono em 24/12. Verificação de cada migration ok; 70 migrations, 0 tabela sem RLS.
+
+## Lote F4-7 — correções do motor de alertas · **aplicado em 24/12/2026**
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261228000000_motor_reavaliacao.sql` | 095 | `697876bbdcff72345c64a77d1aa59c52` |
+| 2 | `20261228000100_fila_validade.sql` | 101 | `ba65b9f6d0f73b9ee43298e216cb16c7` |
+| 3 | `20261228000200_resumo_periodo.sql` | 102 | `b8400dc902d205ab535cdb9eb7cf9400` |
+| 4 | `20261228000300_lista_presenca_meia_noite.sql` | 103 | `961cacc5af0428d3cb5c5b122009ac12` |
+| 5 | `20261228000400_coleta_pede_recusado.sql` | 068 | `7a598388104d8d61bfdd75c4c72652b5` |
+| 6 | `20261228000500_consumidor_de_avisos.sql` | 074 | `dea8ff52dd3088bf5b62d5caab82459b` |
+| 7 | `20261228000600_api_estado_da_fonte.sql` | 106 | `1ccdd81a5fcf0d47581f1ac48cc9ba32` |
+
+Liberado pelo dono em 24/12. Verificação de cada migration ok; 77 migrations, 0 tabela sem RLS, 10 rotinas agendadas.
