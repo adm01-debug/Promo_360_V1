@@ -646,7 +646,7 @@
 }
 
 /* Em janela baixa o anel do cartão de número encolhe: a segunda fileira cabe na dobra. */
-@media (max-height: 831px) {
+@media (max-height: 900px) {
   [data-cartao-numero] [data-anel='anel'] {
     width: 96px !important;
     height: 96px !important;

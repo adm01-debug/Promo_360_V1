@@ -59,13 +59,13 @@ export function Valor({ texto }: { texto: string }) {
 /** Estados em que o cartão guarda o lugar do gráfico: há o que esperar. Erro e falta de acesso não desenham nada. */
 const COM_LUGAR_RESERVADO = new Set(['sem-dado', 'aguardando-implantacao', 'historico-em-formacao'])
 
-/** Em janela baixa (até 831 px) o cartão encolhe para a segunda fileira caber na dobra. */
-const BAIXA_ANEL = '[@media(max-height:831px)]:h-28 [@media(max-height:831px)]:w-28'
+/** Em janela baixa (até 900 px) o cartão encolhe para a segunda fileira caber na dobra. */
+const BAIXA_ANEL = '[@media(max-height:900px)]:h-28 [@media(max-height:900px)]:w-28'
 
 /** Tamanho da silhueta de cada forma, no cartão de gráfico da primeira linha e nos demais. */
 function classeDaSilhueta(silhueta: TipoDeSilhueta, grande: boolean): string {
   if (silhueta === 'anel' || silhueta === 'rosca') return grande ? `h-40 w-40 ${BAIXA_ANEL}` : 'h-28 w-28'
-  if (silhueta === 'medidor') return grande ? 'h-[7.5rem] w-52 [@media(max-height:831px)]:h-[4.5rem] [@media(max-height:831px)]:w-32' : 'h-24 w-40'
+  if (silhueta === 'medidor') return grande ? 'h-[7.5rem] w-52 [@media(max-height:900px)]:h-[4.5rem] [@media(max-height:900px)]:w-32' : 'h-24 w-40'
   if (silhueta === 'barra-meta') return 'h-8 w-full'
   return 'min-h-0 w-full flex-1'
 }
@@ -157,15 +157,15 @@ export function CartaoNumero({
             {comparacao && <Comparacao {...comparacao} />}
           </div>
           {meta && (
-            <div className="flex shrink-0 items-stretch gap-4 [@media(max-height:831px)]:basis-full">
-              <span aria-hidden="true" className="w-px bg-borda [@media(max-height:831px)]:hidden" />
-              <p data-meta className="flex flex-col gap-1 text-rotulo text-suave [@media(max-height:831px)]:flex-row [@media(max-height:831px)]:flex-wrap [@media(max-height:831px)]:items-baseline [@media(max-height:831px)]:gap-x-2">
+            <div className="flex shrink-0 items-stretch gap-4 [@media(max-height:900px)]:basis-full">
+              <span aria-hidden="true" className="w-px bg-borda [@media(max-height:900px)]:hidden" />
+              <p data-meta className="flex flex-col gap-1 text-rotulo text-suave [@media(max-height:900px)]:flex-row [@media(max-height:900px)]:flex-wrap [@media(max-height:900px)]:items-baseline [@media(max-height:900px)]:gap-x-2">
                 <span>Meta</span>
                 {meta === 'sua-meta' ? (
                   <span className="font-semibold text-cinza-texto">{SUA_META}</span>
                 ) : (
                   <>
-                    <span className="numero text-[1.375rem] font-semibold leading-none text-texto [@media(max-height:831px)]:text-corpo">{formatar(meta.alvo, formato)}</span>
+                    <span className="numero text-[1.375rem] font-semibold leading-none text-texto [@media(max-height:900px)]:text-corpo">{formatar(meta.alvo, formato)}</span>
                     {meta.atingido !== null && <span className="numero">{percentual(meta.atingido, 0)} atingido</span>}
                   </>
                 )}
@@ -181,12 +181,12 @@ export function CartaoNumero({
 
       {/* Não encolhe (encolhida, a última linha saía cortada ao meio). Em janela baixa, com valor, a frase sai do cartão. */}
       {legenda && (!temValor || grande) && (
-        <p className={`shrink-0 pt-2 text-rotulo leading-snug text-suave ${temValor ? 'line-clamp-2 [@media(max-height:831px)]:hidden' : reservado ? 'line-clamp-3' : ''}`.trim()}>{legenda}</p>
+        <p className={`shrink-0 pt-2 text-rotulo leading-snug text-suave ${temValor ? 'line-clamp-2 [@media(max-height:900px)]:hidden' : reservado ? 'line-clamp-3' : ''}`.trim()}>{legenda}</p>
       )}
 
       {/* O gráfico ocupa o que sobra do cartão. */}
       {temValor && grafico && (
-        <div data-grafico className={`flex flex-1 flex-col justify-end pt-4 [@media(max-height:831px)]:pt-2 ${grande ? 'min-h-20' : 'min-h-16'}`}>
+        <div data-grafico className={`flex flex-1 flex-col justify-end pt-4 [@media(max-height:900px)]:pt-2 ${grande ? 'min-h-20' : 'min-h-16'}`}>
           {grafico}
         </div>
       )}
@@ -194,7 +194,7 @@ export function CartaoNumero({
       {reservado && silhueta && (
         <div
           data-lugar-reservado
-          className={`flex flex-1 flex-col gap-3 pt-4 [@media(max-height:831px)]:pt-2 ${redondo ? 'items-center justify-center' : 'justify-end'} ${grande ? 'min-h-16' : 'min-h-12'}`}
+          className={`flex flex-1 flex-col gap-3 pt-4 [@media(max-height:900px)]:pt-2 ${redondo ? 'items-center justify-center' : 'justify-end'} ${grande ? 'min-h-16' : 'min-h-12'}`}
         >
           {/* A barra contra a meta vem com a linha do período por cima. */}
           {silhueta === 'barra-meta' && <Silhueta tipo="linha" className="min-h-0 w-full flex-1" />}
@@ -202,7 +202,7 @@ export function CartaoNumero({
         </div>
       )}
 
-      <div className={`mt-4 flex items-center justify-between gap-3 border-t border-borda pt-3 [@media(max-height:831px)]:mt-2 [@media(max-height:831px)]:pt-2 ${(temValor && grafico) || reservado ? '' : 'mt-auto'}`}>
+      <div className={`mt-4 flex items-center justify-between gap-3 border-t border-borda pt-3 [@media(max-height:900px)]:mt-2 [@media(max-height:900px)]:pt-2 ${(temValor && grafico) || reservado ? '' : 'mt-auto'}`}>
         <SeloOrigem {...origem} prevista={fontePrevista} className="min-w-0" />
         {deExemplo && temValor && <MarcaDeExemplo />}
       </div>
