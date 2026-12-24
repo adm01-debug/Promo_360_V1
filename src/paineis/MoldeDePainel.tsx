@@ -250,7 +250,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         {/* Primeira linha: o cabeçalho em cartão largo e os dois primeiros números em cartão de gráfico. */}
         <div data-entrada className="contents">
           <div className="grade-1">
-            <Superficie como="header" respiro="amplo" data-largo data-cabecalho-do-painel className="relative flex min-h-[320px] flex-col overflow-hidden">
+            <Superficie como="header" respiro="amplo" data-largo data-cabecalho-do-painel className="relative flex flex-col overflow-hidden">
               {/* Ponto focal do cartão largo: o ícone do painel em disco grande. Só enfeite. */}
               <span aria-hidden="true" data-emblema className="emblema hidden md:flex">
                 <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="emblema" />
@@ -261,11 +261,13 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 </p>
                 <Pilula tom={tomDoEstado(ficha.estado)}>{ficha.estado}</Pilula>
               </div>
-              <div className="relative mt-[0.8rem] flex max-w-full items-center gap-3 md:max-w-[66%]">
+              <div className="relative mt-3 flex max-w-full items-center gap-3 md:pr-32">
                 <h1 title={ficha.nome} className="line-clamp-2 min-w-0 text-cabecalho font-semibold tracking-tight [overflow-wrap:anywhere]">{ficha.nome}</h1>
                 <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="medio" quadrado className="shrink-0" />
               </div>
-              <p className="relative mt-4 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:max-w-[62%]">{ficha.pergunta}</p>
+              <p title={ficha.pergunta} className="relative mt-4 line-clamp-3 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:pr-32">
+                {ficha.pergunta}
+              </p>
               <div className="relative mt-auto flex flex-col gap-2 pt-4">
                 <ul aria-label="O que este painel traz" className="painel-vidro flex max-w-full flex-col items-stretch px-4 py-3 sm:flex-row">
                   {conteudo.map((item, i) => (
