@@ -120,13 +120,13 @@ export function CartaoNumero({
                 onClick={aoAbrir}
                 className="block rounded-sm text-left after:absolute after:inset-0 after:rounded-cartao"
               >
-                <span data-rotulo title={rotulo} className="line-clamp-2">
+                <span data-rotulo title={rotulo} className="line-clamp-2 [overflow-wrap:anywhere]">
                   {rotulo}
                 </span>
                 <span className="sr-only"> — abrir o detalhe</span>
               </button>
             ) : (
-              <span data-rotulo title={rotulo} className="line-clamp-2">
+              <span data-rotulo title={rotulo} className="line-clamp-2 [overflow-wrap:anywhere]">
                 {rotulo}
               </span>
             )}
