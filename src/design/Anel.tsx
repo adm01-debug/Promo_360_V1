@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { tracoDoArco } from './graficos/geometria'
 import { useVidro } from './useAparencia'
 
 interface Propriedades {
@@ -8,7 +9,10 @@ interface Propriedades {
   rotulo: string
   /** Segundo anel, por dentro (opcional). */
   interna?: number
+  /** Terceiro anel, o mais de dentro (opcional; só com o segundo). */
+  nucleo?: number
   tamanho?: number
+  /** Espessura do traço, na escala de 160 do desenho (a referência usa 12). */
   espessura?: number
   /** Conteúdo do centro (o número em texto). */
   children?: ReactNode
@@ -16,18 +20,21 @@ interface Propriedades {
   forma?: 'anel' | 'medidor'
 }
 
-const limitar = (v: number) => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0))
+/** Raios dos três anéis concêntricos na caixa de 160: de fora para dentro. */
+const RAIOS = [74, 57, 40] as const
+const CORES = ['text-destaque', 'text-destaque-medio', 'text-destaque-lima'] as const
 
-/** Anel (ou medidor em meia-lua) de traço grosso e ponta arredondada. SVG próprio. */
-export function Anel({ proporcao, rotulo, interna, tamanho = 96, espessura = 10, children, forma = 'anel' }: Propriedades) {
+/**
+ * Anel de atividade (ou medidor em meia-lua): traço grosso, ponta arredondada, trilha discreta e,
+ * no escuro, brilho na cor de destaque. SVG próprio.
+ */
+export function Anel({ proporcao, rotulo, interna, nucleo, tamanho = 96, espessura = 12, children, forma = 'anel' }: Propriedades) {
   const brilho = useVidro() === 'ligado'
-  const raio = 50 - espessura / 2 - 1
   const meia = forma === 'medidor'
   // No medidor o traço cobre só a metade de cima do círculo.
-  const volta = 2 * Math.PI * raio * (meia ? 0.5 : 1)
-  const traco = (r: number, parte: number, total: number) => `${(limitar(parte) * total).toFixed(2)} ${(2 * Math.PI * r).toFixed(2)}`
-  const raioInterno = raio - espessura - 3
-  const giro = meia ? 'rotate(180 50 50)' : 'rotate(-90 50 50)'
+  const fracao = meia ? 0.5 : 1
+  const partes = meia ? [proporcao] : [proporcao, interna, interna === undefined ? undefined : nucleo]
+  const giro = meia ? 'rotate(180 80 80)' : 'rotate(-90 80 80)'
 
   return (
     <div
@@ -35,38 +42,35 @@ export function Anel({ proporcao, rotulo, interna, tamanho = 96, espessura = 10,
       className="relative inline-flex shrink-0 items-center justify-center"
       style={{ width: tamanho, height: meia ? tamanho * 0.56 : tamanho }}
     >
-      <svg
-        role="img"
-        aria-label={rotulo}
-        viewBox={meia ? '0 0 100 56' : '0 0 100 100'}
-        className={`h-full w-full text-destaque ${brilho ? 'grafico-brilho' : ''}`.trim()}
-      >
+      <svg role="img" aria-label={rotulo} viewBox={meia ? '0 0 160 90' : '0 0 160 160'} className="h-full w-full overflow-visible">
         <title>{rotulo}</title>
-        <g transform={giro} fill="none" strokeLinecap="round">
-          <circle
-            cx={50}
-            cy={50}
-            r={raio}
-            stroke="currentColor"
-            className="text-suave/20"
-            strokeWidth={espessura}
-            strokeDasharray={meia ? `${volta.toFixed(2)} ${(2 * Math.PI * raio).toFixed(2)}` : undefined}
-          />
-          <circle cx={50} cy={50} r={raio} stroke="currentColor" strokeWidth={espessura} strokeDasharray={traco(raio, proporcao, volta)} />
-          {interna !== undefined && !meia && (
-            <>
-              <circle cx={50} cy={50} r={raioInterno} stroke="currentColor" className="text-suave/15" strokeWidth={espessura * 0.7} />
-              <circle
-                cx={50}
-                cy={50}
-                r={raioInterno}
-                stroke="currentColor"
-                strokeOpacity={0.55}
-                strokeWidth={espessura * 0.7}
-                strokeDasharray={traco(raioInterno, interna, 2 * Math.PI * raioInterno)}
-              />
-            </>
-          )}
+        <g transform={giro} fill="none" strokeLinecap="round" strokeWidth={espessura}>
+          {partes.map((parte, i) => {
+            const raio = RAIOS[i] ?? 74
+            if (parte === undefined) return null
+            return (
+              <g key={raio}>
+                <circle
+                  data-pista
+                  cx={80}
+                  cy={80}
+                  r={raio}
+                  stroke="currentColor"
+                  className="text-trilha-fraca"
+                  strokeDasharray={meia ? tracoDoArco(raio, 1, fracao) : undefined}
+                />
+                <circle
+                  data-arco
+                  cx={80}
+                  cy={80}
+                  r={raio}
+                  stroke="currentColor"
+                  className={`${CORES[i] ?? CORES[0]} ${brilho ? 'grafico-brilho' : ''}`.trim()}
+                  strokeDasharray={tracoDoArco(raio, parte, fracao)}
+                />
+              </g>
+            )
+          })}
         </g>
       </svg>
       {children && (

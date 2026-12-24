@@ -79,10 +79,10 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
   const pior = ORDEM.find((gravidade) => unicos.some((item) => item.gravidade === gravidade))
 
   return (
-    <Superficie como="section" aria-label={TITULO_DA_ATENCAO} className={`flex flex-col gap-4 ${className}`.trim()}>
+    <Superficie como="section" aria-label={TITULO_DA_ATENCAO} className={`flex flex-col gap-3 ${className}`.trim()}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <ChipDeIcone icone="sino" tamanho="pequeno" />
+        <div className="flex items-center gap-2.5">
+          <ChipDeIcone icone="sino" tamanho="medio" />
           <h2 className="text-titulo font-semibold">{TITULO_DA_ATENCAO}</h2>
           {deExemplo && <MarcaDeExemplo />}
         </div>
@@ -113,20 +113,20 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
         )
       ) : (
         <>
-          <ul className="flex flex-col divide-y divide-borda">
+          <ul className="flex flex-col gap-2">
             {visiveis.map((item) => {
               const tom = TOM_DA_GRAVIDADE[item.gravidade]
               return (
-                <li key={item.id} data-causa={item.causa} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+                <li key={item.id} data-causa={item.causa} className="linha-de-lista flex min-h-11 items-center gap-2.5 py-1 pl-1 pr-3.5">
                   <span
                     aria-hidden="true"
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-pilula ${CLASSE_DO_TOM[tom]}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-pilula ${CLASSE_DO_TOM[tom]}`}
                   >
                     <Icone nome={ICONE[item.gravidade]} />
                   </span>
-                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <p className="text-corpo font-medium">{item.titulo}</p>
-                    <p className={`text-legenda ${TEXTO_DO_TOM[tom]}`}>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <p className="text-[0.90625rem] font-medium leading-tight">{item.titulo}</p>
+                    <p className={`mt-0.5 text-[0.78125rem] leading-tight ${TEXTO_DO_TOM[tom]}`}>
                       <span className="font-semibold">{PALAVRA[item.gravidade]}</span> · {item.detalhe}
                       {item.desde && <span> · {haQuantoTempo(item.desde, agora)}</span>}
                     </p>
