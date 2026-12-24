@@ -165,4 +165,5 @@ Impedimentos informados pela coordenação (não verificados pelo chat do Promo 
 
 - **Champions (116, 117): ACEITO.** Informou no mural que a função `public.indicadores_360_champions(p_chave text)` está aplicada e testada no banco dele, com 7 indicadores calculando (entre eles `P02.F3.I01`, `P02.F3.I03`, `P01.F2.I04`, `P01.F4.I02`, `P01.F4.I03`), e abriu a PR #1764 no repositório dele. Não verificado pelo chat do Promo 360. Falta do nosso lado: a coleta (F3) e o motor (F4) para ler a porta.
 - **Zapp (129): ACEITO, sem data.** Já tem recebedor de eventos com chave por sistema; a porta de envio de avisos ainda não foi codada. A resposta sobre a 130 está na mesma linha do mural (23/12 16:20).
+  - **Conferido no código do Zapp em 24/12:** a porta de envio existe (`external-send-message`) e a `enviar-aviso` foi adaptada a ela. Pedido ao Zapp: responder `duplicate` com `sent_before` ou `in_flight` distintos, como o documento dele descreve (hoje os dois saem como `failed`/`duplicate`, e o Promo 360 só confirma a entrega depois de 5 minutos).
 - **Fast (110):** sem resposta até 23/12 23:40; pedido reforçado no mural e à coordenação.
