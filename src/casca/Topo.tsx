@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { PERIODOS, TODAS_AS_EMPRESAS, useRecorte } from '../dados/useRecorte'
+import { PERIODOS, TODAS_AS_EMPRESAS, useBuscaDoRecorte, useRecorte } from '../dados/useRecorte'
 import { EstadoVazio } from '../design/EstadoVazio'
 import { haQuantoTempo } from '../design/formato'
 import { Icone } from '../design/Icone'
@@ -63,6 +63,7 @@ function BotaoDeIcone(props: {
 export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atualizadoEm, agora }: Propriedades) {
   const { recorte, mudar, subirPara } = useRecorte()
   const navegar = useNavigate()
+  const recorteNaUrl = useBuscaDoRecorte()
   const tema = useTema()
   const vidro = useVidro()
   const [busca, setBusca] = useState('')
@@ -81,7 +82,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
     const achado = paineis.find((p) => (exato ? semAcento(p.nome) === procurado : semAcento(p.nome).includes(procurado)))
     if (!achado) return
     setBusca('')
-    navegar(`/painel/${achado.slug}`)
+    navegar(`/painel/${achado.slug}${recorteNaUrl}`)
   }
 
   function aoBuscar(evento: FormEvent) {

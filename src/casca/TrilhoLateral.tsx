@@ -1,5 +1,6 @@
 import type { KeyboardEvent } from 'react'
 import { NavLink } from 'react-router-dom'
+import { useBuscaDoRecorte } from '../dados/useRecorte'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import { Esqueleto } from '../design/Esqueleto'
 import { EstadoVazio } from '../design/EstadoVazio'
@@ -90,6 +91,7 @@ export function TrilhoLateral({
 }: Propriedades) {
   const grupos = estado === 'ok' ? gruposVisiveis(podeVer) : []
   const recuo = recolhido ? 'px-3.5' : 'px-[22px]'
+  const recorteNaUrl = useBuscaDoRecorte()
 
   return (
     <aside
@@ -126,7 +128,7 @@ export function TrilhoLateral({
             {paineis.map((painel) => (
               <Item
                 key={painel.slug}
-                para={`/painel/${painel.slug}`}
+                para={`/painel/${painel.slug}${recorteNaUrl}`}
                 icone={iconeDoPainel(painel.slug)}
                 nome={painel.nome}
                 recolhido={recolhido}
