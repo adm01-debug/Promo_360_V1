@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { ChipDeIcone } from './ChipDeIcone'
 import { Comparacao, type DadosDaComparacao } from './Comparacao'
 import { EstadoVazio } from './EstadoVazio'
-import { Icone } from './Icone'
 import type { NomeDoIcone } from './icones'
 import type { EstadoDoDado } from './estado'
 import { formatar, partesDoValor, percentual, type Formato } from './formato'
@@ -46,13 +45,13 @@ interface Propriedades {
   className?: string
 }
 
-function Valor({ texto, grande }: { texto: string; grande: boolean }) {
+function Valor({ texto }: { texto: string }) {
   const { prefixo, numero, unidade } = partesDoValor(texto)
   return (
-    <p className={`numero flex min-w-0 flex-wrap items-baseline gap-x-1.5 font-semibold text-texto ${grande ? 'text-numero-grande' : 'text-numero'}`}>
-      {prefixo && <span className="text-corpo font-medium text-suave">{prefixo}</span>}
+    <p className="numero flex min-w-0 flex-wrap items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
+      {prefixo && <span className="text-base font-normal text-suave">{prefixo}</span>}
       <span data-valor>{numero}</span>
-      {unidade && <span className="text-corpo font-medium text-suave">{unidade}</span>}
+      {unidade && <span className="text-base font-normal text-suave">{unidade}</span>}
     </p>
   )
 }
@@ -60,7 +59,19 @@ function Valor({ texto, grande }: { texto: string; grande: boolean }) {
 /** Estados em que o cartão guarda o lugar do gráfico: há o que esperar. Erro e falta de acesso não desenham nada. */
 const COM_LUGAR_RESERVADO = new Set(['sem-dado', 'aguardando-implantacao', 'historico-em-formacao'])
 
-/** O cartão dos números de entrada. Sem dado mostra a silhueta do gráfico em traço fantasma: nunca zero, nunca some. */
+/** Tamanho da silhueta de cada forma, no cartão de gráfico da primeira linha e nos demais. */
+function classeDaSilhueta(silhueta: TipoDeSilhueta, grande: boolean): string {
+  if (silhueta === 'anel' || silhueta === 'rosca') return grande ? 'h-40 w-40' : 'h-28 w-28'
+  if (silhueta === 'medidor') return grande ? 'h-[7.5rem] w-52' : 'h-24 w-40'
+  if (silhueta === 'barra-meta') return 'h-8 w-full'
+  return 'min-h-0 w-full flex-1'
+}
+
+/**
+ * O cartão dos números de entrada: título em cima, o número grande com a unidade pequena, a meta ao lado
+ * e o gráfico ocupando o resto do cartão. Sem dado mostra a silhueta do gráfico em traço fantasma:
+ * nunca zero, nunca some.
+ */
 export function CartaoNumero({
   codigo,
   rotulo,
@@ -86,22 +97,23 @@ export function CartaoNumero({
   const temValor = vazio === null && valor !== null
   const grande = tamanho === 'destaque'
   const reservado = !temValor && silhueta !== undefined && vazio !== null && COM_LUGAR_RESERVADO.has(vazio)
+  const redondo = silhueta === 'anel' || silhueta === 'rosca' || silhueta === 'medidor'
 
   return (
     <Superficie
       como="article"
+      respiro="normal"
       data-cartao-numero
       data-codigo={codigo}
       data-estado={temValor ? 'ok' : vazio}
-      className={`relative flex min-w-0 flex-col gap-4 ${
-        aoAbrir ? 'transition-shadow focus-within:shadow-sombra-2 hover:shadow-sombra-2' : ''
-      } ${className}`.trim()}
+      data-tamanho={tamanho}
+      className={`relative flex min-w-0 flex-col ${className}`.trim()}
     >
       {/* A largura que conta é a do cartão, não a da janela: estreito, o minigráfico desce para baixo do texto. */}
-      <div data-cabecalho className="flex flex-wrap items-start gap-3 [container-type:inline-size]">
-        <ChipDeIcone icone={icone} tamanho={grande ? 'grande' : 'medio'} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h3 className={`font-medium text-suave ${grande ? 'text-corpo' : 'text-legenda'}`}>
+      <div data-cabecalho className="flex flex-wrap items-start gap-x-2.5 gap-y-2 [container-type:inline-size]">
+        {!grande && <ChipDeIcone icone={icone} tamanho="medio" className="shrink-0" />}
+        <div className="flex min-h-9 min-w-0 flex-1 items-center">
+          <h3 className="text-titulo font-semibold text-texto">
             {aoAbrir ? (
               <button
                 type="button"
@@ -119,80 +131,74 @@ export function CartaoNumero({
               </span>
             )}
           </h3>
-          {temValor ? (
-            <>
-              <Valor texto={formatar(valor, formato)} grande={grande} />
-              {mediana != null && (
-                <p className="text-legenda text-suave">
-                  mediana <span className="numero font-medium text-texto">{formatar(mediana, formato)}</span>
-                </p>
-              )}
-              {comparacao && <Comparacao {...comparacao} />}
-            </>
-          ) : (
-            <EstadoVazio tipo={vazio ?? 'sem-dado'} tamanho={reservado ? 'marca' : 'cartao'} />
-          )}
-          {legenda && !temValor && <p className={`text-legenda text-suave ${reservado ? 'line-clamp-3' : ''}`}>{legenda}</p>}
         </div>
         {temValor && miniatura && (
           <div
             data-miniatura
-            className="shrink-0 basis-full pl-[3.25rem] [@container(min-width:19rem)]:basis-auto [@container(min-width:19rem)]:self-center [@container(min-width:19rem)]:pl-0"
+            className="shrink-0 basis-full [@container(min-width:19rem)]:basis-auto [@container(min-width:19rem)]:self-center"
           >
             <div className="w-24">{miniatura}</div>
           </div>
         )}
       </div>
 
-      {legenda && temValor && <p className="line-clamp-2 text-legenda text-suave">{legenda}</p>}
+      {temValor ? (
+        <div className="flex items-start justify-between gap-4 pt-3">
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <Valor texto={formatar(valor, formato)} />
+            {mediana != null && (
+              <p className="text-rotulo text-suave">
+                mediana <span className="numero font-medium text-texto">{formatar(mediana, formato)}</span>
+              </p>
+            )}
+            {comparacao && <Comparacao {...comparacao} />}
+          </div>
+          {meta && (
+            <div className="flex shrink-0 items-stretch gap-4">
+              <span aria-hidden="true" className="w-px bg-borda" />
+              <p data-meta className="flex flex-col gap-1 text-rotulo text-suave">
+                <span>Meta</span>
+                {meta === 'sua-meta' ? (
+                  <span className="font-semibold text-cinza-texto">{SUA_META}</span>
+                ) : (
+                  <>
+                    <span className="numero text-[1.375rem] font-semibold leading-none text-texto">{formatar(meta.alvo, formato)}</span>
+                    {meta.atingido !== null && <span className="numero">{percentual(meta.atingido, 0)} atingido</span>}
+                  </>
+                )}
+              </p>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="pt-3">
+          <EstadoVazio tipo={vazio ?? 'sem-dado'} tamanho={reservado ? 'marca' : 'cartao'} />
+        </div>
+      )}
 
+      {legenda && (!temValor || grande) && (
+        <p className={`pt-2 text-rotulo leading-snug text-suave ${temValor ? 'line-clamp-2' : reservado ? 'line-clamp-3' : ''}`.trim()}>{legenda}</p>
+      )}
+
+      {/* O gráfico ocupa o que sobra do cartão. */}
       {temValor && grafico && (
-        <div data-grafico className="mt-auto">
+        <div data-grafico className={`flex flex-1 flex-col justify-end pt-4 ${grande ? 'min-h-[150px]' : 'min-h-[112px]'}`}>
           {grafico}
         </div>
       )}
 
       {reservado && silhueta && (
-        <div data-lugar-reservado className={`flex flex-col items-center justify-end gap-4 ${grande ? 'min-h-40 flex-1' : 'mt-auto min-h-16'}`}>
-          {/* No cartão grande a barra contra a meta vem com a linha do período por cima. */}
-          {grande && silhueta === 'barra-meta' && <Silhueta tipo="linha" className="min-h-24 w-full flex-1" />}
-          <Silhueta
-            tipo={silhueta}
-            className={
-              silhueta === 'anel' || silhueta === 'rosca'
-                ? grande
-                  ? 'h-40 w-40'
-                  : 'h-16 w-16'
-                : silhueta === 'medidor'
-                  ? grande
-                    ? 'h-32 w-56'
-                    : 'h-16 w-28'
-                  : silhueta === 'barra-meta'
-                    ? 'h-10 w-full'
-                    : grande
-                      ? 'max-h-56 min-h-32 w-full flex-1'
-                      : 'h-16 w-full'
-            }
-          />
+        <div
+          data-lugar-reservado
+          className={`flex flex-1 flex-col gap-3 pt-4 ${redondo ? 'items-center justify-center' : 'justify-end'} ${grande ? 'min-h-[150px]' : 'min-h-[112px]'}`}
+        >
+          {/* A barra contra a meta vem com a linha do período por cima. */}
+          {silhueta === 'barra-meta' && <Silhueta tipo="linha" className="min-h-0 w-full flex-1" />}
+          <Silhueta tipo={silhueta} className={classeDaSilhueta(silhueta, grande)} />
         </div>
       )}
 
-      {temValor && meta && (
-        <p data-meta className="flex flex-wrap items-center gap-x-2 text-legenda text-suave">
-          <Icone nome="meta" tamanho={16} />
-          <span>Meta</span>
-          {meta === 'sua-meta' ? (
-            <span className="font-semibold text-cinza-texto">{SUA_META}</span>
-          ) : (
-            <>
-              <span className="numero font-medium text-texto">{formatar(meta.alvo, formato)}</span>
-              {meta.atingido !== null && <span className="numero">· {percentual(meta.atingido, 0)} atingido</span>}
-            </>
-          )}
-        </p>
-      )}
-
-      <div className={`flex items-center justify-between gap-3 border-t border-borda pt-3 ${(temValor && grafico) || reservado ? '' : 'mt-auto'}`}>
+      <div className={`mt-4 flex items-center justify-between gap-3 border-t border-borda pt-3 ${(temValor && grafico) || reservado ? '' : 'mt-auto'}`}>
         <SeloOrigem {...origem} prevista={fontePrevista} className="min-w-0" />
         {deExemplo && temValor && <MarcaDeExemplo />}
       </div>

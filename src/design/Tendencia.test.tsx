@@ -24,13 +24,13 @@ describe('Tendencia', () => {
   it('ponto isolado entre dois buracos vira um ponto, não uma linha', () => {
     const { container } = render(<Tendencia rotulo="Série" pontos={serie([1, 2, null, 4, null, 6, 7])} />)
     expect(container.querySelectorAll('path[data-traco]')).toHaveLength(2)
-    expect(container.querySelectorAll('circle[data-ponto-solto]')).toHaveLength(1)
+    expect(container.querySelectorAll('[data-ponto-solto]')).toHaveLength(1)
   })
 
   it('série curta mostra "histórico em formação"', () => {
     const { container } = render(<Tendencia rotulo="Série" pontos={serie([1, null, 3])} minimoDePontos={7} />)
     expect(screen.getByText('histórico em formação')).toBeTruthy()
-    expect(container.querySelector('svg[data-tendencia]')).toBeNull()
+    expect(container.querySelector('[data-tendencia]')).toBeNull()
     cleanup()
     render(<Tendencia rotulo="Série" pontos={[]} />)
     expect(screen.getByText('histórico em formação')).toBeTruthy()
@@ -46,17 +46,19 @@ describe('Tendencia', () => {
 
   it('variante de barras desenha uma barra por ponto com valor', () => {
     const { container } = render(<Tendencia rotulo="Série" variante="barras" pontos={serie([1, null, 3, 4])} />)
-    expect(container.querySelectorAll('rect[data-barra]')).toHaveLength(3)
+    expect(container.querySelectorAll('[data-barra]')).toHaveLength(3)
   })
 })
 
 describe('tema dos gráficos', () => {
+  // Grade, rótulo flutuante e área agora saem de tokens que já mudam com o tema (`--grade`, `--bolha`):
+  // o que difere aqui é o brilho e os tons neutros.
   it('devolve valores diferentes no claro e no escuro', () => {
     const claro = temaDosGraficos('claro')
     const escuro = temaDosGraficos('escuro')
-    expect(claro.grade).not.toBe(escuro.grade)
-    expect(claro.dica.fundo).not.toBe(escuro.dica.fundo)
-    expect(claro.areaOpacidade).not.toBe(escuro.areaOpacidade)
+    expect(claro.neutros).not.toEqual(escuro.neutros)
+    expect(claro.grade).toBe('var(--grade)')
+    expect(claro.dica.fundo).toContain('var(--bolha)')
     expect(claro.brilho).toBe(false)
     expect(escuro.brilho).toBe(true)
   })

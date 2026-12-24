@@ -58,3 +58,28 @@ export function caminhoDaArea(pontos: readonly PontoNaTela[], base: number): str
   if (!primeiro || !ultimo) return ''
   return `${caminhoDaLinha(pontos)} L${arredondar(ultimo.x)} ${base} L${arredondar(primeiro.x)} ${base} Z`
 }
+
+/** Linha suave entre os pontos: cada trecho é uma curva com as alças na horizontal (não passa do ponto). */
+export const caminhoSuave = (pontos: readonly PontoNaTela[]): string =>
+  pontos
+    .map((p, i) => {
+      const anterior = pontos[i - 1]
+      if (!anterior) return `M${arredondar(p.x)} ${arredondar(p.y)}`
+      const meio = arredondar((anterior.x + p.x) / 2)
+      return `C${meio} ${arredondar(anterior.y)} ${meio} ${arredondar(p.y)} ${arredondar(p.x)} ${arredondar(p.y)}`
+    })
+    .join(' ')
+
+export function caminhoDaAreaSuave(pontos: readonly PontoNaTela[], base: number): string {
+  const primeiro = pontos[0]
+  const ultimo = pontos[pontos.length - 1]
+  if (!primeiro || !ultimo) return ''
+  return `${caminhoSuave(pontos)} L${arredondar(ultimo.x)} ${base} L${arredondar(primeiro.x)} ${base} Z`
+}
+
+/** Trecho de circunferência para `stroke-dasharray`: quanto pintar e a volta inteira. */
+export function tracoDoArco(raio: number, parte: number, fracaoDaVolta = 1): string {
+  const volta = 2 * Math.PI * raio
+  const limitada = Math.min(1, Math.max(0, Number.isFinite(parte) ? parte : 0))
+  return `${arredondar(limitada * volta * fracaoDaVolta)} ${arredondar(volta)}`
+}

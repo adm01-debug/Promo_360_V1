@@ -294,7 +294,7 @@ const CENAS: Record<string, ReactElement> = {
   ),
   Topo: (
     <MemoryRouter initialEntries={['/painel/pessoas?setor=Setor%20A&pessoa=Pessoa%20A']}>
-      <Topo aoSair={nada} trilhoRecolhido={false} aoAlternarTrilho={nada} paineis={PAINEIS} />
+      <Topo trilhoRecolhido={false} aoAlternarTrilho={nada} paineis={PAINEIS} />
     </MemoryRouter>
   ),
 }

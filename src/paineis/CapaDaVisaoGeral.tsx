@@ -31,8 +31,8 @@ function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; esta
   const vazio = vazioDoEstado(props.estado)
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-3">
-        <ChipDeIcone icone={props.icone} tamanho="pequeno" />
+      <div className="flex items-center gap-2.5">
+        <ChipDeIcone icone={props.icone} tamanho="medio" />
         <h2 id={props.id} className="text-titulo font-semibold">
           {props.titulo}
         </h2>
@@ -51,64 +51,67 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
   const jornada = exemplo?.jornadaDeExemplo(etapas.length)
 
   return (
-    <div data-capa className="grid gap-4 xl:grid-cols-12">
-      <Superficie como="section" aria-labelledby="capa-mes" className="flex flex-col gap-6 xl:col-span-5">
-        <Cabecalho id="capa-mes" icone="dinheiro" titulo={TITULO_DO_MES} estado={estado} deExemplo={exemplo !== null} />
-        <BarraDeMeta
-          rotulo={TITULO_DO_MES}
-          partes={[
-            { rotulo: 'Faturado', valor: mes?.faturado ?? null },
-            { rotulo: 'Já garantido', valor: mes?.garantido ?? null },
-            { rotulo: 'Previsto', valor: mes?.previsto ?? null },
-          ]}
-          meta={mes?.meta ?? null}
-          estado={efetivo}
-        />
-        {/* O dia a dia do mês, por baixo da barra. */}
-        <div className="mt-auto flex min-h-24 flex-1 flex-col justify-end gap-3">
-          {exemplo && mes ? (
-            <Tendencia pontos={exemplo.serieDeExemplo('dia-a-dia-do-mes', 23, mes.faturado / 12)} rotulo="Faturado por dia" formato="moeda-curta" variante="barras" largura={420} altura={110} />
-          ) : (
-            <>
-              <Silhueta tipo="barras" className="min-h-20 w-full flex-1" />
-              <p className="text-legenda text-suave">{LUGAR_RESERVADO}</p>
-            </>
-          )}
-        </div>
-      </Superficie>
+    <div data-capa className="contents">
+      <div className="grade-3">
+        <Superficie como="section" aria-labelledby="capa-mes" className="flex flex-col gap-4">
+          <Cabecalho id="capa-mes" icone="dinheiro" titulo={TITULO_DO_MES} estado={estado} deExemplo={exemplo !== null} />
+          <BarraDeMeta
+            rotulo={TITULO_DO_MES}
+            forma="rosca"
+            partes={[
+              { rotulo: 'Faturado', valor: mes?.faturado ?? null },
+              { rotulo: 'Já garantido', valor: mes?.garantido ?? null },
+              { rotulo: 'Previsto', valor: mes?.previsto ?? null },
+            ]}
+            meta={mes?.meta ?? null}
+            estado={efetivo}
+          />
+          {/* O dia a dia do mês, por baixo da rosca. */}
+          <div className="relative mt-auto flex min-h-[72px] flex-1 flex-col justify-end gap-2">
+            {exemplo && mes ? (
+              <Tendencia pontos={exemplo.serieDeExemplo('dia-a-dia-do-mes', 23, mes.faturado / 12)} rotulo="Faturado por dia" formato="moeda-curta" variante="barras" preencher grade />
+            ) : (
+              <>
+                <Silhueta tipo="barras" className="min-h-14 w-full flex-1" />
+                <p className="text-legenda text-suave">{LUGAR_RESERVADO}</p>
+              </>
+            )}
+          </div>
+        </Superficie>
 
-      <Superficie como="section" aria-labelledby="capa-areas" className="flex flex-col gap-4 xl:col-span-7">
-        <Cabecalho id="capa-areas" icone="visao-geral" titulo={TITULO_DAS_AREAS} estado={estado} deExemplo={exemplo !== null} />
-        <ul data-areas className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {areas.map((area) => (
-            <li key={area.slug}>
-              <Link
-                to={`/painel/${area.slug}`}
-                data-area={area.slug}
-                className="group flex min-h-[5.25rem] flex-col justify-between gap-3 rounded-controle border border-borda bg-relevo/60 p-3 hover:border-destaque/50 hover:bg-relevo"
-              >
-                <span className="flex items-center justify-between gap-2">
-                  <ChipDeIcone icone={iconeDoPainel(area.slug)} tamanho="pequeno" />
-                  <Semaforo cor={exemplo?.semaforoDeExemplo(area.slug)} />
-                </span>
-                <span className="flex items-center justify-between gap-1 text-corpo font-semibold">
-                  <span className="min-w-0 truncate">{area.nome}</span>
-                  <span className="shrink-0 text-suave group-hover:text-destaque-texto">
-                    <Icone nome="direita" tamanho={16} />
+        <Superficie como="section" aria-labelledby="capa-areas" className="flex flex-col gap-3">
+          <Cabecalho id="capa-areas" icone="visao-geral" titulo={TITULO_DAS_AREAS} estado={estado} deExemplo={exemplo !== null} />
+          <ul data-areas className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {areas.map((area) => (
+              <li key={area.slug} className="flex">
+                <Link
+                  to={`/painel/${area.slug}`}
+                  data-area={area.slug}
+                  className="linha-de-lista group flex min-h-[5.25rem] flex-1 flex-col justify-between gap-3 p-2.5 hover:bg-realce"
+                >
+                  <span className="flex items-center justify-between gap-2">
+                    <ChipDeIcone icone={iconeDoPainel(area.slug)} tamanho="medio" />
+                    <Semaforo cor={exemplo?.semaforoDeExemplo(area.slug)} />
                   </span>
-                  <span className="sr-only">
-                    {' '}
-                    — {ABRIR_O_PAINEL} {area.nome}
+                  <span className="flex items-center justify-between gap-1 px-1 text-[0.90625rem] font-medium leading-tight">
+                    <span className="min-w-0 truncate">{area.nome}</span>
+                    <span className="shrink-0 text-suave group-hover:text-destaque-texto">
+                      <Icone nome="direita" tamanho={16} />
+                    </span>
+                    <span className="sr-only">
+                      {' '}
+                      — {ABRIR_O_PAINEL} {area.nome}
+                    </span>
                   </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Superficie>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Superficie>
+      </div>
 
       {etapas.length > 0 && (
-        <Superficie como="section" aria-labelledby="capa-jornada" className="flex flex-col gap-4 xl:col-span-12">
+        <Superficie como="section" aria-labelledby="capa-jornada" className="flex flex-col gap-4">
           <Cabecalho id="capa-jornada" icone="jornada" titulo={TITULO_DA_JORNADA} estado={estado} deExemplo={exemplo !== null} />
           <TrilhaDeEtapas
             rotulo={TITULO_DA_JORNADA}
