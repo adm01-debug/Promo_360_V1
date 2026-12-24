@@ -3,7 +3,7 @@
 -- Segunda 04/01/2027, 10h de São Paulo (horário útil).
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(17);
+select plan(16);
 delete from alerta.atencao; delete from alerta.condicao_pendente; delete from alerta.ocorrencia; delete from alerta.entrega;
 delete from medida.serie_diaria; delete from medida.valor_atual;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
@@ -58,6 +58,7 @@ update alerta.regra set indicador = null where codigo not in (select regra from 
 select is((select count(*)::integer from caso c join alerta.regra r on r.codigo = c.regra and r.indicador = c.indicador), 40,
           'as 40 regras apontam para o indicador esperado');
 
+insert into nucleo.pessoa_ref (chave_dp, nome_exibicao, sistema_origem) values ('dp-teste-117', 'Personagem Fictício 117', 'teste');
 create temp table t as
   select medida.obter_recorte() as recorte, medida.obter_recorte(p_pessoa => 'dp-teste-117') as pessoa;
 -- Grava a leitura do indicador no período que a regra lê (agora, semana ou mês).
@@ -121,7 +122,8 @@ select is((select count(*)::integer from alerta.ocorrencia o join alerta.regra r
 
 -- Com a chave ligada (só neste teste), a regra de pessoa abre, ainda em silêncio.
 select set_config('p360.motivo', 'teste 117', true);
-update config.chave set ligada = true where codigo = 'tempo_fora_por_pessoa';
+update config.chave set ligada = true, parecer_referencia = 'teste', parecer_data = date '2027-01-01', parecer_autor = 'teste',
+  termo_ciencia_referencia = 'teste', termo_ciencia_data = date '2027-01-01' where codigo = 'tempo_fora_por_pessoa';
 select alerta.avaliar(timestamptz '2027-01-04 22:01-03');
 select is((select estado from alerta.ocorrencia where regra = 'A-P12-G5-01' and encerrada_em is null), 'silencio', 'pessoa: com a chave, abre em silêncio');
 select is((select count(*)::integer from alerta.entrega), 0, 'e continua sem aviso na fila');
