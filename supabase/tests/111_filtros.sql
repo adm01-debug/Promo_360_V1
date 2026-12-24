@@ -96,8 +96,17 @@ select is((select count(*)::integer from api.opcoes_filtro(11, 'pessoa')), 0, 'e
 select teste.sair();
 
 -- O motor mantém as dimensões separadas ao consolidar e a repetição de itens antigos não muda.
-select is(ingestao.recorte_resolvido('{"setor":"s"}', 'simulador') ?| array['unidade', 'canal'], false, 'recorte antigo resolve igual a antes');
-select is(ingestao.recorte_resolvido('{"canal":"whatsapp"}', 'simulador') ->> 'canal', 'whatsapp', 'dimensão nova passa adiante');
+select is(ingestao.recorte_resolvido('simulador', '{"setor":"s"}') ?| array['unidade', 'canal'], false, 'recorte antigo resolve igual a antes');
+select is(ingestao.recorte_resolvido('simulador', '{"canal":"whatsapp"}') ->> 'canal', 'whatsapp', 'dimensão nova passa adiante');
+
+select pg_temp.gravar(v, medida.obter_recorte(p_setor => 'setor-ficticio', p_pessoa => p, p_extras => '{"rota":"norte"}'))
+from (values ('dp-ficticio-leitor_sem', 2), ('dp-ficticio-leitor_com', 5)) x (p, v);
+select medida.consolidar('-infinity');
+select is((select v.valor::int from medida.valor_atual v join medida.recorte r on r.id = v.recorte_id
+           where v.indicador = 'P07.E.01' and v.periodo_tipo = 'mes' and r.nivel = 'empresa' and r.extras = '{"rota":"norte"}'), 7, 'consolidado por rota: total próprio da rota');
+select is((select v.valor::int from medida.valor_atual v join medida.recorte r on r.id = v.recorte_id
+           where v.indicador = 'P07.E.01' and v.periodo_tipo = 'mes' and r.nivel = 'empresa' and r.extras = '{}' and r.unidade is null and r.cliente is null and r.ramo is null and r.produto is null), 100,
+          'e o total geral, que veio da fonte, não soma o detalhamento');
 
 select * from finish();
 rollback;
