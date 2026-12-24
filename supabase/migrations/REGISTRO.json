@@ -370,6 +370,13 @@
       "lote": "F4-2",
       "etapa": "094",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101300_alerta_ocorrencia.sql",
+      "md5": "d99d9ce3d6421a04ba11d0a71f93cc7d",
+      "lote": "F4-2",
+      "etapa": "095",
+      "aplicada_em_producao": null
     }
   ]
 }
