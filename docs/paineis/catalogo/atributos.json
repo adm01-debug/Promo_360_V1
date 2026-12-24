@@ -114,6 +114,18 @@
       "sentido": "menor_melhor",
       "fonte": "promo360",
       "tipo_agregacao": "contagem"
+    },
+    "P13.F2.I08": {
+      "unidade": "alertas",
+      "sentido": "menor_melhor",
+      "fonte": "promo360",
+      "tipo_agregacao": "contagem"
+    },
+    "P13.F2.I09": {
+      "unidade": "h",
+      "sentido": "menor_melhor",
+      "fonte": "promo360",
+      "tipo_agregacao": "ultimo_valor"
     }
   },
   "alertas": {

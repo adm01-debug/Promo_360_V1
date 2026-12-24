@@ -9,7 +9,12 @@
 
 create table alerta.entrega (
   id bigint generated always as identity primary key,
-  ocorrencia bigint not null references alerta.ocorrencia (id) on delete cascade,
+  -- 'alerta' = aviso crítico de uma ocorrência; os demais são avisos montados pelas rotinas (etapas 102 a 104).
+  tipo text not null default 'alerta' check (tipo in ('alerta', 'resumo', 'lista_presenca', 'vigia')),
+  ocorrencia bigint references alerta.ocorrencia (id) on delete cascade,
+  -- Dia de referência e conteúdo (só números e códigos) dos avisos que não são de ocorrência.
+  dia date,
+  carga jsonb,
   destinatario uuid references nucleo.pessoa_ref (id),
   papel text,
   canal text not null check (canal in ('whatsapp', 'email')),
@@ -24,10 +29,11 @@ create table alerta.entrega (
   ninguem_viu boolean not null default false,
   erro text check (char_length(erro) <= 200),
   criada_em timestamptz not null default clock_timestamp(),
-  constraint entrega_unica unique nulls not distinct (ocorrencia, destinatario, papel, canal),
+  constraint entrega_unica unique nulls not distinct (tipo, ocorrencia, dia, destinatario, papel, canal),
+  constraint entrega_alerta_tem_ocorrencia check ((tipo = 'alerta') = (ocorrencia is not null)),
   constraint entrega_sem_destinatario_coerente check ((estado = 'sem_destinatario') = (destinatario is null))
 );
-comment on table alerta.entrega is 'Fila de avisos: uma linha por ocorrência crítica e destinatário (chave do núcleo). Não guarda telefone nem e-mail; o endereço é resolvido na hora do envio pela porta do Zapp.';
+comment on table alerta.entrega is 'Fila de avisos: uma linha por aviso (ocorrência crítica, resumo, lista de presença ou vigia) e destinatário (chave do núcleo). Não guarda telefone nem e-mail; o endereço é resolvido na hora do envio pela porta do Zapp.';
 create index entrega_a_enviar on alerta.entrega (proxima_tentativa_em) where estado in ('pendente', 'falhou', 'aguardando_porta');
 create index entrega_ocorrencia on alerta.entrega (ocorrencia);
 
@@ -111,7 +117,8 @@ begin
   on conflict on constraint entrega_unica do nothing;
   get diagnostics v_n = row_count;
   if v_n = 0 then
-    insert into alerta.entrega (ocorrencia, canal, estado) values (p_ocorrencia, 'whatsapp', 'sem_destinatario');
+    insert into alerta.entrega (ocorrencia, canal, estado) values (p_ocorrencia, 'whatsapp', 'sem_destinatario')
+    on conflict on constraint entrega_unica do nothing;
     v_n := 1;
   end if;
   return v_n;

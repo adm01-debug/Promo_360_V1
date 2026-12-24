@@ -289,7 +289,7 @@
     },
     {
       "nome": "20261225100100_carga_catalogo_indicadores.sql",
-      "md5": "d92c4f566bca76a315fb6c40fda603ba",
+      "md5": "5232fc2e2fa604847f9d86d2e77a706e",
       "lote": "F4-1",
       "etapa": "085",
       "aplicada_em_producao": null
@@ -373,7 +373,7 @@
     },
     {
       "nome": "20261225101300_alerta_ocorrencia.sql",
-      "md5": "d99d9ce3d6421a04ba11d0a71f93cc7d",
+      "md5": "42d482bba4c911ac4f63b6851c4a4658",
       "lote": "F4-2",
       "etapa": "095",
       "aplicada_em_producao": null
@@ -401,16 +401,23 @@
     },
     {
       "nome": "20261225101700_alerta_atencao.sql",
-      "md5": "9b25d50c5d6c5e677c5d47e161cc4247",
+      "md5": "6cb9b590c08a89af0f6eb0599ded3171",
       "lote": "F4-2",
       "etapa": "099",
       "aplicada_em_producao": null
     },
     {
       "nome": "20261225101800_alerta_entrega.sql",
-      "md5": "1774687282ca4ed72ba546afefdb8ae2",
+      "md5": "b6bc90f1b580f17768ae239bc04d9c09",
       "lote": "F4-2",
       "etapa": "100",
+      "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261225101900_alerta_despacho.sql",
+      "md5": "92ea197354a043e5097c358b7eadb71d",
+      "lote": "F4-3",
+      "etapa": "101",
       "aplicada_em_producao": null
     }
   ]

@@ -34,8 +34,8 @@ create table alerta.ocorrencia (
   segundo_sinal_estado text check (segundo_sinal_estado in ('confirmado', 'nao_encontrado', 'aguardando_implantacao', 'nao_mapeado')),
   -- Etapa 097: contexto que explica a ausência (nunca o motivo de um afastamento).
   suprimida_por text check (suprimida_por in ('saida_curta', 'fora_da_escala', 'feriado', 'afastamento', 'intervalo', 'pausa_prevista', 'borda_da_escala')),
-  -- Etapa 105: desfecho dado por quem tratou.
-  desfecho text check (desfecho in ('procedente', 'falso', 'sem_acao')),
+  -- Etapa 105: desfecho apurado no sistema dono e lido da fonte (ninguém o digita aqui).
+  desfecho text check (desfecho in ('confirmado', 'erro_de_processo', 'descartado', 'inconclusivo')),
   desfecho_em timestamptz
 );
 comment on table alerta.ocorrencia is 'Uma linha por condição de alerta aberta (regra × recorte), com valor observado, limite usado, gravidade, estado e fonte. Não guarda motivo de afastamento nem dado pessoal além do recorte.';
