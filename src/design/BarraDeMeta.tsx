@@ -23,8 +23,8 @@ interface Propriedades {
 }
 
 /** Tom de cada parte, da mais firme à mais incerta; a última (previsão) é hachurada. */
-const TOM = ['bg-destaque', 'bg-destaque/55', 'faixa-prevista'] as const
-const PONTO = ['bg-destaque', 'bg-destaque/55', 'faixa-prevista'] as const
+const TOM = ['bg-barra', 'bg-destaque/55', 'faixa-prevista'] as const
+const PONTO = ['bg-barra', 'bg-destaque/55', 'faixa-prevista'] as const
 
 /** Barra (ou rosca) de partes somadas contra a meta. Sem dado, guarda o lugar em traço fantasma: os nomes ficam, os valores não. */
 export function BarraDeMeta({ rotulo, partes, meta, formato = 'moeda-curta', estado, forma = 'barra' }: Propriedades) {

@@ -29,6 +29,7 @@ const CORES = [
   'destaque-lima',
   'destaque-verde',
   'destaque-suave',
+  'barra',
   'ambar',
   'foco',
   'serie-1',
