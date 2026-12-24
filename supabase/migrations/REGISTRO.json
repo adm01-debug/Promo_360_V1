@@ -468,6 +468,13 @@
       "lote": "F4-6",
       "etapa": "087",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20261227000100_medida_periodos.sql",
+      "md5": "37a6cd83e85c9d6af424a485c4665c63",
+      "lote": "F4-6",
+      "etapa": "091",
+      "aplicada_em_producao": null
     }
   ]
 }
