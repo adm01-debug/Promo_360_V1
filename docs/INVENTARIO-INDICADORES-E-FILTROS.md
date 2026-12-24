@@ -229,7 +229,7 @@ Há lista, não só menção: **109 linhas** nas fichas (`docs/paineis/fichas/NN
 
 - Meta: `[SUA META]` = em branco por decisão sua, para fixar depois de 3 meses de medição. Metas já escritas: orçamento em 8 horas úteis, conversão acima de 30%, ciclo de 5 a 7 dias, vendedor R$ 400 mil e 30 pedidos/mês, crédito em 2 horas úteis, perda de gravação até 2%.
 - Aprovação: você aprovou o formato (Q22, "agora ficou top") e as fichas em bloco ("1", 23/12 15:10). **Nenhum OKR foi aprovado um a um.**
-- Na tela: não aparecem (nenhum arquivo de tela lê o campo `okrs`). No banco há tabela de metas (`config.meta`), sem carga e sem tela.
+- Na tela: cada painel mostra os seus objetivos e resultados-chave, com [SUA META] em cinza. Meta numérica e percentual atingido só nos três resultados-chave com meta já escrita e indicador de mesmo nome (`config.okr_meta`, depois de aplicada a migration 20261229). Ainda não há tela para preencher meta (etapa 228).
 
 ### 1. Visão geral (4)
 - Entregar todo pedido antes do evento do cliente: entregas no prazo em [SUA META]% dos pedidos; tempo total do pedido em [SUA META] dias; pedidos em 'entrega em risco' em [SUA META] por mês.

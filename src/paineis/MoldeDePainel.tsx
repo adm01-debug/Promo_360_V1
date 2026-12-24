@@ -12,6 +12,7 @@ import { situacaoDaAtencao, useAtencao } from '../dados/useAtencao'
 import { useEntrada } from '../dados/useEntrada'
 import { temBanco, ultimaBoaDeQuemFalhou } from '../dados/leituraDoMotor'
 import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
+import { useMetasOkr, type MetaDoOkr } from '../dados/useMetasOkr'
 import { recorteNoPainel, temFiltro, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
 import { CartaoNumero, Valor } from '../design/CartaoNumero'
@@ -39,10 +40,12 @@ import { useExemplo, type Exemplo } from '../exemplo/contexto'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
-import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo, type ContextoDaLeitura } from './dadosReais'
+import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo, type ContextoDaLeitura, type NumeroNaTela } from './dadosReais'
 import { AvisoDosNumeros } from './AvisoDosNumeros'
 import { PessoasDoPainel } from './PessoasDoPainel'
 import { gruposDeAlerta, PAINEIS, separarIndicador, type Familia, type Ficha, type NumeroDeEntrada, type PainelDoCatalogo } from './fichas'
+import { comMetaDoOkr } from './metasDoOkr'
+import { OkrsDoPainel } from './OkrsDoPainel'
 import { fontePrevista, naturezaDoNumero, silhuetaDoNumero } from './natureza'
 import {
   contagemDeAlertas,
@@ -54,11 +57,13 @@ import {
   NOTA_DAS_FAMILIAS,
   NOTA_DO_ESTADO,
   NOTA_DOS_ALERTAS,
+  NOTA_DOS_OKRS,
   SEM_ALERTA_PREVISTO,
   SOBRE_O_PAINEL,
   TITULO_DA_ENTRADA,
   TITULO_DAS_FAMILIAS,
   TITULO_DOS_ALERTAS,
+  TITULO_DOS_OKRS,
   VER_SO_OS_PRIMEIROS,
   verTodos,
 } from './textos'
@@ -144,6 +149,8 @@ function FamiliaDeIndicadores(props: {
   /** Números lidos do motor, por código. Vazio no modo de exemplo e enquanto não há leitura. */
   reais: ReadonlyMap<string, NumeroDoPainel>
   leitura: ContextoDaLeitura
+  /** Metas escritas nos OKRs; vazio com filtro ou outro período. */
+  metasDoOkr: readonly MetaDoOkr[]
   aoAbrir: (codigo: string) => void
 }) {
   const exemplo = useExemplo()
@@ -157,7 +164,7 @@ function FamiliaDeIndicadores(props: {
       return { codigo, ...partes, valor: dado.valor, formato: dado.formato, comparacao: dado.comparacao, meta: 'sua-meta', tendencia: dado.serie, origem: dado.origem, estado: 'ok' }
     }
     const real = props.reais.get(codigo)
-    return real ? { codigo, ...partes, ...numeroNaTela(real, props.leitura) } : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
+    return real ? { codigo, ...partes, ...comMetaDoOkr(numeroNaTela(real, props.leitura), codigo, props.metasDoOkr) } : { codigo, ...partes, valor: null, formato: 'inteiro', meta: 'sua-meta', estado: props.estado }
   })
 
   return (
@@ -202,12 +209,16 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   const indicadoresLidos = useIndicadores(ficha.n, aoVivo, recorte)
   const atencaoLida = useAtencao(aoVivo && ficha.n === 1)
   const alertasLidos = useAlertas(ficha.n, aoVivo && ficha.n !== 1)
+  const metasLidas = useMetasOkr(ficha.n, aoVivo && temBanco)
   const entradaReal = useMemo(() => porCodigo(aoVivo ? entradaLida.dados : []), [aoVivo, entradaLida.dados])
   const indicadoresReais = useMemo(() => porCodigo(aoVivo ? indicadoresLidos.dados : []), [aoVivo, indicadoresLidos.dados])
   // O que aparece no lugar do número que não veio: carregando, erro, sem acesso ou o estado do painel.
   const semEntrada = aoVivo ? estadoSemNumero(entradaLida.situacao, estado, temBanco) : estado
   const semDetalhe = aoVivo ? estadoSemNumero(indicadoresLidos.situacao, estado, temBanco) : estado
   const periodoEncerrado = recorte.periodo === 'mes-anterior'
+  // A meta escrita no OKR é do total da empresa no mês corrente: com filtro ou outro período, não compara.
+  const comparavel = !temFiltro(recorte) && recorte.periodo === 'este-mes'
+  const metasDoOkr = aoVivo && comparavel ? metasLidas.dados : []
   const leituraDaEntrada = { periodoEncerrado, semAtualizacaoDesde: ultimaBoaDeQuemFalhou(entradaLida) }
   const leituraDoDetalhe = { periodoEncerrado, semAtualizacaoDesde: ultimaBoaDeQuemFalhou(indicadoresLidos) }
   // Releitura que falha mantém o que a última boa mostrava, com a marca; primeira que falha é erro.
@@ -246,17 +257,25 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     }
     const lido = (entrada >= 0 ? entradaReal : indicadoresReais).get(codigo)
     if (!lido) return null
-    const real = numeroNaTela(lido, entrada >= 0 ? leituraDaEntrada : leituraDoDetalhe)
+    const real = comMetaDoOkr(numeroNaTela(lido, entrada >= 0 ? leituraDaEntrada : leituraDoDetalhe), codigo, metasDoOkr)
     return real.estado === 'ok' && real.valor !== null ? { ...real, deExemplo: false } : null
   }
   const aberto = detalhe ? numeroDaGaveta(detalhe.codigo) : null
+
+  /** O número que o painel já leu, para a linha do OKR: o de entrada ou o do detalhe. */
+  function numeroDoOkr(codigo: string): NumeroNaTela | null {
+    const entrada = entradaReal.get(codigo)
+    if (entrada) return numeroNaTela(entrada, leituraDaEntrada)
+    const detalhe = indicadoresReais.get(codigo)
+    return detalhe ? numeroNaTela(detalhe, leituraDoDetalhe) : null
+  }
 
   const cartao = (numero: NumeroDeEntrada, i: number, grande: boolean) => {
     const codigo = codigoDaEntrada(ficha.n, i)
     const silhueta = silhuetaDoNumero(numero.nome)
     const desenhos = exemplo ? desenhosDoNumero(exemplo, codigo, numero, silhueta, grande) : null
     const lido = entradaReal.get(codigo)
-    const real = lido ? numeroNaTela(lido, leituraDaEntrada) : null
+    const real = lido ? comMetaDoOkr(numeroNaTela(lido, leituraDaEntrada), codigo, metasDoOkr) : null
     return (
       <CartaoNumero
         key={codigo}
@@ -403,6 +422,16 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
           />
         </div>
 
+        <Secao id={`okrs-${ficha.n}`} titulo={TITULO_DOS_OKRS} nota={NOTA_DOS_OKRS} icone="meta">
+          <OkrsDoPainel
+            okrs={ficha.okrs ?? []}
+            metas={aoVivo ? metasLidas.dados : []}
+            falhouAoLerMetas={aoVivo && metasLidas.situacao === 'erro'}
+            comparavel={comparavel}
+            numeroDe={numeroDoOkr}
+          />
+        </Secao>
+
         <Secao id={`familias-${ficha.n}`} titulo={TITULO_DAS_FAMILIAS} nota={NOTA_DAS_FAMILIAS} icone="pergunta">
           <div className="grid items-start gap-[var(--vao-da-grade)] lg:grid-cols-2">
             {ficha.familias.map((familia, f) => (
@@ -414,6 +443,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 estado={semDetalhe}
                 reais={indicadoresReais}
                 leitura={leituraDoDetalhe}
+                metasDoOkr={metasDoOkr}
                 aoAbrir={gaveta.abrir}
               />
             ))}

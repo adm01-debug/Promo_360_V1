@@ -473,3 +473,11 @@ Liberado pelo dono em 24/12. Verificação de cada migration ok; 70 migrations, 
 | 7 | `20261228000600_api_estado_da_fonte.sql` | 106 | `1ccdd81a5fcf0d47581f1ac48cc9ba32` |
 
 Liberado pelo dono em 24/12. Verificação de cada migration ok; 77 migrations, 0 tabela sem RLS, 10 rotinas agendadas.
+
+## Lote F9-1 — metas dos OKRs (etapa 228, parte) · **não aplicado: aguarda liberação do dono**
+
+| Ordem | Migration | Etapa | md5 |
+|---|---|---|---|
+| 1 | `20261229000000_config_okr_meta.sql` | 228 | `027102fd24ee37b167c344013e7d7dc1` |
+
+Cria `config.okr_meta` (3 metas já escritas pelo dono) e `api.okr_metas(n)`. A tela funciona sem ela: os OKRs aparecem pela ficha, só sem meta numérica nem percentual. Desfaz: `supabase/rollback/20261229000000_config_okr_meta.down.sql`.
