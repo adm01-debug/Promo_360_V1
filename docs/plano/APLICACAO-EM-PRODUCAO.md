@@ -382,11 +382,11 @@ das 8h** (modelo em `supabase/functions/resumo-diario/texto.ts`, teste ao lado).
 
 | Ordem | Migration | Etapa | md5 |
 |---|---|---|---|
-| 1 | `20261225101900_alerta_despacho.sql` | 101 | `92ea197354a043e5097c358b7eadb71d` |
+| 1 | `20261225101900_alerta_despacho.sql` | 101 | `165545b304ba44fe6d382dd06f395198` |
 | 2 | `20261225102000_alerta_resumo.sql` | 102 | `405ee843d4ec7e5c8bfe1479918ffe17` |
 | 3 | `20261225102100_alerta_lista_presenca.sql` | 103 | `91c053dcf61ce41ccc297f714a405e5a` |
 | 4 | `20261225102200_alerta_vigia.sql` | 104 | `e4a9306a93ed3053d36383cdede5e470` |
-| 5 | `20261225102300_alerta_desfecho.sql` | 105 | `43038e0e6ec273d6d354b1cdc831647e` |
+| 5 | `20261225102300_alerta_desfecho.sql` | 105 | `61a480aaf3eded7b90563349e63b73f4` |
 
 **O que entra:** as rotinas `enviar-avisos` (a cada minuto), `resumo-8h` (dias úteis, 08:00 de São
 Paulo), `lista-presenca` (a cada 5 minutos) e `vigia-avisos` (a cada 15 minutos); os modelos de texto;

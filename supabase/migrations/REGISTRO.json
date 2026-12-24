@@ -415,7 +415,7 @@
     },
     {
       "nome": "20261225101900_alerta_despacho.sql",
-      "md5": "92ea197354a043e5097c358b7eadb71d",
+      "md5": "165545b304ba44fe6d382dd06f395198",
       "lote": "F4-3",
       "etapa": "101",
       "aplicada_em_producao": null
@@ -443,7 +443,7 @@
     },
     {
       "nome": "20261225102300_alerta_desfecho.sql",
-      "md5": "43038e0e6ec273d6d354b1cdc831647e",
+      "md5": "61a480aaf3eded7b90563349e63b73f4",
       "lote": "F4-3",
       "etapa": "105",
       "aplicada_em_producao": null
