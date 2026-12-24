@@ -1,24 +1,139 @@
 {
-  "_leiame": "Atributos de medição que as fichas não trazem em campo próprio (unidade, sentido, fonte, tipo de agregação, série por pessoa). Mantido à mão; só entra o que a ficha afirma em texto. Código ausente daqui fica sem unidade, com sentido 'neutro' (semáforo cinza) e agregação 'ultimo_valor'. Lido por scripts/gerar-catalogo.ts.",
+  "_leiame": "Atributos de medição que as fichas não trazem em campo próprio (unidade, sentido, fonte, tipo de agregação, série por pessoa). Mantido à mão; só entra o que a ficha afirma em texto. Código ausente daqui fica sem unidade, com sentido 'neutro' (semáforo cinza) e agregação 'ultimo_valor'. Lido por scripts/gerar-catalogo.ts. A seção 'alertas' liga uma regra ao indicador que ela vigia, com a comparação contra o limite de config.limite_alerta e, quando a ficha pede, o tempo de confirmação; regra ausente daqui fica sem indicador e não é avaliada (aguardando ligação).",
   "indicadores": {
-    "P01.F5.I02": { "unidade": "pct", "sentido": "maior_melhor", "fonte": "champions", "tipo_agregacao": "ultimo_valor" },
-    "P01.F5.I03": { "unidade": "pct", "sentido": "maior_melhor", "fonte": "finance", "tipo_agregacao": "ultimo_valor" },
-    "P01.F5.I04": { "unidade": "dias", "sentido": "maior_melhor", "fonte": "finance", "tipo_agregacao": "ultimo_valor" },
-    "P01.F5.I05": { "unidade": "dias", "sentido": "menor_melhor", "fonte": "supply", "tipo_agregacao": "mediana" },
-    "P01.F5.I06": { "unidade": "recebimentos", "sentido": "menor_melhor", "fonte": "estoki", "tipo_agregacao": "contagem" },
-    "P01.F5.I07": { "unidade": "pedidos", "sentido": "menor_melhor", "fonte": "fast", "tipo_agregacao": "contagem" },
-    "P01.F5.I08": { "unidade": "pct", "sentido": "maior_melhor", "fonte": "loggi", "tipo_agregacao": "ultimo_valor" },
-    "P01.F5.I09": { "unidade": "min", "sentido": "menor_melhor", "fonte": "zapp", "tipo_agregacao": "mediana" },
-    "P01.F5.I10": { "unidade": "pct", "sentido": "menor_melhor", "fonte": "dp", "tipo_agregacao": "ultimo_valor" },
-    "P01.F5.I11": { "unidade": "alertas", "sentido": "menor_melhor", "fonte": "sentinela", "tipo_agregacao": "contagem" },
-    "P01.F5.I12": { "unidade": "alertas", "sentido": "menor_melhor", "fonte": "visao", "tipo_agregacao": "contagem" },
-    "P01.F5.I13": { "unidade": "sistemas", "sentido": "menor_melhor", "fonte": "promo360", "tipo_agregacao": "contagem" },
-    "P07.E.01": { "unidade": "ordens", "sentido": "menor_melhor", "fonte": "fast", "tipo_agregacao": "contagem" },
-    "P07.F1.I01": { "unidade": "ordens", "sentido": "menor_melhor", "fonte": "fast", "tipo_agregacao": "contagem" },
-    "P09.E.01": { "unidade": "conversas", "sentido": "menor_melhor", "fonte": "zapp", "tipo_agregacao": "contagem" },
-    "P13.F2.I01": { "unidade": "ligacoes", "sentido": "menor_melhor", "fonte": "promo360", "tipo_agregacao": "contagem" },
-    "P13.F2.I03": { "unidade": "min", "sentido": "menor_melhor", "fonte": "promo360", "tipo_agregacao": "pior_caso" },
-    "P13.F2.I06": { "unidade": "min", "sentido": "menor_melhor", "fonte": "promo360", "tipo_agregacao": "pior_caso" },
-    "P13.F2.I07": { "unidade": "rotinas", "sentido": "menor_melhor", "fonte": "promo360", "tipo_agregacao": "contagem" }
+    "P01.F5.I02": {
+      "unidade": "pct",
+      "sentido": "maior_melhor",
+      "fonte": "champions",
+      "tipo_agregacao": "ultimo_valor"
+    },
+    "P01.F5.I03": {
+      "unidade": "pct",
+      "sentido": "maior_melhor",
+      "fonte": "finance",
+      "tipo_agregacao": "ultimo_valor"
+    },
+    "P01.F5.I04": {
+      "unidade": "dias",
+      "sentido": "maior_melhor",
+      "fonte": "finance",
+      "tipo_agregacao": "ultimo_valor"
+    },
+    "P01.F5.I05": {
+      "unidade": "dias",
+      "sentido": "menor_melhor",
+      "fonte": "supply",
+      "tipo_agregacao": "mediana"
+    },
+    "P01.F5.I06": {
+      "unidade": "recebimentos",
+      "sentido": "menor_melhor",
+      "fonte": "estoki",
+      "tipo_agregacao": "contagem"
+    },
+    "P01.F5.I07": {
+      "unidade": "pedidos",
+      "sentido": "menor_melhor",
+      "fonte": "fast",
+      "tipo_agregacao": "contagem"
+    },
+    "P01.F5.I08": {
+      "unidade": "pct",
+      "sentido": "maior_melhor",
+      "fonte": "loggi",
+      "tipo_agregacao": "ultimo_valor"
+    },
+    "P01.F5.I09": {
+      "unidade": "min",
+      "sentido": "menor_melhor",
+      "fonte": "zapp",
+      "tipo_agregacao": "mediana"
+    },
+    "P01.F5.I10": {
+      "unidade": "pct",
+      "sentido": "menor_melhor",
+      "fonte": "dp",
+      "tipo_agregacao": "ultimo_valor"
+    },
+    "P01.F5.I11": {
+      "unidade": "alertas",
+      "sentido": "menor_melhor",
+      "fonte": "sentinela",
+      "tipo_agregacao": "contagem"
+    },
+    "P01.F5.I12": {
+      "unidade": "alertas",
+      "sentido": "menor_melhor",
+      "fonte": "visao",
+      "tipo_agregacao": "contagem"
+    },
+    "P01.F5.I13": {
+      "unidade": "sistemas",
+      "sentido": "menor_melhor",
+      "fonte": "promo360",
+      "tipo_agregacao": "contagem"
+    },
+    "P07.E.01": {
+      "unidade": "ordens",
+      "sentido": "menor_melhor",
+      "fonte": "fast",
+      "tipo_agregacao": "contagem"
+    },
+    "P07.F1.I01": {
+      "unidade": "ordens",
+      "sentido": "menor_melhor",
+      "fonte": "fast",
+      "tipo_agregacao": "contagem"
+    },
+    "P09.E.01": {
+      "unidade": "conversas",
+      "sentido": "menor_melhor",
+      "fonte": "zapp",
+      "tipo_agregacao": "contagem"
+    },
+    "P13.F2.I01": {
+      "unidade": "ligacoes",
+      "sentido": "menor_melhor",
+      "fonte": "promo360",
+      "tipo_agregacao": "contagem"
+    },
+    "P13.F2.I03": {
+      "unidade": "min",
+      "sentido": "menor_melhor",
+      "fonte": "promo360",
+      "tipo_agregacao": "pior_caso"
+    },
+    "P13.F2.I06": {
+      "unidade": "min",
+      "sentido": "menor_melhor",
+      "fonte": "promo360",
+      "tipo_agregacao": "pior_caso"
+    },
+    "P13.F2.I07": {
+      "unidade": "rotinas",
+      "sentido": "menor_melhor",
+      "fonte": "promo360",
+      "tipo_agregacao": "contagem"
+    }
+  },
+  "alertas": {
+    "A-P01-G0-01": {
+      "indicador": "P01.E.05",
+      "comparacao": "maior",
+      "confirmacao_min": 30
+    },
+    "A-P07-G0-01": {
+      "indicador": "P07.E.01",
+      "comparacao": "maior_igual"
+    },
+    "A-P13-G0-02": {
+      "indicador": "P13.F2.I03",
+      "comparacao": "maior",
+      "grupo_destinatario": "erro_integracao"
+    },
+    "A-P13-G0-08": {
+      "indicador": "P13.F2.I06",
+      "comparacao": "maior"
+    }
   }
 }
