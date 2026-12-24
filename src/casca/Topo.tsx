@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { PERIODOS, TODAS_AS_EMPRESAS, useRecorte } from '../dados/useRecorte'
+import { PERIODOS, TODAS_AS_EMPRESAS, useBuscaDoRecorte, useRecorte } from '../dados/useRecorte'
 import { EstadoVazio } from '../design/EstadoVazio'
 import { haQuantoTempo } from '../design/formato'
 import { Icone } from '../design/Icone'
@@ -63,6 +63,7 @@ function BotaoDeIcone(props: {
 export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atualizadoEm, agora }: Propriedades) {
   const { recorte, mudar, subirPara } = useRecorte()
   const navegar = useNavigate()
+  const recorteNaUrl = useBuscaDoRecorte()
   const tema = useTema()
   const vidro = useVidro()
   const [busca, setBusca] = useState('')
@@ -81,7 +82,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
     const achado = paineis.find((p) => (exato ? semAcento(p.nome) === procurado : semAcento(p.nome).includes(procurado)))
     if (!achado) return
     setBusca('')
-    navegar(`/painel/${achado.slug}`)
+    navegar(`/painel/${achado.slug}${recorteNaUrl}`)
   }
 
   function aoBuscar(evento: FormEvent) {
@@ -92,7 +93,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
   return (
     <header className="topo sticky top-[var(--moldura-borda)] z-30">
       <span aria-hidden="true" className="topo-borda" />
-      {/* Uma linha só: o que não couber encolhe (o recorte trunca), nada quebra para a linha de baixo. */}
+      {/* Uma linha só: o recorte fica inteiro; abaixo de 1500 px o estado dos dados fica só no ícone. */}
       <div className="flex h-[var(--altura-topo)] items-center gap-2 px-4">
         <BotaoDeIcone
           icone="recolher-trilho"
@@ -102,7 +103,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
         />
 
         {/* O recorte vale para a tela inteira: empresa, período e o nível em que a pessoa está. */}
-        <div data-recorte className="flex min-w-0 items-center gap-2">
+        <div data-recorte className="flex shrink-0 items-center gap-2">
           <SeletorEmpresa valor={recorte.empresa} todas={TODAS_AS_EMPRESAS} empresas={empresas} aoMudar={(empresa) => mudar({ empresa })} />
           <SeletorPeriodo valor={recorte.periodo} opcoes={PERIODOS} aoMudar={(periodo) => mudar({ periodo })} />
           {/* No nível da empresa a migalha repete o seletor ao lado: fica só para leitor de tela. */}
@@ -112,7 +113,11 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-3">
-          <span data-ultima-atualizacao className="flex items-center">
+          <span
+            data-ultima-atualizacao
+            title={atualizadoEm ? undefined : `dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}
+            className="flex items-center"
+          >
             {atualizadoEm ? (
               <span className="flex items-center gap-1.5 whitespace-nowrap text-legenda text-suave">
                 <Icone nome="relogio" tamanho={16} />
@@ -120,7 +125,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
               </span>
             ) : (
               <Pilula tom="cinza" icone="ampulheta">
-                {`dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}
+                <span className="sr-only min-[1500px]:not-sr-only">{`dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}</span>
               </Pilula>
             )}
           </span>

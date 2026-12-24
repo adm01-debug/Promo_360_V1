@@ -354,6 +354,7 @@ $$;
 
 drop function medida.acumular(timestamptz);
 drop index medida.valor_atual_mes;
+alter table medida.indicador drop column soma_no_periodo;
 delete from medida.serie_diaria where periodo_tipo in ('trimestre', 'ano');
 delete from medida.valor_atual where periodo_tipo in ('trimestre', 'ano');
 alter table medida.valor_atual drop constraint valor_atual_periodo_tipo_check,

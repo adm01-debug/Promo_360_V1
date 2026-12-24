@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react'
 import { Icone } from './Icone'
 import type { NomeDoIcone } from './icones'
 import { CLASSE_DO_TOM, type Tom } from './estado'
 
 interface Propriedades {
   /** O texto é obrigatório: a pílula nunca diz algo só pela cor. */
-  children: string
+  children: ReactNode
   tom?: Tom
   icone?: NomeDoIcone
   className?: string

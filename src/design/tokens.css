@@ -28,10 +28,11 @@
   --vao-da-grade: 14px;
 
   /* Escala de texto: tamanho / altura de linha. */
-  --texto-pagina: 2.125rem; /* 34 px — título do painel */
+  --texto-pagina: 1.5rem; /* 24 px — título do painel */
   --texto-numero-grande: 1.75rem; /* 28 px — número do cartão de gráfico */
   --texto-numero: 1.3125rem; /* 21 px — número ao lado do disco de ícone */
   --texto-titulo: 1.125rem; /* 18 px — título de cartão */
+  --texto-subtitulo: 1rem; /* 16 px — título de cartão e unidade */
   --texto-corpo: 0.875rem; /* 14 px */
   --texto-rotulo: 0.8125rem; /* 13 px — rótulo e unidade */
   --texto-legenda: 0.75rem; /* 12 px */
@@ -83,6 +84,8 @@
   --destaque: 154 230 0;
   --sobre-destaque: 16 20 1;
   --destaque-texto: 76 122 2;
+  /* Preenchimento de barra de progresso sobre a trilha: 3:1. */
+  --barra: 76 122 2;
   --destaque-forte: 180 255 0;
   --destaque-brilho: 219 255 0;
   --destaque-profundo: 76 122 2;
@@ -224,6 +227,7 @@
   --destaque: 154 230 0;
   --sobre-destaque: 16 20 1;
   --destaque-texto: 154 230 0;
+  --barra: 154 230 0;
   --destaque-forte: 180 255 0;
   --destaque-brilho: 219 255 0;
   --destaque-profundo: 76 122 2;
@@ -464,8 +468,8 @@
 /* Ponto focal do cartão largo: o disco de ícone em tamanho grande, com halo e dois aros de eco. Só enfeite. */
 .emblema {
   position: absolute;
-  right: 30px;
-  top: 34px;
+  right: 24px;
+  top: 24px;
   align-items: center;
   justify-content: center;
   pointer-events: none;
@@ -473,15 +477,15 @@
 .emblema::before {
   content: '';
   position: absolute;
-  inset: -30%;
+  inset: -20%;
   border-radius: var(--raio-pilula);
   background: radial-gradient(closest-side, var(--halo-suave) 0%, transparent 72%);
 }
 .emblema > .chip-icone {
   position: relative;
   box-shadow:
-    0 0 0 14px rgb(var(--texto) / 0.022),
-    0 0 0 30px rgb(var(--texto) / 0.012);
+    0 0 0 10px rgb(var(--texto) / 0.022),
+    0 0 0 20px rgb(var(--texto) / 0.012);
 }
 [data-vidro='desligado'] .emblema::before {
   display: none;
@@ -624,7 +628,7 @@
   /* Primeira linha: cartão largo + dois cartões de gráfico. */
   .grade-1 {
     grid-template-columns: 1.586fr 0.981fr 0.933fr;
-    grid-auto-rows: minmax(376px, auto);
+    grid-auto-rows: minmax(320px, auto);
   }
   .grade-1 > [data-largo] {
     grid-column: auto;
@@ -632,7 +636,7 @@
   /* Segunda linha: três cartões. */
   .grade-2 {
     grid-template-columns: 1fr 1fr 1.03fr;
-    grid-auto-rows: minmax(302px, auto);
+    grid-auto-rows: minmax(280px, auto);
   }
   /* Linha de dois cartões. */
   .grade-3 {

@@ -13,7 +13,8 @@ import { useEntrada } from '../dados/useEntrada'
 import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
 import { PERIODOS, rotuloDe, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
-import { CartaoNumero } from '../design/CartaoNumero'
+import { CartaoNumero, Valor } from '../design/CartaoNumero'
+import { Comparacao } from '../design/Comparacao'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
 import { tomDoEstado } from '../design/estado'
@@ -123,7 +124,7 @@ function desenhosDoNumero(exemplo: Exemplo, codigo: string, numero: NumeroDeEntr
         aria-label={`${numero.nome}: ${parte} da meta de ${formatar(dado.meta.alvo, dado.formato)}`}
         className="mt-3 h-2.5 shrink-0 overflow-hidden rounded-pilula bg-trilha"
       >
-        <div className="h-full rounded-pilula bg-destaque" style={{ width: `${Math.min(100, dado.proporcao * 100)}%` }} />
+        <div className="h-full rounded-pilula bg-barra" style={{ width: `${Math.min(100, dado.proporcao * 100)}%` }} />
       </div>
     </>
   ) : (
@@ -208,11 +209,32 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   const idDaEntrada = `entrada-${ficha.n}`
 
   /** O que o painel traz, no painel de vidro do cabeçalho: contagens da própria ficha, não números do negócio. */
-  const conteudo: { icone: NomeDoIcone; rotulo: string; total: number; nota: string; inteiro: string }[] = [
-    { icone: 'atividade', rotulo: 'Números', total: ficha.entrada.length, nota: 'de entrada', inteiro: contagemDeNumeros(ficha.entrada.length) },
-    { icone: 'pergunta', rotulo: 'Perguntas', total: ficha.familias.length, nota: 'com indicadores', inteiro: contagemDePerguntas(ficha.familias.length) },
-    { icone: 'sino', rotulo: 'Alertas', total: totalDeAlertas, nota: totalDeAlertas === 1 ? 'previsto' : 'previstos', inteiro: contagemDeAlertas(totalDeAlertas) },
+  const conteudo: { icone: NomeDoIcone; rotulo: string; total: number; inteiro: string }[] = [
+    { icone: 'atividade', rotulo: 'Números', total: ficha.entrada.length, inteiro: contagemDeNumeros(ficha.entrada.length) },
+    { icone: 'pergunta', rotulo: 'Perguntas', total: ficha.familias.length, inteiro: `${contagemDePerguntas(ficha.familias.length)} com indicadores` },
+    { icone: 'sino', rotulo: 'Alertas', total: totalDeAlertas, inteiro: contagemDeAlertas(totalDeAlertas) },
   ]
+
+  /** O número clicado, do mesmo jeito que o cartão (ou a linha da tabela) o mostra. Sem valor, `null`. */
+  function numeroDaGaveta(codigo: string) {
+    const entrada = ficha.entrada.findIndex((_, i) => codigoDaEntrada(ficha.n, i) === codigo)
+    const nome =
+      entrada >= 0
+        ? ficha.entrada[entrada]?.nome
+        : ficha.familias
+            .flatMap((familia, f) => familia.indicadores.map((texto, i) => ({ codigo: codigoDoIndicador(ficha.n, f, i), nome: separarIndicador(texto).nome })))
+            .find((item) => item.codigo === codigo)?.nome
+    if (nome === undefined) return null
+    if (exemplo) {
+      const dado = exemplo.numeroDeExemplo(codigo, naturezaDoNumero(nome))
+      return { ...dado, estado: 'ok' as const, meta: entrada >= 0 ? dado.meta : ('sua-meta' as const), deExemplo: true }
+    }
+    const lido = (entrada >= 0 ? entradaReal : indicadoresReais).get(codigo)
+    if (!lido) return null
+    const real = numeroNaTela(lido)
+    return real.estado === 'ok' && real.valor !== null ? { ...real, deExemplo: false } : null
+  }
+  const aberto = detalhe ? numeroDaGaveta(detalhe.codigo) : null
 
   const cartao = (numero: NumeroDeEntrada, i: number, grande: boolean) => {
     const codigo = codigoDaEntrada(ficha.n, i)
@@ -250,7 +272,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         {/* Primeira linha: o cabeçalho em cartão largo e os dois primeiros números em cartão de gráfico. */}
         <div data-entrada className="contents">
           <div className="grade-1">
-            <Superficie como="header" respiro="amplo" data-largo data-cabecalho-do-painel className="relative flex min-h-[320px] flex-col overflow-hidden">
+            <Superficie como="header" respiro="amplo" data-largo data-cabecalho-do-painel className="relative flex flex-col overflow-hidden">
               {/* Ponto focal do cartão largo: o ícone do painel em disco grande. Só enfeite. */}
               <span aria-hidden="true" data-emblema className="emblema hidden md:flex">
                 <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="emblema" />
@@ -261,23 +283,24 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 </p>
                 <Pilula tom={tomDoEstado(ficha.estado)}>{ficha.estado}</Pilula>
               </div>
-              <div className="relative mt-[0.8rem] flex max-w-full items-center gap-3 md:max-w-[66%]">
-                <h1 className="min-w-0 text-cabecalho font-medium">{ficha.nome}</h1>
+              <div className="relative mt-3 flex max-w-full items-center gap-3 md:pr-32">
+                <h1 title={ficha.nome} className="line-clamp-2 min-w-0 text-cabecalho font-semibold tracking-tight [overflow-wrap:anywhere]">{ficha.nome}</h1>
                 <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="medio" quadrado className="shrink-0" />
               </div>
-              <p className="relative mt-4 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:max-w-[62%]">{ficha.pergunta}</p>
+              <p title={ficha.pergunta} className="relative mt-4 line-clamp-3 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:pr-32">
+                {ficha.pergunta}
+              </p>
               <div className="relative mt-auto flex flex-col gap-2 pt-4">
-                <ul aria-label="O que este painel traz" className="painel-vidro flex max-w-full flex-col items-stretch p-[19px] sm:flex-row md:max-w-[74%]">
+                <ul aria-label="O que este painel traz" className="painel-vidro flex max-w-full flex-col items-stretch px-4 py-3 sm:flex-row">
                   {conteudo.map((item, i) => (
                     <li
                       key={item.rotulo}
                       title={item.inteiro}
-                      className={`flex min-w-0 flex-1 flex-col items-start gap-2.5 ${i > 0 ? 'border-borda max-sm:mt-3 max-sm:border-t max-sm:pt-3 sm:ml-3.5 sm:border-l sm:pl-3.5' : ''}`}
+                      className={`flex flex-1 flex-row items-center gap-2 whitespace-nowrap ${i > 0 ? 'border-borda max-sm:mt-3 max-sm:border-t max-sm:pt-3 sm:ml-3.5 sm:border-l sm:pl-3.5' : ''}`}
                     >
-                      <ChipDeIcone icone={item.icone} tamanho="medio" />
-                      <span className="text-rotulo font-medium text-suave">{item.rotulo}</span>
-                      <span className="numero text-[1.6875rem] font-medium leading-none">{item.total}</span>
-                      <span className="text-corpo font-medium text-texto-secundario">{item.nota}</span>
+                      <Icone nome={item.icone} tamanho={16} />
+                      <span className="numero text-numero font-semibold">{item.total}</span>
+                      <span className="text-legenda text-suave">{item.rotulo}</span>
                     </li>
                   ))}
                 </ul>
@@ -399,20 +422,34 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         titulo={detalhe?.nome ?? ficha.nome}
         subtitulo={detalhe ? `${detalhe.codigo} · ${detalhe.grupo}` : (gaveta.codigo ?? undefined)}
         aoFechar={gaveta.fechar}
-        rodape={<SeloOrigem />}
+        rodape={<SeloOrigem {...aberto?.origem} />}
       >
         {detalhe ? (
           <div className="flex flex-col gap-6">
+            {aberto && aberto.valor !== null && (
+              <div data-valor-da-gaveta className="flex flex-col items-start gap-1.5">
+                <Valor texto={formatar(aberto.valor, aberto.formato)} />
+                {aberto.comparacao && <Comparacao {...aberto.comparacao} />}
+                {aberto.deExemplo && <MarcaDeExemplo />}
+              </div>
+            )}
             {detalhe.definicao && (
               <div className="flex flex-col gap-1">
                 <h3 className="text-legenda font-medium uppercase tracking-[0.08em] text-suave">Definição</h3>
                 <p className="text-corpo">{detalhe.definicao}</p>
               </div>
             )}
-            {vazio && <EstadoVazio tipo={vazio} tamanho="cartao" />}
+            {vazio && !aberto && <EstadoVazio tipo={vazio} tamanho="cartao" />}
             <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-3 text-corpo">
               <dt className="text-suave">Meta</dt>
-              <dd className="text-right font-semibold text-cinza-texto">{SUA_META}</dd>
+              {aberto?.meta && aberto.meta !== 'sua-meta' ? (
+                <dd className="numero text-right font-semibold">
+                  {formatar(aberto.meta.alvo, aberto.formato)}
+                  {aberto.meta.atingido !== null && ` · ${percentual(aberto.meta.atingido, 0)} atingido`}
+                </dd>
+              ) : (
+                <dd className="text-right font-semibold text-cinza-texto">{SUA_META}</dd>
+              )}
               <dt className="text-suave">Painel</dt>
               <dd className="text-right">{ficha.nome}</dd>
               <dt className="text-suave">Recorte</dt>

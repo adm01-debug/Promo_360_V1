@@ -1,6 +1,6 @@
 -- Etapa 091 · lote F4-6 · os períodos da tela (Q29): hoje, esta_semana, este_mes, mes_anterior, este_trimestre e
 -- este_ano, no dia de São Paulo, com o período anterior equivalente e a meta do período. A fonte pode entregar
--- trimestre e ano; o que ela não entregar o motor acumula dos meses, só para soma e contagem. Falta mês = sem
+-- trimestre e ano; o que ela não entregar o motor acumula dos meses, só do que se soma no tempo. Falta mês = sem
 -- dado (nunca zero); fonte ligada no meio do período = histórico em formação.
 -- Verificação: 20261227000100_medida_periodos.verify.sql · Reversão: supabase/rollback/20261227000100_medida_periodos.down.sql
 
@@ -8,6 +8,13 @@ alter table medida.valor_atual drop constraint valor_atual_periodo_tipo_check,
   add constraint valor_atual_periodo_tipo_check check (periodo_tipo in ('agora', 'dia', 'semana', 'mes', 'trimestre', 'ano'));
 alter table medida.serie_diaria drop constraint serie_diaria_periodo_tipo_check,
   add constraint serie_diaria_periodo_tipo_check check (periodo_tipo in ('agora', 'dia', 'semana', 'mes', 'trimestre', 'ano'));
+-- Só acumula o que de fato se soma no tempo. Foto do momento (ordens em risco, conversas aguardando, alertas
+-- abertos, sistemas fora do ar) contaria a mesma coisa várias vezes. A marca é por indicador: a carga do catálogo
+-- não a altera. 'soma' no catálogo não basta, porque também serve para somar departamentos.
+alter table medida.indicador add column soma_no_periodo boolean not null default false;
+comment on column medida.indicador.soma_no_periodo is 'Trimestre e ano são a soma dos meses (acontecimentos, não foto do momento).';
+update medida.indicador set soma_no_periodo = true where codigo = 'P13.F2.I08';
+
 create index valor_atual_mes on medida.valor_atual (indicador, recorte_id, periodo_inicio) where periodo_tipo = 'mes';
 
 -- Trimestre e ano a partir dos meses, só para indicador somável. Exige todos os meses desde que a fonte foi ligada
@@ -31,7 +38,7 @@ begin
   for v_g in
     select distinct v.indicador, v.recorte_id, t.tipo, t.inicio, t.duracao
     from medida.valor_atual v
-    join medida.indicador i on i.codigo = v.indicador and i.tipo_agregacao in ('soma', 'contagem')
+    join medida.indicador i on i.codigo = v.indicador and i.soma_no_periodo
     cross join lateral (values ('trimestre', date_trunc('quarter', v.periodo_inicio)::date, interval '3 months'),
                                ('ano', date_trunc('year', v.periodo_inicio)::date, interval '1 year')) t (tipo, inicio, duracao)
     where v.periodo_tipo = 'mes' and v.atualizado_em >= p_desde
@@ -62,7 +69,7 @@ begin
 end;
 $$;
 comment on function medida.acumular(timestamptz) is
-  'Acumula trimestre e ano dos meses (só soma e contagem), sem cobrir o que a fonte entregou. Mês faltando = sem dado.';
+  'Acumula trimestre e ano dos meses (só indicador com soma_no_periodo), sem cobrir o que a fonte entregou. Mês faltando = sem dado.';
 revoke execute on function medida.acumular(timestamptz) from public;
 grant execute on function medida.acumular(timestamptz) to service_role;
 
