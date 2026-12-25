@@ -121,6 +121,9 @@ export type Database = {
 "administracao_definir_meta_okr":
 { Args: { "p_meta": number,"p_motivo": string,"p_painel": number,"p_sentido": string,"p_trecho": string,"p_unidade": string }; Returns: undefined
                            },
+"administracao_definir_papel":
+{ Args: { "p_motivo": string,"p_papel": string,"p_setor": string }; Returns: undefined
+                           },
 "administracao_destinatarios":
 { Args: Record<PropertyKey, never>; Returns: {
               "ativo": boolean,"canal": string,"escalona_apos_min": number,"grupo": string,"id": string,"modo": string,"ordem": number,"papel": string,"pessoa_id": string,"pessoa_nome": string,"regra_codigo": string,"regra_nome": string,"resolvido": boolean
@@ -149,6 +152,11 @@ export type Database = {
 "administracao_opcoes":
 { Args: Record<PropertyKey, never>; Returns: {
               "escala": string,"id": string,"nome": string,"tipo": string
+            }[]
+                           },
+"administracao_papeis":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "papel": string,"pessoa_nome": string,"setor_id": string,"setor_nome": string
             }[]
                            },
 "administracao_parametros":

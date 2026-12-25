@@ -1,6 +1,6 @@
 -- Verifica 20270102000000_administracao_leituras.sql. Só lê. Cada linha devolve `ok: …` ou `FALHOU: motivo`.
-select case when count(*) = 12 then 'ok: as 12 funções api.administracao_* existem'
-            else 'FALHOU: esperadas 12 funções api.administracao_*, achadas ' || count(*) end
+select case when count(*) >= 12 then 'ok: as 12 funções api.administracao_* existem'
+            else 'FALHOU: esperadas ao menos 12 funções api.administracao_*, achadas ' || count(*) end
 from pg_proc where pronamespace = 'api'::regnamespace and proname like 'administracao\_%';
 
 select case when count(*) = 0 then 'ok: todas SECURITY DEFINER, search_path vazio e prova de autorização na primeira instrução'
