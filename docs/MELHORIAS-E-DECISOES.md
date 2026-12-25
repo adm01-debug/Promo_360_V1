@@ -466,4 +466,6 @@ Arquivos em `paineis/complementos/`. Conteúdo vindo dos relatórios das frentes
 - Atividade fora do expediente tem destino obrigatório no DP.
 
 ### 8.5 Para o advogado e o contador
+**Lista única e situação de cada pergunta (desde 25/12/2026):** `docs/juridico/PERGUNTAS-PENDENTES.md`. O dono leva as pautas ao advogado e ao contador.
+
 Cada arquivo traz a própria lista (8 itens em furto, 10 em ausência, 8 no cruzamento; 25 perguntas ao contador em previsões). Quase todas as decisões trabalhistas citadas foram lidas em notícia, não no texto original, e estão marcadas assim nos arquivos.
