@@ -13,8 +13,8 @@ Registro dos pedidos feitos pelo mural (`~/projetos/_registros/mural-agentes.md`
 | 112 | DP V3 | `Departamento_Pessoal_V3` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 113 | DP V3 | `Departamento_Pessoal_V3` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 114 | DP V3 | `Departamento_Pessoal_V3` | 23/12/2026 | aguardando | — | aguardando implantação |
-| 116 | Champions | `Promo_Champions_V2.1` | 23/12/2026 | ACEITO (mural) | Promo_Champions_V2.1 #1764 | porta criada pelo dono; coleta do Promo 360 ainda não ligada |
-| 117 | Champions | `Promo_Champions_V2.1` | 23/12/2026 | ACEITO (mural) | Promo_Champions_V2.1 #1764 | porta criada pelo dono; coleta do Promo 360 ainda não ligada |
+| 116 | Champions | `Promo_Champions_V2.1` | 23/12/2026 | ACEITO (mural) | Promo_Champions_V2.1 #1764 e #1808 | ligada em 25/12/2026; números a partir de 05/01/2027 |
+| 117 | Champions | `Promo_Champions_V2.1` | 23/12/2026 | ACEITO (mural) | Promo_Champions_V2.1 #1764 e #1808 | ligada em 25/12/2026; números a partir de 05/01/2027 |
 | 119 | Finance | `Promo_Finance_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 120 | Finance | `Promo_Finance_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
 | 122 | Supply | `Promo_Supply_V2` | 23/12/2026 | aguardando | — | aguardando implantação |
