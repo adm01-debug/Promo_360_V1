@@ -82,7 +82,7 @@ function EtapaDoCodigo({ aoConfirmar }: { aoConfirmar: () => void }) {
 
   return (
     <form onSubmit={confirmar} className="flex flex-col gap-4">
-      <p className="text-sm text-suave">
+      <p className="text-corpo text-suave">
         Antes de trocar a senha, confirme que é você com o código do seu aplicativo autenticador.
       </p>
       <CampoDeCodigo valor={codigo} aoMudar={setCodigo} />
@@ -90,7 +90,7 @@ function EtapaDoCodigo({ aoConfirmar }: { aoConfirmar: () => void }) {
       <button className="botao" type="submit" disabled={enviando || codigo.length !== 6}>
         {enviando ? 'Conferindo…' : 'Confirmar'}
       </button>
-      <Link to="/entrar/perdi-o-autenticador" className="text-xs font-semibold text-texto underline">
+      <Link to="/entrar/perdi-o-autenticador" className="text-legenda font-semibold text-texto underline">
         Perdi o autenticador
       </Link>
     </form>
@@ -140,11 +140,11 @@ function EtapaDaSenha({ aoPrecisarDoCodigo, aoConcluir }: { aoPrecisarDoCodigo: 
 
   return (
     <form onSubmit={salvar} className="flex flex-col gap-4" noValidate>
-      <p id="regra-da-senha" className="text-sm text-suave">
+      <p id="regra-da-senha" className="text-corpo text-suave">
         Escolha a senha do seu acesso. Regra: pelo menos {TAMANHO_MINIMO} caracteres. Uma frase longa, que só você
         conhece, é uma boa senha.
       </p>
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="flex flex-col gap-1 text-corpo font-medium">
         Nova senha
         <input
           className="campo"
@@ -159,7 +159,7 @@ function EtapaDaSenha({ aoPrecisarDoCodigo, aoConcluir }: { aoPrecisarDoCodigo: 
           onChange={(e) => setSenha(e.target.value)}
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="flex flex-col gap-1 text-corpo font-medium">
         Repita a nova senha
         <input
           className="campo"
@@ -242,10 +242,10 @@ export function DefinirSenha() {
       <section className="cartao flex w-full max-w-sm flex-col gap-6 p-7">
         <header className="flex flex-col gap-3">
           <Marca />
-          <h1 className="text-sm text-suave">Definir a senha de acesso</h1>
+          <h1 className="text-corpo text-suave">Definir a senha de acesso</h1>
         </header>
         {conteudo}
-        <Link to="/entrar" className="text-xs font-semibold text-texto underline">
+        <Link to="/entrar" className="text-legenda font-semibold text-texto underline">
           Voltar para a entrada
         </Link>
       </section>

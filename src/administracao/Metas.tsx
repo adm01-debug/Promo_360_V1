@@ -27,7 +27,7 @@ const SENTIDOS = [
   { id: 'menor_melhor', rotulo: 'Ficar neste número ou abaixo dele' },
 ]
 
-const EmBranco = () => <span className="text-sm font-semibold text-cinza-texto">{SUA_META}</span>
+const EmBranco = () => <span className="text-corpo font-semibold text-cinza-texto">{SUA_META}</span>
 
 /** Vazio volta a [SUA META]; número inválido não grava. */
 function valorDaMeta(texto: string): number | null {
@@ -109,12 +109,12 @@ function MetasDosIndicadores({ painel }: { painel: number }) {
         <ul className="cartao flex flex-col px-5 py-2">
           {leitura.dados.map((m, i) => (
             <li key={m.indicador_codigo} data-meta={m.indicador_codigo} className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 ${i ? 'border-t border-borda' : ''}`}>
-              <div className="flex min-w-0 flex-1 basis-72 flex-col gap-0.5">
-                <p className="text-sm">{m.nome}</p>
+              <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1">
+                <p className="text-corpo">{m.nome}</p>
                 <Mudou antes={m.valor_anterior === null ? null : comUnidade(m.valor_anterior, m.unidade)} quem={m.mudou_quem} quando={m.mudou_quando} motivo={m.mudou_motivo} />
               </div>
               <div className="flex items-center gap-3">
-                {m.valor === null ? <EmBranco /> : <span className="numero text-sm font-semibold">{comUnidade(m.valor, m.unidade)}</span>}
+                {m.valor === null ? <EmBranco /> : <span className="numero text-corpo font-semibold">{comUnidade(m.valor, m.unidade)}</span>}
                 {m.editavel ? (
                   <button type="button" className="botao-leve" onClick={() => setAberta(m)}>
                     Definir<span className="sr-only">: {m.nome}</span>
@@ -175,16 +175,16 @@ function MetasDosOkrs({ painel }: { painel: number }) {
     <>
       {ficha.objetivos.map((o) => (
         <section key={o.objetivo} className="cartao flex flex-col p-5">
-          <h3 className="pb-2 text-base font-semibold">{o.objetivo}</h3>
+          <h3 className="pb-2 text-subtitulo font-semibold">{o.objetivo}</h3>
           <ul>
             {o.resultados.map((resultado) => {
               const meta = metaDe(resultado)
               return (
                 <li key={resultado} data-resultado-chave className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-borda py-3">
-                  <p className="min-w-0 flex-1 basis-72 text-sm">{resultado}</p>
+                  <p className="min-w-0 flex-1 basis-72 text-corpo">{resultado}</p>
                   <div className="flex items-center gap-3">
                     {meta ? (
-                      <span className="numero text-sm font-semibold">
+                      <span className="numero text-corpo font-semibold">
                         {meta.unidade === 'BRL' ? `R$ ${numeroNaTela(meta.meta)}` : comUnidade(meta.meta, meta.unidade === '%' ? '%' : (UNIDADES.find((u) => u.id === meta.unidade)?.rotulo ?? null))}
                       </span>
                     ) : (

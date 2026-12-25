@@ -88,7 +88,7 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
   return (
     <Superficie como="section" aria-label={TITULO_DA_ATENCAO} className={`flex flex-col gap-3 ${className}`.trim()}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <ChipDeIcone icone="sino" tamanho="medio" />
           <h2 className="text-titulo font-semibold">{TITULO_DA_ATENCAO}</h2>
           {deExemplo && <MarcaDeExemplo />}
@@ -128,7 +128,7 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
             {visiveis.map((item) => {
               const tom = TOM_DA_GRAVIDADE[item.gravidade]
               return (
-                <li key={item.id} data-causa={item.causa} className="linha-de-lista flex min-h-11 items-center gap-2.5 py-1 pl-1 pr-3.5">
+                <li key={item.id} data-causa={item.causa} className="linha-de-lista flex min-h-11 items-center gap-3 py-1 pl-1 pr-4">
                   <span
                     aria-hidden="true"
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-pilula ${CLASSE_DO_TOM[tom]}`}
@@ -136,8 +136,8 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
                     <Icone nome={ICONE[item.gravidade]} />
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col">
-                    <p className="text-[0.90625rem] font-medium leading-tight">{item.titulo}</p>
-                    <p className={`mt-0.5 text-[0.78125rem] leading-tight ${TEXTO_DO_TOM[tom]}`}>
+                    <p className="text-corpo font-medium leading-tight">{item.titulo}</p>
+                    <p className={`mt-1 text-legenda leading-tight ${TEXTO_DO_TOM[tom]}`}>
                       <span className="font-semibold">{PALAVRA[item.gravidade]}</span> · {item.detalhe}
                       {item.desde && <span> · {haQuantoTempo(item.desde, agora)}</span>}
                     </p>

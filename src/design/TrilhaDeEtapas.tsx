@@ -36,12 +36,12 @@ export function TrilhaDeEtapas({ rotulo, etapas, estado }: Propriedades) {
                   <span className={`numero text-legenda font-semibold ${gargalo ? 'text-ambar-texto' : 'text-texto'}`}>{inteiro(etapa.quantidade)}</span>
                   <span
                     aria-hidden="true"
-                    className={`w-6 rounded-t-md ${gargalo ? 'bg-ambar-texto/70' : 'bg-gradient-to-b from-destaque to-destaque/15'}`}
+                    className={`w-6 rounded-t-bolha ${gargalo ? 'bg-ambar-texto/70' : 'bg-gradient-to-b from-destaque to-destaque/15'}`}
                     style={{ height: `${Math.max(8, (etapa.proporcao ?? 0) * 52)}px` }}
                   />
                 </>
               ) : (
-                <span aria-hidden="true" className="h-9 w-6 rounded-t-md border border-b-0 border-dashed border-borda-controle/60" />
+                <span aria-hidden="true" className="h-9 w-6 rounded-t-bolha border border-b-0 border-dashed border-borda-controle/60" />
               )}
             </div>
             {/* A linha que liga este nó ao seguinte. */}
@@ -50,7 +50,7 @@ export function TrilhaDeEtapas({ rotulo, etapas, estado }: Propriedades) {
             )}
             <span
               aria-hidden="true"
-              className={`relative z-10 h-3.5 w-3.5 shrink-0 rounded-pilula ${
+              className={`relative z-fixo h-3.5 w-3.5 shrink-0 rounded-pilula ${
                 gargalo
                   ? 'bg-ambar-texto ring-4 ring-ambar-fundo'
                   : temValor
@@ -58,9 +58,9 @@ export function TrilhaDeEtapas({ rotulo, etapas, estado }: Propriedades) {
                     : 'border border-dashed border-borda-controle bg-superficie'
               }`}
             />
-            <span className="text-center text-[0.6875rem] font-medium leading-tight text-suave first-letter:uppercase">{etapa.nome}</span>
+            <span className="text-center text-legenda font-medium leading-tight text-suave first-letter:uppercase">{etapa.nome}</span>
             {gargalo && (
-              <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-ambar-texto">
+              <span className="inline-flex items-center gap-1 text-legenda font-semibold text-ambar-texto">
                 <Icone nome="atencao" tamanho={16} />
                 {GARGALO}
               </span>

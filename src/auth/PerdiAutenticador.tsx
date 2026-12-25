@@ -28,8 +28,8 @@ export function PerdiAutenticador() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
-      <section className="cartao flex w-full max-w-sm flex-col gap-4 p-7 text-sm">
-        <h1 className="text-base font-semibold">Perdi o autenticador</h1>
+      <section className="cartao flex w-full max-w-sm flex-col gap-4 p-7 text-corpo">
+        <h1 className="text-subtitulo font-semibold">Perdi o autenticador</h1>
         {etapa === 'carregando' ? (
           <p role="status" className="text-suave">
             Conferindo o acesso…
@@ -55,7 +55,7 @@ export function PerdiAutenticador() {
             </button>
           </>
         )}
-        <Link to="/entrar" className="text-xs font-semibold text-texto underline">
+        <Link to="/entrar" className="text-legenda font-semibold text-texto underline">
           Voltar para a entrada
         </Link>
       </section>

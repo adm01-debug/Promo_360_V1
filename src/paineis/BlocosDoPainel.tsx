@@ -47,7 +47,7 @@ import {
 
 function Titulo(props: { id: string; icone: NomeDoIcone; children: string; deExemplo?: boolean }) {
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
       <ChipDeIcone icone={props.icone} tamanho="medio" />
       <h2 id={props.id} className="text-titulo font-semibold">
         {props.children}
@@ -99,13 +99,13 @@ export function AlertasDoPainel({
           {parada && avaliadoEm && <AvisoDeFrescor>{semAvaliacaoDesde(avaliadoEm)}</AvisoDeFrescor>}
           <ul className="flex flex-col gap-2">
             {alertas.slice(0, MAXIMO_DE_ALERTAS).map((alerta) => (
-              <li key={alerta.nome} className="linha-de-lista flex min-h-11 items-center gap-2.5 py-1 pl-1 pr-3.5">
+              <li key={alerta.nome} className="linha-de-lista flex min-h-11 items-center gap-3 py-1 pl-1 pr-4">
                 <ChipDeIcone icone="sino" tamanho="medio" tom="neutro" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-[0.90625rem] font-medium leading-tight" title={alerta.nome}>
+                  <span className="truncate text-corpo font-medium leading-tight" title={alerta.nome}>
                     {alerta.nome}
                   </span>
-                  <span className="mt-0.5 truncate text-[0.78125rem] leading-tight text-suave">chega: {alerta.quando}</span>
+                  <span className="mt-1 truncate text-legenda leading-tight text-suave">chega: {alerta.quando}</span>
                 </span>
               </li>
             ))}
@@ -149,16 +149,16 @@ export function CartaoDeTendencia({ ficha, estado, className = '' }: { ficha: Fi
       {numero && (
         <p className="numero flex items-baseline gap-1 pt-3 text-numero-grande font-semibold">
           {partesDoValor(formatar(numero.valor, numero.formato)).prefixo && (
-            <span className="text-base font-normal text-suave">{partesDoValor(formatar(numero.valor, numero.formato)).prefixo}</span>
+            <span className="text-subtitulo font-normal text-suave">{partesDoValor(formatar(numero.valor, numero.formato)).prefixo}</span>
           )}
           {partesDoValor(formatar(numero.valor, numero.formato)).numero}
           {partesDoValor(formatar(numero.valor, numero.formato)).unidade && (
-            <span className="text-base font-normal text-suave">{partesDoValor(formatar(numero.valor, numero.formato)).unidade}</span>
+            <span className="text-subtitulo font-normal text-suave">{partesDoValor(formatar(numero.valor, numero.formato)).unidade}</span>
           )}
         </p>
       )}
       {principal && (
-        <p className="line-clamp-2 pt-1.5 text-rotulo text-suave" title={principal.nome}>
+        <p className="line-clamp-2 pt-2 text-legenda text-suave" title={principal.nome}>
           {principal.nome}
         </p>
       )}
@@ -229,11 +229,11 @@ export function SaudeDasFontes({
       </Titulo>
       {podeVer && saude.situacao === 'erro' && !saude.lidoEm && <EstadoVazio tipo="erro" tamanho="marca" />}
       {podeVer && saude.situacao === 'erro' && saude.lidoEm && <AvisoDeFrescor>{naoAtualizado(saude.lidoEm)}</AvisoDeFrescor>}
-      <ul className="flex flex-col gap-1.5">
+      <ul className="flex flex-col gap-2">
         {visiveis.map((nome) => {
           const linha = podeVer ? situacaoDaLinha(nome, saude.fontes) : null
           return (
-            <li key={nome} className="linha-de-lista flex min-h-9 items-center gap-2.5 px-3.5 py-1.5">
+            <li key={nome} className="linha-de-lista flex min-h-9 items-center gap-3 px-4 py-2">
               {exemplo ? (
                 <Semaforo cor={exemplo.semaforoDeExemplo(`fonte:${nome}`) === 'vermelho' ? 'amarelo' : 'verde'} compacto />
               ) : linha && linha.cor !== 'cinza' ? (
@@ -241,13 +241,13 @@ export function SaudeDasFontes({
               ) : (
                 <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-pilula border border-dashed border-borda-controle" />
               )}
-              <span className="min-w-0 flex-1 truncate text-[0.90625rem] font-medium leading-tight" title={nome}>
+              <span className="min-w-0 flex-1 truncate text-corpo font-medium leading-tight" title={nome}>
                 {nome}
               </span>
               {exemplo ? (
-                <span className="shrink-0 text-[0.84375rem] text-suave">{haQuantoTempo(exemplo.atualizacaoDeExemplo(nome))}</span>
+                <span className="shrink-0 text-corpo text-suave">{haQuantoTempo(exemplo.atualizacaoDeExemplo(nome))}</span>
               ) : linha ? (
-                <span className="shrink-0 text-[0.84375rem] text-suave">{linha.texto}</span>
+                <span className="shrink-0 text-corpo text-suave">{linha.texto}</span>
               ) : (
                 <TracoFantasma largura="3rem" />
               )}
@@ -256,7 +256,7 @@ export function SaudeDasFontes({
         })}
         {restantes > 0 && <li className="text-legenda text-suave">{maisFontes(restantes)}</li>}
       </ul>
-      <p className="mt-auto flex items-center gap-1.5 border-t border-borda pt-3 text-legenda text-suave">
+      <p className="mt-auto flex items-center gap-2 border-t border-borda pt-3 text-legenda text-suave">
         <Icone nome="fonte" tamanho={16} />
         {contagemDeFontes(nomes.length)}
         {!exemplo && ligacao && <span>· {ligacao}</span>}

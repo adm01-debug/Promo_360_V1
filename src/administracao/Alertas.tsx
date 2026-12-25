@@ -49,7 +49,7 @@ function AjustarLimite(props: { regra: Regra; limite: LimiteDaRegra; aoGravado: 
       aoGravado={props.aoGravado}
       aoFechar={props.aoFechar}
     >
-      <p className="text-sm text-suave">{regra.texto_regra}</p>
+      <p className="text-corpo text-suave">{regra.texto_regra}</p>
       <Texto rotulo={limite.unidade ? `Novo limite (${limite.unidade})` : 'Novo limite'} valor={valor} aoMudar={setValor} modo="decimal" />
     </Formulario>
   )
@@ -67,8 +67,8 @@ function Decidir({ regra, decisao, aoGravado, aoFechar }: { regra: Regra; decisa
       aoGravado={aoGravado}
       aoFechar={aoFechar}
     >
-      <p className="text-sm">{efeito}</p>
-      {acerto(regra) && <p className="text-sm text-suave">Até aqui: {acerto(regra)}.</p>}
+      <p className="text-corpo">{efeito}</p>
+      {acerto(regra) && <p className="text-corpo text-suave">Até aqui: {acerto(regra)}.</p>}
     </Formulario>
   )
 }
@@ -86,16 +86,16 @@ export function Alertas() {
       <Cabecalho titulo="Alertas">Toda regra nasce em silêncio: aparece no painel, mas não avisa. Quando ela acertar, o dono promove. As de segurança física avisam desde o primeiro dia.</Cabecalho>
       <div className="flex flex-wrap items-end gap-4">
         <SeletorDePainel valor={painel} aoMudar={setPainel} />
-        {leitura.situacao === 'pronto' && <p className="pb-3 text-sm text-suave">{leitura.dados.length} regras neste painel</p>}
+        {leitura.situacao === 'pronto' && <p className="pb-3 text-corpo text-suave">{leitura.dados.length} regras neste painel</p>}
       </div>
       <Conteudo leitura={leitura} vazio="nenhuma regra neste painel">
         <ul className="flex flex-col gap-3">
           {leitura.dados.map((r) => (
             <li key={r.codigo} data-regra={r.codigo} className="cartao flex flex-col gap-3 p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex min-w-0 max-w-3xl flex-1 basis-72 flex-col gap-1">
-                  <h3 className="text-sm font-semibold">{r.nome}</h3>
-                  <p className="text-sm text-suave">{r.texto_regra}</p>
+                <div className="flex min-w-0 max-w-leitura flex-1 basis-72 flex-col gap-1">
+                  <h3 className="text-corpo font-semibold">{r.nome}</h3>
+                  <p className="text-corpo text-suave">{r.texto_regra}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {!r.ligada_a_numero && <Pilula tom="cinza">ainda sem número ligado</Pilula>}
@@ -107,8 +107,8 @@ export function Alertas() {
               </p>
               {r.limites.map((l) => (
                 <div key={l.nome} className="flex flex-wrap items-center justify-between gap-3 border-t border-borda pt-3">
-                  <div className="flex flex-col gap-0.5">
-                    <p className="text-sm">
+                  <div className="flex flex-col gap-1">
+                    <p className="text-corpo">
                       {l.nome === 'limite principal' ? 'Limite' : l.nome}: <span className="numero font-semibold">{comUnidade(l.valor, l.unidade)}</span>{' '}
                       <span className="text-legenda text-suave">({l.estado === 'proposta_inicial' ? 'proposta inicial' : l.estado === 'a_confirmar' ? 'a confirmar' : 'regra confirmada'})</span>
                     </p>

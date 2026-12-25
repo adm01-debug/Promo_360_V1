@@ -81,7 +81,7 @@ export function SeloOrigem({ fonte, atualizadoEm, referenciaAbrir, prevista, lim
           href={referenciaAbrir}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative z-10 inline-flex items-center gap-1 font-medium text-destaque-texto underline-offset-2 hover:underline"
+          className="relative z-fixo inline-flex items-center gap-1 font-medium text-destaque-texto underline-offset-2 hover:underline"
         >
           abrir no {fonte}
           <Icone nome="abrir-fora" tamanho={16} />

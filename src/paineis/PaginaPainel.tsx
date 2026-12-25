@@ -17,7 +17,7 @@ type Carga = { chave: string; obtida: FichaObtida } | { chave: string; erro: str
 /** Sem a ficha (a porta do banco ainda não foi publicada): só o nome do painel e o estado, em cinza. */
 function PainelAguardando({ painel }: { painel: PainelDoCatalogo }) {
   return (
-    <article data-painel={painel.n} className="mx-auto flex w-full max-w-[1400px] flex-col gap-6">
+    <article data-painel={painel.n} className="mx-auto flex w-full max-w-conteudo flex-col gap-6">
       <h1 className="text-cabecalho font-semibold tracking-tight">{painel.nome}</h1>
       <Superficie>
         <EstadoVazio tipo="aguardando-implantacao" tamanho="pagina" detalhe={FICHA_PELO_BANCO} />

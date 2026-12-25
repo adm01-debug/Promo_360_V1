@@ -66,7 +66,7 @@ function Ajustar({ parametro, aoGravado, aoFechar }: { parametro: Parametro; aoG
       aoGravado={aoGravado}
       aoFechar={aoFechar}
     >
-      <p className="text-sm text-suave">Valor de hoje: {valorNaTela(parametro, parametro.valor)}</p>
+      <p className="text-corpo text-suave">Valor de hoje: {valorNaTela(parametro, parametro.valor)}</p>
       {opcoes ? (
         <Escolha rotulo={rotulo} valor={valor} opcoes={opcoes} aoMudar={setValor} />
       ) : (
@@ -89,19 +89,19 @@ export function Parametros() {
           if (itens.length === 0) return null
           return (
             <section key={grupo} aria-label={grupo} className="cartao flex flex-col p-5">
-              <h3 className="pb-2 text-base font-semibold">{grupo}</h3>
+              <h3 className="pb-2 text-subtitulo font-semibold">{grupo}</h3>
               <ul>
                 {itens.map((p) => (
                   <li key={p.chave} data-parametro={p.chave} className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 border-t border-borda py-3">
-                    <div className="flex min-w-0 max-w-2xl flex-1 basis-72 flex-col gap-0.5">
-                      <p className="text-sm">{p.descricao}</p>
+                    <div className="flex min-w-0 max-w-2xl flex-1 basis-72 flex-col gap-1">
+                      <p className="text-corpo">{p.descricao}</p>
                       <p className="text-legenda text-suave">Origem: {p.fonte}</p>
                       <Mudou antes={valorNaTela(p, p.valor_anterior)} quem={p.mudou_quem} quando={p.mudou_quando} motivo={p.mudou_motivo} />
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
                       {p.estado === 'proposta_inicial' && <Pilula tom="ambar">proposta inicial</Pilula>}
                       {p.estado === 'a_confirmar' && <Pilula tom="cinza">a confirmar</Pilula>}
-                      <span className="numero text-sm font-semibold">{valorNaTela(p, p.valor)}</span>
+                      <span className="numero text-corpo font-semibold">{valorNaTela(p, p.valor)}</span>
                       {ajustavel(p) ? (
                         <button type="button" className="botao-leve" onClick={() => setAberto(p)}>
                           Ajustar<span className="sr-only">: {p.descricao}</span>

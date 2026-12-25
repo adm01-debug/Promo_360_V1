@@ -35,7 +35,7 @@ function FormularioDeLogin({
     <form onSubmit={entrar} className="flex flex-col gap-4">
       {acessoEncerrado && <Aviso>Seu acesso foi encerrado. Procure o Departamento Pessoal.</Aviso>}
       {sessaoExpirada && !acessoEncerrado && <Aviso tom="neutro">Sua sessão terminou. Entre de novo.</Aviso>}
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="flex flex-col gap-1 text-corpo font-medium">
         E-mail
         <input
           className="campo"
@@ -47,7 +47,7 @@ function FormularioDeLogin({
           onChange={(e) => setEmail(e.target.value)}
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="flex flex-col gap-1 text-corpo font-medium">
         Senha
         <input
           className="campo"
@@ -62,10 +62,10 @@ function FormularioDeLogin({
       <button className="botao" type="submit" disabled={enviando}>
         {enviando ? 'Entrando…' : 'Entrar'}
       </button>
-      <button type="button" className="self-start text-xs font-semibold text-texto underline" onClick={aoPedirLink}>
+      <button type="button" className="self-start text-legenda font-semibold text-texto underline" onClick={aoPedirLink}>
         Esqueci a senha / primeiro acesso
       </button>
-      <p className="text-xs text-suave">
+      <p className="text-legenda text-suave">
         O acesso é criado pelo Departamento Pessoal. Aqui não há cadastro de conta.
       </p>
     </form>
@@ -99,13 +99,13 @@ function ConfirmacaoDoFator() {
 
   return (
     <form onSubmit={confirmar} className="flex flex-col gap-4">
-      <p className="text-sm text-suave">Segunda etapa: confirme com o código do seu aplicativo autenticador.</p>
+      <p className="text-corpo text-suave">Segunda etapa: confirme com o código do seu aplicativo autenticador.</p>
       <CampoDeCodigo valor={codigo} aoMudar={setCodigo} />
       {erro && <Aviso>{erro}</Aviso>}
       <button className="botao" type="submit" disabled={enviando || codigo.length !== 6}>
         {enviando ? 'Conferindo…' : 'Confirmar'}
       </button>
-      <Link to="/entrar/perdi-o-autenticador" className="text-xs font-semibold text-texto underline">
+      <Link to="/entrar/perdi-o-autenticador" className="text-legenda font-semibold text-texto underline">
         Perdi o autenticador
       </Link>
     </form>
@@ -160,7 +160,7 @@ function CadastroDoFator() {
   if (!fator) {
     return (
       <div className="flex flex-col gap-4">
-        <p className="text-sm text-suave">
+        <p className="text-corpo text-suave">
           Primeiro acesso: o Promo 360 exige confirmação em duas etapas. Tenha no celular um aplicativo
           autenticador (Google Authenticator, Microsoft Authenticator ou parecido) e gere o código de cadastro.
         </p>
@@ -174,15 +174,15 @@ function CadastroDoFator() {
 
   return (
     <form onSubmit={ativar} className="flex flex-col gap-4">
-      <p className="text-sm text-suave">
+      <p className="text-corpo text-suave">
         Leia o código abaixo com o aplicativo autenticador e digite os 6 dígitos que ele mostrar.
       </p>
       <img
         src={fator.qrCode}
         alt="Código para ler com o aplicativo autenticador"
-        className="h-44 w-44 self-center rounded-xl bg-white p-2"
+        className="h-44 w-44 self-center rounded-controle bg-white p-2"
       />
-      <p className="break-all text-xs text-suave">
+      <p className="break-all text-legenda text-suave">
         Não consegue ler? Digite esta chave no aplicativo: <span className="font-mono text-texto">{fator.segredo}</span>
       </p>
       <CampoDeCodigo valor={codigo} aoMudar={setCodigo} />
@@ -243,12 +243,12 @@ export function Entrar() {
       <section className="cartao flex w-full max-w-sm flex-col gap-6 p-7">
         <header className="flex flex-col gap-3">
           <Marca />
-          <p className="text-sm text-suave">Painel de gestão da diretoria</p>
+          <p className="text-corpo text-suave">Painel de gestão da diretoria</p>
         </header>
         {erro && <Aviso>{erro}</Aviso>}
         {conteudo}
         {comSessao && (
-          <p className="text-xs text-suave">
+          <p className="text-legenda text-suave">
             Entrando como {usuario.email}.{' '}
             <button type="button" className="font-semibold text-texto underline" onClick={() => void sair()}>
               Sair

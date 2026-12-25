@@ -61,14 +61,14 @@ export function BarraEtapas({ rotulo, etapas }: Propriedades) {
                 <div aria-hidden="true" className="flex h-10 items-end">
                   {etapa.quantidade !== null ? (
                     <div
-                      className={`w-full rounded-t-md ${ehGargalo ? 'bg-ambar-texto/70' : 'bg-destaque'}`}
+                      className={`w-full rounded-t-bolha ${ehGargalo ? 'bg-ambar-texto/70' : 'bg-destaque'}`}
                       style={{ height: `${Math.max(8, (etapa.quantidade / maior) * 100)}%` }}
                     />
                   ) : (
-                    <div className="hachura h-2 w-full rounded-t-md" />
+                    <div className="hachura h-2 w-full rounded-t-bolha" />
                   )}
                 </div>
-                <dl className="flex flex-col gap-0.5 text-legenda">
+                <dl className="flex flex-col gap-1 text-legenda">
                   <div className="flex justify-between gap-2">
                     <dt className="text-suave">Quantidade</dt>
                     <dd className="numero font-semibold">{inteiro(etapa.quantidade)}</dd>

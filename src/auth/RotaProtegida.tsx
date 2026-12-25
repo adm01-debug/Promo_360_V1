@@ -47,14 +47,14 @@ export function RotaProtegida({ painel, exigeAdministracao = false }: Props) {
 
   if (situacao === 'carregando') {
     return (
-      <p role="status" className="text-sm text-suave">
+      <p role="status" className="text-corpo text-suave">
         Conferindo o que você pode ver…
       </p>
     )
   }
   if (situacao === 'erro') {
     return (
-      <div role="alert" className="flex flex-col items-start gap-3 text-sm">
+      <div role="alert" className="flex flex-col items-start gap-3 text-corpo">
         <p>Não foi possível conferir as suas permissões. Nada foi aberto.</p>
         <button className="botao" type="button" onClick={() => recarregarPermissoes?.()}>
           Tentar de novo
@@ -65,7 +65,7 @@ export function RotaProtegida({ painel, exigeAdministracao = false }: Props) {
   // Endereço de painel que não existe: a página do painel diz "não encontrado".
   if (painel === 'da-rota' && numero === undefined) return <Outlet />
   if (!liberado) {
-    return <p className="text-sm text-suave">Sem permissão para esta área. Quem libera o acesso é o dono.</p>
+    return <p className="text-corpo text-suave">Sem permissão para esta área. Quem libera o acesso é o dono.</p>
   }
   return <Outlet />
 }

@@ -90,11 +90,11 @@ export function Cascata({ rotulo, passos, estadoDaMargem }: Propriedades) {
                 {desenhavel ? (
                   <div
                     data-barra
-                    className={`absolute inset-x-2 rounded-md ${COR[passo.tipo]}`}
+                    className={`absolute inset-x-2 rounded-bolha ${COR[passo.tipo]}`}
                     style={{ bottom: `${base}%`, height: `${Math.max(topo - base, 1.5)}%` }}
                   />
                 ) : (
-                  <div className="hachura absolute inset-2 rounded-md" />
+                  <div className="hachura absolute inset-2 rounded-bolha" />
                 )}
               </div>
               <p className="text-legenda text-suave">{passo.rotulo}</p>

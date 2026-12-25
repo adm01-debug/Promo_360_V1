@@ -66,11 +66,11 @@ function Moldura(props: {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topo trilhoRecolhido={recolhido} aoAlternarTrilho={alternarTrilho} paineis={liberados} />
         {props.erro && (
-          <p role="alert" className="mx-4 mt-4 rounded-controle bg-erro-fundo px-3 py-2 text-sm text-erro-texto">
+          <p role="alert" className="mx-4 mt-4 rounded-controle bg-erro-fundo px-3 py-2 text-corpo text-erro-texto">
             {props.erro}
           </p>
         )}
-        <main className="mx-auto w-full max-w-[var(--largura-conteudo)] flex-1 px-4 py-4">
+        <main className="mx-auto w-full max-w-conteudo flex-1 px-4 py-4">
           <Outlet />
         </main>
         <FaixaDeExemplo />

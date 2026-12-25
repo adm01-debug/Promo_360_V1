@@ -46,7 +46,7 @@ export function PedidoDeLink({ aoVoltar }: { aoVoltar?: () => void }) {
   }
 
   const voltar = aoVoltar && (
-    <button type="button" className="self-start text-xs font-semibold text-texto underline" onClick={aoVoltar}>
+    <button type="button" className="self-start text-legenda font-semibold text-texto underline" onClick={aoVoltar}>
       Voltar para a entrada
     </button>
   )
@@ -65,10 +65,10 @@ export function PedidoDeLink({ aoVoltar }: { aoVoltar?: () => void }) {
 
   return (
     <form onSubmit={pedir} className="flex flex-col gap-4">
-      <p className="text-sm text-suave">
+      <p className="text-corpo text-suave">
         Primeiro acesso ou senha esquecida: informe o seu e-mail e enviamos um link para definir a senha.
       </p>
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="flex flex-col gap-1 text-corpo font-medium">
         E-mail
         <input
           className="campo"

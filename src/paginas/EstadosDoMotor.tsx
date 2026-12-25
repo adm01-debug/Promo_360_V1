@@ -69,7 +69,7 @@ export default function EstadosDoMotor({ podeVer = true }: { podeVer?: boolean }
 
   if (!podeVer) {
     return (
-      <main className="mx-auto max-w-3xl p-8">
+      <main className="mx-auto max-w-leitura p-8">
         <EstadoVazio tipo="sem-permissao" tamanho="pagina" />
       </main>
     )

@@ -15,9 +15,9 @@ const ICONE: Record<TipoDeVazio, NomeDoIcone> = {
 const TAMANHO = {
   /** Só o ícone e o nome do estado, em uma linha: para quem já desenha a silhueta ao lado. */
   marca: { caixa: 'gap-1', titulo: 'text-legenda', icone: 16 },
-  cartao: { caixa: 'gap-1.5 py-1', titulo: 'text-titulo', icone: 20 },
+  cartao: { caixa: 'gap-2 py-1', titulo: 'text-titulo', icone: 20 },
   secao: { caixa: 'gap-2 px-5 py-8 items-center text-center', titulo: 'text-titulo', icone: 24 },
-  pagina: { caixa: 'gap-3 px-6 py-16 items-center text-center', titulo: 'text-xl', icone: 24 },
+  pagina: { caixa: 'gap-3 px-6 py-16 items-center text-center', titulo: 'text-titulo', icone: 24 },
 } as const
 
 interface Propriedades {
@@ -52,14 +52,14 @@ export function EstadoVazio({ tipo, titulo, detalhe, tamanho = 'secao', acao, ch
       role={tipo === 'erro' ? 'alert' : undefined}
       className={`flex flex-col text-cinza-texto ${medida.caixa}`}
     >
-      <p className={`inline-flex items-center font-semibold ${tamanho === 'marca' ? 'gap-1.5' : 'gap-2'} ${medida.titulo}`}>
+      <p className={`inline-flex items-center font-semibold ${tamanho === 'marca' ? 'gap-2' : 'gap-2'} ${medida.titulo}`}>
         <Icone nome={ICONE[tipo]} tamanho={medida.icone} />
         {texto}
       </p>
       {nota && <p className="text-corpo text-suave">{nota}</p>}
       {tipo !== 'sem-permissao' && children}
       {acao && (
-        <button type="button" className="botao-leve relative z-10 mt-1 self-center" onClick={acao.aoAcionar}>
+        <button type="button" className="botao-leve relative z-fixo mt-1 self-center" onClick={acao.aoAcionar}>
           <Icone nome="recarregar" tamanho={16} />
           {acao.rotulo ?? TENTAR_DE_NOVO}
         </button>

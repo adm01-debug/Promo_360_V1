@@ -33,7 +33,7 @@ function EstadosDoMotorDoDev() {
   return EstadosDoMotor ? <EstadosDoMotor podeVer={ehDev(permissoes?.permissoes)} /> : null
 }
 
-const NaoEncontrada = () => <p className="p-8 text-sm text-suave">Página não encontrada.</p>
+const NaoEncontrada = () => <p className="p-8 text-corpo text-suave">Página não encontrada.</p>
 const Carregando = () => <EstadoVazio tipo="carregando" tamanho="pagina" titulo="Carregando a página" />
 
 export function App() {

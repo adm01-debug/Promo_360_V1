@@ -97,7 +97,7 @@ export function FaixaPrevisao({
 
       <div className="flex flex-col gap-1">
         <p className="text-legenda text-suave">Mais provável</p>
-        <p className="numero flex items-baseline gap-1.5 text-numero-grande font-semibold">
+        <p className="numero flex items-baseline gap-2 text-numero-grande font-semibold">
           {provavel.prefixo && <span className="text-corpo font-medium text-suave">{provavel.prefixo}</span>}
           <span data-mais-provavel>{provavel.numero}</span>
           {provavel.unidade && <span className="text-corpo font-medium text-suave">{provavel.unidade}</span>}
