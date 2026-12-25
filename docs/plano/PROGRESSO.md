@@ -211,10 +211,10 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 198 | Construir o detalhe por setor, posto e prova do painel Visão | F7 | E | a fazer | — | — |
 | 199 | Ligar os alertas e os objetivos do painel Visão | F7 | E | a fazer | — | — |
 | 200 | Validar o painel Visão com dado real | F7 | E | a fazer | — | — |
-| 201 | Registrar no motor os dados do painel Sistemas | F7 | C | a fazer | — | — |
+| 201 | Registrar no motor os dados do painel Sistemas | F7 | C | em curso | [#57](https://github.com/adm01-debug/Promo_360_V1/pull/57) | 7 números do painel medidos pelo próprio Promo 360 (`126_sistemas_medicao_propria.sql` → 7 itens ok). Os demais dependem de cada sistema dono. Falta aplicar em produção |
 | 202 | Construir a tela de entrada do painel Sistemas | F7 | C | a fazer | — | — |
 | 203 | Construir o detalhe e a saúde das filas do painel Sistemas | F7 | C | a fazer | — | — |
-| 204 | Ligar os alertas e os objetivos do painel Sistemas | F7 | C | a fazer | — | — |
+| 204 | Ligar os alertas e os objetivos do painel Sistemas | F7 | C | em curso | [#57](https://github.com/adm01-debug/Promo_360_V1/pull/57) | as regras de ligação parada, sistema mudo, rotina com falha e banco perto do limite têm número próprio, em silêncio. Falta o número das outras |
 | 205 | Validar o painel Sistemas com dado real | F7 | C | a fazer | — | — |
 | 206 | Montar os dados da ficha do colaborador | F7 | E | em curso | [#56](https://github.com/adm01-debug/Promo_360_V1/pull/56) | `125_telas_de_detalhe.sql` → 20 itens ok (dono vê todos os blocos; quem coordena vê só o próprio time e só o liberado; fora do time, dev e sem duas etapas: 42501; abertura registrada). Desvio: comparação e linha do dia continuam nas funções próprias, atrás das chaves. Falta aplicar em produção |
 | 207 | Construir a tela da ficha do colaborador | F7 | E | em curso | [#56](https://github.com/adm01-debug/Promo_360_V1/pull/56) | `src/detalhe/detalhe.test.tsx` → 7 testes; conferida no navegador como dono e como leitor. Desvios: rota `/pessoa/:chave`; advertências e treinamentos juntos. Falta a migration em produção e os resumos por IA |
@@ -249,10 +249,10 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 236 | Montar a pauta do contador e a ficha tributária das três empresas | F10 | D | a fazer | — | — |
 | 237 | Usar o termo de ciência como portão dos blocos de colaboradores | F10 | E | a fazer | — | — |
 | 238 | Escrever o relatório de impacto e aplicar a política de retenção | F10 | E | a fazer | — | — |
-| 239 | Auditar a segurança do banco e da tela | F10 | F | a fazer | — | — |
-| 240 | Varrer a regra "nenhuma informação sai do sistema" | F10 | F | a fazer | — | — |
+| 239 | Auditar a segurança do banco e da tela | F10 | F | em curso | [#57](https://github.com/adm01-debug/Promo_360_V1/pull/57) | `docs/seguranca/AUDITORIA-V1.md`; `127_auditoria_de_seguranca.sql` → 9 itens ok; em produção, 0 achados nas 7 consultas. Falta: sessão real sem o segundo fator |
+| 240 | Varrer a regra "nenhuma informação sai do sistema" | F10 | F | feita | [#57](https://github.com/adm01-debug/Promo_360_V1/pull/57) | `src/seguranca/nada-sai.test.ts` → 4 testes ok, com os casos ruins reconhecidos; impressão em branco por CSS |
 | 241 | Testar cada painel de ponta a ponta com dado real | F11 | F | a fazer | — | — |
-| 242 | Medir desempenho e os limites do plano gratuito | F11 | F | a fazer | — | — |
+| 242 | Medir desempenho e os limites do plano gratuito | F11 | F | em curso | [#57](https://github.com/adm01-debug/Promo_360_V1/pull/57) | `docs/operacao/LIMITES-E-DEGRAUS.md`: 21,8 MB de 500, rotina mais lenta 0,98 s. Falta: 30 dias de dado real e a decisão do dono sobre os diários técnicos |
 | 243 | Testar a restauração da cópia de segurança externa | F11 | F | a fazer | — | — |
 | 244 | Medir o período de silêncio e calibrar os limites | F11 | F | a fazer | — | — |
 | 245 | Fazer o aceite painel a painel com o dono | F11 | F | a fazer | — | — |
