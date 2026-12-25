@@ -258,8 +258,8 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 245 | Fazer o aceite painel a painel com o dono | F11 | F | a fazer | — | — |
 | 246 | Publicar a tela no endereço definitivo | F11 | F | a fazer | — | — |
 | 247 | Vigiar o próprio painel e o resumo das 8h | F11 | F | a fazer | — | — |
-| 248 | Escrever o manual de operação e de incidentes | F11 | F | em curso | #NPR | `docs/operacao/MANUAL-DE-OPERACAO.md` e `INCIDENTES.md`: 10 roteiros; as consultas dos roteiros rodaram no banco descartável sem erro; as 10 rotinas do `cron.job` e as 3 funções de borda estão citadas. Falta: outro agente executar "coleta parada" |
-| 249 | Escrever o guia de uso para o dono | F11 | F | em curso | #NPR | rota `/guia` só para quem entrou; teste confere que toda cor, todo estado e todo selo da tela têm explicação. Desvio: usa os componentes reais no lugar de imagens, para não envelhecer. Falta a leitura do dono |
+| 248 | Escrever o manual de operação e de incidentes | F11 | F | em curso | [#55](https://github.com/adm01-debug/Promo_360_V1/pull/55) | `docs/operacao/MANUAL-DE-OPERACAO.md` e `INCIDENTES.md`: 10 roteiros; as consultas dos roteiros rodaram no banco descartável sem erro; as 10 rotinas do `cron.job` e as 3 funções de borda estão citadas. Falta: outro agente executar "coleta parada" |
+| 249 | Escrever o guia de uso para o dono | F11 | F | em curso | [#55](https://github.com/adm01-debug/Promo_360_V1/pull/55) | rota `/guia` só para quem entrou; teste confere que toda cor, todo estado e todo selo da tela têm explicação. Desvio: usa os componentes reais no lugar de imagens, para não envelhecer. Falta a leitura do dono |
 | 250 | Encerrar a V1: manual do ecossistema, pendências e relatório final | F11 | F | a fazer | — | — |
 
 ## Lotes de migration
