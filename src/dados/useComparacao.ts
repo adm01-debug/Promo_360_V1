@@ -87,6 +87,15 @@ export async function compararPessoas(painel: number, pessoas: readonly string[]
   }))
 }
 
+/** Destas pessoas, quem ainda não assinou o termo que a chave exige. Banco sem a função (migration por aplicar): ninguém. */
+export async function termosPendentes(chave: 'comparacao_entre_pessoas' | 'linha_do_dia_individual', pessoas: readonly string[]): Promise<string[]> {
+  if (!supabase) throw new FalhaDeLeitura('ambiente não configurado', 'falha')
+  const { data, error } = await supabase.rpc('termos_pendentes', { p_chave: chave, p_pessoas: [...pessoas] })
+  if (error?.code === 'PGRST202') return []
+  if (error) throw falhaDoBanco('termo de ciência', error.code)
+  return data.map((l) => l.pessoa)
+}
+
 export interface TrechoDoBanco {
   trilha: string
   estado: string

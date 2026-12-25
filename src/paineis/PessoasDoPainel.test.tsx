@@ -15,6 +15,7 @@ const linha = (pessoa: string, troca: Partial<LinhaComparada> = {}): LinhaCompar
   grupo: 'empresa', grupoTamanho: 9, mediaGrupo: 8, melhorGrupo: 12, estado: 'com_dado', fonte: 'fast', geradoEm: '2027-01-15T13:00:00Z', ...troca,
 })
 const recorte = recorteDe(new URLSearchParams(''))
+const ninguem = () => Promise.resolve<string[]>([])
 const marcar = (chave: string) => fireEvent.click(screen.getByRole('checkbox', { name: `Pessoa ${chave}` }))
 
 describe('comparação e linha do dia', () => {
@@ -25,7 +26,7 @@ describe('comparação e linha do dia', () => {
 
   it('compara de 2 a 4 pessoas, uma leitura por clique', async () => {
     const comparar = vi.fn(() => Promise.resolve([linha('a'), linha('b', { valor: 7, posicao: 2 })]))
-    render(<Comparar painel={7} recorte={recorte} pessoas={PESSOAS} comparar={comparar} />)
+    render(<Comparar painel={7} recorte={recorte} pessoas={PESSOAS} comparar={comparar} pendentes={ninguem} />)
     const botao = screen.getByRole<HTMLButtonElement>('button', { name: 'Comparar' })
     marcar('a')
     expect(botao.disabled).toBe(true)
@@ -43,7 +44,7 @@ describe('comparação e linha do dia', () => {
 
   it('recusa do banco vira "sem acesso"', async () => {
     const comparar = vi.fn(() => Promise.reject(new FalhaDeLeitura('x', 'sem-permissao')))
-    render(<Comparar painel={7} recorte={recorte} pessoas={PESSOAS} comparar={comparar} />)
+    render(<Comparar painel={7} recorte={recorte} pessoas={PESSOAS} comparar={comparar} pendentes={ninguem} />)
     marcar('a')
     marcar('b')
     fireEvent.click(screen.getByRole('button', { name: 'Comparar' }))
@@ -52,10 +53,24 @@ describe('comparação e linha do dia', () => {
 
   it('linha do dia: sem trecho diz que não há, e não afirma nada sobre escala', async () => {
     const ler = vi.fn(() => Promise.resolve([]))
-    render(<Dia recorte={recorteDe(new URLSearchParams('pessoa=a'))} pessoas={PESSOAS} ler={ler} />)
+    render(<Dia recorte={recorteDe(new URLSearchParams('pessoa=a'))} pessoas={PESSOAS} ler={ler} pendentes={ninguem} />)
     fireEvent.click(screen.getByRole('button', { name: 'Ver o dia' }))
     await waitFor(() => expect(screen.getByText('nenhuma fonte entregou trechos desse dia')).toBeTruthy())
     expect(screen.queryByText('escala não cadastrada')).toBeNull()
+  })
+
+  it('quem não assinou o termo é citado pelo nome, no dia e na comparação, sem parecer falta de dado', async () => {
+    render(<Dia recorte={recorteDe(new URLSearchParams('pessoa=a'))} pessoas={PESSOAS} ler={() => Promise.resolve([])} pendentes={() => Promise.resolve(['a'])} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Ver o dia' }))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Termo de ciência pendente: Pessoa a.'))
+    expect(screen.queryByText('nenhuma fonte entregou trechos desse dia')).toBeNull()
+    cleanup()
+    render(<Comparar painel={7} recorte={recorte} pessoas={PESSOAS} comparar={() => Promise.resolve([linha('a')])} pendentes={() => Promise.resolve(['b'])} />)
+    marcar('a')
+    marcar('b')
+    fireEvent.click(screen.getByRole('button', { name: 'Comparar' }))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Termo de ciência pendente: Pessoa b.'))
+    expect(screen.queryByRole('region', { name: 'Comparação: Peças gravadas' })).toBeNull()
   })
 
   it('trechos na hora de São Paulo, por trilha', () => {

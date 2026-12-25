@@ -67,6 +67,7 @@ export const TITULO_DA_LINHA_DO_DIA = 'Linha do dia'
 export const NOTA_DA_LINHA_DO_DIA = 'Escolha a pessoa e o dia. Cada consulta fica registrada.'
 export const VER_O_DIA = 'Ver o dia'
 export const SEM_NOMES_PARA_O_DIA = 'Ainda não há nomes para escolher: o Departamento Pessoal precisa enviar o cadastro.'
+export const termoPendente = (nomes: readonly string[]) => `Termo de ciência pendente: ${nomes.join(', ')}. Sem o termo assinado, o painel não mostra a pessoa.`
 export const SEM_TRECHOS = 'nenhuma fonte entregou trechos desse dia'
 
 export const TITULO_DOS_OKRS = 'Objetivos do trimestre (OKRs)'

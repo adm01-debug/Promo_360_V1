@@ -41,6 +41,7 @@ Referências da empresa (pessoas, setores, postos, escalas, feriados) e a régua
 | `nucleo.pessoa_ref` | `select 1 from nucleo.pessoa_ref` (linhas) | negado | vazio | responde | responde | responde | responde | responde | vazio |
 | `nucleo.posto_ref` | `select 1 from nucleo.posto_ref` (linhas) | negado | vazio | responde | responde | responde | responde | responde | vazio |
 | `nucleo.setor` | `select 1 from nucleo.setor` (linhas) | negado | vazio | responde | responde | responde | responde | responde | vazio |
+| `nucleo.termo_ciencia_ref` | `select 1 from nucleo.termo_ciencia_ref` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `nucleo.unidade` | `select 1 from nucleo.unidade` (linhas) | negado | vazio | responde | responde | responde | responde | responde | vazio |
 | `nucleo.dias_uteis_entre(date,date,uuid)` | `select nucleo.dias_uteis_entre(date '2027-01-04', date '2027-01-08', null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `nucleo.eh_dia_util(date,uuid)` | `select nucleo.eh_dia_util(date '2027-01-04', null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
@@ -82,6 +83,7 @@ Quem entra, com qual perfil, e o que o dono liberou.
 | `acesso.pode_ver_painel(integer)` | `select acesso.pode_ver_painel(13)` (bool) | negado | não | não | não | não | sim | sim | não |
 | `acesso.pode_ver_dado_sensivel(text)` | `select acesso.pode_ver_dado_sensivel('margem')` (bool) | negado | não | não | não | sim | sim | não | não |
 | `acesso.pode_ver_dado_sensivel(text)` | `select acesso.pode_ver_dado_sensivel('salario')` (bool) | negado | não | não | não | não | sim | não | não |
+| `acesso.termo_assinado(text,uuid)` | `select acesso.termo_assinado('linha_do_dia_individual', (select id from nucleo.pessoa_ref limit 1))` (bool) | negado | não | não | não | não | não | não | não |
 | `acesso.ve_pessoa(uuid)` | `select acesso.ve_pessoa((select id from nucleo.pessoa_ref where chave_dp = 'dp-ficticio-leitor_sem'))` (bool) | negado | não | não | não | não | sim | não | não |
 | `acesso.registrar_leitura_sensivel(integer,uuid)` | `select acesso.registrar_leitura_sensivel(7, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
@@ -171,6 +173,7 @@ A única superfície que a tela enxerga.
 | `api.opcoes_filtro(integer,text,jsonb)` | `select 1 from api.opcoes_filtro(7, 'departamento')` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
 | `api.dimensoes(integer)` | `select 1 from api.dimensoes(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
 | `api.comparar_pessoas(integer,text[],jsonb,jsonb)` | `select * from api.comparar_pessoas(7, array['dp-ficticio-master','dp-ficticio-dev'])` (autoriza) | negado | responde | negado | negado | negado | negado | negado | negado |
+| `api.termos_pendentes(text,text[])` | `select * from api.termos_pendentes('linha_do_dia_individual', '{}')` (autoriza) | negado | negado | negado | negado | negado | responde | negado | negado |
 | `api.linha_do_dia(text,date)` | `select * from api.linha_do_dia('dp-ficticio-master')` (autoriza) | negado | responde | negado | negado | negado | negado | negado | negado |
 | `api.ficha_colaborador(text,jsonb)` | `select api.ficha_colaborador('dp-ficticio-leitor_sem')` (autoriza) | negado | negado | negado | negado | negado | responde | negado | negado |
 | `api.previsoes(integer,text)` | `select 1 from api.previsoes(7)` (linhas) | negado | vazio | vazio | responde | vazio | responde | vazio | vazio |
@@ -187,4 +190,4 @@ A única superfície que a tela enxerga.
 | `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 132 sondas × 8 personagens.
+Total: 135 sondas × 8 personagens.

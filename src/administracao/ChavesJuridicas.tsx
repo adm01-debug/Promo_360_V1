@@ -37,7 +37,12 @@ function Ligar({ chave, aoGravado, aoFechar }: { chave: Chave; aoGravado: () => 
       titulo="Ligar chave jurídica"
       subtitulo={chave.descricao}
       rotuloDeGravar="Ligar"
-      aviso="O painel não confere quantas pessoas assinaram o termo: antes de ligar, confirme no Departamento Pessoal que todas assinaram."
+      aviso={
+        // Banco ainda sem a contagem (migration por aplicar): o aviso antigo continua valendo.
+        chave.pessoas === undefined
+          ? 'O painel não confere quantas pessoas assinaram o termo: antes de ligar, confirme no Departamento Pessoal que todas assinaram.'
+          : 'Quem não assinou esta versão do termo não aparece no bloco. A regra da casa pede que todas as pessoas assinem antes de ligar.'
+      }
       aoGravar={gravar}
       aoGravado={aoGravado}
       aoFechar={aoFechar}
@@ -72,6 +77,7 @@ export function ChavesJuridicas() {
                   {c.parecer_referencia
                     ? `Parecer: ${c.parecer_referencia}, de ${c.parecer_autor ?? 'autor não registrado'}, ${dia(c.parecer_data)} · Termo: ${c.termo_ciencia_referencia ?? 'não registrado'}, ${dia(c.termo_ciencia_data)}`
                     : 'Sem parecer e sem termo registrados.'}
+                  {c.assinaram != null && ` · Assinaram ${c.assinaram} de ${c.pessoas}`}
                   {c.ligada && c.ligada_em && ` · ligada em ${dataHora(c.ligada_em)}`}
                 </p>
               </div>

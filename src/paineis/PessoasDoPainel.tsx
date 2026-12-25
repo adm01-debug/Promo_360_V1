@@ -7,6 +7,7 @@ import {
   lerLinhaDoDia,
   podeComparar,
   podeVerLinhaDoDia,
+  termosPendentes,
   usePermitido,
   type LinhaComparada,
   type TrechoDoBanco,
@@ -34,6 +35,7 @@ import {
   TITULO_DA_COMPARACAO,
   TITULO_DA_LINHA_DO_DIA,
   VER_O_DIA,
+  termoPendente,
 } from './textos'
 
 const SENTIDO = { maior_melhor: 'maior-melhor', menor_melhor: 'menor-melhor', neutro: 'neutro' } as const
@@ -63,14 +65,46 @@ function Bloco({ titulo, nota, icone, children }: { titulo: string; nota: string
   )
 }
 
-export function Comparar({ painel, recorte, pessoas, comparar = compararPessoas }: { painel: number; recorte: Recorte; pessoas: readonly Opcao[]; comparar?: typeof compararPessoas }) {
+/** Quem falta assinar, em cinza e pelo nome; sem pendência, nada. */
+function TermoPendente({ chaves, pessoas }: { chaves: readonly string[]; pessoas: readonly Opcao[] }) {
+  if (chaves.length === 0) return null
+  return (
+    <p role="status" className="text-corpo text-cinza-texto">
+      {termoPendente(chaves.map((c) => pessoas.find((p) => p.chave === c)?.rotulo ?? c))}
+    </p>
+  )
+}
+
+interface ComPendencia<T> {
+  linhas: T[]
+  pendentes: string[]
+}
+
+export function Comparar({
+  painel,
+  recorte,
+  pessoas,
+  comparar = compararPessoas,
+  pendentes = termosPendentes,
+}: {
+  painel: number
+  recorte: Recorte
+  pessoas: readonly Opcao[]
+  comparar?: typeof compararPessoas
+  pendentes?: typeof termosPendentes
+}) {
   const [escolhidas, setEscolhidas] = useState<string[]>(() => (recorte.pessoa ? [recorte.pessoa] : []))
   const periodo = PERIODO_DO_MOTOR[recorte.periodo] ?? 'este_mes'
-  const { resultado, pedir } = usePedido<LinhaComparada[]>(JSON.stringify([painel, periodo, recorte.empresa, escolhidas]))
+  const { resultado, pedir } = usePedido<ComPendencia<LinhaComparada>>(JSON.stringify([painel, periodo, recorte.empresa, escolhidas]))
+
+  const ler = async () => {
+    const [linhas, faltam] = await Promise.all([comparar(painel, escolhidas, periodo, recorte.empresa), pendentes('comparacao_entre_pessoas', escolhidas)])
+    return { linhas, pendentes: faltam }
+  }
 
   if (pessoas.length < 2) return <p className="text-corpo text-cinza-texto">{POUCAS_PESSOAS}</p>
   const cheia = escolhidas.length >= MAXIMO_LADO_A_LADO
-  const codigos = resultado?.situacao === 'pronto' ? [...new Set(resultado.dados.map((l) => l.codigo))] : []
+  const codigos = resultado?.situacao === 'pronto' ? [...new Set(resultado.dados.linhas.map((l) => l.codigo))] : []
 
   return (
     <>
@@ -78,7 +112,7 @@ export function Comparar({ painel, recorte, pessoas, comparar = compararPessoas 
         className="flex flex-col items-start gap-3"
         onSubmit={(evento) => {
           evento.preventDefault()
-          if (escolhidas.length >= 2) pedir(() => comparar(painel, escolhidas, periodo, recorte.empresa))
+          if (escolhidas.length >= 2) pedir(ler)
         }}
       >
         <fieldset className="w-full">
@@ -111,14 +145,16 @@ export function Comparar({ painel, recorte, pessoas, comparar = compararPessoas 
         <EstadoVazio
           tipo={resultado.situacao}
           tamanho="secao"
-          acao={resultado.situacao === 'erro' ? { aoAcionar: () => pedir(() => comparar(painel, escolhidas, periodo, recorte.empresa)) } : undefined}
+          acao={resultado.situacao === 'erro' ? { aoAcionar: () => pedir(ler) } : undefined}
         />
       )}
-      {resultado?.situacao === 'pronto' && codigos.length === 0 && <EstadoVazio tipo="sem-dado" tamanho="secao" detalhe={SEM_DADO_DAS_PESSOAS} />}
+      {resultado?.situacao === 'pronto' && <TermoPendente chaves={resultado.dados.pendentes} pessoas={pessoas} />}
+      {resultado?.situacao === 'pronto' && codigos.length === 0 && resultado.dados.pendentes.length === 0 && <EstadoVazio tipo="sem-dado" tamanho="secao" detalhe={SEM_DADO_DAS_PESSOAS} />}
       {resultado?.situacao === 'pronto' &&
         codigos.map((codigo) => {
-          const linhas = resultado.dados.filter((l) => l.codigo === codigo)
+          const linhas = resultado.dados.linhas.filter((l) => l.codigo === codigo)
           const primeira = linhas[0]
+          // Lado a lado pede duas: se só uma assinou o termo, o aviso acima explica.
           if (!primeira || linhas.length < 2) return null
           const { formato, fator } = formatoDaUnidade(primeira.unidade)
           const vezes = (v: number | null) => (v === null ? null : v * fator)
@@ -150,11 +186,25 @@ export function Comparar({ painel, recorte, pessoas, comparar = compararPessoas 
 
 const hoje = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date())
 
-export function Dia({ recorte, pessoas, ler = lerLinhaDoDia }: { recorte: Recorte; pessoas: readonly Opcao[]; ler?: typeof lerLinhaDoDia }) {
+export function Dia({
+  recorte,
+  pessoas,
+  ler = lerLinhaDoDia,
+  pendentes = termosPendentes,
+}: {
+  recorte: Recorte
+  pessoas: readonly Opcao[]
+  ler?: typeof lerLinhaDoDia
+  pendentes?: typeof termosPendentes
+}) {
   const [pessoa, setPessoa] = useState(recorte.pessoa ?? '')
   const [dia, setDia] = useState(hoje)
   const id = useId()
-  const { resultado, pedir } = usePedido<TrechoDoBanco[]>(`${pessoa}|${dia}`)
+  const { resultado, pedir } = usePedido<ComPendencia<TrechoDoBanco>>(`${pessoa}|${dia}`)
+  const lerDia = async () => {
+    const [linhas, faltam] = await Promise.all([ler(pessoa, dia), pendentes('linha_do_dia_individual', [pessoa])])
+    return { linhas, pendentes: faltam }
+  }
 
   if (pessoas.length === 0) return <p className="text-corpo text-cinza-texto">{SEM_NOMES_PARA_O_DIA}</p>
   const nome = pessoas.find((p) => p.chave === pessoa)?.rotulo
@@ -166,7 +216,7 @@ export function Dia({ recorte, pessoas, ler = lerLinhaDoDia }: { recorte: Recort
         className="flex flex-wrap items-end gap-3"
         onSubmit={(evento) => {
           evento.preventDefault()
-          if (pessoa && dia) pedir(() => ler(pessoa, dia))
+          if (pessoa && dia) pedir(lerDia)
         }}
       >
         <label className="flex flex-col gap-1 text-legenda font-medium text-suave" htmlFor={`${id}-pessoa`}>
@@ -192,14 +242,16 @@ export function Dia({ recorte, pessoas, ler = lerLinhaDoDia }: { recorte: Recort
         <EstadoVazio
           tipo={resultado.situacao}
           tamanho="secao"
-          acao={resultado.situacao === 'erro' ? { aoAcionar: () => pedir(() => ler(pessoa, dia)) } : undefined}
+          acao={resultado.situacao === 'erro' ? { aoAcionar: () => pedir(lerDia) } : undefined}
         />
       )}
       {resultado?.situacao === 'pronto' &&
-        (resultado.dados.length === 0 ? (
+        (resultado.dados.pendentes.length > 0 ? (
+          <TermoPendente chaves={resultado.dados.pendentes} pessoas={pessoas} />
+        ) : resultado.dados.linhas.length === 0 ? (
           <EstadoVazio tipo="sem-dado" tamanho="secao" detalhe={SEM_TRECHOS} />
         ) : (
-          <LinhaDoDia rotulo={`Linha do dia de ${nome ?? pessoa}`} trilhas={trilhasDe(resultado.dados)} />
+          <LinhaDoDia rotulo={`Linha do dia de ${nome ?? pessoa}`} trilhas={trilhasDe(resultado.dados.linhas)} />
         ))}
     </>
   )

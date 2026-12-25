@@ -130,6 +130,7 @@ select is((select count(*)::integer from alerta.ocorrencia o join alerta.regra r
 select set_config('p360.motivo', 'teste 117', true);
 update config.chave set ligada = true, parecer_referencia = 'teste', parecer_data = date '2027-01-01', parecer_autor = 'teste',
   termo_ciencia_referencia = 'teste', termo_ciencia_data = date '2027-01-01' where codigo = 'tempo_fora_por_pessoa';
+insert into nucleo.termo_ciencia_ref (pessoa_id, versao, assinado_em, sistema_origem) select id, 'teste', date '2026-01-01', 'teste' from nucleo.pessoa_ref;
 select alerta.avaliar(timestamptz '2027-01-04 22:01-03');
 select is((select estado from alerta.ocorrencia where regra = 'A-P12-G5-01' and encerrada_em is null), 'silencio', 'pessoa: com a chave, abre em silêncio');
 select is((select count(*)::integer from alerta.entrega), 0, 'e continua sem aviso na fila');

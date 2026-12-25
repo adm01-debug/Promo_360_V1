@@ -636,6 +636,13 @@
       "lote": "F8-1",
       "etapa": "216",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270113000000_termo_por_pessoa.sql",
+      "md5": "2973b4aa400718e64c9c4233cd92c570",
+      "lote": "F10-1",
+      "etapa": "237",
+      "aplicada_em_producao": null
     }
   ]
 }
