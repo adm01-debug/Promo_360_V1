@@ -166,7 +166,7 @@ export function FaixaPrevisao({
         />
       </div>
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-legenda">
+      <dl className="flex flex-wrap gap-x-6 gap-y-2 text-legenda">
         <div className="flex items-center gap-2">
           <span aria-hidden="true" className="h-2 w-5 rounded-pilula bg-texto" />
           <dt className="text-suave">Fato</dt>

@@ -83,7 +83,7 @@ export function PrevisoesDoPainel({ painel, empresa, ativo, ler = lerPrevisoes }
       {dados === null ? (
         <EstadoVazio tipo="erro" tamanho="cartao" acao={{ aoAcionar: recarregar }} />
       ) : (
-        <div className="grade-2 items-start [grid-auto-rows:auto]">
+        <div className="grid items-start gap-[var(--vao-da-grade)] md:grid-cols-2 xl:grid-cols-3">
           {[...porCodigo.values()].map((linhas) => (
             <CartaoPrevisao key={linhas[0].codigo} linhas={linhas} semAtualizacaoDesde={ultimaBoaDeQuemFalhou(leitura)} aoAbrirConfianca={() => void navegar(ROTA_DA_CONFIANCA)} />
           ))}
