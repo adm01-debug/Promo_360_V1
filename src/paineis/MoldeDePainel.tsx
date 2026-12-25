@@ -43,6 +43,7 @@ import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPa
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
 import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo, type ContextoDaLeitura, type NumeroNaTela } from './dadosReais'
+import { AbrirDetalhe } from './AbrirDetalhe'
 import { AvisoDosNumeros } from './AvisoDosNumeros'
 import { PessoasDoPainel } from './PessoasDoPainel'
 import { gruposDeAlerta, PAINEIS, separarIndicador, type Familia, type Ficha, type NumeroDeEntrada, type PainelDoCatalogo } from './fichas'
@@ -311,6 +312,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
             aoLimpar={limpar}
           />
         )}
+        {aoVivo && <AbrirDetalhe recorte={recorte} />}
         {/* Primeira linha: o cabeçalho em cartão largo e os dois primeiros números em cartão de gráfico. */}
         <div data-entrada className="contents">
           <div className="grade-1">

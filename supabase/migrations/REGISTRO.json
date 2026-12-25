@@ -608,6 +608,13 @@
       "lote": "F3-1",
       "etapa": "083",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270108000000_telas_de_detalhe.sql",
+      "md5": "b9e2daeac4f22aca5f3730d6f48dccd2",
+      "lote": "F7-1",
+      "etapa": "206",
+      "aplicada_em_producao": null
     }
   ]
 }
