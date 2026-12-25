@@ -43,7 +43,7 @@ export function BuscaDePainel({ paineis }: { paineis: readonly PainelDoCatalogo[
       <input
         type="search"
         aria-label="Ir para o painel"
-        placeholder="Buscar painel"
+        placeholder="Buscar"
         list={`${id}-lista`}
         aria-describedby={semResultado ? `${id}-aviso` : undefined}
         value={busca}

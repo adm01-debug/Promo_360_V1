@@ -1,6 +1,7 @@
 // Etapa 227: o período ao abrir, as tolerâncias e os prazos que o motor usa.
 import { useState } from 'react'
 import { gravarAdministracao, useAdmin, type LinhasDaAdministracao } from '../dados/useAdmin'
+import { Superficie } from '../design/Superficie'
 import { Pilula } from '../design/Pilula'
 import { exigirNumero, numeroNaTela, OPCOES_DO_PARAMETRO, valorNaTela } from './campos'
 import { Cabecalho, Conteudo, Escolha, Formulario, Mudou, Texto } from './comum'
@@ -88,7 +89,7 @@ export function Parametros() {
           const itens = leitura.dados.filter((p) => grupoDe(p.chave) === grupo)
           if (itens.length === 0) return null
           return (
-            <section key={grupo} aria-label={grupo} className="cartao flex flex-col p-5">
+            <Superficie como="section" key={grupo} aria-label={grupo} className="flex flex-col">
               <h3 className="pb-2 text-subtitulo font-semibold">{grupo}</h3>
               <ul>
                 {itens.map((p) => (
@@ -113,7 +114,7 @@ export function Parametros() {
                   </li>
                 ))}
               </ul>
-            </section>
+            </Superficie>
           )
         })}
       </Conteudo>

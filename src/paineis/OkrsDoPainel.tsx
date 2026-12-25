@@ -4,24 +4,11 @@ import type { MetaDoOkr } from '../dados/useMetasOkr'
 import { AvisoDeFrescor } from '../design/AvisoDeFrescor'
 import { formatar, percentual } from '../design/formato'
 import { Superficie } from '../design/Superficie'
-import { SUA_META, VALOR_A_INFORMAR } from '../design/textosDeEstado'
+import { ComEmBranco } from './ComEmBranco'
 import { atingimento } from './metasDoOkr'
 import type { NumeroNaTela } from './dadosReais'
 import { objetivosDaFicha } from './okrs'
 import { META_DO_OKR, METAS_NAO_LIDAS, PERCENTUAL_SO_DO_TOTAL, SEM_NUMERO_AINDA, SEM_OKR, atingidoDaMeta } from './textos'
-
-/** As lacunas do texto da ficha (meta e valor atual) aparecem por extenso e em cinza, no lugar em que estão. */
-function ComEmBranco({ texto }: { texto: string }) {
-  return texto.split(/(\[(?:SUA META|VALOR ATUAL)\])/).map((parte, i) =>
-    i % 2 === 1 ? (
-      <span key={i} data-em-branco className="whitespace-nowrap font-semibold text-cinza-texto">
-        {parte.includes('META') ? SUA_META : VALOR_A_INFORMAR}
-      </span>
-    ) : (
-      parte
-    ),
-  )
-}
 
 interface Propriedades {
   okrs: readonly string[]

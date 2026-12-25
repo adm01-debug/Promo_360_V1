@@ -4,9 +4,11 @@ import { useAcesso } from '../auth/contexto'
 import { obterFicha } from '../dados/fonteDasFichas'
 import { gravarAdministracao, useAdmin, type LinhasDaAdministracao } from '../dados/useAdmin'
 import { useMetasOkr, type MetaDoOkr } from '../dados/useMetasOkr'
+import { Superficie } from '../design/Superficie'
 import { EstadoVazio } from '../design/EstadoVazio'
 import { SeletorEmPilulas } from '../design/SeletorEmPilulas'
 import { SUA_META } from '../design/textosDeEstado'
+import { ComEmBranco } from '../paineis/ComEmBranco'
 import { objetivosDaFicha, type Objetivo } from '../paineis/okrs'
 import { comUnidade, exigirNumero, numeroDigitado, numeroNaTela } from './campos'
 import { Cabecalho, Conteudo, Escolha, Formulario, Mudou, SeletorDePainel, Texto } from './comum'
@@ -174,14 +176,18 @@ function MetasDosOkrs({ painel }: { painel: number }) {
   return (
     <>
       {ficha.objetivos.map((o) => (
-        <section key={o.objetivo} className="cartao flex flex-col p-5">
-          <h3 className="pb-2 text-subtitulo font-semibold">{o.objetivo}</h3>
+        <Superficie como="section" key={o.objetivo} className="flex flex-col">
+          <h3 className="pb-2 text-subtitulo font-semibold">
+            <ComEmBranco texto={o.objetivo} />
+          </h3>
           <ul>
             {o.resultados.map((resultado) => {
               const meta = metaDe(resultado)
               return (
                 <li key={resultado} data-resultado-chave className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-borda py-3">
-                  <p className="min-w-0 flex-1 basis-72 text-corpo">{resultado}</p>
+                  <p className="min-w-0 flex-1 basis-72 text-corpo">
+                    <ComEmBranco texto={resultado} />
+                  </p>
                   <div className="flex items-center gap-3">
                     {meta ? (
                       <span className="numero text-corpo font-semibold">
@@ -198,7 +204,7 @@ function MetasDosOkrs({ painel }: { painel: number }) {
               )
             })}
           </ul>
-        </section>
+        </Superficie>
       ))}
       {aberto && <DefinirMetaDoOkr painel={painel} resultado={aberto} meta={metaDe(aberto)} aoGravado={metas.recarregar} aoFechar={() => setAberto(null)} />}
     </>

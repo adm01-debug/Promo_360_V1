@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useAcesso } from '../auth/contexto'
 import { gravarAdministracao, useAdmin, type LinhasDaAdministracao } from '../dados/useAdmin'
+import { Superficie } from '../design/Superficie'
 import { dataHora, dia } from '../design/formato'
 import { Pilula } from '../design/Pilula'
 import { PAINEIS } from '../paineis/fichas'
@@ -83,7 +84,7 @@ function Alternar({ ligado, rotulo, desabilitado, aoClicar }: { ligado: boolean;
 function CartaoDoUsuario({ usuario: u, ehDono, aoMudar }: { usuario: Usuario; ehDono: boolean; aoMudar: (m: Mudanca) => void }) {
   const editavel = ehDono && u.ativo
   return (
-    <li data-usuario={u.usuario_id} className="cartao flex flex-col gap-3 p-5">
+    <Superficie como="li" data-usuario={u.usuario_id} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h3 className="text-corpo font-semibold">{nomeDe(u)}</h3>
@@ -126,7 +127,7 @@ function CartaoDoUsuario({ usuario: u, ehDono, aoMudar }: { usuario: Usuario; eh
           </div>
         </>
       )}
-    </li>
+    </Superficie>
   )
 }
 
@@ -147,7 +148,7 @@ export function Usuarios() {
       {!ehDono && <p className="text-corpo text-suave">Só o dono muda o que cada um vê.</p>}
 
       {abertos.length > 0 && (
-        <section className="cartao flex flex-col gap-2 p-5">
+        <Superficie como="section" className="flex flex-col gap-2">
           <h3 className="text-subtitulo font-semibold">Pedidos de troca do autenticador</h3>
           <ul>
             {abertos.map((p) => (
@@ -177,7 +178,7 @@ export function Usuarios() {
               </li>
             ))}
           </ul>
-        </section>
+        </Superficie>
       )}
 
       <Conteudo leitura={usuarios} vazio="nenhum usuário nesta página">
