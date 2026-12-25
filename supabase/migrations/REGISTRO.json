@@ -586,21 +586,21 @@
       "md5": "d35578b81df244185cd4f942dc61ca59",
       "lote": "F9-2",
       "etapa": "227",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-25"
     },
     {
       "nome": "20270105000000_papeis_de_aviso.sql",
       "md5": "ae81d714e2fcc0813324b1019f7deb5f",
       "lote": "F9-2",
       "etapa": "230",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-25"
     },
     {
       "nome": "20270106000000_dimensao_etapa.sql",
       "md5": "4ac57880cbc1c7f1a32cae2592befe3e",
       "lote": "F5-3",
       "etapa": "118",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-25"
     }
   ]
 }
