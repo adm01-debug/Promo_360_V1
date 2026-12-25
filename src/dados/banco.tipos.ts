@@ -133,12 +133,12 @@ export type Database = {
                            },
 "administracao_grupos_de_aviso":
 { Args: Record<PropertyKey, never>; Returns: {
-              "grupo": string,"regras": number,"regras_na_hora": number
+              "dono_alcancavel": boolean,"grupo": string,"regras": number,"regras_na_hora": number
             }[]
                            },
 "administracao_historico":
 { Args: { "p_ate"?: string,"p_autor"?: string,"p_desde"?: string,"p_deslocamento"?: number,"p_limite"?: number,"p_tabela"?: string }; Returns: {
-              "autor_nome": string,"autor_perfil": string,"id": number,"motivo": string,"operacao": string,"quando": string,"registro": string,"tabela": string,"valor_anterior": Json,"valor_novo": Json
+              "autor_nome": string,"autor_perfil": string,"id": number,"motivo": string,"operacao": string,"quando": string,"registro": string,"registro_nome": string,"tabela": string,"valor_anterior": Json,"valor_novo": Json
             }[]
                            },
 "administracao_metas":

@@ -5,7 +5,7 @@ import { EstadoVazio } from '../design/EstadoVazio'
 import { dataHora } from '../design/formato'
 import { Gaveta } from '../design/Gaveta'
 import { PAINEIS } from '../paineis/fichas'
-import { PERFIL } from './campos'
+import { nomeDeQuem } from './campos'
 
 /** Título da tela, com uma frase sobre o que ela faz. */
 export function Cabecalho({ titulo, children }: { titulo: string; children?: ReactNode }) {
@@ -44,10 +44,9 @@ export function Conteudo({ leitura, vazio, children }: { leitura: LeituraNaTela;
 /** "Antes: 30 min · mudou por Fulano em 25/12/2026 14:05 · motivo". Sem alteração, nada. */
 export function Mudou(props: { antes: string | null; quem: string | null; quando: string | null; motivo: string | null }) {
   if (!props.quando) return null
-  const quem = props.quem ? (PERFIL[props.quem] ?? props.quem) : 'autor não registrado'
   return (
     <p data-mudou className="text-legenda text-suave">
-      Antes: {props.antes ?? 'em branco'} · mudou por {quem} em {dataHora(props.quando)}
+      Antes: {props.antes ?? 'em branco'} · mudou por {nomeDeQuem(props.quem)} em {dataHora(props.quando)}
       {props.motivo && ` · ${props.motivo}`}
     </p>
   )

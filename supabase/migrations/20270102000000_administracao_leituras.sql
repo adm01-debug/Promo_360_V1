@@ -399,6 +399,7 @@ begin
            case
              when h.tabela in ('config.parametro', 'config.chave') then l.v ->> 'descricao'
              when h.tabela = 'config.okr_meta' then l.v ->> 'trecho'
+             when h.tabela = 'config.politica_retencao' then l.v ->> 'objeto'
              when h.tabela = 'config.meta' then
                (select i.nome from medida.indicador i where i.codigo = l.v ->> 'indicador_codigo') || ' · ' || (l.v ->> 'periodo')
              when h.tabela in ('config.limite_alerta', 'alerta.fase_silencio', 'config.destinatario_aviso') then coalesce(

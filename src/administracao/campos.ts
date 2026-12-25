@@ -2,6 +2,13 @@
 import type { Json } from '../dados/banco.tipos'
 
 export const PERFIL: Record<string, string> = { master: 'dono', dev: 'desenvolvedor', leitor: 'leitor' }
+const DO_BANCO = new Set(['postgres', 'service_role', 'supabase_admin'])
+
+/** Quem mudou, como o banco devolve: nome da pessoa, perfil ou papel do banco (migration e rotina). */
+export function nomeDeQuem(quem: string | null): string {
+  if (!quem) return 'autor não registrado'
+  return DO_BANCO.has(quem) ? 'rotina do sistema' : (PERFIL[quem] ?? quem)
+}
 
 /** "1.234,5" ou "1234.5" → 1234.5. Vazio → null. Texto que não é número → NaN. */
 export function numeroDigitado(texto: string): number | null {

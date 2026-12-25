@@ -4,7 +4,7 @@ import { useAdmin } from '../dados/useAdmin'
 import { dataHora } from '../design/formato'
 import { SeletorEmPilulas } from '../design/SeletorEmPilulas'
 import { PAINEIS } from '../paineis/fichas'
-import { PERFIL } from './campos'
+import { nomeDeQuem } from './campos'
 import { Cabecalho, Conteudo, Escolha, Texto } from './comum'
 import { camposMudados } from './diferenca'
 import { Paginas, POR_PAGINA } from './Paginas'
@@ -23,6 +23,7 @@ const TELAS: Record<string, string> = {
   'acesso.permissao_dado_sensivel': 'Dados sensíveis liberados',
   'acesso.pedido_recuperacao': 'Troca de autenticador',
   'config.chave': 'Chaves jurídicas',
+  'config.politica_retencao': 'Tempo de guarda dos dados',
 }
 const OPERACAO: Record<string, string> = { INSERT: 'incluído', UPDATE: 'mudado', DELETE: 'retirado' }
 const ACESSO: Record<string, string> = {
@@ -33,7 +34,6 @@ const ACESSO: Record<string, string> = {
   administracao_aberta: 'abriu a administração',
   negado: 'tentou abrir e foi negado',
 }
-const nomeOuPerfil = (nome: string | null, perfil: string | null) => nome ?? (perfil ? (PERFIL[perfil] ?? 'rotina do sistema') : 'autor não registrado')
 const linha = 'border-t border-borda align-top'
 const celula = 'px-4 py-3'
 
@@ -71,12 +71,12 @@ function Alteracoes({ filtros, tela, pagina, aoPaginar }: { filtros: Filtros; te
               {leitura.dados.map((h) => (
                 <tr key={h.id} className={linha}>
                   <td className={`${celula} numero whitespace-nowrap`}>{dataHora(h.quando)}</td>
-                  <td className={celula}>{nomeOuPerfil(h.autor_nome, h.autor_perfil)}</td>
+                  <td className={celula}>{nomeDeQuem(h.autor_nome ?? h.autor_perfil)}</td>
                   <td className={celula}>{TELAS[h.tabela] ?? h.tabela}</td>
                   <td className={celula}>
                     <p>
                       {OPERACAO[h.operacao] ?? h.operacao}
-                      {h.registro_nome && <span className="text-suave"> · {PERFIL[h.registro_nome] ?? h.registro_nome}</span>}
+                      {h.registro_nome && <span className="text-suave"> · {nomeDeQuem(h.registro_nome)}</span>}
                     </p>
                     <ul className="text-legenda text-suave">
                       {camposMudados(h.valor_anterior, h.valor_novo).map((c) => (
@@ -125,7 +125,7 @@ function Acessos({ filtros, pagina, aoPaginar }: { filtros: Filtros; pagina: num
               {leitura.dados.map((a) => (
                 <tr key={a.id} className={linha}>
                   <td className={`${celula} numero whitespace-nowrap`}>{dataHora(a.quando)}</td>
-                  <td className={celula}>{nomeOuPerfil(a.usuario_nome, a.usuario_perfil)}</td>
+                  <td className={celula}>{nomeDeQuem(a.usuario_nome ?? a.usuario_perfil)}</td>
                   <td className={`${celula} ${a.tipo === 'negado' ? 'font-semibold text-critico-texto' : ''}`}>
                     {ACESSO[a.tipo] ?? a.tipo}
                     {a.painel !== null && ` ${PAINEIS.find((p) => p.n === a.painel)?.nome ?? a.painel}`}
@@ -175,7 +175,7 @@ export function Historico() {
         <Escolha
           rotulo="Pessoa"
           valor={filtros.pessoa}
-          opcoes={[{ id: '', rotulo: 'Todas' }, ...usuarios.dados.map((u) => ({ id: u.usuario_id, rotulo: nomeOuPerfil(u.nome_exibicao, u.perfil) }))]}
+          opcoes={[{ id: '', rotulo: 'Todas' }, ...usuarios.dados.map((u) => ({ id: u.usuario_id, rotulo: nomeDeQuem(u.nome_exibicao ?? u.perfil) }))]}
           aoMudar={(pessoa) => filtrar({ pessoa })}
         />
         {aba === 'alteracoes' && (
