@@ -39,6 +39,7 @@ import { SUA_META, TITULO_DO_VAZIO, vazioDoEstado } from '../design/textosDeEsta
 import { useGaveta } from '../design/useGaveta'
 import { ValorComUnidade } from '../design/ValorComUnidade'
 import { useExemplo, type Exemplo } from '../exemplo/contexto'
+import { PrevisoesDoPainel } from '../previsoes/PrevisoesDoPainel'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
@@ -425,6 +426,8 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
             fontesLigadasNoMotor={(ficha.n === 1 ? atencaoLida.dados.motor : alertasLidos.dados.motor)?.fontesLigadas}
           />
         </div>
+
+        <PrevisoesDoPainel painel={ficha.n} empresa={recorte.empresa} ativo={aoVivo && temBanco} />
 
         <Secao id={`okrs-${ficha.n}`} titulo={TITULO_DOS_OKRS} nota={NOTA_DOS_OKRS} icone="meta">
           <OkrsDoPainel

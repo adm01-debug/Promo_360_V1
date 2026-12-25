@@ -629,6 +629,13 @@
       "lote": "F7-2",
       "etapa": "201",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270112000000_livro_de_previsoes.sql",
+      "md5": "0f9bb8122278351985a61aed69c4f9bf",
+      "lote": "F8-1",
+      "etapa": "216",
+      "aplicada_em_producao": null
     }
   ]
 }

@@ -148,6 +148,8 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('api.comparar_pessoas(integer,text[],jsonb,jsonb)', 'autoriza', $$select * from api.comparar_pessoas(7, array['dp-ficticio-master','dp-ficticio-dev'])$$, 'negado responde negado negado negado negado negado negado'),
   ('api.linha_do_dia(text,date)', 'autoriza', $$select * from api.linha_do_dia('dp-ficticio-master')$$, 'negado responde negado negado negado negado negado negado'),
   ('api.ficha_colaborador(text,jsonb)', 'autoriza', $$select api.ficha_colaborador('dp-ficticio-leitor_sem')$$, 'negado negado negado negado negado responde negado negado'),
+  ('api.previsoes(integer,text)', 'linhas', $$select 1 from api.previsoes(7)$$, 'negado vazio vazio responde vazio responde vazio vazio'),
+  ('api.previsao_confianca()', 'linhas', $$select 1 from api.previsao_confianca()$$, 'negado vazio vazio responde responde responde vazio vazio'),
   ('api.linha_do_pedido(text)', 'autoriza', $$select * from api.linha_do_pedido('ped-1')$$, 'negado responde negado negado negado responde negado negado'),
   ('api.alertas(integer)', 'linhas', $$select 1 from api.alertas(7)$$, 'negado vazio negado responde negado responde negado negado'),
   ('api.atencao()', 'linhas', $$select 1 from api.atencao()$$, 'negado vazio negado negado negado responde negado negado'),

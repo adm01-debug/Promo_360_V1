@@ -242,6 +242,16 @@ export type Database = {
 "pedir_troca_autenticador":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"previsao_confianca":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "codigo": string,"dado_minimo": string,"degrau": string,"dia_compromisso": string,"dono": string,"erro_pct": number,"faixa_dentro": number,"faixa_total": number,"falta_para_subir": string,"ganho_sobre_simples": number,"horizonte": string,"medicoes": number,"medido_em": string,"mudanca_7d_pct": number,"nome": string,"pior_que_simples": boolean,"situacao": string,"vies_pct": number
+            }[]
+                           },
+"previsoes":
+{ Args: { "p_empresa"?: string,"p_painel": number }; Returns: {
+              "alvo_fim": string,"cenario": string,"codigo": string,"dado_minimo": string,"data_previsao": string,"dono": string,"erro_pct": number,"estimado": number,"explicacao_ref": string,"faixa_max": number,"faixa_min": number,"faixa_texto": string,"fato": number,"fonte": string,"gerado_em": string,"horizonte": string,"medicoes": number,"meses_que_faltam": number,"meta": number,"metodo": string,"nome": string,"pergunta": string,"pior_que_simples": boolean,"selo": string,"situacao": string,"unidade": string,"valor": number,"valor_anterior": number
+            }[]
+                           },
 "proximo_lote_de_avisos":
 { Args: { "p_limite"?: number }; Returns: Json
                            },
