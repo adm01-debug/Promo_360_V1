@@ -530,6 +530,10 @@ Liberado pelo dono em 25/12. As 13 conferências das três e as 10 das migration
 
 Só três funções de leitura. As 3 conferências deram ok e, sem login, as duas leituras respondem 401.
 
-## Fonte `champions` · **ainda não aplicada**
+## Fonte `champions` (PR #58) · **aplicado em 25/12/2026, 16:50**
 
-`20270110000000_fonte_champions.sql`, só depois da PR #1808 do Champions estar em produção: antes disso a porta responde 404. A chave já está no Vault e o hash dela vai na PR do Champions. Conferir depois: duas coletas seguidas `ok` em `ingestao.execucao_coleta` (a segunda leva `desde`).
+`20270110000000_fonte_champions.sql`, depois da PR #1808 do Champions entrar em produção (sem a chave, a porta responde 401 com e sem `desde`). As 4 conferências deram ok. Três coletas seguidas `ok`, HTTP 200, 204 a 407 ms, a segunda e a terceira com `desde`; 0 itens, 0 recusados, saúde `viva_sem_movimento`. O Champions só manda número a partir de 05/01/2027.
+
+## Medição do próprio banco e livro de previsões (PRs #57 e #59) · **ainda não aplicado, espera o dono**
+
+`20270111000000_sistemas_medicao_propria.sql` e `20270112000000_livro_de_previsoes.sql`. Sem a segunda, a seção "Previsões" não aparece nos painéis.
