@@ -520,4 +520,16 @@ Liberado pelo dono em 24/12. Verificação de cada uma ok.
 | 2 | `20270105000000_papeis_de_aviso.sql` | `ae81d714e2fcc0813324b1019f7deb5f` |
 | 3 | `20270106000000_dimensao_etapa.sql` | `4ac57880cbc1c7f1a32cae2592befe3e` |
 
-Liberado pelo dono em 25/12. As 13 conferências das três e as 10 das migrations cujas funções foram trocadas deram ok; 86 migrations no projeto, 0 tabelas sem RLS, 0 rotinas com falha. `20270103000000` (fonte `fast`, PR #47) e `20270104000000` (pausa de expurgos, PR #50) são de outras frentes e ainda não foram aplicadas.
+Liberado pelo dono em 25/12. As 13 conferências das três e as 10 das migrations cujas funções foram trocadas deram ok; 86 migrations no projeto, 0 tabelas sem RLS, 0 rotinas com falha. A fonte `fast` (PR #47, hoje `20270108000000`) é de outra frente e ainda não foi aplicada. A pausa de expurgos (PR #50) entrou depois, em 25/12, como `20270107000000`.
+
+## Ficha do colaborador e linha do pedido (PR #56) · **aplicado em 25/12/2026**
+
+| Migration | md5 |
+|---|---|
+| `20270109000000_telas_de_detalhe.sql` | `8ba78c932c74738bb93c85c9aa9c55e3` |
+
+Só três funções de leitura. As 3 conferências deram ok e, sem login, as duas leituras respondem 401.
+
+## Fonte `champions` · **ainda não aplicada**
+
+`20270110000000_fonte_champions.sql`, só depois da PR #1808 do Champions estar em produção: antes disso a porta responde 404. A chave já está no Vault e o hash dela vai na PR do Champions. Conferir depois: duas coletas seguidas `ok` em `ingestao.execucao_coleta` (a segunda leva `desde`).

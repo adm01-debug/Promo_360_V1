@@ -126,9 +126,9 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 113 | DP V3: pedir usuários do painel, coordenadores, canal anônimo e aviso de desligamento | F5 | C | a fazer | — | — |
 | 114 | DP V3: pedir escalas, posto, cobertura e destino do trabalho fora do expediente | F5 | C | a fazer | — | — |
 | 115 | DP V3: ligar a coleta, preencher as referências e provar | F5 | D | a fazer | — | — |
-| 116 | Champions: pedir pedidos, orçamentos, metas, etapas e os campos obrigatórios | F5 | D | aguardando sistema dono | [#52](https://github.com/adm01-debug/Promo_360_V1/pull/52) | Pedido no mural (23/12 e 25/12). Porta criada (Champions #1764), mas a leitura de hoje seria recusada: `124_etapa_do_pedido.sql` → 12 itens ok. Faltam a hora com fuso certo, o link completo, a etapa no campo próprio e a chave por cabeçalho |
+| 116 | Champions: pedir pedidos, orçamentos, metas, etapas e os campos obrigatórios | F5 | D | aguardando sistema dono | [#52](https://github.com/adm01-debug/Promo_360_V1/pull/52) | Pedido no mural (23/12 e 25/12). Porta criada (Champions #1764), mas a leitura de hoje seria recusada: `124_etapa_do_pedido.sql` → 12 itens ok. Corrigido na PR #1808 do Champions, inclusive o `?desde=` da segunda leitura, que daria 404. Falta entrar em produção |
 | 117 | Champions: combinar empresa emissora, previsão única e o fim do módulo Diretoria | F5 | D | a fazer | — | — |
-| 118 | Champions: ligar a coleta e provar | F5 | D | a fazer | — | — |
+| 118 | Champions: ligar a coleta e provar | F5 | D | em curso | [#58](https://github.com/adm01-debug/Promo_360_V1/pull/58) | `20270110000000_fonte_champions.sql` testada no banco descartável, com reversão. Falta: a porta nova do Champions (PR #1808 de lá) em produção, aplicar e ver duas coletas `ok`. Até 05/01/2027 a porta responde sem itens |
 | 119 | Finance: pedir títulos, caixa, impostos, despesas e as três empresas | F5 | D | a fazer | — | — |
 | 120 | Finance: pedir o bloco Controles, o caixa mínimo e a leitura da previsão única | F5 | D | a fazer | — | — |
 | 121 | Finance: ligar a coleta, carregar as empresas e provar | F5 | D | a fazer | — | — |
@@ -151,83 +151,83 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 138 | Kit de tarefas: pedir a publicação de criação e mudança e ligar as tarefas delegadas | F5 | E | a fazer | — | — |
 | 139 | Pedir a cada sistema a tela da própria fila de integração e ligá-la ao painel Sistemas | F5 | C | a fazer | — | — |
 | 140 | Gerar do banco a matriz indicador × fonte × estado da ligação | F5 | F | a fazer | — | — |
-| 141 | Mapear e publicar os dados da Visão geral | F6 | C | a fazer | — | — |
-| 142 | Construir a tela de entrada da Visão geral | F6 | C | a fazer | — | — |
-| 143 | Abrir o detalhe por clique da Visão geral | F6 | C | a fazer | — | — |
-| 144 | Ligar alertas e objetivos da Visão geral | F6 | C | a fazer | — | — |
+| 141 | Mapear e publicar os dados da Visão geral | F6 | C | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 142 | Construir a tela de entrada da Visão geral | F6 | C | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 143 | Abrir o detalhe por clique da Visão geral | F6 | C | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 144 | Ligar alertas e objetivos da Visão geral | F6 | C | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 145 | Fazer o aceite da Visão geral com dado real | F6 | C | a fazer | — | — |
-| 146 | Mapear e publicar os dados do Comercial | F6 | D | a fazer | — | — |
-| 147 | Construir a tela de entrada do Comercial | F6 | D | a fazer | — | — |
-| 148 | Abrir o detalhe por clique do Comercial | F6 | D | a fazer | — | — |
-| 149 | Ligar alertas e objetivos do Comercial | F6 | D | a fazer | — | — |
+| 146 | Mapear e publicar os dados do Comercial | F6 | D | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 147 | Construir a tela de entrada do Comercial | F6 | D | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 148 | Abrir o detalhe por clique do Comercial | F6 | D | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 149 | Ligar alertas e objetivos do Comercial | F6 | D | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 150 | Fazer o aceite do Comercial com dado real | F6 | D | a fazer | — | — |
-| 151 | Mapear e publicar os dados da Rentabilidade | F6 | D | a fazer | — | — |
-| 152 | Construir a tela de entrada da Rentabilidade | F6 | D | a fazer | — | — |
-| 153 | Abrir o detalhe por clique da Rentabilidade | F6 | D | a fazer | — | — |
-| 154 | Ligar alertas e objetivos da Rentabilidade | F6 | D | a fazer | — | — |
+| 151 | Mapear e publicar os dados da Rentabilidade | F6 | D | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 152 | Construir a tela de entrada da Rentabilidade | F6 | D | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 153 | Abrir o detalhe por clique da Rentabilidade | F6 | D | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 154 | Ligar alertas e objetivos da Rentabilidade | F6 | D | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 155 | Fazer o aceite da Rentabilidade com dado real | F6 | D | a fazer | — | — |
-| 156 | Mapear e publicar os dados do Financeiro | F6 | D | a fazer | — | — |
-| 157 | Construir a tela de entrada do Financeiro | F6 | D | a fazer | — | — |
-| 158 | Abrir o detalhe por clique do Financeiro | F6 | D | a fazer | — | — |
-| 159 | Ligar alertas e objetivos do Financeiro | F6 | D | a fazer | — | — |
+| 156 | Mapear e publicar os dados do Financeiro | F6 | D | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 157 | Construir a tela de entrada do Financeiro | F6 | D | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 158 | Abrir o detalhe por clique do Financeiro | F6 | D | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 159 | Ligar alertas e objetivos do Financeiro | F6 | D | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 160 | Fazer o aceite do Financeiro com dado real | F6 | D | a fazer | — | — |
-| 161 | Mapear e publicar os dados de Compras | F6 | D | a fazer | — | — |
-| 162 | Construir a tela de entrada de Compras | F6 | D | a fazer | — | — |
-| 163 | Abrir o detalhe por clique de Compras | F6 | D | a fazer | — | — |
-| 164 | Ligar alertas e objetivos de Compras | F6 | D | a fazer | — | — |
+| 161 | Mapear e publicar os dados de Compras | F6 | D | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 162 | Construir a tela de entrada de Compras | F6 | D | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 163 | Abrir o detalhe por clique de Compras | F6 | D | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 164 | Ligar alertas e objetivos de Compras | F6 | D | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 165 | Fazer o aceite de Compras com dado real | F6 | D | a fazer | — | — |
-| 166 | Mapear e publicar os dados do Estoque | F6 | D | a fazer | — | — |
-| 167 | Construir a tela de entrada do Estoque | F6 | D | a fazer | — | — |
-| 168 | Abrir o detalhe por clique do Estoque | F6 | D | a fazer | — | — |
-| 169 | Ligar alertas e objetivos do Estoque | F6 | D | a fazer | — | — |
+| 166 | Mapear e publicar os dados do Estoque | F6 | D | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 167 | Construir a tela de entrada do Estoque | F6 | D | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 168 | Abrir o detalhe por clique do Estoque | F6 | D | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 169 | Ligar alertas e objetivos do Estoque | F6 | D | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 170 | Fazer o aceite do Estoque com dado real | F6 | D | a fazer | — | — |
-| 171 | Mapear e publicar os dados da Gravação | F6 | C | a fazer | — | — |
-| 172 | Construir a tela de entrada da Gravação | F6 | C | a fazer | — | — |
-| 173 | Abrir o detalhe por clique da Gravação | F6 | C | a fazer | — | — |
-| 174 | Ligar alertas e objetivos da Gravação | F6 | C | a fazer | — | — |
+| 171 | Mapear e publicar os dados da Gravação | F6 | C | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 172 | Construir a tela de entrada da Gravação | F6 | C | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 173 | Abrir o detalhe por clique da Gravação | F6 | C | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 174 | Ligar alertas e objetivos da Gravação | F6 | C | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 175 | Fazer o aceite da Gravação com dado real do Fast | F6 | C | a fazer | — | — |
-| 176 | Mapear e publicar os dados da Logística | F6 | D | a fazer | — | — |
-| 177 | Construir a tela de entrada da Logística | F6 | D | a fazer | — | — |
-| 178 | Abrir o detalhe por clique da Logística | F6 | D | a fazer | — | — |
-| 179 | Ligar alertas e objetivos da Logística | F6 | D | a fazer | — | — |
+| 176 | Mapear e publicar os dados da Logística | F6 | D | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 177 | Construir a tela de entrada da Logística | F6 | D | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 178 | Abrir o detalhe por clique da Logística | F6 | D | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 179 | Ligar alertas e objetivos da Logística | F6 | D | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 180 | Fazer o aceite da Logística com dado real | F6 | D | a fazer | — | — |
-| 181 | Registrar no motor os dados do painel Comunicação | F7 | E | a fazer | — | — |
-| 182 | Construir a tela de entrada do painel Comunicação | F7 | E | a fazer | — | — |
-| 183 | Construir o detalhe por clique, os níveis e os recortes do painel Comunicação | F7 | E | a fazer | — | — |
-| 184 | Ligar os alertas e os objetivos do painel Comunicação | F7 | E | a fazer | — | — |
+| 181 | Registrar no motor os dados do painel Comunicação | F7 | E | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 182 | Construir a tela de entrada do painel Comunicação | F7 | E | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 183 | Construir o detalhe por clique, os níveis e os recortes do painel Comunicação | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 184 | Ligar os alertas e os objetivos do painel Comunicação | F7 | E | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 185 | Validar o painel Comunicação com dado real | F7 | E | a fazer | — | — |
-| 186 | Registrar no motor os dados do painel Pessoas | F7 | E | a fazer | — | — |
-| 187 | Construir a tela de entrada do painel Pessoas | F7 | E | a fazer | — | — |
-| 188 | Construir o detalhe, os níveis e a produtividade por função do painel Pessoas | F7 | E | a fazer | — | — |
-| 189 | Ligar os alertas e os objetivos do painel Pessoas | F7 | E | a fazer | — | — |
+| 186 | Registrar no motor os dados do painel Pessoas | F7 | E | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 187 | Construir a tela de entrada do painel Pessoas | F7 | E | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 188 | Construir o detalhe, os níveis e a produtividade por função do painel Pessoas | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 189 | Ligar os alertas e os objetivos do painel Pessoas | F7 | E | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 190 | Validar o painel Pessoas com dado real | F7 | E | a fazer | — | — |
-| 191 | Registrar no motor os dados do painel Sentinela | F7 | E | a fazer | — | — |
-| 192 | Construir a tela de entrada do painel Sentinela | F7 | E | a fazer | — | — |
-| 193 | Construir o detalhe e o risco em componentes abertos do painel Sentinela | F7 | E | a fazer | — | — |
-| 194 | Ligar os alertas e os objetivos do painel Sentinela | F7 | E | a fazer | — | — |
+| 191 | Registrar no motor os dados do painel Sentinela | F7 | E | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 192 | Construir a tela de entrada do painel Sentinela | F7 | E | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 193 | Construir o detalhe e o risco em componentes abertos do painel Sentinela | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 194 | Ligar os alertas e os objetivos do painel Sentinela | F7 | E | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 195 | Validar o painel Sentinela com dado real | F7 | E | a fazer | — | — |
-| 196 | Registrar no motor os dados do painel Visão | F7 | E | a fazer | — | — |
-| 197 | Construir a tela de entrada do painel Visão | F7 | E | a fazer | — | — |
-| 198 | Construir o detalhe por setor, posto e prova do painel Visão | F7 | E | a fazer | — | — |
-| 199 | Ligar os alertas e os objetivos do painel Visão | F7 | E | a fazer | — | — |
+| 196 | Registrar no motor os dados do painel Visão | F7 | E | em curso | [#24](https://github.com/adm01-debug/Promo_360_V1/pull/24) | indicadores do painel no catálogo do motor e porta `api.entrada`/`api.indicadores` prontas. Falta o sistema dono mandar os números |
+| 197 | Construir a tela de entrada do painel Visão | F7 | E | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 198 | Construir o detalhe por setor, posto e prova do painel Visão | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
+| 199 | Ligar os alertas e os objetivos do painel Visão | F7 | E | em curso | [#38](https://github.com/adm01-debug/Promo_360_V1/pull/38) | alertas e OKRs do painel na tela; ligação das regras em `docs/paineis/ALERTAS-LIGACAO.md`. Falta o número das regras não ligadas e o valor das metas |
 | 200 | Validar o painel Visão com dado real | F7 | E | a fazer | — | — |
 | 201 | Registrar no motor os dados do painel Sistemas | F7 | C | em curso | [#57](https://github.com/adm01-debug/Promo_360_V1/pull/57) | 7 números do painel medidos pelo próprio Promo 360 (`126_sistemas_medicao_propria.sql` → 7 itens ok). Os demais dependem de cada sistema dono. Falta aplicar em produção |
-| 202 | Construir a tela de entrada do painel Sistemas | F7 | C | a fazer | — | — |
-| 203 | Construir o detalhe e a saúde das filas do painel Sistemas | F7 | C | a fazer | — | — |
+| 202 | Construir a tela de entrada do painel Sistemas | F7 | C | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | entrada no ar pelo molde único dos 13 painéis (`src/paineis/MoldeDePainel.tsx`), sem número real. Falta: componentes próprios do painel previstos na etapa |
+| 203 | Construir o detalhe e a saúde das filas do painel Sistemas | F7 | C | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | famílias, filtros e gaveta no ar pelo molde único. Falta: componentes próprios do painel e dado real |
 | 204 | Ligar os alertas e os objetivos do painel Sistemas | F7 | C | em curso | [#57](https://github.com/adm01-debug/Promo_360_V1/pull/57) | as regras de ligação parada, sistema mudo, rotina com falha e banco perto do limite têm número próprio, em silêncio. Falta o número das outras |
 | 205 | Validar o painel Sistemas com dado real | F7 | C | a fazer | — | — |
 | 206 | Montar os dados da ficha do colaborador | F7 | E | em curso | [#56](https://github.com/adm01-debug/Promo_360_V1/pull/56) | `125_telas_de_detalhe.sql` → 20 itens ok (dono vê todos os blocos; quem coordena vê só o próprio time e só o liberado; fora do time, dev e sem duas etapas: 42501; abertura registrada). Desvio: comparação e linha do dia continuam nas funções próprias, atrás das chaves. Falta aplicar em produção |
 | 207 | Construir a tela da ficha do colaborador | F7 | E | em curso | [#56](https://github.com/adm01-debug/Promo_360_V1/pull/56) | `src/detalhe/detalhe.test.tsx` → 7 testes; conferida no navegador como dono e como leitor. Desvios: rota `/pessoa/:chave`; advertências e treinamentos juntos. Falta a migration em produção e os resumos por IA |
-| 208 | Montar os trechos da linha do dia | F7 | E | a fazer | — | — |
-| 209 | Construir o componente LinhaDoDia e a tela do dia | F7 | E | a fazer | — | — |
+| 208 | Montar os trechos da linha do dia | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | `api.linha_do_dia` lê os trechos, atrás da chave jurídica. Falta algum sistema mandar trecho |
+| 209 | Construir o componente LinhaDoDia e a tela do dia | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | bloco no painel Pessoas (`src/paineis/PessoasDoPainel.tsx`), atrás da chave jurídica. Falta dado real |
 | 210 | Montar a linha do pedido e o componente LinhaDoPedido | F7 | E | em curso | [#56](https://github.com/adm01-debug/Promo_360_V1/pull/56) | lida do contrato que já existe (`recorte.pedido` + `recorte.etapa`), sem tabela nem rotina nova; `125_telas_de_detalhe.sql` prova da carga até a leitura. Desvio: rota `/pedido/:chave`. Falta a migration em produção e os sistemas mandarem o tempo por etapa |
 | 211 | Gerar os indícios e medir a taxa de descarte | F7 | E | a fazer | — | — |
-| 212 | Montar os dados da comparação entre pessoas | F7 | E | a fazer | — | — |
-| 213 | Construir a tela da comparação entre pessoas | F7 | E | a fazer | — | — |
+| 212 | Montar os dados da comparação entre pessoas | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | `api.comparar_pessoas`, atrás da chave jurídica. Falta dado real |
+| 213 | Construir a tela da comparação entre pessoas | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | comparação lado a lado no painel Pessoas, atrás da chave jurídica. Falta dado real |
 | 214 | Ler a contagem e o desfecho do canal de aviso anônimo | F7 | E | a fazer | — | — |
 | 215 | Combinar o contrato do livro de previsões e a previsão única | F8 | F | a fazer | — | — |
 | 216 | Criar o espelho do livro: `previsao.leitura`, `previsao.acerto` e `previsao.ler_livro()` | F8 | F | a fazer | — | — |
-| 217 | Construir `FaixaPrevisao` e o cartão padrão de previsão | F8 | F | a fazer | — | — |
+| 217 | Construir `FaixaPrevisao` e o cartão padrão de previsão | F8 | F | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | `FaixaPrevisao` pronta e testada. Falta o cartão padrão e a leitura do livro de previsões (215 e 216) |
 | 218 | Mostrar a escada de maturidade e a regra de subir de degrau | F8 | F | a fazer | — | — |
 | 219 | Ligar a previsão de vendas do dia 1 e a divisão por empresa | F8 | F | a fazer | — | — |
 | 220 | Ligar o caixa em 13 semanas, os cenários e a semana que cruza o mínimo | F8 | F | a fazer | — | — |
