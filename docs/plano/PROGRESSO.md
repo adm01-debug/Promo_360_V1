@@ -128,7 +128,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 115 | DP V3: ligar a coleta, preencher as referências e provar | F5 | D | a fazer | — | — |
 | 116 | Champions: pedir pedidos, orçamentos, metas, etapas e os campos obrigatórios | F5 | D | aguardando sistema dono | [#52](https://github.com/adm01-debug/Promo_360_V1/pull/52) | Pedido no mural (23/12 e 25/12). Porta criada (Champions #1764), mas a leitura de hoje seria recusada: `124_etapa_do_pedido.sql` → 12 itens ok. Corrigido na PR #1808 do Champions, inclusive o `?desde=` da segunda leitura, que daria 404. Falta entrar em produção |
 | 117 | Champions: combinar empresa emissora, previsão única e o fim do módulo Diretoria | F5 | D | a fazer | — | — |
-| 118 | Champions: ligar a coleta e provar | F5 | D | em curso | #NPR | `20270110000000_fonte_champions.sql` testada no banco descartável, com reversão. Falta: a porta nova do Champions (PR #1808 de lá) em produção, aplicar e ver duas coletas `ok`. Até 05/01/2027 a porta responde sem itens |
+| 118 | Champions: ligar a coleta e provar | F5 | D | em curso | [#58](https://github.com/adm01-debug/Promo_360_V1/pull/58) | `20270110000000_fonte_champions.sql` testada no banco descartável, com reversão. Falta: a porta nova do Champions (PR #1808 de lá) em produção, aplicar e ver duas coletas `ok`. Até 05/01/2027 a porta responde sem itens |
 | 119 | Finance: pedir títulos, caixa, impostos, despesas e as três empresas | F5 | D | a fazer | — | — |
 | 120 | Finance: pedir o bloco Controles, o caixa mínimo e a leitura da previsão única | F5 | D | a fazer | — | — |
 | 121 | Finance: ligar a coleta, carregar as empresas e provar | F5 | D | a fazer | — | — |
