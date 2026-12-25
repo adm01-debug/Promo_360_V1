@@ -74,7 +74,8 @@ chaves nascem desligadas e só o dono liga, com parecer do advogado e termo de c
   vira uma linha em `config.historico_alteracao` (valor anterior, valor novo, autor, motivo).
 - `config.historico_alteracao` e `acesso.registro_acesso` só recebem acréscimo: nem `service_role` altera
   ou apaga.
-- A administração escreve só pelas funções `api.admin_*`, sempre com motivo.
+- A administração escreve só pelas funções `api.admin_*` (e `api.administracao_definir_meta_okr`), sempre com motivo,
+  e lê por `api.administracao_*`. Parâmetro só aceita valor do mesmo tipo do atual.
 - Carga inicial usa `on conflict do nothing`: reaplicar nunca sobrescreve o que o dono ajustou.
 
 ## Dados

@@ -1,7 +1,7 @@
 -- Etapas 227 a 234: leituras da administração e acertos na escrita.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(33);
+select plan(36);
 select teste.criar_personagens();
 
 select teste.entrar('leitor_com');
@@ -49,6 +49,9 @@ select throws_ok(format($$ select api.admin_definir_regra_posto('{"setor_id": "%
 select is((select count(*) from api.administracao_chaves() where ligada), 0::bigint, 'todas as chaves nascem desligadas');
 
 -- Histórico (234)
+select is((select registro_nome from api.administracao_historico(1, 0, 'config.parametro') ), (select descricao from api.administracao_parametros() where chave = 'medida.amostra_minima_padrao'), 'o histórico diz o nome do que mudou, não o código');
+select is((select registro_nome from api.administracao_historico(1, 0, 'acesso.permissao_painel', null, null, null)), 'Personagem Fictício coordenador', 'e o nome da pessoa na liberação de painel');
+select is((select count(*) from api.administracao_historico(100, 0) where registro_nome is null), 0::bigint, 'nenhuma linha recente fica sem nome');
 select is((select count(*) from api.administracao_historico(100, 0, 'config.parametro', null, current_date + 30, null)), 0::bigint, 'o filtro de data corta');
 select is((select count(*) from api.administracao_historico(100, 0, 'config.parametro', teste.personagem('dev'))), 0::bigint, 'o filtro de pessoa corta');
 select teste.sair();
