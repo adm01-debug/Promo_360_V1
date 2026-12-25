@@ -57,12 +57,15 @@ const CORES = [
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
+    // Lista completa em ordem crescente, para as regras saírem na ordem certa.
+    screens: { sm: '640px', md: '768px', lg: '1024px', xl: '1280px', largo: '1500px', '2xl': '1536px', amplo: '1700px' },
     extend: {
       colors: Object.fromEntries(CORES.map((nome) => [nome, token(nome)])),
       fontFamily: {
         sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       fontSize: {
+        vitrine: ['var(--texto-vitrine)', { lineHeight: '1.2' }],
         cabecalho: ['var(--texto-pagina)', { lineHeight: '1.25' }],
         'numero-grande': ['var(--texto-numero-grande)', { lineHeight: '1' }],
         numero: ['var(--texto-numero)', { lineHeight: '1' }],
@@ -85,6 +88,14 @@ export default {
         'sombra-2': 'var(--sombra-2)',
         'sombra-3': 'var(--sombra-3)',
       },
+      letterSpacing: { rotulo: '0.08em', marca: '0.18em', codigo: '0.3em' },
+      // Camadas, de baixo para cima. A moldura da janela (40 e 41) fica em tokens.css.
+      zIndex: { base: '1', fixo: '10', lateral: '21', topo: '30', popover: '40', gaveta: '50', aviso: '60' },
+      transitionDuration: { padrao: 'var(--duracao)' },
+      transitionTimingFunction: { padrao: 'var(--curva)' },
+      // Alturas de controle: 32 (dentro de linha), 40 (padrão) e 44 (formulário).
+      spacing: { 'controle-p': '2rem', 'controle-m': '2.5rem', 'controle-g': '2.75rem' },
+      maxWidth: { conteudo: 'var(--largura-conteudo)', leitura: '48rem' },
       width: {
         trilho: 'var(--largura-trilho)',
         'trilho-recolhido': 'var(--largura-trilho-recolhido)',

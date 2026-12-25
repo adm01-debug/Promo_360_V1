@@ -1,21 +1,18 @@
-import { useCallback, useId, useState, type FormEvent } from 'react'
-import { useMatch, useNavigate } from 'react-router-dom'
+import { useCallback, useState } from 'react'
+import { useMatch } from 'react-router-dom'
 import { useDimensoes, useOpcoes } from '../dados/useFiltros'
 import {
   PERIODOS,
   recorteNoPainel,
   TODAS_AS_EMPRESAS,
   temFiltro,
-  useBuscaDoRecorte,
   useRecorte,
   valeNoPainel,
   valorDoFiltro,
   type Filtro,
 } from '../dados/useRecorte'
-import { EstadoVazio } from '../design/EstadoVazio'
 import { haQuantoTempo } from '../design/formato'
 import { Icone } from '../design/Icone'
-import type { NomeDoIcone } from '../design/icones'
 import { MigalhasNivel } from '../design/MigalhasNivel'
 import { Pilula } from '../design/Pilula'
 import { SeletorEmpresa } from '../design/SeletorEmpresa'
@@ -26,6 +23,9 @@ import { useTema, useVidro } from '../design/useAparencia'
 import { ChaveDeExemplo } from '../exemplo/ChaveDeExemplo'
 import { useExemplo } from '../exemplo/contexto'
 import type { PainelDoCatalogo } from '../paineis/fichas'
+import { BotaoDeAlertas } from './BotaoDeAlertas'
+import { BotaoDeIcone } from './BotaoDeIcone'
+import { BuscaDePainel } from './BuscaDePainel'
 import { BotaoDeFiltros, FiltrosAplicados } from './FiltrosDoPainel'
 import { EMPRESA_ESCOLHIDA, EXEMPLO_NAO_MUDA, FALHA_NAS_EMPRESAS, NAO_SE_APLICA, NOME_DO_FILTRO, O_QUE_NAO_SEGUE } from './textosDosFiltros'
 
@@ -42,42 +42,9 @@ interface Propriedades {
   agora?: Date
 }
 
-const semAcento = (texto: string) =>
-  texto
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-
-function BotaoDeIcone(props: {
-  icone: NomeDoIcone
-  rotulo: string
-  aoClicar: () => void
-  pressionado?: boolean
-  expandido?: boolean
-  controla?: string
-}) {
-  return (
-    <button
-      type="button"
-      onClick={props.aoClicar}
-      aria-label={props.rotulo}
-      title={props.rotulo}
-      aria-pressed={props.pressionado}
-      aria-expanded={props.expandido}
-      aria-controls={props.controla}
-      className={`botao-de-icone ${props.pressionado ? 'bg-realce' : ''}`.trim()}
-    >
-      <Icone nome={props.icone} tamanho={24} />
-    </button>
-  )
-}
-
 /** Um topo só para todos os painéis. O recorte fica no endereço; nenhuma saída de dado. */
 export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atualizadoEm, agora }: Propriedades) {
   const { recorte, mudar, filtrar, limpar, subirPara } = useRecorte()
-  const navegar = useNavigate()
-  const recorteNaUrl = useBuscaDoRecorte()
   const exemplo = useExemplo()
 
   // Os filtros são os do painel aberto; fora de um painel não há o que filtrar.
@@ -104,29 +71,11 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
   const nomeDe = (filtro: Filtro, valor: string | null) => valor && (opcoes[filtro]?.find((o) => o.chave === valor)?.rotulo ?? valor)
   const tema = useTema()
   const vidro = useVidro()
-  const [busca, setBusca] = useState('')
-  const [alertasAbertos, setAlertasAbertos] = useState(false)
-  const idDaLista = useId()
-  const idDosAlertas = useId()
 
   const nomeDaEmpresa =
     recorte.empresa === TODAS_AS_EMPRESAS
       ? TODAS_AS_EMPRESAS_ROTULO
       : (asEmpresas?.find((e) => e.id === recorte.empresa)?.nome ?? EMPRESA_ESCOLHIDA)
-
-  function irParaOPainel(texto: string, exato: boolean) {
-    const procurado = semAcento(texto)
-    if (!procurado) return
-    const achado = paineis.find((p) => (exato ? semAcento(p.nome) === procurado : semAcento(p.nome).includes(procurado)))
-    if (!achado) return
-    setBusca('')
-    navegar(`/painel/${achado.slug}${recorteNaUrl(achado.n)}`)
-  }
-
-  function aoBuscar(evento: FormEvent) {
-    evento.preventDefault()
-    irParaOPainel(busca, false)
-  }
 
   const migalhas = (
     <MigalhasNivel
@@ -138,15 +87,16 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
   )
 
   return (
-    <header className="topo sticky top-[var(--moldura-borda)] z-30">
+    <header className="topo sticky top-[var(--moldura-borda)] z-topo">
       <span aria-hidden="true" className="topo-borda" />
       {/* Uma linha só: o recorte fica inteiro; abaixo de 1500 px o estado dos dados fica só no ícone. */}
-      <div className="flex min-h-[var(--altura-topo)] flex-wrap items-center gap-2 px-4 md:h-[var(--altura-topo)] md:flex-nowrap">
+      <div className="flex min-h-[var(--altura-topo)] flex-wrap items-center gap-2 px-4 max-md:py-2 md:h-[var(--altura-topo)] md:flex-nowrap">
         <BotaoDeIcone
           icone="recolher-trilho"
           rotulo={trilhoRecolhido ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
           aoClicar={aoAlternarTrilho}
           pressionado={trilhoRecolhido}
+          className="max-md:hidden"
         />
 
         {/* O recorte vale para a tela inteira: empresa, período e o nível em que a pessoa está. */}
@@ -181,46 +131,25 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
           {!recorte.setor && <div className="sr-only">{migalhas}</div>}
         </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-3">
+        <div className="ml-auto flex min-w-0 items-center gap-2 max-md:flex-wrap md:shrink-0">
           <span
             data-ultima-atualizacao
             title={atualizadoEm ? undefined : `dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}
             className="flex items-center"
           >
             {atualizadoEm ? (
-              <span className="flex items-center gap-1.5 whitespace-nowrap text-legenda text-suave">
+              <span className="flex items-center gap-2 whitespace-nowrap text-legenda text-suave">
                 <Icone nome="relogio" tamanho={16} />
                 atualizado {haQuantoTempo(atualizadoEm, agora)}
               </span>
             ) : (
               <Pilula tom="cinza" icone="ampulheta">
-                <span className="sr-only min-[1500px]:not-sr-only">{`dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}</span>
+                <span className="sr-only largo:not-sr-only">{`dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}</span>
               </Pilula>
             )}
           </span>
           <ChaveDeExemplo />
-          <form role="search" onSubmit={aoBuscar} className="campo-do-topo relative hidden h-[42px] w-[176px] items-center min-[1500px]:w-[228px] md:flex">
-            <span aria-hidden="true" className="pointer-events-none absolute left-[17px] text-suave">
-              <Icone nome="busca" tamanho={16} />
-            </span>
-            <input
-              type="search"
-              aria-label="Ir para o painel"
-              placeholder="Ir para o painel…"
-              list={idDaLista}
-              value={busca}
-              onChange={(evento) => {
-                setBusca(evento.target.value)
-                irParaOPainel(evento.target.value, true)
-              }}
-              className="h-full w-full rounded-controle bg-transparent pl-[45px] pr-3 text-corpo text-texto placeholder:text-suave"
-            />
-            <datalist id={idDaLista}>
-              {paineis.map((painel) => (
-                <option key={painel.slug} value={painel.nome} />
-              ))}
-            </datalist>
-          </form>
+          <BuscaDePainel paineis={paineis} />
 
           <div className="flex items-center gap-1">
             <BotaoDeIcone
@@ -235,33 +164,12 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
               pressionado={vidro === 'desligado'}
               aoClicar={() => aplicarVidro(vidro === 'desligado' ? 'ligado' : 'desligado')}
             />
-            <div className="relative" onKeyDown={(evento) => evento.key === 'Escape' && setAlertasAbertos(false)}>
-              <BotaoDeIcone
-                icone="sino"
-                rotulo="Alertas"
-                expandido={alertasAbertos}
-                controla={idDosAlertas}
-                aoClicar={() => setAlertasAbertos((aberto) => !aberto)}
-              />
-              {alertasAbertos && (
-                <section
-                  id={idDosAlertas}
-                  aria-label="Alertas"
-                  className="absolute right-0 top-12 z-40 w-80 rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
-                >
-                  <EstadoVazio
-                    tipo="aguardando-implantacao"
-                    tamanho="cartao"
-                    detalhe="nenhum alerta está ativo: os avisos começam quando a fonte de cada um for ligada"
-                  />
-                </section>
-              )}
-            </div>
+            <BotaoDeAlertas />
           </div>
         </div>
       </div>
       {temFiltro(aplicavel) && (
-        <div data-filtros-aplicados className="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-4 pb-2">
+        <div data-filtros-aplicados className="flex flex-wrap items-center gap-x-2 gap-y-2 px-4 pb-2">
           {recorte.setor && migalhas}
           <FiltrosAplicados
             recorte={aplicavel}

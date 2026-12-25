@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../dados/cliente'
-import { Marca } from '../casca/Marca'
+import { Aviso } from '../design/Aviso'
+import { Campo } from '../design/Campo'
+import { LinkDeTexto } from '../design/LinkDeTexto'
 import { mensagemDeErroDeAcesso } from './acesso'
+import { SENHA_SALVA } from './avisos'
+import { CartaoDeEntrada } from './CartaoDeEntrada'
 import { lerChegada, limparEndereco, parametrosDoEndereco, type Chegada } from './chegadaPorLink'
-import { Aviso, CampoDeCodigo } from './PecasDaEntrada'
+import { CampoDeCodigo } from './PecasDaEntrada'
 import { PedidoDeLink } from './PedidoDeLink'
 
 const TAMANHO_MINIMO = 12
@@ -82,7 +86,7 @@ function EtapaDoCodigo({ aoConfirmar }: { aoConfirmar: () => void }) {
 
   return (
     <form onSubmit={confirmar} className="flex flex-col gap-4">
-      <p className="text-sm text-suave">
+      <p className="text-corpo text-suave">
         Antes de trocar a senha, confirme que é você com o código do seu aplicativo autenticador.
       </p>
       <CampoDeCodigo valor={codigo} aoMudar={setCodigo} />
@@ -90,9 +94,9 @@ function EtapaDoCodigo({ aoConfirmar }: { aoConfirmar: () => void }) {
       <button className="botao" type="submit" disabled={enviando || codigo.length !== 6}>
         {enviando ? 'Conferindo…' : 'Confirmar'}
       </button>
-      <Link to="/entrar/perdi-o-autenticador" className="text-xs font-semibold text-texto underline">
+      <LinkDeTexto para="/entrar/perdi-o-autenticador" className="self-start">
         Perdi o autenticador
-      </Link>
+      </LinkDeTexto>
     </form>
   )
 }
@@ -140,37 +144,31 @@ function EtapaDaSenha({ aoPrecisarDoCodigo, aoConcluir }: { aoPrecisarDoCodigo: 
 
   return (
     <form onSubmit={salvar} className="flex flex-col gap-4" noValidate>
-      <p id="regra-da-senha" className="text-sm text-suave">
+      <p id="regra-da-senha" className="text-corpo text-suave">
         Escolha a senha do seu acesso. Regra: pelo menos {TAMANHO_MINIMO} caracteres. Uma frase longa, que só você
         conhece, é uma boa senha.
       </p>
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Nova senha
-        <input
-          className="campo"
-          type="password"
-          autoComplete="new-password"
-          aria-describedby="regra-da-senha"
-          minLength={TAMANHO_MINIMO}
-          maxLength={TAMANHO_MAXIMO}
-          required
-          autoFocus
-          value={senha}
-          onChange={(e) => setSenha(e.target.value)}
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Repita a nova senha
-        <input
-          className="campo"
-          type="password"
-          autoComplete="new-password"
-          maxLength={TAMANHO_MAXIMO}
-          required
-          value={repeticao}
-          onChange={(e) => setRepeticao(e.target.value)}
-        />
-      </label>
+      <Campo
+        rotulo="Nova senha"
+        type="password"
+        autoComplete="new-password"
+        aria-describedby="regra-da-senha"
+        minLength={TAMANHO_MINIMO}
+        maxLength={TAMANHO_MAXIMO}
+        required
+        autoFocus
+        valor={senha}
+        aoMudar={setSenha}
+      />
+      <Campo
+        rotulo="Repita a nova senha"
+        type="password"
+        autoComplete="new-password"
+        maxLength={TAMANHO_MAXIMO}
+        required
+        valor={repeticao}
+        aoMudar={setRepeticao}
+      />
       {erro && <Aviso>{erro}</Aviso>}
       <button className="botao" type="submit" disabled={enviando}>
         {enviando ? 'Salvando…' : 'Salvar a senha'}
@@ -205,10 +203,7 @@ export function DefinirSenha() {
   let conteudo: ReactNode
   if (!supabase) {
     conteudo = (
-      <Aviso>
-        Ambiente não configurado: faltam VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY (veja o
-        arquivo .env.example).
-      </Aviso>
+      <Aviso>O sistema ainda não foi configurado. Avise o desenvolvedor.</Aviso>
     )
   } else if (fase === 'conferindo') {
     conteudo = <Aviso tom="neutro">Conferindo o link…</Aviso>
@@ -232,23 +227,17 @@ export function DefinirSenha() {
     conteudo = (
       <EtapaDaSenha
         aoPrecisarDoCodigo={() => setFase('codigo')}
-        aoConcluir={() => void navegar('/entrar', { replace: true })}
+        aoConcluir={() => void navegar('/entrar', { replace: true, state: { aviso: SENHA_SALVA } })}
       />
     )
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <section className="cartao flex w-full max-w-sm flex-col gap-6 p-7">
-        <header className="flex flex-col gap-3">
-          <Marca />
-          <h1 className="text-sm text-suave">Definir a senha de acesso</h1>
-        </header>
-        {conteudo}
-        <Link to="/entrar" className="text-xs font-semibold text-texto underline">
-          Voltar para a entrada
-        </Link>
-      </section>
-    </main>
+    <CartaoDeEntrada titulo="Definir a senha de acesso">
+      {conteudo}
+      <LinkDeTexto para="/entrar" className="self-start">
+        Voltar para a entrada
+      </LinkDeTexto>
+    </CartaoDeEntrada>
   )
 }

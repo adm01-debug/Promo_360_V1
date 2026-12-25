@@ -60,7 +60,7 @@ export function Silhueta({ tipo, formato = 'faixa', className = '' }: Propriedad
     return (
       <span {...comum} className={`relative block text-suave/60 ${className}`.trim()}>
         <Grade />
-        <span className="absolute inset-0 flex items-end justify-between px-1.5">
+        <span className="absolute inset-0 flex items-end justify-between px-2">
           {BARRAS.map((altura, i) => (
             <span
               key={i}
@@ -145,7 +145,7 @@ export function TracoFantasma({ largura = '4rem', alto = false }: { largura?: st
       aria-hidden="true"
       data-traco-fantasma
       style={{ width: largura }}
-      className={`inline-block max-w-full rounded-pilula bg-suave/[0.14] align-middle ${alto ? 'h-5' : 'h-2.5'}`}
+      className={`inline-block max-w-full rounded-pilula bg-suave/15 align-middle ${alto ? 'h-5' : 'h-2.5'}`}
     />
   )
 }

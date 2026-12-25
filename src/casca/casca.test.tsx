@@ -68,7 +68,7 @@ describe('casca do painel', () => {
     expect(cartoes).toHaveLength(5)
     for (const cartao of cartoes) {
       expect(cartao.querySelector('[data-vazio="aguardando-implantacao"]')).toBeTruthy()
-      expect(cartao.textContent).toMatch(/fonte ainda não ligada/)
+      expect(cartao.textContent).toMatch(/fonte: aguardando implantação/)
     }
     expect(screen.getByRole('heading', { name: 'Alertas previstos' })).toBeTruthy()
   })

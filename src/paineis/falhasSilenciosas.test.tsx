@@ -206,7 +206,7 @@ describe('saúde das fontes', () => {
   })
   // Ficha 8: Loggi, Lalamove, Estoki, Champions, Finance, Fast, ...
 
-  it('com fonte ligada, nunca diz "nenhuma ligada ainda"; cada linha mostra o estado do banco', async () => {
+  it('com fonte ligada, nunca diz "nenhuma fonte ligada"; cada linha mostra o estado do banco', async () => {
     banco.fontes = [
       fonte('loggi', 'viva_com_movimento'),
       fonte('lalamove', 'aguardando_implantacao'),
@@ -216,7 +216,7 @@ describe('saúde das fontes', () => {
       fonte('fast', 'aguardando_implantacao'),
     ]
     await abrir(8)
-    expect(fontes().textContent).not.toContain('nenhuma ligada ainda')
+    expect(fontes().textContent).not.toContain('nenhuma fonte ligada')
     expect(linha('Loggi').textContent).toContain('há 3 min')
     expect(linha('Lalamove').textContent).toContain('não ligada')
     expect(linha('Estoki').textContent).toContain('sem sinal')
@@ -228,13 +228,13 @@ describe('saúde das fontes', () => {
   it('nenhuma ligada só quando o banco diz', async () => {
     banco.fontes = [fonte('loggi', 'aguardando_implantacao'), fonte('finance', 'aguardando_implantacao')]
     await abrir(8)
-    expect(fontes().textContent).toContain('nenhuma ligada ainda')
+    expect(fontes().textContent).toContain('nenhuma fonte ligada')
   })
 
   it('leitura que falha não afirma que nada está ligado', async () => {
     banco.falhando = true
     await abrir(8)
-    expect(fontes().textContent).not.toContain('nenhuma ligada ainda')
+    expect(fontes().textContent).not.toContain('nenhuma fonte ligada')
     expect(fontes().textContent).toContain('não foi possível carregar')
   })
 
@@ -249,12 +249,12 @@ describe('saúde das fontes', () => {
   it('sem o painel Sistemas, nada é consultado e só se afirma o que o motor informa', async () => {
     await abrir(8, [8])
     expect(from).not.toHaveBeenCalled()
-    expect(fontes().textContent).not.toContain('nenhuma ligada ainda')
+    expect(fontes().textContent).not.toContain('nenhuma fonte ligada')
     expect(fontes().textContent).toContain('só para quem vê o painel Sistemas')
     cleanup()
     banco.fontesLigadas = 0
     await abrir(8, [8])
-    expect(fontes().textContent).toContain('nenhuma ligada ainda')
+    expect(fontes().textContent).toContain('nenhuma fonte ligada')
   })
 })
 

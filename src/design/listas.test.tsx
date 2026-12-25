@@ -34,7 +34,7 @@ describe('ListaAtencao', () => {
 
   it('a única ação é abrir no sistema dono; não existe "marcar como lido"', () => {
     const { container } = render(<ListaAtencao itens={[item(1)]} />)
-    const ligacao = screen.getByRole('link', { name: /abrir no sistema dono/ })
+    const ligacao = screen.getByRole('link', { name: /Abrir no sistema de origem/ })
     expect(ligacao.getAttribute('target')).toBe('_blank')
     expect(screen.queryAllByRole('button')).toHaveLength(0)
     expect(container.textContent).not.toMatch(/lido|dispensar|ocultar/i)
@@ -106,7 +106,7 @@ describe('TabelaIndicadores', () => {
     const semDado = screen.getAllByRole('row').find((tr) => tr.getAttribute('data-codigo') === 'P00.F1.I02')!
     expect(within(semDado).getByText('sem dado').closest('[data-tom]')?.getAttribute('data-tom')).toBe('cinza')
     expect(semDado.textContent).not.toMatch(/\b0\b/)
-    expect(within(semDado).getByText('[SUA META]')).toBeTruthy()
+    expect(within(semDado).getByText('meta a definir')).toBeTruthy()
   })
 
   it('teclado: cabeçalhos e linhas são botões nativos, alcançáveis com Tab e ativados com Enter', () => {

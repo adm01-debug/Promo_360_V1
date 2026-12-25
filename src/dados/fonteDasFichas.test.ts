@@ -63,7 +63,7 @@ describe('origem das fichas', () => {
     const falha = await obterFicha(7, 'banco', comErro.cliente).catch((f: unknown) => f)
     expect(falha).toBeInstanceOf(FalhaAoLerFicha)
     expect((falha as FalhaAoLerFicha).motivo).toBe('indisponivel')
-    expect((falha as FalhaAoLerFicha).message).toContain('P0002')
+    expect((falha as FalhaAoLerFicha).message).not.toContain('P0002')
     expect((falha as FalhaAoLerFicha).message).not.toContain('texto interno')
     expect(noConsole).toHaveBeenCalledWith('leitura da ficha do painel 7 falhou (P0002)')
     noConsole.mockRestore()

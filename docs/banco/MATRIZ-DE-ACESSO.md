@@ -95,6 +95,7 @@ Valores ajustáveis, metas, limites, chaves jurídicas e o histórico de altera�
 | `config.meta` | `select 1 from config.meta` (linhas) | negado | vazio | vazio | vazio | vazio | responde | vazio | vazio |
 | `config.limite_alerta` | `select 1 from config.limite_alerta` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.destinatario_aviso` | `select 1 from config.destinatario_aviso` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
+| `config.papel_setor` | `select 1 from config.papel_setor` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.chave` | `select 1 from config.chave` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.regra_posto` | `select 1 from config.regra_posto` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.excecao_pessoa` | `select 1 from config.excecao_pessoa` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
@@ -105,6 +106,8 @@ Valores ajustáveis, metas, limites, chaves jurídicas e o histórico de altera�
 | `config.amarelo_venceu(timestamp with time zone,timestamp with time zone)` | `select config.amarelo_venceu(now(), now())` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.valor_numerico(text)` | `select config.valor_numerico('banco.teto_mb')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.exigir_motivo(text)` | `select config.exigir_motivo('x')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
+| `config.ultima_alteracao(text,text)` | `select * from config.ultima_alteracao('x', 'x')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
+| `config.fim_do_periodo(text)` | `select config.fim_do_periodo('2027')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.limite_de_pagina(integer)` | `select config.limite_de_pagina(10)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `config.calcular_cor(boolean,numeric,numeric,text,numeric,boolean,boolean)` | `select config.calcular_cor(true, 1, 1, 'maior_melhor', 10, false, false)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `config.chave_ligada(text)` | `select config.chave_ligada('pessoa_onde_esteve')` (bool) | negado | não | não | não | não | não | não | não |
@@ -147,6 +150,21 @@ A única superfície que a tela enxerga.
 | `api.admin_historico(integer,integer,text)` | `select 1 from api.admin_historico(100, 0, 'config.meta')` (linhas) | negado | negado | negado | negado | negado | responde | vazio | negado |
 | `api.admin_registro_acesso(integer,integer,uuid)` | `select 1 from api.admin_registro_acesso()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.admin_pedidos_recuperacao(integer,integer)` | `select 1 from api.admin_pedidos_recuperacao()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_parametros()` | `select 1 from api.administracao_parametros()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_metas(integer,text)` | `select 1 from api.administracao_metas(7, '2099')` (linhas) | negado | negado | negado | negado | negado | responde | negado | negado |
+| `api.administracao_definir_meta_okr(integer,text,numeric,text,text,text)` | `select api.administracao_definir_meta_okr(null, null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | negado | negado |
+| `api.administracao_alertas(integer)` | `select 1 from api.administracao_alertas(7)` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_destinatarios()` | `select 1 from api.administracao_destinatarios()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_grupos_de_aviso()` | `select 1 from api.administracao_grupos_de_aviso()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_regras_posto()` | `select 1 from api.administracao_regras_posto()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_excecoes()` | `select 1 from api.administracao_excecoes()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_opcoes()` | `select 1 from api.administracao_opcoes()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_papeis()` | `select 1 from api.administracao_papeis()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_definir_papel(text,uuid,text)` | `select api.administracao_definir_papel(null, null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_chaves()` | `select 1 from api.administracao_chaves()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_historico(integer,integer,text,uuid,date,date)` | `select 1 from api.administracao_historico()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_historico(integer,integer,text,uuid,date,date)` | `select 1 from api.administracao_historico(100, 0, 'config.meta')` (linhas) | negado | negado | negado | negado | negado | responde | vazio | negado |
+| `api.administracao_acessos(integer,integer,uuid,date,date)` | `select 1 from api.administracao_acessos()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.indicadores(integer,jsonb,jsonb)` | `select 1 from api.indicadores(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
 | `api.entrada(integer,jsonb,jsonb)` | `select 1 from api.entrada(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
 | `api.opcoes_filtro(integer,text,jsonb)` | `select 1 from api.opcoes_filtro(7, 'departamento')` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
@@ -164,4 +182,4 @@ A única superfície que a tela enxerga.
 | `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 109 sondas × 8 personagens.
+Total: 127 sondas × 8 personagens.

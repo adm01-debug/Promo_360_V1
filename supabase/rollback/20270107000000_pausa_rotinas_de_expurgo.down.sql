@@ -1,4 +1,4 @@
--- Desfaz 20270104000000_pausa_rotinas_de_expurgo.sql: volta aos prazos anteriores. Só com ordem do dono,
+-- Desfaz 20270107000000_pausa_rotinas_de_expurgo.sql: volta aos prazos anteriores. Só com ordem do dono,
 -- porque a rodada seguinte das rotinas apaga o que passou do prazo.
 update config.politica_retencao p
    set manter_dias = v.dias, fonte = v.fonte

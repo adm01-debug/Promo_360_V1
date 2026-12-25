@@ -29,6 +29,8 @@
     "catalogo:conferir": "tsx scripts/gerar-catalogo.ts --conferir",
     "fichas:carga": "tsx scripts/gerar-carga-fichas.ts",
     "fichas:conferir": "tsx scripts/gerar-carga-fichas.ts --conferir",
+    "design:conferir": "tsx scripts/conferir-design.ts",
+    "telas:medir": "tsx scripts/medir-telas.ts",
     "simulador": "node ferramentas/simulador-fonte/servidor.mjs"
   },
   "dependencies": {

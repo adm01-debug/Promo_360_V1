@@ -24,8 +24,8 @@ const PALAVRA: Record<Tom, string> = {
 export function Comparacao({ valor, rotulo, sentido }: DadosDaComparacao) {
   const tom = tomDaComparacao(valor, sentido)
   return (
-    <p data-comparacao={tom} className="flex flex-wrap items-center gap-x-1.5 text-legenda text-suave">
-      <span className={`inline-flex items-center gap-0.5 font-semibold ${TEXTO_DO_TOM[tom]}`}>
+    <p data-comparacao={tom} className="flex flex-wrap items-center gap-x-2 text-legenda text-suave">
+      <span className={`inline-flex items-center gap-1 font-semibold ${TEXTO_DO_TOM[tom]}`}>
         <Icone nome={valor > 0 ? 'seta-cima' : valor < 0 ? 'seta-baixo' : 'estavel'} tamanho={16} />
         <span className="numero">{variacao(valor)}</span>
         <span className="sr-only">({PALAVRA[tom]})</span>

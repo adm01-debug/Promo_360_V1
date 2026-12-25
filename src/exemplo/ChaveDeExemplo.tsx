@@ -15,14 +15,14 @@ export function ChaveDeExemplo() {
       title={ROTULO_DA_CHAVE}
       data-chave-de-exemplo
       onClick={() => definirModoDeExemplo(!ligado)}
-      className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-pilula px-3.5 text-rotulo font-medium ${
-        ligado ? 'bg-destaque text-sobre-destaque' : 'pilula-seletor hover:text-texto'
+      className={`inline-flex h-controle-m shrink-0 items-center gap-2 rounded-pilula px-4 text-corpo font-medium ${
+        ligado ? 'bg-destaque text-sobre-destaque hover:brightness-95' : 'pilula-seletor hover:text-texto'
       }`}
     >
       <Icone nome="exemplo" tamanho={16} />
       {/* O rótulo inteiro só cabe no topo em tela larga; estreita, fica a forma curta (o nome lido é o inteiro). */}
-      <span className="hidden min-[1700px]:inline">{ROTULO_DA_CHAVE}</span>
-      <span aria-hidden="true" className="min-[1700px]:hidden">
+      <span className="hidden amplo:inline">{ROTULO_DA_CHAVE}</span>
+      <span aria-hidden="true" className="amplo:hidden">
         {ROTULO_CURTO_DA_CHAVE}
       </span>
       <span aria-hidden="true" className={`relative h-4 w-7 rounded-pilula ${ligado ? 'bg-sobre-destaque/30' : 'bg-suave/30'}`}>

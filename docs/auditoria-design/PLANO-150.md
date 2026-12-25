@@ -6,6 +6,20 @@ São 115 etapas reais, não 150. Os 107 achados das partes (32 de escala e token
 
 **Como ler.** As etapas estão na ordem de execução (E001 primeiro). Dentro de cada onda a ordem é: dependência, peso da tela na fase 0 (telas de uso diário antes) e impacto ÷ esforço. Cada etapa pode ser mergeada sozinha, salvo quando declara "Depende de". Todas as linhas `arquivo:linha` foram conferidas contra o código do commit `8848389` (depois da entrada do motor de indicadores). `CAP/` é a pasta de capturas `/home/joaquim_ataides/projetos/_tmp/claude/promo360-auditoria/telas/capturas/` (fora do repositório); `percurso.json` fica na pasta acima dela. As capturas e medidas de tela são do commit anterior ao motor: valem para o desenho, que o motor não alterou nesses pontos, mas não foram refeitas. "NÃO VERIFICADO VISUALMENTE" marca a etapa vista só no código. Siglas: A-nn = `_partes/inventario-escala-tokens.md`; B-nn = `_partes/inventario-componentes-estados.md`; T-nn = `_partes/telas-renderizadas.md`. Os tokens e limites citados em "Mudança" e "Aceite" estão em `PADRAO-ALVO.md`. Impacto: A alto, M médio, B baixo · Esforço: P pequeno, M médio, G grande · Risco: A alto, M médio, B baixo.
 
+## Fechamento (25/12/2026)
+
+As 115 etapas estão no código. Conferência: `npm run design:conferir` (nenhum valor solto nas telas), `npm run telas:medir` (108 telas em 375, 1366, 1440 e 1920 px, com e sem dados de exemplo), testes por comportamento e leitura das imagens, inclusive da Administração com banco descartável. O que ficou diferente do texto da etapa:
+
+- **E005:** as migalhas de setor e pessoa saíram do topo quando os filtros entraram; o corte com dica foi aplicado na linha dos filtros, onde elas estão hoje.
+- **E056:** a tabela alinha as linhas pelo meio, e valor e meta não quebram linha, para caber em 56 px.
+- **E070:** a Administração virou oito telas depois do plano; usa a largura inteira do conteúdo (margens iguais) e o cartão padrão.
+- **E075:** quando ainda falta o autenticador, o aviso diz "Senha salva. Falta só a segunda etapa.".
+- **E080:** "Tentar de novo" redesenha a tela sem recarregar o navegador.
+- **E096:** no lugar de rolar de lado, os controles do topo quebram linha abaixo de 768 px.
+- **E099, E100, E104:** as frases proibidas só restam em comentários de código e na declaração das variáveis de ambiente.
+- **E102:** o texto da ficha continua com o marcador original no banco (é a chave que liga a meta ao resultado); a tela o troca por "meta a definir" e "valor a informar".
+- **E060 e E112:** com os dados de exemplo ligados, a faixa do pé ocupa 44 px e o menu rola; o limite de não rolar vale para o estado real.
+
 ## Índice por onda
 
 | Onda | Quantidade | Etapas |
@@ -109,7 +123,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** em `/painel/comercial?setor=Vendas%20Corporativas&pessoa=Maria%20Aparecida%20de%20Souza` a 1366, todo texto do topo tem `bottom` ≤ `bottom` da barra de 70 px e os dois seletores continuam com o texto inteiro.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E001
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E006 — Fazer o título de grupo do menu caber inteiro
 - **Onda:** 1 Quebras de design
@@ -122,7 +136,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366 e a 1440, todo título de grupo tem `scrollWidth <= clientWidth`; `grep -c "uppercase" src/casca/TrilhoLateral.tsx` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E007 — Manter o halo do emblema dentro do cartão de cabeçalho
 - **Onda:** 1 Quebras de design
@@ -135,7 +149,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** no cartão `[data-cabecalho-do-painel]` dos 13 painéis, a 1366 e 1920, `scrollWidth <= clientWidth`.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E008 — Limitar a duas linhas o título de cada item de "Precisa da sua atenção"
 - **Onda:** 1 Quebras de design
@@ -148,7 +162,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366, nenhum título de item tem mais de 2 linhas (altura ≤ 2 × altura de linha) e todo título cortado tem `title`.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E009 — Dar dica com o texto inteiro a todo texto cortado
 - **Onda:** 1 Quebras de design
@@ -161,7 +175,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** em qualquer painel e no catálogo, a 1366 e 1920: todo elemento com `scrollWidth > clientWidth` ou `scrollHeight > clientHeight` por `truncate`/`line-clamp` tem `title` (contador "texto cortado sem dica" = 0).
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 2 Fundação
 
@@ -189,7 +203,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c -- "--texto-numero: 1.25rem" src/design/tokens.css` = 1.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E012 — Criar o papel de texto "subtítulo" de 16 px
 - **Onda:** 2 Fundação
@@ -215,7 +229,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "text-(4|5|6)xl" src --include=*.tsx` = 0; a chamada continua com 36 px computados.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E014 — Dar nome aos três espaçamentos entre letras
 - **Onda:** 2 Fundação
@@ -228,7 +242,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "tracking-\[" src --include=*.tsx` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E015 — Dar nome às camadas de sobreposição (z-index)
 - **Onda:** 2 Fundação
@@ -241,7 +255,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "\bz-(\[|[0-9])" src --include=*.tsx | grep -v "\.test\."` = 0; com a gaveta aberta e o modo de exemplo ligado, a faixa fica por cima do véu.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E016 — Criar os tokens de duração e curva e usar 200 ms no menu
 - **Onda:** 2 Fundação
@@ -254,7 +268,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "duration-300" src` = 0 e `grep -c "180ms" src/design/tokens.css` = 0; o bloco `prefers-reduced-motion` continua igual.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E017 — Igualar o raio "item" ao raio "controle"
 - **Onda:** 2 Fundação
@@ -267,7 +281,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c -- "--raio-item: 11px" src/design/tokens.css` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E018 — Igualar o raio "painel" ao raio "controle"
 - **Onda:** 2 Fundação
@@ -280,7 +294,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c -- "--raio-painel: 16px" src/design/tokens.css` = 0; `.painel-vidro` e `.lateral-cartao` com `border-radius` computado de 12 px.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E019 — Levar o vão da grade de 14 px para 16 px
 - **Onda:** 2 Fundação
@@ -293,7 +307,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c -- "--vao-da-grade: 14px" src/design/tokens.css` = 0; distância entre dois cartões vizinhos = 16 px a 1366.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E020 — Criar a cor semântica "barra" para o preenchimento sobre a trilha
 - **Onda:** 2 Fundação
@@ -319,7 +333,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "controle-" tailwind.config.ts` = 3; uma classe `h-controle-m` gera `height: 2.5rem` no build.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E022 — Dar nome às duas larguras de página (conteúdo e leitura)
 - **Onda:** 2 Fundação
@@ -332,7 +346,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "max-w-\[1400px\]" src` = 0 e `grep -rnE "max-w-(3xl|\[var)" src --include=*.tsx` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E023 — Trocar as opacidades escritas à mão pelos degraus do Tailwind
 - **Onda:** 2 Fundação
@@ -345,7 +359,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "/\[0\.[0-9]+\]" src --include=*.tsx` = 0; `npx tsx scripts/conferir-contraste.ts` continua passando.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E024 — Dar nome às duas larguras de quebra do topo (1500 e 1700 px)
 - **Onda:** 2 Fundação
@@ -358,7 +372,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "min-\[[0-9]+px\]:" src --include=*.tsx` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E001
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E025 — Trocar os raios fora de token pelos quatro raios do sistema
 - **Onda:** 2 Fundação
@@ -371,7 +385,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "rounded(-t)?-(sm|md|lg|xl|\[)" src --include=*.tsx | grep -v "\.test\."` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E026 — Pôr na grade de 4 px os espaçamentos dos blocos do painel
 - **Onda:** 2 Fundação
@@ -384,7 +398,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -nE "\b(p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|gap-x|gap-y|space-y|space-x)-[0-3]\.5\b" src/paineis/*.tsx | grep -v "\.test\."` = 0.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E027 — Pôr na grade de 4 px os espaçamentos da casca
 - **Onda:** 2 Fundação
@@ -397,7 +411,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "\b(p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|gap-x|gap-y)-([0-3]\.5\b|\[22px\])" src/casca src/exemplo --include=*.tsx | grep -v "\.test\."` = 0; menu recolhido sem rolagem horizontal.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E006
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E028 — Pôr na grade de 4 px os espaçamentos dos componentes de desenho
 - **Onda:** 2 Fundação
@@ -410,7 +424,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "\b(p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|gap-x|gap-y|space-y|space-x)-[0-3]\.5\b" src/design --include=*.tsx | grep -v "\.test\."` = 0.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 3 Fontes e proporções globais
 
@@ -438,7 +452,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "\btext-(xs|sm)\b|text-\[0\.875rem\]" src --include=*.tsx --include=*.css | grep -v "\.test\."` = 0.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E031 — Trocar os tamanhos quebrados de linha de lista por corpo e legenda
 - **Onda:** 3 Fontes e proporções globais
@@ -451,7 +465,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "text-\[0\.(9375|90625|84375|78125)rem\]|leading-\[" src --include=*.tsx` = 0.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E032 — Subir para 12 px os textos de 11 px
 - **Onda:** 3 Fontes e proporções globais
@@ -464,7 +478,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "text-\[0\.6875rem\]" src` = 0; nenhum `font-size` computado abaixo de 12 px em painel.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E006
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E033 — Pôr na escala os números de 27, 22, 20 e 17 px
 - **Onda:** 3 Fontes e proporções globais
@@ -477,7 +491,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "text-\[1\.(6875|375|25|0625)rem\]" src/paineis src/design` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E011, E012
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E034 — Trocar `text-base` e `text-xl` pelos papéis subtítulo e título
 - **Onda:** 3 Fontes e proporções globais
@@ -490,7 +504,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "\btext-(base|xl)\b" src/design/CartaoNumero.tsx src/paineis src/administracao src/design/Gaveta.tsx src/design/catalogo` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E012
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E035 — Migrar os usos do papel "rótulo" (13 px) para "legenda" (12 px)
 - **Onda:** 3 Fontes e proporções globais
@@ -503,7 +517,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "text-rotulo" src --include=*.tsx | grep -v "\.test\."` = 0; histograma de `font-size` de qualquer painel sem 13 px.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E036 — Pôr o texto da marca nos papéis de texto
 - **Onda:** 3 Fontes e proporções globais
@@ -516,7 +530,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "text-\[" src/casca/Marca.tsx` = 0; a sigla não passa do quadrado (`scrollWidth <= clientWidth`).
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E012
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E037 — Baixar os ícones do topo de 24 px para 20 px
 - **Onda:** 3 Fontes e proporções globais
@@ -529,7 +543,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** todo `svg` dentro de `.botao-de-icone` no topo com 20 × 20 px computados.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 4 Componentes base
 
@@ -544,7 +558,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "enabled:hover:brightness-95" src/index.css` = 1; com o ponteiro sobre "Entrar", `getComputedStyle(botao).filter` = "brightness(0.95)".
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E016
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E039 — Criar o estado pressionado nos três botões compartilhados
 - **Onda:** 4 Componentes base
@@ -557,7 +571,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "active:translate-y-px" src/index.css` = 3.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E040 — Dar estado desabilitado ao botão leve e ao botão de ícone
 - **Onda:** 4 Componentes base
@@ -570,7 +584,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "disabled:opacity-50" src/index.css` = 3; teste de componente: botão leve `disabled` tem opacidade 0.5.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E041 — Diferenciar o botão de ícone ligado do estado de ponteiro
 - **Onda:** 4 Componentes base
@@ -583,7 +597,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com o menu recolhido, a cor de fundo do botão é diferente da cor de fundo no hover de um botão desligado (valores computados diferentes).
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E042 — Levar o botão leve para 40 px e tirar os ajustes caso a caso
 - **Onda:** 4 Componentes base
@@ -596,7 +610,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "botao-leve[^\"`]*min-h-10" src` = 0; `grep -c "min-h-11" src/index.css` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E021
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E043 — Criar o componente Campo (rótulo, entrada e erro ligados)
 - **Onda:** 4 Componentes base
@@ -609,7 +623,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "flex flex-col gap-1 text-" src/auth` = 0; teste: campo com erro tem `aria-invalid="true"` e o texto do erro é o alvo do `aria-describedby`.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E030
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E044 — Criar o componente LinkDeTexto com 32 px de altura
 - **Onda:** 4 Componentes base
@@ -622,7 +636,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "font-semibold text-texto underline" src/auth` = 0; em /entrar, toda ligação com altura ≥ 32 px.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E021
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E045 — Extrair o cartão das telas de entrada para um componente
 - **Onda:** 4 Componentes base
@@ -635,7 +649,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "\bp-7\b" src` = 0 e `grep -rn "flex min-h-screen items-center justify-center" src/auth | wc -l` = 1.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E046 — Extrair o componente de valor com unidade
 - **Onda:** 4 Componentes base
@@ -648,7 +662,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "partesDoValor(" src --include=*.tsx | grep -v "\.test\." | grep -vc ValorComUnidade` = 0.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E034
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E047 — Extrair o cabeçalho de bloco (ícone, título, estado)
 - **Onda:** 4 Componentes base
@@ -661,7 +675,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** os 4 arquivos importam `CabecalhoDeBloco`; `grep -c "function Titulo\|function Cabecalho" src/paineis/*.tsx` = 0.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E048 — Extrair a linha de lista com uma só altura
 - **Onda:** 4 Componentes base
@@ -674,7 +688,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "linha-de-lista flex min-h-" src --include=*.tsx` só em `LinhaDeLista.tsx`; as três listas com linhas de 40 px ou mais, todas com a mesma altura mínima computada.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E021, E026, E028
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E049 — Unificar o alerta de erro da casca com o componente Aviso
 - **Onda:** 4 Componentes base
@@ -687,7 +701,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "bg-erro-fundo" src --include=*.tsx | grep -v "\.test\." | wc -l` = 1.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E025, E030
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E050 — Reduzir os discos de ícone e o traço para as medidas do texto
 - **Onda:** 4 Componentes base
@@ -700,7 +714,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -nE "icone: (21|22|29)" src/design/ChipDeIcone.tsx` = 0; em painel, todo `svg` de disco pequeno/médio com 16 ou 20 px.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E051 — Usar o disco pequeno nas linhas de lista e nas células de área
 - **Onda:** 4 Componentes base
@@ -713,7 +727,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** em listas, caixa do ícone ≤ 28 px (≤ 2 × o texto de 14 px); só títulos de bloco e de cartão usam disco médio.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E050
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E052 — Permitir que o estado vazio de página seja o título (h1) da tela
 - **Onda:** 4 Componentes base
@@ -726,7 +740,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "text-xl" src/design/EstadoVazio.tsx` = 0; teste: `EstadoVazio tamanho="pagina" nivel="h1"` expõe `getByRole("heading", { level: 1 })`.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E029
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E053 — Sinalizar que o cartão de número abre o detalhe
 - **Onda:** 4 Componentes base
@@ -739,7 +753,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com o ponteiro sobre o cartão, `box-shadow` computado = `--sombra-2`; com Tab no título, o contorno de foco tem o tamanho do cartão.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E054 — Fixar o título do cartão de número em 16 px com duas linhas reservadas
 - **Onda:** 4 Componentes base
@@ -765,7 +779,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "\[" src/design/SeletorEmPilulas.tsx` = 0; altura computada do grupo = 40 px.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E021
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E056 — Compactar as linhas da tabela de indicadores e tirar a rolagem interna
 - **Onda:** 4 Componentes base
@@ -778,7 +792,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366×768 uma família de 7 indicadores aparece inteira sem rolagem interna; toda linha do corpo com altura ≤ 56 px.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 5 Telas das tarefas frequentes
 
@@ -819,7 +833,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366×768, sem a faixa de exemplo, nos 13 painéis: a segunda fileira começa em y ≤ 470 e os cinco `[data-valor]` têm `bottom` ≤ 724; a 1440×900 os 5 cartões de número aparecem inteiros (`cartoesNumeroInteirosNaDobra` = 5).
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E058, E054
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E060 — Fazer os 13 painéis caberem no menu a 768 px de altura
 - **Onda:** 5 Telas das tarefas frequentes
@@ -845,7 +859,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366 e 1920, todos os controles da linha do topo com 40 px de altura computada; `grep -cE "\[[0-9.]+(px|rem)\]" src/casca/Topo.tsx src/design/Seletor.tsx` = 0 (fora `top-[var(…)]`).
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E021, E024
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E062 — Pôr "Indicadores por pergunta" em uma coluna, uma linha por pergunta
 - **Onda:** 5 Telas das tarefas frequentes
@@ -858,7 +872,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1366, toda pergunta em 1 linha e todos os botões de pergunta fechados com a mesma altura (44 px).
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E021, E031
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E063 — Tirar o bloco vazio do cartão "Saúde das fontes"
 - **Onda:** 5 Telas das tarefas frequentes
@@ -871,7 +885,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** na Visão geral e na Gravação a 1366, entre o último item da lista e o rodapé do cartão a distância é < 32 px.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E048
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E064 — Ajustar à altura do conteúdo os blocos sem dado da Visão geral
 - **Onda:** 5 Telas das tarefas frequentes
@@ -884,7 +898,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com tudo "aguardando implantação", a 1366 e 1920, nenhum cartão da Visão geral tem bloco interno vazio de 32 px ou mais.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E065 — Aplicar as alturas de controle aos botões do painel
 - **Onda:** 5 Telas das tarefas frequentes
@@ -897,7 +911,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -nE "min-h-(9|10|12)\b" src/paineis/*.tsx | grep -v "\.test\."` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E021
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E066 — Fazer o sexto cartão ocupar a fileira inteira ao abrir "ver todos"
 - **Onda:** 5 Telas das tarefas frequentes
@@ -910,7 +924,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com "ver todos" aberto na Visão geral a 1366 e 1920, nenhuma fileira de cartões tem célula vazia (soma das larguras dos cartões da fileira = largura da grade, menos os vãos).
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E067 — Tirar a nota repetida "aguardando implantação" do seletor de empresa
 - **Onda:** 5 Telas das tarefas frequentes
@@ -923,7 +937,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1920, a frase "aguardando implantação" aparece no máximo 2 vezes na primeira dobra com dados de exemplo; `grep -c "max-w-\[11rem\]" src/design/Seletor.tsx` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E068 — Dar título (h1) do mesmo tamanho às três telas de entrada
 - **Onda:** 5 Telas das tarefas frequentes
@@ -936,7 +950,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: `getByRole("heading", { level: 1 })` existe em /entrar, /entrar/definir-senha e /entrar/perdi-o-autenticador, com o mesmo `fontSize` computado (18px).
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E045
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E069 — Agrupar no centro o painel de marca da tela de entrada
 - **Onda:** 5 Telas das tarefas frequentes
@@ -949,7 +963,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1920×1080, nenhum vão vertical entre blocos vizinhos da metade esquerda passa de 64 px.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 6 Demais telas
 
@@ -964,7 +978,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 1920, as margens esquerda e direita do `article` são iguais (diferença ≤ 1 px); `grep -c "cartao " src/administracao/Administracao.tsx` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E022
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E071 — Dar à página não encontrada o estado padrão e um caminho de volta
 - **Onda:** 6 Demais telas
@@ -977,7 +991,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** em `/qualquer-coisa`: existe h1 "Página não encontrada" e um botão "Voltar ao início" que leva a `/`; `grep -rn "text-sm text-suave" src/App.tsx src/casca/previa` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E052
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E072 — Usar o campo padrão no seletor da página de estados do motor
 - **Onda:** 6 Demais telas
@@ -990,7 +1004,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "px-2 py-1" src/paginas/EstadosDoMotor.tsx` = 0; `select` com 40 px de altura computada.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E021, E042
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 7 Estados e retorno
 
@@ -1018,7 +1032,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: digitar "xyz" + Enter mostra "Nenhum painel com esse nome." com `role="status"` e o campo continua com o foco.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E075 — Confirmar que a senha foi salva
 - **Onda:** 7 Estados e retorno
@@ -1031,7 +1045,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: depois de concluir a definição de senha, /entrar mostra "Senha salva. Entre com a nova senha." com `role="status"`.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E049
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E076 — Usar o estado vazio padrão nas telas de permissão
 - **Onda:** 7 Estados e retorno
@@ -1044,7 +1058,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -cE "<p |<div role=" src/auth/PaginaInicial.tsx src/auth/RotaProtegida.tsx` = 0 em cada um; teste: rota sem permissão expõe um h1 com o texto do estado `sem-permissao`.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E052
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E077 — Oferecer "Tentar de novo" no erro de permissões do menu
 - **Onda:** 7 Estados e retorno
@@ -1057,7 +1071,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: com erro de permissões, o menu mostra um botão que chama `recarregarPermissoes` uma vez ao clicar.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E078 — Explicar o menu quando nenhum painel foi liberado
 - **Onda:** 7 Estados e retorno
@@ -1070,7 +1084,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: menu com 0 painéis mostra "Nenhum painel liberado".
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E079 — Validar o formulário de entrada com mensagens próprias em português
 - **Onda:** 7 Estados e retorno
@@ -1083,7 +1097,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: enviar /entrar vazio mostra "Informe o e-mail." ligado ao campo por `aria-describedby`; nenhum balão nativo (`form.noValidate === true`).
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E043
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E080 — Mostrar o estado de erro padrão quando uma tela quebra ao desenhar
 - **Onda:** 7 Estados e retorno
@@ -1096,7 +1110,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: um filho que lança erro dentro da casca mostra um h1 com o texto do estado `erro` e o menu continua na tela.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** E052
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E081 — Usar o Aviso nas mensagens de "Perdi o autenticador"
 - **Onda:** 7 Estados e retorno
@@ -1109,7 +1123,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -cE "<p role=" src/auth/PerdiAutenticador.tsx` ≤ 1 (só o estado "enviando"); as duas mensagens com o fundo do `Aviso`.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E049
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E082 — Dar estado de ponteiro ao cabeçalho ordenável da tabela
 - **Onda:** 7 Estados e retorno
@@ -1122,7 +1136,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com o ponteiro sobre "Indicador", a cor computada do botão é a de `--texto`.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E083 — Dar estado de ponteiro à chave de exemplo ligada
 - **Onda:** 7 Estados e retorno
@@ -1135,7 +1149,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com o exemplo ligado e o ponteiro sobre a chave, `filter` computado = "brightness(0.95)".
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 8 Navegação e acessibilidade
 
@@ -1163,7 +1177,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: em /painel/financeiro `document.title` = "Financeiro · Promo 360"; em /entrar = "Entrar · Promo 360".
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E086 — Acrescentar a ligação "Pular para o conteúdo"
 - **Onda:** 8 Navegação e acessibilidade
@@ -1176,7 +1190,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: o primeiro Tab da página foca "Pular para o conteúdo"; Enter leva o foco ao `main`.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E015
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E087 — Fechar o quadro de alertas ao clicar fora, no Esc e ao trocar de página
 - **Onda:** 8 Navegação e acessibilidade
@@ -1189,7 +1203,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste cobre os três casos e confere `document.activeElement` = botão do sino depois do Esc.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E088 — Manter o foco e o Esc dentro da gaveta depois de clicar no conteúdo
 - **Onda:** 8 Navegação e acessibilidade
@@ -1202,7 +1216,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: clicar num parágrafo da gaveta e teclar Esc fecha a gaveta.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E089 — Ligar o botão "ver alertas" de "Precisa da sua atenção"
 - **Onda:** 8 Navegação e acessibilidade
@@ -1215,7 +1229,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: na Visão geral, clicar em "Ver alertas" deixa o título "Alertas previstos" com o foco.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E090 — Rolar o item ativo do menu para a vista
 - **Onda:** 8 Navegação e acessibilidade
@@ -1228,7 +1242,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** numa janela de 1366×600, abrir /painel/sistemas deixa o item "Sistemas" inteiro dentro da área visível do menu.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E091 — Mostrar inteiro o contorno de foco do botão de pergunta
 - **Onda:** 8 Navegação e acessibilidade
@@ -1241,7 +1255,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** com Tab no botão de uma pergunta, o contorno de foco aparece nos quatro lados (captura do estado de foco no catálogo).
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E092 — Dar forma, além da cor, ao semáforo compacto
 - **Onda:** 8 Navegação e acessibilidade
@@ -1254,7 +1268,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** captura do catálogo em escala de cinza: os 4 estados do semáforo compacto têm contornos diferentes; `title` e texto `sr-only` continuam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E093 — Tirar a opacidade da hora na pílula de semáforo
 - **Onda:** 8 Navegação e acessibilidade
@@ -1267,7 +1281,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -c "opacity-80" src/design/Semaforo.tsx` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E094 — Corrigir o contraste do texto sobre a hachura do mapa de calor
 - **Onda:** 8 Navegação e acessibilidade
@@ -1280,7 +1294,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `npx tsx scripts/conferir-contraste.ts` lista o par novo e sai com 0 (≥ 4,5:1 nos dois temas).
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E095 — Ampliar para 24 px o alvo da ligação "abrir no sistema"
 - **Onda:** 8 Navegação e acessibilidade
@@ -1293,7 +1307,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** altura computada da ligação ≥ 24 px.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 9 Responsivo, textos e formatos
 
@@ -1308,7 +1322,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** a 375×812, `document.documentElement.scrollWidth` = 375 nas rotas de painel, Administração e entrada.
 - **Impacto:** M · **Esforço:** M · **Risco:** A
 - **Depende de:** E027
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E097 — Grafar "Chega:" de um só jeito
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1321,7 +1335,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "chega: {" src` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E098 — Começar com maiúscula todo rótulo de ação
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1334,7 +1348,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -nE "= '(tentar|ver|mostrar|abrir) " src/design/textosDeEstado.ts src/paineis/textos.ts` = 0; testes de texto atualizados passam.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E099 — Usar um só termo para "dado que ainda não chegou"
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1347,7 +1361,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "ainda não ligada|ligada ainda|lugar reservado" src --include=*.ts --include=*.tsx | grep -v "\.test\."` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E100 — Dizer "sistema de origem" em toda a interface
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1360,7 +1374,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "sistema dono" src --include=*.tsx --include=*.ts | grep -v "\.test\."` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E101 — Usar só "alerta" (e não "aviso") para o que pede ação
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1373,7 +1387,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "os avisos|: 'aviso'" src --include=*.ts --include=*.tsx | grep -v "\.test\."` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E102 — Trocar o marcador "[SUA META]" por texto legível
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1386,7 +1400,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rn "\[SUA META\]" src --include=*.ts --include=*.tsx | grep -v "\.test\."` = 0.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E103 — Tirar o código de catálogo do subtítulo da gaveta
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1399,7 +1413,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste: o subtítulo da gaveta não casa com `/P\d\d\./`.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E104 — Reescrever as mensagens de erro com termos técnicos
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1412,7 +1426,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `grep -rnE "VITE_|\(código" src --include=*.tsx --include=*.ts | grep -v "\.test\." | grep -v "import.meta.env"` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E105 — Dizer o próximo passo nas mensagens de erro genéricas
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1425,7 +1439,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** toda mensagem de erro em `textosDeEstado.ts`, `fonteDasFichas.ts` e `ProvedorDeAcesso.tsx` termina com uma frase no imperativo ("Tente…", "Confira…", "Avise…"); testes de texto passam.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E104
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E106 — Escrever hora e sinal negativo de um só jeito
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1438,7 +1452,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** teste de `formato.ts` cobre "−R$ 1,2 mil" e "8 h"; `grep -c "padStart(2" src/design/LinhaDoDia.tsx` = 0.
 - **Impacto:** B · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E107 — Alinhar à direita a coluna Meta da tabela de indicadores
 - **Onda:** 9 Responsivo, textos e formatos
@@ -1451,7 +1465,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** na tabela aberta, `text-align` computado = right nas colunas Valor, Mediana e Meta.
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 10 Blindagem
 
@@ -1466,7 +1480,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `npm run design:conferir` sai com 0; acrescentar `text-sm` a um arquivo faz o comando sair com 1 e citar arquivo e linha.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E029, E030, E031, E032, E033, E034, E035, E036, E013, E052, E044, E068, E071, E076
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E109 — Acrescentar ao conferidor a regra da grade de 4 px
 - **Onda:** 10 Blindagem
@@ -1479,7 +1493,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `npm run design:conferir` sai com 0; acrescentar `gap-2.5` faz sair com 1.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E108, E026, E027, E028, E057, E058, E061, E055
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E110 — Acrescentar ao conferidor as regras de raio, camada, espaçamento de letra e opacidade
 - **Onda:** 10 Blindagem
@@ -1492,7 +1506,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `npm run design:conferir` sai com 0; acrescentar `z-50` faz sair com 1.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E108, E025, E015, E014, E023, E016, E024
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E111 — Acrescentar ao conferidor a regra de cor só por token
 - **Onda:** 10 Blindagem
@@ -1505,7 +1519,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `npm run design:conferir` sai com 0; acrescentar `text-gray-500` faz sair com 1.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E108
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E112 — Trazer para o repositório o medidor de telas usado nos aceites
 - **Onda:** 10 Blindagem
@@ -1518,7 +1532,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `npm run telas:medir` imprime uma linha por rota e sai com 0 com os limites do PADRAO-ALVO (seção 9).
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E059, E060, E061, E009, E063, E064
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E113 — Criar o teste de um título (h1) por rota
 - **Onda:** 10 Blindagem
@@ -1531,7 +1545,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** `npm test` passa com o teste novo cobrindo /entrar, /entrar/definir-senha, /entrar/perdi-o-autenticador, /painel/:slug (4 estados), /administracao, /dev/componentes e rota inexistente.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E068, E052, E071, E076
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E114 — Acrescentar ao catálogo a página da escala (texto, espaço, raio, altura, camada)
 - **Onda:** 10 Blindagem
@@ -1544,7 +1558,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** /dev/componentes tem a seção "Escala" com 8 linhas de texto, cada uma com o `font-size` computado igual ao do PADRAO-ALVO.
 - **Impacto:** B · **Esforço:** M · **Risco:** B
 - **Depende de:** E012, E013, E021, E015
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E115 — Atualizar a documentação dos tokens com os valores reais
 - **Onda:** 10 Blindagem
@@ -1557,7 +1571,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 - **Aceite:** todo valor citado em `docs/design/TOKENS.md` é igual ao de `src/design/tokens.css` (conferido por um teste que lê os dois arquivos).
 - **Impacto:** B · **Esforço:** P · **Risco:** B
 - **Depende de:** E010, E011, E012, E013, E017, E018, E019, E020, E016, E027
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Backlog além das 150
 

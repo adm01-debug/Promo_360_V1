@@ -9,6 +9,8 @@ import { ehDev } from '../../auth/permissoes'
 import { EstadoVazio } from '../../design/EstadoVazio'
 import { PAINEIS } from '../../paineis/fichas'
 import { RotaDoPainel } from '../../paineis/registro'
+import { PaginaDeEstado } from '../../PaginaDeEstado'
+import { PaginaNaoEncontrada } from '../../PaginaNaoEncontrada'
 import { Casca } from '../Casca'
 
 const Catalogo = lazy(() => import('../../design/catalogo/Catalogo'))
@@ -57,13 +59,13 @@ export default function PreviaDaCasca() {
                 </Suspense>
               }
             />
-            <Route path="administracao" element={<p className="text-sm text-suave">A administração fica fora da prévia: ela fala com o banco.</p>} />
-            <Route path="*" element={<p className="text-sm text-suave">Página não encontrada.</p>} />
+            <Route path="administracao" element={<PaginaDeEstado aba="Administração" tipo="sem-dado" titulo="Administração" detalhe="Fica fora da prévia: ela fala com o banco." />} />
+            <Route path="*" element={<PaginaNaoEncontrada />} />
           </Route>
         </Routes>
         <p
           role="note"
-          className="fixed bottom-5 right-5 z-50 rounded-pilula bg-texto px-3 py-1.5 text-legenda font-semibold text-superficie shadow-sombra-2"
+          className="fixed bottom-5 right-5 z-aviso rounded-pilula bg-texto px-3 py-2 text-legenda font-semibold text-superficie shadow-sombra-2"
         >
           {AVISO_DA_PREVIA}
         </p>

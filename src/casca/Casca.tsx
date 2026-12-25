@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { useAcesso } from '../auth/contexto'
 import { ehDev, ehMaster, podeAdministrar, podeVerPainel, SEM_PERMISSOES } from '../auth/permissoes'
+import { Aviso } from '../design/Aviso'
+import { BarreiraDeErro } from '../design/BarreiraDeErro'
 import { Fundo } from '../design/Fundo'
 import type { CorDoSemaforo } from '../design/estado'
 import { useExemplo } from '../exemplo/contexto'
@@ -10,6 +12,7 @@ import { ProvedorDeExemplo } from '../exemplo/ProvedorDeExemplo'
 import { PAINEIS, type PainelDoCatalogo } from '../paineis/fichas'
 import { Topo } from './Topo'
 import { TrilhoLateral } from './TrilhoLateral'
+import { useJanelaEstreita } from './useJanelaEstreita'
 
 const CHAVE_DO_TRILHO = 'promo360.trilho'
 
@@ -29,10 +32,14 @@ function Moldura(props: {
   mostrarCatalogo: boolean
   email?: string | null
   erro: string | null
+  aoRecarregar?: () => void
   aoSair: () => void
 }) {
   const exemplo = useExemplo()
-  const [recolhido, setRecolhido] = useState(trilhoGuardado)
+  const { pathname } = useLocation()
+  const [guardado, setRecolhido] = useState(trilhoGuardado)
+  const estreita = useJanelaEstreita()
+  const recolhido = guardado || estreita
   const liberados = PAINEIS.filter(props.podeVer)
   const semaforos: Record<string, CorDoSemaforo> | undefined = exemplo
     ? Object.fromEntries(liberados.map((painel) => [painel.slug, exemplo.semaforoDeExemplo(painel.slug)]))
@@ -51,6 +58,12 @@ function Moldura(props: {
 
   return (
     <div data-casca className="flex min-h-screen p-[var(--moldura-borda)]">
+      <a
+        href="#conteudo"
+        className="botao-leve sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-aviso focus:px-4"
+      >
+        Pular para o conteúdo
+      </a>
       <Fundo />
       <TrilhoLateral
         podeVer={props.podeVer}
@@ -60,18 +73,19 @@ function Moldura(props: {
         email={props.email}
         recolhido={recolhido}
         semaforos={semaforos}
+        aoRecarregar={props.aoRecarregar}
         aoSair={props.aoSair}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topo trilhoRecolhido={recolhido} aoAlternarTrilho={alternarTrilho} paineis={liberados} />
         {props.erro && (
-          <p role="alert" className="mx-4 mt-4 rounded-controle bg-erro-fundo px-3 py-2 text-sm text-erro-texto">
-            {props.erro}
-          </p>
+          <Aviso className="mx-4 mt-4">{props.erro}</Aviso>
         )}
-        <main className="mx-auto w-full max-w-[var(--largura-conteudo)] flex-1 px-4 py-4">
-          <Outlet />
+        <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-conteudo flex-1 px-4 py-4 outline-none">
+          <BarreiraDeErro chave={pathname}>
+            <Outlet />
+          </BarreiraDeErro>
         </main>
         <FaixaDeExemplo />
       </div>
@@ -80,7 +94,7 @@ function Moldura(props: {
 }
 
 export function Casca() {
-  const { usuario, erro, sair, permissoes: leitura } = useAcesso()
+  const { usuario, erro, sair, permissoes: leitura, recarregarPermissoes } = useAcesso()
   // Enquanto a leitura não termina, ou se ela falhar, nada aparece no menu.
   const permissoes = leitura?.situacao === 'pronto' ? leitura.permissoes : SEM_PERMISSOES
   const estadoDoMenu = leitura?.situacao === 'carregando' ? 'carregando' : leitura?.situacao === 'pronto' ? 'ok' : 'erro'
@@ -95,6 +109,7 @@ export function Casca() {
         mostrarCatalogo={import.meta.env.DEV && ehDev(permissoes)}
         email={usuario?.email}
         erro={erro}
+        aoRecarregar={recarregarPermissoes}
         aoSair={() => void sair()}
       />
     </ProvedorDeExemplo>

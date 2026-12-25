@@ -57,19 +57,30 @@ Cada sistema dono copia este arquivo para `docs/contratos/indicadores-360/<fonte
 | `n_amostra` | Quantos casos sustentam o número. O painel esconde média com amostra pequena |
 | `referencia_abrir` | Link para o item ou a lista no sistema dono. É o que o clique do diretor abre |
 
-## Filtros (dimensões) — versão 1.1
+## Filtros (dimensões) — versão 1.2
 
 Campos opcionais; quem não manda nada continua valendo como está.
 
-- **No `recorte`**, além das seis chaves: `unidade`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`, `transportadora`, `rota`, `camera`, `sistema`, `turno`, `cargo`. Cada combinação é um item próprio; o item
+- **No `recorte`**, além das seis chaves: `unidade`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`, `transportadora`, `rota`, `camera`, `sistema`, `turno`, `cargo`, `etapa`. Cada combinação é um item próprio; o item
   detalhado **não** entra no total, então o total continua sendo mandado num item sem essas chaves. Texto de até 120
   caracteres. `unidade` e `cargo` são as chaves do cadastro do DP; `pedido` é a chave única do pedido.
 - **No topo**, `dimensoes`: lista de `{ "dimensao", "chave", "rotulo" }` para o filtro mostrar o nome de cada chave.
   `dimensao` é uma de `cliente`, `ramo`, `produto`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`,
-  `transportadora`, `rota`, `camera`, `sistema`, `turno`. Só chave e rótulo: nenhum cadastro é copiado. **Nunca** nome
+  `transportadora`, `rota`, `camera`, `sistema`, `turno`, `etapa`. Só chave e rótulo: nenhum cadastro é copiado. **Nunca** nome
   de pessoa (departamento, cargo, unidade, empresa e pessoa vêm do cadastro espelhado). Sem carga, o filtro fica vazio.
 - **`periodo.tipo`** aceita também `trimestre` e `ano`. Se a fonte não mandar, o Promo 360 só soma os meses nos
   indicadores marcados como acontecimento (hoje, só `P13.F2.I08`); foto do momento (em risco, aguardando, abertos) não é somada.
+
+- **`etapa`** (1.2) é a etapa da jornada do pedido, em `P01.F4`. **Nunca** vai em `setor`, que é departamento do DP: ali o
+  item é recusado. Mande a chave que o sistema já usa e o nome em `dimensoes`.
+
+## Os três enganos que derrubam a leitura inteira ou o item
+
+- **Hora sem o fuso certo.** `gerado_em` e `sinal_de_vida` precisam de `±HH:MM`. No Postgres,
+  `to_char(now() at time zone 'America/Sao_Paulo', '…OF')` escreve a hora de São Paulo com `+00`: 3 horas errada e fora
+  do formato. Use `to_char(now() at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')`.
+- **Link sem endereço.** `referencia_abrir` começa com `https://`. Sem link possível, mande `null`.
+- **Chave como argumento.** A leitura é `GET` e a chave vai no cabeçalho, nunca no endereço: endereço fica em registro.
 
 ## Erros
 

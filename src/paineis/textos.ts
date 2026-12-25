@@ -6,28 +6,28 @@ export const TITULO_DA_ENTRADA = 'Números de entrada'
 export const TITULO_DAS_FAMILIAS = 'Indicadores por pergunta'
 export const NOTA_DAS_FAMILIAS = 'Abra uma pergunta para ver os indicadores; clique em um deles para ver a definição.'
 export const TITULO_DOS_ALERTAS = 'Alertas previstos'
-export const NOTA_DOS_ALERTAS = 'Nenhum alerta está ativo: os avisos só começam quando a fonte de cada um for ligada.'
+export const NOTA_DOS_ALERTAS = 'Nenhum alerta está ativo: os alertas só começam quando a fonte de cada um for ligada.'
 export const SEM_ALERTA_PREVISTO = 'Nenhum alerta previsto na ficha.'
 export const PAINEL_NAO_ENCONTRADO = 'Painel não encontrado.'
 export const ITEM_NAO_ENCONTRADO = 'Este indicador não faz parte deste painel.'
 export const FICHA_PELO_BANCO =
-  'O conteúdo deste painel é entregue pelo banco, só a quem entrou com as duas etapas. Essa ligação está desligada.'
+  'O conteúdo deste painel ainda não foi publicado. Avise o desenvolvedor.'
 
-export const verTodos = (total: number) => `ver todos os ${total} números`
-export const VER_SO_OS_PRIMEIROS = 'mostrar só os cinco primeiros'
+export const verTodos = (total: number) => `Ver todos os ${total} números`
+export const VER_SO_OS_PRIMEIROS = 'Mostrar só os cinco primeiros'
 export const contagemDeIndicadores = (n: number) => (n === 1 ? '1 indicador' : `${n} indicadores`)
 export const NAO_FOI_POSSIVEL_LER = 'Não foi possível ler este painel agora'
 
 export const TITULO_DO_MES = 'O mês até aqui'
 export const TITULO_DAS_AREAS = 'Como está cada área'
 export const TITULO_DA_JORNADA = 'Jornada do pedido'
-export const ABRIR_O_PAINEL = 'abrir o painel'
+export const ABRIR_O_PAINEL = 'Abrir o painel'
 export const TITULO_DA_TENDENCIA = 'Tendência'
 export const TITULO_DAS_FONTES = 'Saúde das fontes'
 export const TITULO_DOS_ALERTAS_DO_PAINEL = 'Alertas deste painel'
-export const NENHUM_ALERTA_ATIVO = 'nenhum está ativo: os avisos começam quando a fonte de cada um for ligada'
-export const VER_AS_REGRAS = 'ver as regras de todos'
-export const NENHUMA_FONTE_LIGADA = 'nenhuma ligada ainda'
+export const NENHUM_ALERTA_ATIVO = 'nenhum está ativo: os alertas começam quando a fonte de cada um for ligada'
+export const VER_AS_REGRAS = 'Ver as regras de todos'
+export const NENHUMA_FONTE_LIGADA = 'nenhuma fonte ligada'
 export const sistemasLigados = (n: number, total: number) => `${n} de ${total} sistemas ligados`
 export const ligadasNaLinha = (n: number, total: number) => `${n} de ${total} ligados`
 export const FONTE_NAO_LIGADA_NA_LINHA = 'não ligada'
@@ -70,7 +70,7 @@ export const SEM_NOMES_PARA_O_DIA = 'Ainda não há nomes para escolher: o Depar
 export const SEM_TRECHOS = 'nenhuma fonte entregou trechos desse dia'
 
 export const TITULO_DOS_OKRS = 'Objetivos do trimestre (OKRs)'
-export const NOTA_DOS_OKRS = '[SUA META] é meta ainda em branco: sem meta, não há percentual atingido.'
+export const NOTA_DOS_OKRS = '“Meta a definir” é meta ainda em branco: sem meta, não há percentual atingido.'
 export const SEM_OKR = 'Nenhum objetivo previsto na ficha.'
 export const META_DO_OKR = 'Meta'
 export const SEM_NUMERO_AINDA = 'sem número para comparar ainda'

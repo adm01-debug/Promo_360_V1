@@ -6,13 +6,15 @@ import { ProvedorDeAcesso } from './auth/ProvedorDeAcesso'
 import { RotaProtegida } from './auth/RotaProtegida'
 import { Casca } from './casca/Casca'
 import { MolduraDaEntrada } from './casca/MolduraDaEntrada'
-import { Administracao } from './administracao/Administracao'
 import { DefinirSenha } from './auth/DefinirSenha'
 import { Entrar } from './auth/Entrar'
 import { PaginaInicial } from './auth/PaginaInicial'
-import { EstadoVazio } from './design/EstadoVazio'
 import { PerdiAutenticador } from './auth/PerdiAutenticador'
+import { PaginaDeEstado } from './PaginaDeEstado'
+import { PaginaNaoEncontrada } from './PaginaNaoEncontrada'
 import { RotaDoPainel } from './paineis/registro'
+
+const RotasDaAdministracao = lazy(() => import('./administracao/RotasDaAdministracao'))
 
 // Só em desenvolvimento, e fora do pacote principal: no pacote de produção `import.meta.env.DEV`
 // vira `false`, o empacotador descarta os dois e `scripts/conferir-pacote.ts` confere.
@@ -32,8 +34,7 @@ function EstadosDoMotorDoDev() {
   return EstadosDoMotor ? <EstadosDoMotor podeVer={ehDev(permissoes?.permissoes)} /> : null
 }
 
-const NaoEncontrada = () => <p className="p-8 text-sm text-suave">Página não encontrada.</p>
-const Carregando = () => <EstadoVazio tipo="carregando" tamanho="pagina" titulo="Carregando a página" />
+const Carregando = () => <PaginaDeEstado aba="Carregando" tipo="carregando" titulo="Carregando a página" />
 
 export function App() {
   // Prévia da casca sem login (só desenvolvimento): roteador próprio, com a base em /dev/casca.
@@ -59,11 +60,11 @@ export function App() {
                   <Routes>
                     <Route path="componentes" element={<CatalogoDoDev />} />
                     <Route path="motor" element={<EstadosDoMotorDoDev />} />
-                    <Route path="*" element={<NaoEncontrada />} />
+                    <Route path="*" element={<PaginaNaoEncontrada />} />
                   </Routes>
                 </Suspense>
               ) : (
-                <NaoEncontrada />
+                <PaginaNaoEncontrada />
               )
             }
           />
@@ -76,9 +77,16 @@ export function App() {
                 <Route index element={<RotaDoPainel />} />
               </Route>
               <Route element={<RotaProtegida exigeAdministracao />}>
-                <Route path="administracao" element={<Administracao />} />
+                <Route
+                  path="administracao/*"
+                  element={
+                    <Suspense fallback={<Carregando />}>
+                      <RotasDaAdministracao />
+                    </Suspense>
+                  }
+                />
               </Route>
-              <Route path="*" element={<NaoEncontrada />} />
+              <Route path="*" element={<PaginaNaoEncontrada />} />
             </Route>
           </Route>
         </Routes>

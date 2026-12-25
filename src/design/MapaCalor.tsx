@@ -14,11 +14,11 @@ interface Propriedades {
 
 /** Um só matiz, neutro: do mais fraco ao mais forte. O texto troca de cor para manter o contraste. */
 const DEGRAUS = [
-  'bg-texto/[0.06] text-texto',
-  'bg-texto/[0.16] text-texto',
+  'bg-texto/5 text-texto',
+  'bg-texto/15 text-texto',
   'bg-texto/30 text-texto',
   'bg-texto/60 text-superficie',
-  'bg-texto/[0.85] text-superficie',
+  'bg-texto/85 text-superficie',
 ] as const
 
 /** Mapa de calor. Célula sem valor é hachurada em cinza e nunca usa a cor do valor zero. */
@@ -60,8 +60,8 @@ export function MapaCalor({ rotulo, linhas, colunas, celulas, formato = 'inteiro
                     key={coluna}
                     data-celula={valor === null ? 'sem-dado' : degrau(valor)}
                     title={`${linha}, ${coluna}: ${texto}`}
-                    className={`numero h-10 min-w-12 rounded-md text-center font-semibold ${
-                      valor === null ? 'hachura text-cinza-texto' : DEGRAUS[degrau(valor)]
+                    className={`numero h-10 min-w-12 rounded-bolha text-center font-semibold ${
+                      valor === null ? 'hachura text-texto' : DEGRAUS[degrau(valor)]
                     }`}
                   >
                     {valor === null ? <span className="sr-only">{SEM_DADO}</span> : texto}
