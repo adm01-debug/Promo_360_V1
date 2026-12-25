@@ -6,6 +6,7 @@ import { inteiroOpcional } from './campos'
 import { Cabecalho, Conteudo, Escolha, Formulario, SeletorDePainel, Texto } from './comum'
 
 type Destinatario = LinhasDaAdministracao['administracao_destinatarios']
+type Papel = LinhasDaAdministracao['administracao_papeis']
 
 const PAPEIS = [
   { id: 'dono', rotulo: 'Dono' },
@@ -136,6 +137,80 @@ function Editar(props: { alvo: Alvo | null; atual: Destinatario | null; aoGravad
   )
 }
 
+const rotuloDoPapel = (papel: string) => PAPEIS.find((p) => p.id === papel)?.rotulo ?? papel
+
+function EscolherSetor({ papel, aoGravado, aoFechar }: { papel: Papel; aoGravado: () => void; aoFechar: () => void }) {
+  const opcoes = useAdmin('administracao_opcoes', {})
+  const [setor, setSetor] = useState(papel.setor_id ?? '')
+  const setores = opcoes.dados.filter((o) => o.tipo === 'setor').map((o) => ({ id: o.id, rotulo: o.nome }))
+  if (papel.setor_id && !setores.some((s) => s.id === papel.setor_id)) setores.push({ id: papel.setor_id, rotulo: papel.setor_nome ?? 'setor atual' })
+  return (
+    <Formulario
+      titulo={`Setor de ${rotuloDoPapel(papel.papel)}`}
+      subtitulo="Quem recebe é o coordenador deste setor no Departamento Pessoal. Se ele mudar lá, muda aqui sozinho."
+      aoGravar={async (motivo) => {
+        // Sem a lista, gravar em branco apagaria a escolha sem querer.
+        if (!setor && !papel.setor_id) throw new Error('Escolha o setor.')
+        await gravarAdministracao('administracao_definir_papel', { p_papel: papel.papel, p_setor: setor || null, p_motivo: motivo })
+      }}
+      aoGravado={aoGravado}
+      aoFechar={aoFechar}
+    >
+      <Escolha
+        rotulo="Setor"
+        nota={setores.length === 0 ? 'Os setores aparecem aqui quando o Departamento Pessoal enviar o cadastro.' : undefined}
+        valor={setor}
+        opcoes={[{ id: '', rotulo: 'Nenhum' }, ...setores]}
+        aoMudar={setSetor}
+      />
+    </Formulario>
+  )
+}
+
+/** Qual setor é o RH e qual é a TI. */
+function SetoresDosPapeis({ aoMudar }: { aoMudar: () => void }) {
+  const papeis = useAdmin('administracao_papeis', {})
+  const [aberto, setAberto] = useState<Papel | null>(null)
+  return (
+    <section className="cartao flex flex-col gap-2 p-5">
+      <h3 className="text-base font-semibold">Quem é o RH e quem é a TI</h3>
+      <p className="text-sm text-suave">Escolha o setor uma vez. O aviso vai para quem coordena esse setor no Departamento Pessoal.</p>
+      <Conteudo leitura={papeis}>
+        <ul>
+          {papeis.dados.map((p) => (
+            <li key={p.papel} data-papel={p.papel} className="flex flex-wrap items-center justify-between gap-3 border-t border-borda py-3">
+              <div className="flex flex-col gap-0.5">
+                <p className="text-sm font-medium">{rotuloDoPapel(p.papel)}</p>
+                <p className="text-legenda text-suave">{p.setor_nome ? `${p.setor_nome} · ${p.pessoa_nome ?? 'setor sem coordenador no DP'}` : 'setor não escolhido'}</p>
+              </div>
+              <div className="flex items-center gap-3">
+                {!p.pessoa_nome && (
+                  <Pilula tom="critico" icone="critico">
+                    sem pessoa
+                  </Pilula>
+                )}
+                <button type="button" className="botao-leve" onClick={() => setAberto(p)}>
+                  Escolher setor<span className="sr-only">: {rotuloDoPapel(p.papel)}</span>
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Conteudo>
+      {aberto && (
+        <EscolherSetor
+          papel={aberto}
+          aoGravado={() => {
+            papeis.recarregar()
+            aoMudar()
+          }}
+          aoFechar={() => setAberto(null)}
+        />
+      )}
+    </section>
+  )
+}
+
 function Lista({ itens, aoEditar }: { itens: readonly Destinatario[]; aoEditar: (d: Destinatario) => void }) {
   return (
     <ul>
@@ -174,6 +249,7 @@ export function Destinatarios() {
   return (
     <section className="flex flex-col gap-5">
       <Cabecalho titulo="Quem recebe cada aviso">Por papel ou por pessoa. Telefone e e-mail não ficam aqui: o contato é o do Departamento Pessoal. Em vermelho, o aviso que hoje não chegaria a ninguém.</Cabecalho>
+      <SetoresDosPapeis aoMudar={destinatarios.recarregar} />
       <Conteudo leitura={leitura}>
         {grupos.dados.map((g) => {
           const itens = destinatarios.dados.filter((d) => d.grupo === g.grupo)

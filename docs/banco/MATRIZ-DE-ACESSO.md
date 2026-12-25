@@ -95,6 +95,7 @@ Valores ajustáveis, metas, limites, chaves jurídicas e o histórico de altera�
 | `config.meta` | `select 1 from config.meta` (linhas) | negado | vazio | vazio | vazio | vazio | responde | vazio | vazio |
 | `config.limite_alerta` | `select 1 from config.limite_alerta` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.destinatario_aviso` | `select 1 from config.destinatario_aviso` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
+| `config.papel_setor` | `select 1 from config.papel_setor` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.chave` | `select 1 from config.chave` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.regra_posto` | `select 1 from config.regra_posto` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `config.excecao_pessoa` | `select 1 from config.excecao_pessoa` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
@@ -158,6 +159,8 @@ A única superfície que a tela enxerga.
 | `api.administracao_regras_posto()` | `select 1 from api.administracao_regras_posto()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.administracao_excecoes()` | `select 1 from api.administracao_excecoes()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.administracao_opcoes()` | `select 1 from api.administracao_opcoes()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_papeis()` | `select 1 from api.administracao_papeis()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
+| `api.administracao_definir_papel(text,uuid,text)` | `select api.administracao_definir_papel(null, null, null)` (autoriza) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.administracao_chaves()` | `select 1 from api.administracao_chaves()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.administracao_historico(integer,integer,text,uuid,date,date)` | `select 1 from api.administracao_historico()` (linhas) | negado | negado | negado | negado | negado | responde | responde | negado |
 | `api.administracao_historico(integer,integer,text,uuid,date,date)` | `select 1 from api.administracao_historico(100, 0, 'config.meta')` (linhas) | negado | negado | negado | negado | negado | responde | vazio | negado |
@@ -179,4 +182,4 @@ A única superfície que a tela enxerga.
 | `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 124 sondas × 8 personagens.
+Total: 127 sondas × 8 personagens.

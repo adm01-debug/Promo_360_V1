@@ -14,7 +14,7 @@ grant select on s to authenticated;
 create function pg_temp.quem(p_setor text) returns text language sql as $$
   with o as (
     insert into alerta.ocorrencia (regra, recorte_id, painel, nivel, valor_observado, limite_usado, gravidade, estado, causa, fonte)
-    select r.codigo, medida.obter_recorte(p_setor => p_setor), r.painel, 'setor', 9, 5, 'critico', 'ativo', r.codigo, 'simulador'
+    select r.codigo, medida.obter_recorte(p_setor => p_setor), r.painel, 'departamento', 9, 5, 'critico', 'ativo', r.codigo, 'simulador'
     from alerta.regra r where r.grupo_destinatario = 'posto_critico_descoberto' order by r.codigo limit 1
     on conflict do nothing returning id)
   select null from o;
