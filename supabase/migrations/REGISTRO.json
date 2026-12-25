@@ -594,6 +594,13 @@
       "lote": "F9-2",
       "etapa": "230",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270106000000_dimensao_etapa.sql",
+      "md5": "4ac57880cbc1c7f1a32cae2592befe3e",
+      "lote": "F5-3",
+      "etapa": "118",
+      "aplicada_em_producao": null
     }
   ]
 }

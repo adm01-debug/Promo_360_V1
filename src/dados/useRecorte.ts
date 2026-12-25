@@ -77,6 +77,7 @@ export const PAINEIS_DO_FILTRO = {
   rota: [3, 8],
   camera: [12],
   sistema: [13],
+  etapa: [1],
 } as const satisfies Record<string, readonly number[]>
 
 export type Filtro = keyof typeof PAINEIS_DO_FILTRO
