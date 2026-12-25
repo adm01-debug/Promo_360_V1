@@ -473,6 +473,17 @@ describe('chaves jurídicas', () => {
     await waitFor(() => expect(gravacoes('admin_ligar_chave')[0]?.argumentos).toMatchObject({ p_codigo: 'pessoa_onde_esteve', p_parecer_referencia: 'pasta 1', p_termo_ciencia_data: '2027-01-11' }))
   })
 
+  it('conta quem assinou a versão do termo; banco sem a contagem não inventa', async () => {
+    banco.respostas.administracao_chaves = [chave({ termo_ciencia_referencia: 'termo-2', assinaram: 12, pessoas: 30 })]
+    abrir('chaves')
+    expect(await screen.findByText(/Assinaram 12 de 30/)).toBeTruthy()
+    cleanup()
+    banco.respostas.administracao_chaves = [chave()]
+    abrir('chaves')
+    await screen.findByText('Detalhe onde esteve')
+    expect(screen.queryByText(/Assinaram/)).toBeNull()
+  })
+
   it('desligar não exige motivo; o desenvolvedor vê e não mexe', async () => {
     banco.respostas.administracao_chaves = [chave({ ligada: true })]
     abrir('chaves')
