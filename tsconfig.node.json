@@ -6,8 +6,16 @@
     "moduleResolution": "bundler",
     "types": ["node"],
     "strict": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["vite.config.ts", "tailwind.config.ts", "postcss.config.js", "eslint.config.js", "scripts"]
+  "include": [
+    "vite.config.ts",
+    "tailwind.config.ts",
+    "postcss.config.js",
+    "eslint.config.js",
+    "scripts",
+    "supabase/functions/_shared/promo360/inventario.test.ts"
+  ]
 }

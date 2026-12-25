@@ -17,5 +17,6 @@ Deno.serve((req) =>
     chave: Deno.env.get('RESUMO_DIARIO_CHAVE'),
     urlDoRest: `${Deno.env.get('SUPABASE_URL') ?? ''}/rest/v1`,
     chaveDeServico: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+    logErro: console.error,
   }),
 );

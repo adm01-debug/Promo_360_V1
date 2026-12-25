@@ -14,6 +14,15 @@
  * Este arquivo não usa nada do Deno, para rodar igual no teste local (Vitest) e na edge.
  */
 
+import {
+  LOTE_PADRAO,
+  PEDIDO_ENVIAR_AVISO,
+  RESPOSTA_PROXIMO_LOTE,
+} from '../_shared/promo360/contratos.ts';
+import { respostaDeErro, respostaOk } from '../_shared/promo360/erro.ts';
+import { conferir } from '../_shared/promo360/validar.ts';
+import { CABECALHO_VERSAO, cabecalhosDaVersao, versaoPedida } from '../_shared/promo360/versao.ts';
+
 export const VARIAVEIS = ['ENVIAR_AVISO_CHAVE', 'ZAPP_ALERTAS_URL', 'ZAPP_ALERTAS_SEGREDO'] as const;
 
 export type Aviso = {
@@ -66,10 +75,6 @@ async function registrarDesfecho(deps: Dependencias, entregaId: number, resultad
   }
   deps.logErro?.('enviar-aviso', 'sem_registro', entregaId, resultado);
   return false;
-}
-
-function json(corpo: unknown, status: number): Response {
-  return new Response(JSON.stringify(corpo), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 }
 
 function mesmoTexto(a: string, b: string): boolean {
@@ -132,19 +137,45 @@ export async function lerRespostaDoZapp(resposta: Response): Promise<{ resultado
 }
 
 export async function enviarAviso(req: Request, deps: Dependencias): Promise<Response> {
-  if (req.method !== 'POST') return json({ erro: 'metodo_nao_permitido' }, 405);
+  if (req.method !== 'POST') return respostaDeErro('metodo_nao_permitido', 405);
   const chave = deps.chaveDaRotina ?? '';
   const recebida = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
-  if (chave === '' || !mesmoTexto(recebida, chave)) return json({ erro: 'nao_autorizado' }, 401);
+  if (chave === '' || !mesmoTexto(recebida, chave)) return respostaDeErro('nao_autorizado', 401);
 
-  let limite = 20;
-  try {
-    const corpo: unknown = await req.json();
-    const pedido = (corpo as { limite?: unknown } | null)?.limite;
-    if (typeof pedido === 'number' && Number.isInteger(pedido) && pedido > 0) limite = Math.min(pedido, 50);
-  } catch {
-    // corpo vazio: usa o limite padrão
+  // Corpo ausente ou vazio é a chamada normal da rotina do banco. Corpo presente
+  // passa pelo contrato: `limite` fora de 1..50, ou de outro tipo, é recusa — antes
+  // virava o padrão 20 em silêncio, e quem pedia 500 nunca soube que pediu errado.
+  const cru = await req.text();
+  let corpo: Record<string, unknown> = {};
+  if (cru.trim() !== '') {
+    try {
+      const lido: unknown = JSON.parse(cru);
+      if (!lido || typeof lido !== 'object' || Array.isArray(lido)) throw new Error('objeto');
+      corpo = lido as Record<string, unknown>;
+    } catch {
+      return respostaDeErro('json_invalido', 422, [{ campo: 'corpo', motivo: 'formato_invalido' }]);
+    }
   }
+
+  const versao = versaoPedida({
+    cabecalho: req.headers.get(CABECALHO_VERSAO),
+    corpo,
+    agoraMs: deps.agoraMs?.() ?? Date.now(),
+  });
+  if (!versao.ok) {
+    return respostaDeErro(
+      versao.codigo,
+      versao.codigo === 'contrato_versao_encerrada' ? 410 : 400,
+      [{ campo: versao.campo, motivo: 'fora_do_enum' }],
+    );
+  }
+  const cabecalhos = cabecalhosDaVersao(versao.versao, versao.estado);
+
+  const parametros: Record<string, unknown> = { ...corpo };
+  delete parametros.contrato_versao;
+  const pedido = conferir(PEDIDO_ENVIAR_AVISO, parametros);
+  if (!pedido.ok) return respostaDeErro('pedido_invalido', 422, pedido.campos, cabecalhos);
+  const limite = pedido.valor.limite ?? LOTE_PADRAO;
 
   const avisos = await deps.proximoLote(limite);
   const contagem: Record<Resultado, number> = { entregue: 0, falhou: 0, sem_canal: 0, duplicado: 0 };
@@ -182,11 +213,21 @@ export async function enviarAviso(req: Request, deps: Dependencias): Promise<Res
     contagem[resultado]++;
   }
   const { duplicado, ...resumo } = contagem;
-  return json({ avisos: avisos.length, ...resumo, ...(duplicado > 0 && { duplicado }), ...(semRegistro > 0 && { sem_registro: semRegistro }) }, 200);
+  return respostaOk(
+    { avisos: avisos.length, ...resumo, ...(duplicado > 0 && { duplicado }), ...(semRegistro > 0 && { sem_registro: semRegistro }) },
+    200,
+    cabecalhos,
+  );
 }
 
 /** Liga o handler às duas portas de `api` pelo PostgREST, com a chave de serviço. */
-export function portasPeloRest(opts: { url: string; chaveDeServico: string; buscar?: typeof fetch }) {
+export function portasPeloRest(opts: {
+  url: string;
+  chaveDeServico: string;
+  buscar?: typeof fetch;
+  /** Recebe só códigos curtos; nunca o corpo nem a chave. */
+  logErro?: (...args: unknown[]) => void;
+}) {
   const buscar = opts.buscar ?? fetch;
   const chamar = async (funcao: string, corpo: unknown): Promise<unknown> => {
     const resposta = await buscar(`${opts.url.replace(/\/$/, '')}/rpc/${funcao}`, {
@@ -203,10 +244,17 @@ export function portasPeloRest(opts: { url: string; chaveDeServico: string; busc
     return resposta.json();
   };
   return {
+    // A linha que vem do banco passa pelo contrato antes de virar aviso: sem isso,
+    // uma coluna renomeada no SQL só aparecia depois, como desfecho `falhou` com o
+    // motivo errado (`falha_de_rede` para um defeito de formato).
     proximoLote: async (limite: number): Promise<Aviso[]> => {
       const lote = await chamar('proximo_lote_de_avisos', { p_limite: limite });
-      if (!Array.isArray(lote)) throw new Error('resposta_inesperada');
-      return lote as Aviso[];
+      const conferido = conferir(RESPOSTA_PROXIMO_LOTE, lote);
+      if (!conferido.ok) {
+        opts.logErro?.('enviar-aviso', 'resposta_inesperada', conferido.campos.map((c) => `${c.campo}:${c.motivo}`).join(' '));
+        throw new Error('resposta_inesperada');
+      }
+      return conferido.valor as Aviso[];
     },
     registrar: async (entregaId: number, resultado: Resultado, erro?: string): Promise<void> => {
       await chamar('registrar_envio_de_aviso', { p_entrega: entregaId, p_resultado: resultado, p_erro: erro ?? null });

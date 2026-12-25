@@ -125,7 +125,13 @@ describe('receber-aviso', () => {
     for (const [corpo, erro] of casos) {
       const resposta = await receberAviso(await pedido(corpo), dependencias(b));
       expect(resposta.status).toBe(422);
-      expect(await resposta.json()).toEqual({ erro });
+      // Formato único de erro: o código curto de sempre em `erro`, mais `codigo`,
+      // `mensagem` e a lista de campos (supabase/functions/_shared/promo360/erro.ts).
+      const corpoDaResposta = (await resposta.json()) as { erro: string; codigo: string; mensagem: string; campos: unknown[] };
+      expect(corpoDaResposta.erro).toBe(erro);
+      expect(corpoDaResposta.codigo).toBe(erro);
+      expect(corpoDaResposta.mensagem.length).toBeGreaterThan(0);
+      expect(Array.isArray(corpoDaResposta.campos)).toBe(true);
     }
     expect(b.chamadas).toHaveLength(0);
   });
@@ -164,7 +170,7 @@ describe('receber-aviso', () => {
       logErro: (...a) => registros.push(a),
     });
     expect(resposta.status).toBe(500);
-    expect(await resposta.json()).toEqual({ erro: 'registro_indisponivel' });
+    expect(await resposta.json()).toMatchObject({ erro: 'registro_indisponivel', codigo: 'registro_indisponivel', campos: [] });
     expect(JSON.stringify(registros)).not.toContain(SEGREDO_FAST);
     const get = await receberAviso(new Request('http://localhost/receber-aviso'), { segredos: SEGREDOS, registrar: async () => 'novo' });
     expect(get.status).toBe(405);

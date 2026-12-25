@@ -1,0 +1,27 @@
+{
+  "//": "As edge functions (Deno) não entravam em tsconfig nenhum: tsconfig.app.json inclui só `src` e tsconfig.node.json só a raiz e `scripts`. Os handlers e os testes deles nunca passavam pelo tsc. A cópia vendor `_shared/promo-tarefas` fica de fora (imports por URL do Deno, conferida por scripts/check-promo-tarefas.mjs).",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": [
+    "supabase/functions/receber-aviso",
+    "supabase/functions/enviar-aviso",
+    "supabase/functions/resumo-diario",
+    "supabase/functions/_shared/promo360"
+  ],
+  "//exclude": "O inventário lê a pasta das funções pelo `node:fs`: é teste do repositório, não código de edge. Vai no tsconfig.node.json.",
+  "exclude": ["supabase/functions/_shared/promo360/inventario.test.ts"]
+}
