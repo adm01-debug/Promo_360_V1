@@ -5,8 +5,7 @@ import { EstadoVazio } from '../design/EstadoVazio'
 import { dataHora } from '../design/formato'
 import { Gaveta } from '../design/Gaveta'
 import { PAINEIS } from '../paineis/fichas'
-
-export const PERFIL: Record<string, string> = { master: 'dono', dev: 'desenvolvedor', leitor: 'leitor' }
+import { PERFIL } from './campos'
 
 /** Título da tela, com uma frase sobre o que ela faz. */
 export function Cabecalho({ titulo, children }: { titulo: string; children?: ReactNode }) {
@@ -151,33 +150,6 @@ export function SeletorDePainel({ valor, aoMudar }: { valor: number; aoMudar: (n
   )
 }
 
-/** "1.234,5" ou "1234.5" → 1234.5. Vazio → null. Texto que não é número → NaN. */
-export function numeroDigitado(texto: string): number | null {
-  const limpo = texto.trim()
-  if (limpo === '') return null
-  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(limpo)) return Number(limpo.replace(/\./g, '').replace(',', '.'))
-  return /^-?\d+([.,]\d+)?$/.test(limpo) ? Number(limpo.replace(',', '.')) : NaN
-}
-
-/** Número obrigatório e positivo ou zero: devolve o valor ou lança a frase para a tela. */
-export function exigirNumero(texto: string, campo: string): number {
-  const valor = numeroDigitado(texto)
-  if (valor === null || Number.isNaN(valor) || valor < 0) throw new Error(`Preencha "${campo}" com um número, zero ou maior.`)
-  return valor
-}
-
-/** Inteiro opcional: vazio devolve `null`. */
-export function inteiroOpcional(texto: string, campo: string, minimo = 0): number | null {
-  const valor = numeroDigitado(texto)
-  if (valor === null) return null
-  if (!Number.isInteger(valor) || valor < minimo) throw new Error(`Preencha "${campo}" com um número inteiro a partir de ${minimo}, ou deixe em branco.`)
-  return valor
-}
-
-export const numeroNaTela = (valor: number): string => valor.toLocaleString('pt-BR', { maximumFractionDigits: 6 })
-export const comUnidade = (valor: number | null, unidade: string | null): string =>
-  valor === null ? 'em branco' : `${numeroNaTela(valor)}${unidade ? (unidade === '%' ? '%' : ` ${unidade}`) : ''}`
-
 /**
  * Toda mudança abre numa gaveta e leva o motivo. `aoGravar` lança um erro com a frase para a tela quando
  * não grava; dando certo, a gaveta fecha e a lista é relida.
@@ -226,7 +198,7 @@ export function Formulario(props: {
           </p>
         )}
         {props.children}
-        <Campo rotulo={props.motivoOpcional ? 'Motivo (opcional)' : 'Motivo'} nota="Fica no histórico, com o seu nome, a hora e o valor anterior.">
+        <Campo rotulo={props.motivoOpcional ? 'Motivo (opcional)' : 'Motivo'} nota="Fica no histórico, com quem mudou, a hora e o valor anterior.">
           {(id) => <textarea id={id} className="campo py-2" rows={3} value={motivo} onChange={(e) => setMotivo(e.target.value)} />}
         </Campo>
         {erro && (

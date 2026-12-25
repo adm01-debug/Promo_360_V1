@@ -30,7 +30,7 @@ export async function lerMetasDoOkr(painel: number): Promise<MetaDoOkr[]> {
 
 const SEM_METAS: MetaDoOkr[] = []
 
-export function useMetasOkr(painel: number, podeVer: boolean, ler: typeof lerMetasDoOkr = lerMetasDoOkr): Leitura<MetaDoOkr[]> {
+export function useMetasOkr(painel: number, podeVer: boolean, ler: typeof lerMetasDoOkr = lerMetasDoOkr): Leitura<MetaDoOkr[]> & { recarregar: () => void } {
   const buscar = useCallback(() => ler(painel), [painel, ler])
   return useLeitura({
     podeVer,

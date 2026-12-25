@@ -1,6 +1,6 @@
 // A administração fala com o banco por aqui: leituras `api.administracao_*` e gravações `api.admin_*`.
 // Toda gravação leva o motivo; quem confere a permissão e grava o histórico é o banco.
-import { useCallback, useMemo } from 'react'
+import { useCallback } from 'react'
 import { supabase } from './cliente'
 import type { Database } from './banco.tipos'
 import { falhaDoBanco, FalhaDeLeitura, useLeitura, type Leitura } from './leituraDoMotor'
@@ -91,7 +91,7 @@ export function useAdmin<F extends LeituraDaAdministracao>(funcao: F, argumentos
     ler,
     classificar: (dados) => (dados === null ? 'aguardando_implantacao' : dados.length ? 'pronto' : 'sem_dado'),
   })
-  return useMemo(() => ({ ...leitura, dados: leitura.dados ?? [] }), [leitura])
+  return { ...leitura, dados: leitura.dados ?? [] }
 }
 
 export type GravacaoDaAdministracao =
