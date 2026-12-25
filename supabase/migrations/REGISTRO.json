@@ -589,8 +589,8 @@
       "aplicada_em_producao": null
     },
     {
-      "nome": "20270104000000_papeis_de_aviso.sql",
-      "md5": "7185ec65844c2361a546e43f5feb06a8",
+      "nome": "20270105000000_papeis_de_aviso.sql",
+      "md5": "ae81d714e2fcc0813324b1019f7deb5f",
       "lote": "F9-2",
       "etapa": "230",
       "aplicada_em_producao": null
