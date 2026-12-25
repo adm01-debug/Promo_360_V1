@@ -1,7 +1,7 @@
 -- Etapa 206 · lote F7-1 · leituras das duas telas de detalhe: a ficha do colaborador e a linha do pedido. (e etapa 210)
 -- As duas só reúnem números que os sistemas donos já mandam pelo contrato indicadores-360; nenhuma tabela nova e
 -- nenhuma conta refeita. A ficha segue o sigilo do motor (Q37 a Q39, Q53) e fica registrada a cada abertura.
--- Verificação: 20270108000000_telas_de_detalhe.verify.sql · Reversão: supabase/rollback/20270108000000_telas_de_detalhe.down.sql
+-- Verificação: 20270109000000_telas_de_detalhe.verify.sql · Reversão: supabase/rollback/20270109000000_telas_de_detalhe.down.sql
 
 create function acesso.ve_pessoa(p_pessoa uuid) returns boolean
 language sql

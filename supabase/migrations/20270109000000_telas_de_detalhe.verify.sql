@@ -1,4 +1,4 @@
--- Verifica 20270108000000_telas_de_detalhe.sql. Só lê. Cada linha devolve `ok: …` ou `FALHOU: motivo`.
+-- Verifica 20270109000000_telas_de_detalhe.sql. Só lê. Cada linha devolve `ok: …` ou `FALHOU: motivo`.
 select case when count(*) = 3 then 'ok: as três funções existem, com search_path fixo' else 'FALHOU: ' || count(*) || ' de 3 funções' end
 from pg_proc where oid in (to_regprocedure('acesso.ve_pessoa(uuid)'), to_regprocedure('api.ficha_colaborador(text,jsonb)'), to_regprocedure('api.linha_do_pedido(text)'))
   and prosecdef and proconfig is not null;
