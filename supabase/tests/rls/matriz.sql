@@ -34,6 +34,7 @@ values ('A-P07-G0-01', medida.obter_recorte(), 7, 'empresa', 9, 5, 'resumo', 'at
 insert into alerta.atencao (causa, titulo, painel, quantidade, desde, gravidade, posicao) values ('causa-ficticia', 'Item fictício', 7, 1, now(), 'resumo', 1);
 insert into medida.estado_semaforo (painel, empresa, cor, numero_chave, motivo, desde, fonte) values (7, 'todas', 'cinza', 'P01.F5.I07', 'sem meta cadastrada', now(), 'promo360');
 insert into config.limite_alerta (regra_codigo, nome_limite, valor, fonte) values ('A-P07-G0-03', 'limite fictício', 3, 'teste');
+insert into config.papel_setor (papel, setor_id) values ('ti', 'bbbbbbbb-0000-4000-8000-000000000001');
 insert into config.regra_posto (setor_id, alerta_apos_min, vigente_de) values ('bbbbbbbb-0000-4000-8000-000000000001', 20, date '2026-01-01');
 insert into config.excecao_pessoa (pessoa_id, alerta_apos_min, motivo, vigente_de)
 select id, 45, 'exceção fictícia', date '2026-01-01' from nucleo.pessoa_ref where chave_dp = 'dp-ficticio-leitor_sem';
