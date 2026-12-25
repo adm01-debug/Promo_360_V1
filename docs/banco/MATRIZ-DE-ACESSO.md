@@ -82,6 +82,7 @@ Quem entra, com qual perfil, e o que o dono liberou.
 | `acesso.pode_ver_painel(integer)` | `select acesso.pode_ver_painel(13)` (bool) | negado | não | não | não | não | sim | sim | não |
 | `acesso.pode_ver_dado_sensivel(text)` | `select acesso.pode_ver_dado_sensivel('margem')` (bool) | negado | não | não | não | sim | sim | não | não |
 | `acesso.pode_ver_dado_sensivel(text)` | `select acesso.pode_ver_dado_sensivel('salario')` (bool) | negado | não | não | não | não | sim | não | não |
+| `acesso.ve_pessoa(uuid)` | `select acesso.ve_pessoa((select id from nucleo.pessoa_ref where chave_dp = 'dp-ficticio-leitor_sem'))` (bool) | negado | não | não | não | não | sim | não | não |
 | `acesso.registrar_leitura_sensivel(integer,uuid)` | `select acesso.registrar_leitura_sensivel(7, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
 ## config
@@ -171,6 +172,8 @@ A única superfície que a tela enxerga.
 | `api.dimensoes(integer)` | `select 1 from api.dimensoes(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
 | `api.comparar_pessoas(integer,text[],jsonb,jsonb)` | `select * from api.comparar_pessoas(7, array['dp-ficticio-master','dp-ficticio-dev'])` (autoriza) | negado | responde | negado | negado | negado | negado | negado | negado |
 | `api.linha_do_dia(text,date)` | `select * from api.linha_do_dia('dp-ficticio-master')` (autoriza) | negado | responde | negado | negado | negado | negado | negado | negado |
+| `api.ficha_colaborador(text,jsonb)` | `select api.ficha_colaborador('dp-ficticio-leitor_sem')` (autoriza) | negado | negado | negado | negado | negado | responde | negado | negado |
+| `api.linha_do_pedido(text)` | `select * from api.linha_do_pedido('ped-1')` (autoriza) | negado | responde | negado | negado | negado | responde | negado | negado |
 | `api.alertas(integer)` | `select 1 from api.alertas(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
 | `api.atencao()` | `select 1 from api.atencao()` (linhas) | negado | vazio | negado | negado | negado | responde | negado | negado |
 | `api.semaforo()` | `select 1 from api.semaforo() where painel = 7` (linhas) | negado | vazio | vazio | responde | vazio | responde | vazio | vazio |
@@ -182,4 +185,4 @@ A única superfície que a tela enxerga.
 | `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 127 sondas × 8 personagens.
+Total: 130 sondas × 8 personagens.
