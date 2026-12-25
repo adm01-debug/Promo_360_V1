@@ -15,8 +15,8 @@ export function ChaveDeExemplo() {
       title={ROTULO_DA_CHAVE}
       data-chave-de-exemplo
       onClick={() => definirModoDeExemplo(!ligado)}
-      className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-pilula px-4 text-corpo font-medium ${
-        ligado ? 'bg-destaque text-sobre-destaque' : 'pilula-seletor hover:text-texto'
+      className={`inline-flex h-controle-m shrink-0 items-center gap-2 rounded-pilula px-4 text-corpo font-medium ${
+        ligado ? 'bg-destaque text-sobre-destaque hover:brightness-95' : 'pilula-seletor hover:text-texto'
       }`}
     >
       <Icone nome="exemplo" tamanho={16} />

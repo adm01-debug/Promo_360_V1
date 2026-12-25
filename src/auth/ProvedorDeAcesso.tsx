@@ -73,7 +73,7 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
     const usuario: Usuario = { id: sessao.user.id, email: sessao.user.email ?? '' }
     const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
     if (error || !data) {
-      setErro('Não foi possível conferir a confirmação em duas etapas.')
+      setErro('Não foi possível conferir a confirmação em duas etapas. Tente entrar de novo.')
       setEstado({ etapa: 'falha', usuario })
       return
     }

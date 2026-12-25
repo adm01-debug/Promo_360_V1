@@ -1,9 +1,10 @@
 import { EstadoVazio } from './EstadoVazio'
 import type { EstadoDoDado } from './estado'
-import { dataHora, formatar, partesDoValor, percentual, type Formato } from './formato'
+import { dataHora, formatar, percentual, type Formato } from './formato'
 import { Pilula } from './Pilula'
 import { SeloOrigem, type Origem } from './SeloOrigem'
 import { Superficie } from './Superficie'
+import { ValorComUnidade } from './ValorComUnidade'
 import {
   ACERTO_NAO_MEDIDO,
   PREVISAO_SEM_FAIXA,
@@ -89,7 +90,6 @@ export function FaixaPrevisao({
   const inicio = Math.min(0, ...recebidos)
   const fim = Math.max(...recebidos)
   const em = (valor: number) => `${posicao(valor, inicio, fim)}%`
-  const provavel = partesDoValor(formatar(maisProvavel, formato))
 
   return (
     <Superficie como="article" data-codigo={codigo} data-estado="ok" className="flex flex-col gap-4">
@@ -97,11 +97,9 @@ export function FaixaPrevisao({
 
       <div className="flex flex-col gap-1">
         <p className="text-legenda text-suave">Mais provável</p>
-        <p className="numero flex items-baseline gap-2 text-numero-grande font-semibold">
-          {provavel.prefixo && <span className="text-corpo font-medium text-suave">{provavel.prefixo}</span>}
-          <span data-mais-provavel>{provavel.numero}</span>
-          {provavel.unidade && <span className="text-corpo font-medium text-suave">{provavel.unidade}</span>}
-        </p>
+        <div data-mais-provavel>
+          <ValorComUnidade texto={formatar(maisProvavel, formato)} />
+        </div>
         <p className="text-corpo text-suave">
           Faixa: de <span className="numero font-medium text-texto">{formatar(faixa.minimo, formato)}</span> a{' '}
           <span className="numero font-medium text-texto">{formatar(faixa.maximo, formato)}</span>

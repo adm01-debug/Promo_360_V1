@@ -11,13 +11,13 @@ export const TEXTO_DO_SEMAFORO: Record<CorDoSemaforo, string> = {
   cinza: SEM_DADO,
 }
 
-export const FONTE_NAO_LIGADA = 'fonte ainda não ligada'
+export const FONTE_NAO_LIGADA = 'fonte: aguardando implantação'
 /** "virá de Fast": o sistema previsto para um número que ainda não tem fonte ligada. */
 export const VIRA_DE = 'virá de'
 export const SEM_HORA = 'sem hora de atualização'
 /** Marca de todo cartão e bloco preenchido pelo modo de exemplo. */
 export const MARCA_DE_EXEMPLO = 'exemplo'
-export const LUGAR_RESERVADO = 'lugar reservado: o desenho aparece quando a fonte for ligada'
+export const LUGAR_RESERVADO = 'o desenho aparece quando a fonte for ligada'
 export const DESATUALIZADO = 'desatualizado'
 
 /** As cinco variantes do `EstadoVazio` (seção 3.5 da espinha). "Carregando" é o `Esqueleto`. */
@@ -44,13 +44,13 @@ export const DETALHE_DO_VAZIO: Record<TipoDeVazio, string | null> = {
   'aguardando-implantacao': 'o sistema de origem ainda não entrega este número',
   'historico-em-formacao': null,
   'sem-permissao': null,
-  erro: null,
+  erro: 'Tente de novo em instantes.',
 }
 
 /** "conta a partir de 02/01/2027" — a data vem do banco; sem ela, o texto não inventa uma. */
 export const contaAPartirDe = (data: string) => `conta a partir de ${data}`
 
-export const TENTAR_DE_NOVO = 'tentar de novo'
+export const TENTAR_DE_NOVO = 'Tentar de novo'
 export const CARREGANDO = 'carregando'
 
 /** Converte o estado do dado no tipo de vazio; `ok` não tem vazio. */
@@ -59,7 +59,8 @@ export function vazioDoEstado(estado: EstadoDoDado): TipoDeVazio | 'carregando' 
 }
 
 /** Meta ainda em branco: o dono preenche na administração (metas em branco nos 3 primeiros meses). */
-export const SUA_META = '[SUA META]'
+export const SUA_META = 'meta a definir'
+export const VALOR_A_INFORMAR = 'valor a informar'
 
 /** Selo de maturidade da previsão (Q36). */
 export type SeloDePrevisao = 'baseada-em-fatos' | 'estimativa-simples' | 'modelo-testado'

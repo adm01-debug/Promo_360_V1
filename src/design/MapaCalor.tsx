@@ -61,7 +61,7 @@ export function MapaCalor({ rotulo, linhas, colunas, celulas, formato = 'inteiro
                     data-celula={valor === null ? 'sem-dado' : degrau(valor)}
                     title={`${linha}, ${coluna}: ${texto}`}
                     className={`numero h-10 min-w-12 rounded-bolha text-center font-semibold ${
-                      valor === null ? 'hachura text-cinza-texto' : DEGRAUS[degrau(valor)]
+                      valor === null ? 'hachura text-texto' : DEGRAUS[degrau(valor)]
                     }`}
                   >
                     {valor === null ? <span className="sr-only">{SEM_DADO}</span> : texto}
