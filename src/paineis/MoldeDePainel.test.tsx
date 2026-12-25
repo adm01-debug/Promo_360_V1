@@ -158,7 +158,10 @@ describe('MoldeDePainel', () => {
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${numero.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`) }))
     const gaveta = screen.getByRole('dialog', { name: numero.nome })
     expect(within(gaveta).getByText(numero.o_que_e)).toBeTruthy()
-    expect(within(gaveta).getByText(/P07\.E\.01/)).toBeTruthy()
+    // O código fica no fim da gaveta, não no subtítulo.
+    expect(within(gaveta).getByText('Código no catálogo: P07.E.01')).toBeTruthy()
+    expect(gaveta.querySelector('header')?.textContent).not.toMatch(/P\d\d\./)
+    expect(gaveta.tabIndex).toBe(-1)
     expect(within(gaveta).getByText('meta a definir')).toBeTruthy()
     expect(within(gaveta).getByText(/fonte: aguardando implantação/)).toBeTruthy()
     fireEvent.keyDown(gaveta, { key: 'Escape' })

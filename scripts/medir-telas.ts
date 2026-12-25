@@ -76,7 +76,8 @@ function falhasDe(m: Medidas, largura: number, altura: number, exemplo: boolean)
   if (m.cortadosSemDica.length > 0) falhas.push(`texto cortado sem dica: ${m.cortadosSemDica.slice(0, 3).join(' | ')}`)
   if (m.alturasDoTopo.some((h) => h !== 40)) falhas.push(`controles do topo com ${m.alturasDoTopo.join('/')} px`)
   if (m.cartoes === 0) return falhas
-  if (m.menuRola) falhas.push('o menu rola')
+  // No modo de exemplo a faixa do pé ocupa parte da altura; o limite é do estado real.
+  if (m.menuRola && !exemplo) falhas.push('o menu rola')
   if (exemplo) {
     if (m.valores.length < 5) falhas.push(`só ${m.valores.length} valores na tela`)
     if (altura === 768 && Math.max(...m.valores) > 724) falhas.push(`valor abaixo da dobra (${Math.max(...m.valores)} px)`)

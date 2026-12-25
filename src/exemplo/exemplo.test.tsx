@@ -76,6 +76,17 @@ describe('modo de exemplo', () => {
     expect(container.textContent).not.toContain(AVISO_DE_EXEMPLO)
   })
 
+  it('"Ver alertas" leva o foco ao título da seção "Alertas previstos"', async () => {
+    abrir(TUDO_LIBERADO, '/painel/visao-geral')
+    await screen.findByRole('heading', { level: 1, name: 'Visão geral' })
+    fireEvent.click(chave()!)
+    const titulo = screen.getByRole('heading', { level: 2, name: 'Alertas previstos' })
+    titulo.scrollIntoView = vi.fn()
+    fireEvent.click(await screen.findByRole('button', { name: 'Ver alertas' }))
+    expect(titulo.scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(document.activeElement).toBe(titulo)
+  })
+
   it('ligada: a faixa aparece na hora, os cartões ganham valor e a marca "exemplo"; desligada, tudo volta', async () => {
     const { container } = abrir(TUDO_LIBERADO)
     await screen.findByRole('heading', { level: 1, name: 'Gravação' })

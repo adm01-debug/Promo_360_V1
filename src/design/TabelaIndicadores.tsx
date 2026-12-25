@@ -124,14 +124,14 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
             const comDado = temValor(linha)
             const tipo = vazioDoEstado(linha.estado)
             return (
-              <tr key={linha.codigo} data-codigo={linha.codigo} className="border-t border-borda align-top hover:bg-relevo">
+              <tr key={linha.codigo} data-codigo={linha.codigo} className="border-t border-borda align-middle hover:bg-relevo">
                 <th scope="row" className="max-w-md px-4 py-2 text-left font-normal">
                   {aoAbrir ? (
                     <button
                       type="button"
                       onClick={() => aoAbrir(linha.codigo)}
                       title={linha.definicao}
-                      className="min-h-controle-p rounded-controle text-left font-medium text-texto underline-offset-2 hover:underline"
+                      className="min-h-controle-p rounded-controle text-left font-medium leading-snug text-texto underline-offset-2 hover:underline"
                     >
                       {linha.nome}
                       <span className="sr-only"> — abrir o detalhe</span>
@@ -142,7 +142,7 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
                 </th>
                 <td className="px-4 py-2 text-right">
                   {comDado ? (
-                    <span className="numero font-semibold">{formatar(linha.valor, linha.formato)}</span>
+                    <span className="numero whitespace-nowrap font-semibold">{formatar(linha.valor, linha.formato)}</span>
                   ) : (
                     <Pilula tom="cinza" icone={tipo === 'aguardando-implantacao' ? 'ampulheta' : 'sem-dado'}>
                       {tipo && tipo !== 'carregando' ? TITULO_DO_VAZIO[tipo] : SEM_DADO}
@@ -159,7 +159,7 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
                   {linha.meta === undefined ? (
                     ''
                   ) : linha.meta === 'sua-meta' ? (
-                    <span className="font-semibold text-cinza-texto">{SUA_META}</span>
+                    <span className="whitespace-nowrap font-semibold text-cinza-texto">{SUA_META}</span>
                   ) : (
                     <span className="numero">
                       {formatar(linha.meta.alvo, linha.formato)}

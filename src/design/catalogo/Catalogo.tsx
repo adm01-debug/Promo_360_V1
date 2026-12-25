@@ -1,6 +1,8 @@
 // Catálogo interno de componentes (/dev/componentes): cada componente da seção 3.5 da espinha,
 // em cada estado, sem nenhum dado de negócio. Só existe em desenvolvimento; fora do pacote principal.
 import { useState, type ReactNode } from 'react'
+import { Aviso } from '../Aviso'
+import { Campo } from '../Campo'
 import { BarraEtapas } from '../BarraEtapas'
 import { CartaoNumero } from '../CartaoNumero'
 import { Cascata } from '../Cascata'
@@ -29,6 +31,7 @@ import { TabelaIndicadores } from '../TabelaIndicadores'
 import { aplicarTema, aplicarVidro } from '../tema'
 import { Tendencia } from '../Tendencia'
 import { SUA_META, TIPOS_DE_VAZIO, contaAPartirDe, type SeloDePrevisao } from '../textosDeEstado'
+import { Escala } from './Escala'
 import { useTituloDaPagina } from '../../useTituloDaPagina'
 import { useTema, useVidro } from '../useAparencia'
 import {
@@ -191,6 +194,10 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           </div>
         </header>
 
+        <Secao nome="Escala" nota="Os únicos tamanhos, espaços, raios, sombras, alturas e camadas que as telas usam.">
+          <Escala />
+        </Secao>
+
         <Secao nome="Composição" nota="Os componentes juntos, no molde da tela de entrada de um painel.">
           <FileiraDeCartoes />
           <div className="grid gap-4 xl:grid-cols-[1.25fr_1fr_1fr]">
@@ -312,6 +319,21 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
             <Pilula tom="ambar" icone="atencao">
               com ícone
             </Pilula>
+          </div>
+        </Secao>
+
+        <Secao nome="Campo" nota="Rótulo, entrada e erro ligados: o leitor de tela lê o erro junto com o campo.">
+          <Superficie className="grid gap-4 sm:grid-cols-2">
+            <Campo rotulo="Sem erro" valor="texto de demonstração" aoMudar={() => {}} />
+            <Campo rotulo="Com erro" valor="" aoMudar={() => {}} erro="Informe o campo." />
+          </Superficie>
+        </Secao>
+
+        <Secao nome="Aviso" nota="Mensagem da tela. O erro interrompe o leitor de tela; os outros tons esperam a vez.">
+          <div className="flex flex-col gap-3">
+            <Aviso>Falha de demonstração. Tente de novo.</Aviso>
+            <Aviso tom="neutro">Aviso neutro de demonstração.</Aviso>
+            <Aviso tom="sucesso">Sucesso de demonstração.</Aviso>
           </div>
         </Secao>
 

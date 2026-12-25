@@ -27,7 +27,7 @@ export function Administracao() {
             key={tela.caminho}
             to={`/administracao/${tela.caminho}`}
             className={({ isActive }) =>
-              `inline-flex min-h-10 items-center rounded-pilula border px-4 text-corpo font-medium ${
+              `inline-flex min-h-controle-m items-center rounded-pilula border px-4 text-corpo font-medium ${
                 isActive ? 'border-destaque bg-destaque-suave text-destaque-texto' : 'border-borda bg-superficie text-texto hover:bg-realce'
               }`
             }

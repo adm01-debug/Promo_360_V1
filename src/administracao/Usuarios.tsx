@@ -70,7 +70,7 @@ function Alternar({ ligado, rotulo, desabilitado, aoClicar }: { ligado: boolean;
       aria-pressed={ligado}
       disabled={desabilitado}
       onClick={aoClicar}
-      className={`inline-flex min-h-9 items-center rounded-pilula border px-3 text-legenda font-medium disabled:opacity-60 ${
+      className={`inline-flex min-h-controle-p items-center rounded-pilula border px-3 text-legenda font-medium disabled:opacity-60 ${
         ligado ? 'border-destaque bg-destaque-suave text-destaque-texto' : 'border-borda bg-superficie text-suave hover:bg-realce'
       }`}
     >
