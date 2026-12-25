@@ -132,6 +132,16 @@ describe('enviar-aviso', () => {
     expect((await rodar(aviso(), () => zapp([item]))).estado?.resultado).toBe('entregue');
   });
 
+  it('duplicate_state sent conta como entregue na hora', async () => {
+    const item = { status: 'failed', error_code: 'duplicate', duplicate_state: 'sent' };
+    expect((await rodar(aviso(), () => zapp([item]))).estado?.resultado).toBe('entregue');
+  });
+
+  it('duplicate_state sending não dá por entregue', async () => {
+    const item = { status: 'failed', error_code: 'duplicate', duplicate_state: 'sending' };
+    expect((await rodar(aviso(), () => zapp([item]))).estado?.resultado).toBe('duplicado');
+  });
+
   it.each(['duplicate', 'in_flight'])('failed/%s ambíguo volta ao banco como duplicado, sem dar por entregue', async (codigo) => {
     const { estado, contagem } = await rodar(aviso(), () => zapp([{ status: 'failed', error_code: codigo }]));
     expect(estado?.resultado).toBe('duplicado');

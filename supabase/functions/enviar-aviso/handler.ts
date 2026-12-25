@@ -106,7 +106,7 @@ export function pedidoParaOZapp(aviso: Aviso, texto: string): Record<string, unk
   };
 }
 
-type ItemDoZapp = { status?: unknown; error_code?: unknown };
+type ItemDoZapp = { status?: unknown; error_code?: unknown; duplicate_state?: unknown };
 
 /**
  * A porta responde 200 mesmo quando não enviou (`ok:false`, com o desfecho por destinatário). Só é `entregue`
@@ -116,8 +116,11 @@ export async function lerRespostaDoZapp(resposta: Response): Promise<{ resultado
   const corpo = (await resposta.json().catch(() => null)) as { results?: unknown } | null;
   const itens = (Array.isArray(corpo?.results) ? corpo.results : []) as ItemDoZapp[];
   const enviado = (i: ItemDoZapp) =>
-    i?.status === 'sent' || i?.error_code === 'sent_before' || (i?.status === 'duplicate' && i.error_code === undefined);
-  // Hoje a porta usa `duplicate` tanto para "já enviado" quanto para "ainda enviando".
+    i?.status === 'sent' ||
+    i?.error_code === 'sent_before' ||
+    (i?.status === 'duplicate' && i.error_code === undefined) ||
+    (i?.error_code === 'duplicate' && i.duplicate_state === 'sent');
+  // `duplicate` sem `duplicate_state: "sent"` (ainda enviando, ou não informado) não dá por entregue.
   const repetido = (i: ItemDoZapp) => i?.error_code === 'duplicate' || i?.error_code === 'in_flight';
 
   if (resposta.ok && itens.length > 0 && itens.every(enviado)) return { resultado: 'entregue' };
