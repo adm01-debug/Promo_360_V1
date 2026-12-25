@@ -86,7 +86,10 @@ describe('numeroNaTela', () => {
 
   it('unidades: reais, percentual, tempo (horas viram minutos) e dias úteis', () => {
     expect(formatoDaUnidade('BRL').formato).toBe('moeda')
+    expect(formatoDaUnidade('R$').formato).toBe('moeda')
     expect(formatoDaUnidade('%').formato).toBe('percentual')
+    // É a unidade do próprio catálogo.
+    expect(formatoDaUnidade('pct').formato).toBe('percentual')
     expect(formatoDaUnidade('h')).toEqual({ formato: 'duracao', fator: 60 })
     expect(formatoDaUnidade('dias_uteis').formato).toBe('dias-uteis')
     expect(formatoDaUnidade(null).formato).toBe('inteiro')
