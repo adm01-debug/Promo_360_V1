@@ -63,7 +63,7 @@ begin
   if not found then
     raise exception 'parâmetro % não existe', p_chave using errcode = 'P0002';
   end if;
-  if jsonb_typeof(p_valor) <> (case when v_p.valor is not null then jsonb_typeof(v_p.valor) when v_p.unidade = 'url' then 'string' else 'number' end) then
+  if jsonb_typeof(p_valor) <> (case when jsonb_typeof(v_p.valor) <> 'null' then jsonb_typeof(v_p.valor) when v_p.unidade = 'url' then 'string' else 'number' end) then
     raise exception 'o valor de % tem outro tipo', p_chave using errcode = '22023';
   end if;
   if jsonb_typeof(p_valor) = 'number' and v_texto::numeric < 0 then
@@ -167,8 +167,8 @@ begin
     raise exception 'só o dono e o desenvolvedor, com as duas etapas' using errcode = '42501';
   end if;
   return query
-    select p.chave, p.valor,
-           case when p.valor is not null then jsonb_typeof(p.valor) when p.unidade = 'url' then 'string' else 'number' end,
+    select p.chave, nullif(p.valor, 'null'::jsonb),
+           case when jsonb_typeof(p.valor) <> 'null' then jsonb_typeof(p.valor) when p.unidade = 'url' then 'string' else 'number' end,
            p.unidade, p.descricao, p.fonte, p.estado, a.anterior -> 'valor', a.quem, a.quando, a.motivo
     from config.parametro p
     left join lateral config.ultima_alteracao('config.parametro', p.chave) a on true
