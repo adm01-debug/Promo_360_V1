@@ -17,8 +17,29 @@ import {
   type Dialeto,
 } from '../_shared/promo-tarefas/assinatura.ts';
 import { correlacaoDe, lerChaves } from '../_shared/promo-tarefas/envelope.ts';
+import {
+  ENVELOPE_V1,
+  ENVELOPE_V2,
+  RESPOSTA_REGISTRAR_EVENTO,
+  codigoDaRecusaDoEnvelope,
+} from '../_shared/promo360/contratos.ts';
+import {
+  conferirContratoDoEvento,
+  versaoMaiorDoContrato,
+  type ModoDeContrato,
+} from '../_shared/promo360/contratoDoEvento.ts';
+import { respostaDeErro, respostaOk } from '../_shared/promo360/erro.ts';
+import { conferir } from '../_shared/promo360/validar.ts';
+import {
+  CABECALHO_VERSAO,
+  cabecalhosDaVersao,
+  versaoPedida,
+  type Descontinuacao,
+  type VersaoDeContrato,
+} from '../_shared/promo360/versao.ts';
 
 export const NOME_DA_VARIAVEL = 'PROMO_EVENTOS_WEBHOOK_SECRETS';
+export const NOME_DA_VARIAVEL_DE_CONTRATO = 'PROMO360_MODO_CONTRATO';
 const NOME_DO_SEGREDO = /^promo360_hmac_([a-z0-9]+)(\.[A-Za-z0-9_]+)?$/;
 const TAMANHO_MAXIMO = 64 * 1024;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -42,16 +63,20 @@ export type Dependencias = {
   /** Chama `api.registrar_evento` e devolve o texto que ela respondeu. */
   registrar: (registro: Registro) => Promise<string>;
   agoraMs?: () => number;
+  /**
+   * Quanto esta porta cobra do contrato registrado do par (tipo, versão):
+   * `off` (padrão) nada, `avisar` registra no log e aceita, `exigir` recusa com 422.
+   * Vem de PROMO360_MODO_CONTRATO.
+   */
+  modoDeContrato?: ModoDeContrato;
+  /**
+   * Versões em janela de descontinuação. Padrão: DESCONTINUADAS (hoje vazio). Entra
+   * aqui para o teste poder exercitar a janela sem esperar a data chegar.
+   */
+  catalogoDeVersoes?: Readonly<Partial<Record<VersaoDeContrato, Descontinuacao>>>;
   /** Recebe só códigos curtos; nunca o corpo nem o segredo. */
   logErro?: (...args: unknown[]) => void;
 };
-
-function json(corpo: unknown, status: number): Response {
-  return new Response(JSON.stringify(corpo), {
-    status,
-    headers: { 'content-type': 'application/json; charset=utf-8' },
-  });
-}
 
 function objeto(valor: unknown): Record<string, unknown> | null {
   return valor && typeof valor === 'object' && !Array.isArray(valor) ? (valor as Record<string, unknown>) : null;
@@ -101,10 +126,10 @@ export function lerAviso(cru: unknown): Omit<Registro, 'p_fonte' | 'p_dialeto'> 
 
 export async function receberAviso(req: Request, dep: Dependencias): Promise<Response> {
   const log = dep.logErro ?? (() => {});
-  if (req.method !== 'POST') return json({ erro: 'metodo_nao_aceito' }, 405);
+  if (req.method !== 'POST') return respostaDeErro('metodo_nao_permitido', 405);
 
   const corpoCru = await req.text();
-  if (corpoCru.length > TAMANHO_MAXIMO) return json({ erro: 'corpo_grande_demais' }, 413);
+  if (corpoCru.length > TAMANHO_MAXIMO) return respostaDeErro('corpo_grande_demais', 413);
 
   // 1. Assinatura: a fonte é a dona do segredo que confere.
   const assinatura = req.headers.get(CABECALHO_ASSINATURA);
@@ -128,34 +153,87 @@ export async function receberAviso(req: Request, dep: Dependencias): Promise<Res
   }
   if (!fonte) {
     log('receber-aviso: assinatura recusada', motivo);
-    return json({ erro: 'assinatura_invalida' }, 401);
+    return respostaDeErro('assinatura_invalida', 401);
   }
 
-  // 2. Envelope.
+  // 2. Envelope, na versão de contrato que a fonte pediu.
   let cru: unknown;
   try {
     cru = JSON.parse(corpoCru);
   } catch {
-    return json({ erro: 'json_invalido' }, 422);
+    return respostaDeErro('json_invalido', 422, [{ campo: 'corpo', motivo: 'formato_invalido' }]);
+  }
+  const corpo = objeto(cru);
+  const versao = versaoPedida({
+    cabecalho: req.headers.get(CABECALHO_VERSAO),
+    corpo,
+    agoraMs: dep.agoraMs?.() ?? Date.now(),
+    catalogo: dep.catalogoDeVersoes,
+  });
+  if (!versao.ok) {
+    return respostaDeErro(
+      versao.codigo,
+      versao.codigo === 'contrato_versao_encerrada' ? 410 : 400,
+      [{ campo: versao.campo, motivo: 'fora_do_enum' }],
+    );
+  }
+  const cabecalhos = cabecalhosDaVersao(versao.versao, versao.estado, dep.catalogoDeVersoes);
+
+  const conferido = conferir(versao.versao === 'v2' ? ENVELOPE_V2 : ENVELOPE_V1, cru);
+  if (!conferido.ok) {
+    return respostaDeErro(codigoDaRecusaDoEnvelope(conferido.campos), 422, conferido.campos, cabecalhos);
   }
   const aviso = lerAviso(cru);
-  if (typeof aviso === 'string') return json({ erro: aviso }, 422);
+  // Defesa: o envelope já passou pelo esquema acima, então isto não acontece. Se
+  // acontecer, os dois discordaram e é defeito aqui — não se grava no escuro.
+  if (typeof aviso === 'string') return respostaDeErro(aviso, 422, [], cabecalhos);
 
-  // 3. Registro: o SQL decide o resto.
+  // 3. Contrato do par (tipo, versão), no modo que a porta estiver.
+  const modo = dep.modoDeContrato ?? 'off';
+  if (modo !== 'off') {
+    const conferencia = conferirContratoDoEvento({
+      tipo: aviso.p_tipo,
+      versao: versaoMaiorDoContrato(aviso.p_versao),
+      ids: aviso.p_corpo.ids,
+      dados: aviso.p_corpo.dados,
+    });
+    if (conferencia.estado === 'nao_registrado') {
+      // Quem decide que tipo entra é `ingestao.fonte.tipos_aceitos`, no SQL: aqui só fica o aviso.
+      log('receber-aviso: contrato_nao_registrado', fonte, aviso.p_tipo, aviso.p_versao);
+    } else if (conferencia.estado === 'invalido') {
+      if (modo === 'exigir') {
+        return respostaDeErro('contrato_invalido', 422, conferencia.campos, cabecalhos);
+      }
+      log(
+        'receber-aviso: contrato_invalido',
+        fonte,
+        aviso.p_tipo,
+        conferencia.campos.map((c) => `${c.campo}:${c.motivo}`).join(' '),
+      );
+    }
+  }
+
+  // 4. Registro: o SQL decide o resto.
   let resultado: string;
   try {
     resultado = await dep.registrar({ ...aviso, p_fonte: fonte, p_dialeto: dialeto });
   } catch (erro) {
     log('receber-aviso: registro falhou', fonte, erro instanceof Error ? erro.message : 'erro');
-    return json({ erro: 'registro_indisponivel' }, 500);
+    return respostaDeErro('registro_indisponivel', 500, [], cabecalhos);
   }
   if (resultado === 'assinatura_recusada') {
     log('receber-aviso: fonte em modo estrito recebeu aviso sem carimbo de hora', fonte);
-    return json({ erro: 'assinatura_invalida' }, 401);
+    return respostaDeErro('assinatura_invalida', 401, [], cabecalhos);
+  }
+  if (!RESPOSTA_REGISTRAR_EVENTO.safeParse(resultado).success) {
+    // Palavra que `api.registrar_evento` não deveria dizer: responder 200 daria o
+    // aviso por recebido sem saber se ele entrou.
+    log('receber-aviso: resposta_inesperada', fonte, aviso.p_tipo);
+    return respostaDeErro('resposta_inesperada', 502, [], cabecalhos);
   }
   // novo e repetido: recebido. tipo_nao_aceito e dado_proibido: recusado em definitivo e já anotado
   // em ingestao.rejeitado; responder 200 evita que o kit reenvie por 32 minutos o que nunca vai entrar.
-  return json({ resultado }, 200);
+  return respostaOk({ resultado }, 200, cabecalhos);
 }
 
 /** Chamada de `api.registrar_evento` pelo PostgREST, com a chave de serviço. */

@@ -22,6 +22,7 @@ Deno.serve((req) =>
     ...portasPeloRest({
       url: `${Deno.env.get('SUPABASE_URL') ?? ''}/rest/v1`,
       chaveDeServico: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+      logErro: console.error,
     }),
     logErro: console.error,
   }),
