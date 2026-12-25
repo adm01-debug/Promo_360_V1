@@ -187,7 +187,7 @@ export function Destinatarios() {
                     {g.regras} {g.regras === 1 ? 'regra' : 'regras'}, {g.regras_na_hora} na hora
                   </p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   {semDono && itens.length > 0 && <Pilula tom="critico" icone="critico">não chega a ninguém</Pilula>}
                   {itens.length === 0 &&
                     (g.dono_alcancavel ? (
