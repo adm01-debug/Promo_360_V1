@@ -36,6 +36,7 @@ insert into medida.estado_semaforo (painel, empresa, cor, numero_chave, motivo, 
 insert into config.limite_alerta (regra_codigo, nome_limite, valor, fonte) values ('A-P07-G0-03', 'limite fictício', 3, 'teste');
 insert into config.papel_setor (papel, setor_id) values ('ti', 'bbbbbbbb-0000-4000-8000-000000000001');
 insert into config.regra_posto (setor_id, alerta_apos_min, vigente_de) values ('bbbbbbbb-0000-4000-8000-000000000001', 20, date '2026-01-01');
+insert into nucleo.termo_ciencia_ref (pessoa_id, versao, assinado_em, sistema_origem) select id, 'ficticio', current_date, 'teste' from nucleo.pessoa_ref where chave_dp = 'dp-ficticio-leitor_sem';
 insert into config.excecao_pessoa (pessoa_id, alerta_apos_min, motivo, vigente_de)
 select id, 45, 'exceção fictícia', date '2026-01-01' from nucleo.pessoa_ref where chave_dp = 'dp-ficticio-leitor_sem';
 
@@ -53,6 +54,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('nucleo.pessoa_ref', 'linhas', $$select 1 from nucleo.pessoa_ref$$, 'negado vazio responde responde responde responde responde vazio'),
   ('nucleo.posto_ref', 'linhas', $$select 1 from nucleo.posto_ref$$, 'negado vazio responde responde responde responde responde vazio'),
   ('nucleo.setor', 'linhas', $$select 1 from nucleo.setor$$, 'negado vazio responde responde responde responde responde vazio'),
+  ('nucleo.termo_ciencia_ref', 'linhas', $$select 1 from nucleo.termo_ciencia_ref$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('nucleo.unidade', 'linhas', $$select 1 from nucleo.unidade$$, 'negado vazio responde responde responde responde responde vazio'),
   ('acesso.perfil', 'linhas', $$select 1 from acesso.perfil$$, 'negado vazio responde responde responde responde responde responde'),
   ('acesso.usuario', 'linhas', $$select 1 from acesso.usuario$$, 'negado vazio responde responde responde responde responde responde'),
@@ -97,6 +99,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('acesso.pode_ver_painel(integer)', 'bool', $$select acesso.pode_ver_painel(13)$$, 'negado nao nao nao nao sim sim nao'),
   ('acesso.pode_ver_dado_sensivel(text)', 'bool', $$select acesso.pode_ver_dado_sensivel('margem')$$, 'negado nao nao nao sim sim nao nao'),
   ('acesso.pode_ver_dado_sensivel(text)', 'bool', $$select acesso.pode_ver_dado_sensivel('salario')$$, 'negado nao nao nao nao sim nao nao'),
+  ('acesso.termo_assinado(text,uuid)', 'bool', $$select acesso.termo_assinado('linha_do_dia_individual', (select id from nucleo.pessoa_ref limit 1))$$, 'negado nao nao nao nao nao nao nao'),
   ('acesso.ve_pessoa(uuid)', 'bool', $$select acesso.ve_pessoa((select id from nucleo.pessoa_ref where chave_dp = 'dp-ficticio-leitor_sem'))$$, 'negado nao nao nao nao sim nao nao'),
   ('api.minhas_permissoes()', 'linhas', $$select 1 from api.minhas_permissoes()$$, 'negado vazio responde responde responde responde responde responde'),
   ('api.minhas_permissoes()', 'bool', $$select pode_administrar from api.minhas_permissoes()$$, 'negado vazio nao nao nao sim sim nao'),
@@ -146,6 +149,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('api.opcoes_filtro(integer,text,jsonb)', 'linhas', $$select 1 from api.opcoes_filtro(7, 'departamento')$$, 'negado vazio negado responde negado responde negado negado'),
   ('api.dimensoes(integer)', 'linhas', $$select 1 from api.dimensoes(7)$$, 'negado vazio negado responde negado responde negado negado'),
   ('api.comparar_pessoas(integer,text[],jsonb,jsonb)', 'autoriza', $$select * from api.comparar_pessoas(7, array['dp-ficticio-master','dp-ficticio-dev'])$$, 'negado responde negado negado negado negado negado negado'),
+  ('api.termos_pendentes(text,text[])', 'autoriza', $$select * from api.termos_pendentes('linha_do_dia_individual', '{}')$$, 'negado negado negado negado negado responde negado negado'),
   ('api.linha_do_dia(text,date)', 'autoriza', $$select * from api.linha_do_dia('dp-ficticio-master')$$, 'negado responde negado negado negado negado negado negado'),
   ('api.ficha_colaborador(text,jsonb)', 'autoriza', $$select api.ficha_colaborador('dp-ficticio-leitor_sem')$$, 'negado negado negado negado negado responde negado negado'),
   ('api.previsoes(integer,text)', 'linhas', $$select 1 from api.previsoes(7)$$, 'negado vazio vazio responde vazio responde vazio vazio'),

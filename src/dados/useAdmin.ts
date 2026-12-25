@@ -50,7 +50,7 @@ export interface LinhasDaAdministracao {
   administracao_opcoes: ComNulos<LinhaDe<'administracao_opcoes'>, 'escala'>
   administracao_chaves: ComNulos<
     LinhaDe<'administracao_chaves'>,
-    'parecer_referencia' | 'parecer_data' | 'parecer_autor' | 'termo_ciencia_referencia' | 'termo_ciencia_data' | 'ligada_em'
+    'parecer_referencia' | 'parecer_data' | 'parecer_autor' | 'termo_ciencia_referencia' | 'termo_ciencia_data' | 'ligada_em' | 'assinaram'
   >
   administracao_historico: ComNulos<
     LinhaDe<'administracao_historico'>,

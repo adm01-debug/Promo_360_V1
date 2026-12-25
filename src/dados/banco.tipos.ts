@@ -115,7 +115,7 @@ export type Database = {
                            },
 "administracao_chaves":
 { Args: Record<PropertyKey, never>; Returns: {
-              "codigo": string,"descricao": string,"ligada": boolean,"ligada_em": string,"parecer_autor": string,"parecer_data": string,"parecer_referencia": string,"termo_ciencia_data": string,"termo_ciencia_referencia": string
+              "assinaram": number,"codigo": string,"descricao": string,"ligada": boolean,"ligada_em": string,"parecer_autor": string,"parecer_data": string,"parecer_referencia": string,"pessoas": number,"termo_ciencia_data": string,"termo_ciencia_referencia": string
             }[]
                            },
 "administracao_definir_meta_okr":
@@ -272,6 +272,11 @@ export type Database = {
 "situacao_do_motor":
 { Args: Record<PropertyKey, never>; Returns: {
               "avaliado_em": string,"fontes_ligadas": number,"recalculado_em": string,"regras_em_silencio": number,"regras_liberadas": number
+            }[]
+                           },
+"termos_pendentes":
+{ Args: { "p_chave": string,"p_pessoas": (string)[] }; Returns: {
+              "pessoa": string
             }[]
                            }
           }

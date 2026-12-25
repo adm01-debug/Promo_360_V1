@@ -537,3 +537,7 @@ Só três funções de leitura. As 3 conferências deram ok e, sem login, as dua
 ## Medição do próprio banco e livro de previsões (PRs #57 e #59) · **ainda não aplicado, espera o dono**
 
 `20270111000000_sistemas_medicao_propria.sql` e `20270112000000_livro_de_previsoes.sql`. Sem a segunda, a seção "Previsões" não aparece nos painéis.
+
+## Termo de ciência por pessoa (etapa 237) · **ainda não aplicado, espera o dono**
+
+`20270113000000_termo_por_pessoa.sql`. Aplicar antes de ligar qualquer chave jurídica: hoje a chave ligada mostraria também quem não assinou. As oito chaves estão desligadas.
