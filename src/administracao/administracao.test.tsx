@@ -314,6 +314,25 @@ describe('quem recebe', () => {
     expect(screen.queryByText('sem cadastro: vai só ao dono')).toBeNull()
   })
 
+  it('escolhe o setor do RH e avisa quando o papel ainda não tem pessoa', async () => {
+    banco.respostas.administracao_papeis = [
+      { papel: 'coordenador_rh', setor_id: null, setor_nome: null, pessoa_nome: null },
+      { papel: 'ti', setor_id: 's-2', setor_nome: 'Tecnologia', pessoa_nome: 'Pessoa Fictícia' },
+    ]
+    banco.respostas.administracao_opcoes = [{ tipo: 'setor', id: 's-1', nome: 'Recursos Humanos', escala: null }]
+    const { container } = abrir('destinatarios')
+    await screen.findByText('Tecnologia · Pessoa Fictícia')
+    expect(container.querySelector('[data-papel="coordenador_rh"] [data-tom="critico"]')).toBeTruthy()
+    expect(container.querySelector('[data-papel="ti"] [data-tom="critico"]')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher setor: Coordenador de RH' }))
+    escreverMotivo()
+    gravar()
+    expect((await gaveta().findByRole('alert')).textContent).toBe('Escolha o setor.')
+    fireEvent.change(gaveta().getByLabelText('Setor'), { target: { value: 's-1' } })
+    gravar()
+    await waitFor(() => expect(gravacoes('administracao_definir_papel')[0]?.argumentos).toEqual({ p_papel: 'coordenador_rh', p_setor: 's-1', p_motivo: 'motivo do teste' }))
+  })
+
   it('na hora por e-mail é recusado; substituto leva o tempo de espera', async () => {
     abrir('destinatarios')
     fireEvent.click(await screen.findByRole('button', { name: 'Incluir em Risco de furto' }))

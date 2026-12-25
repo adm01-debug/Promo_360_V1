@@ -16,6 +16,7 @@ const TELAS: Record<string, string> = {
   'config.limite_alerta': 'Limites de alerta',
   'alerta.fase_silencio': 'Fase de silêncio',
   'config.destinatario_aviso': 'Quem recebe',
+  'config.papel_setor': 'Setor do RH e da TI',
   'config.regra_posto': 'Tempo fora',
   'config.excecao_pessoa': 'Exceções por pessoa',
   'acesso.usuario': 'Usuários',
