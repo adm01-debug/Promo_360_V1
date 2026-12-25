@@ -25,6 +25,12 @@
       scroll-behavior: auto !important;
     }
   }
+  /* Nenhuma informação sai do sistema: a página impressa (ou salva em PDF) sai em branco. */
+  @media print {
+    body {
+      display: none !important;
+    }
+  }
 }
 
 @layer components {

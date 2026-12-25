@@ -615,6 +615,13 @@
       "lote": "F7-1",
       "etapa": "206",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270111000000_sistemas_medicao_propria.sql",
+      "md5": "cbc8d39e35233a1bc9ec3bf22714f161",
+      "lote": "F7-2",
+      "etapa": "201",
+      "aplicada_em_producao": null
     }
   ]
 }
