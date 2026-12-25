@@ -1,4 +1,4 @@
--- Verifica 20270104000000_papeis_de_aviso.sql. Só lê. Cada linha devolve `ok: …` ou `FALHOU: motivo`.
+-- Verifica 20270105000000_papeis_de_aviso.sql. Só lê. Cada linha devolve `ok: …` ou `FALHOU: motivo`.
 select case when relrowsecurity then 'ok: RLS ligada em config.papel_setor' else 'FALHOU: config.papel_setor sem RLS' end
 from pg_class where oid = 'config.papel_setor'::regclass;
 
