@@ -24,6 +24,9 @@ describe('filtros no endereço', () => {
     const doBanco = Object.fromEntries(
       [...bloco.matchAll(/\('(\w+)', array\[([\d,]+)\]\)/g)].map((m) => [m[1] === 'departamento' ? 'setor' : m[1], m[2]!.split(',').map(Number)]),
     )
+    // A etapa do pedido entrou depois, na própria migration.
+    const etapa = readFileSync('supabase/migrations/20270106000000_dimensao_etapa.sql', 'utf8')
+    doBanco.etapa = [Number(/values \('etapa', (\d+)\)/.exec(etapa)?.[1])]
     expect(doBanco).toEqual(PAINEIS_DO_FILTRO)
   })
 
