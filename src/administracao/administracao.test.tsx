@@ -492,6 +492,7 @@ describe('histórico', () => {
 
   it('compara as duas versões da linha', () => {
     expect(camposMudados({ ligada: false, atualizado_em: 'a' }, { ligada: true, atualizado_em: 'b' })).toEqual([{ campo: 'ligada', antes: 'não', depois: 'sim' }])
+    expect(camposMudados({ atendido_em: null, atendido_por: null }, { atendido_em: '2026-12-25T12:20:14+00:00', atendido_por: 'aaaa' })).toEqual([{ campo: 'atendido em', antes: 'em branco', depois: '25/12/2026 09:20' }])
     expect(camposMudados(null, { zonas_validas: ['a', 'b'], motivo: null })).toEqual([{ campo: 'zonas validas', antes: 'em branco', depois: 'a, b' }])
   })
 })
