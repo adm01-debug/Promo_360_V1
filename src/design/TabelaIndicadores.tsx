@@ -59,7 +59,7 @@ function Cabecalho(props: {
       <button
         type="button"
         onClick={() => props.aoOrdenar(props.coluna)}
-        className={`inline-flex min-h-10 items-center gap-1 rounded-controle ${ativa ? 'text-texto' : ''}`}
+        className={`inline-flex min-h-10 items-center gap-1 rounded-controle hover:text-texto ${ativa ? 'text-texto' : ''}`}
       >
         {props.rotulo}
         <Icone nome={direcao === 'crescente' ? 'seta-cima' : direcao === 'decrescente' ? 'seta-baixo' : 'ordenar'} tamanho={16} />
@@ -95,7 +95,7 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
         : ordenarPorTexto(linhas, (l) => l.nome, ordem.direcao)
 
   return (
-    <div className="max-h-[32rem] overflow-auto">
+    <div className="overflow-x-auto">
       <table className="w-full border-collapse text-corpo">
         <caption className="sr-only">{titulo}</caption>
         <thead className="cabecalho-fixo sticky top-0 z-fixo bg-superficie text-legenda text-suave">
@@ -108,7 +108,7 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
             <th scope="col" className="px-4 py-2 text-left font-medium">
               Comparação
             </th>
-            <th scope="col" className="px-4 py-2 text-left font-medium">
+            <th scope="col" className="px-4 py-2 text-right font-medium">
               Meta
             </th>
             <th scope="col" className="px-4 py-2 text-left font-medium">
@@ -124,42 +124,42 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
             const comDado = temValor(linha)
             const tipo = vazioDoEstado(linha.estado)
             return (
-              <tr key={linha.codigo} data-codigo={linha.codigo} className="border-t border-borda align-top hover:bg-relevo">
-                <th scope="row" className="max-w-md px-4 py-3 text-left font-normal">
+              <tr key={linha.codigo} data-codigo={linha.codigo} className="border-t border-borda align-middle hover:bg-relevo">
+                <th scope="row" className="max-w-md px-4 py-2 text-left font-normal">
                   {aoAbrir ? (
                     <button
                       type="button"
                       onClick={() => aoAbrir(linha.codigo)}
-                      className="min-h-10 rounded-controle text-left font-medium text-texto underline-offset-2 hover:underline"
+                      title={linha.definicao}
+                      className="min-h-controle-p rounded-controle text-left font-medium leading-snug text-texto underline-offset-2 hover:underline"
                     >
                       {linha.nome}
                       <span className="sr-only"> — abrir o detalhe</span>
                     </button>
                   ) : (
-                    <span className="font-medium">{linha.nome}</span>
+                    <span title={linha.definicao} className="font-medium">{linha.nome}</span>
                   )}
-                  {linha.definicao && <p className="text-legenda text-suave">{linha.definicao}</p>}
                 </th>
-                <td className="px-4 py-3 text-right">
+                <td className="px-4 py-2 text-right">
                   {comDado ? (
-                    <span className="numero font-semibold">{formatar(linha.valor, linha.formato)}</span>
+                    <span className="numero whitespace-nowrap font-semibold">{formatar(linha.valor, linha.formato)}</span>
                   ) : (
                     <Pilula tom="cinza" icone={tipo === 'aguardando-implantacao' ? 'ampulheta' : 'sem-dado'}>
                       {tipo && tipo !== 'carregando' ? TITULO_DO_VAZIO[tipo] : SEM_DADO}
                     </Pilula>
                   )}
                 </td>
-                <td className="numero px-4 py-3 text-right text-suave">
+                <td className="numero px-4 py-2 text-right text-suave">
                   {comDado ? (linha.mediana != null ? formatar(linha.mediana, linha.formato) : '') : <TracoFantasma largura="2.5rem" />}
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-4 py-2">
                   {comDado ? linha.comparacao && <Comparacao {...linha.comparacao} /> : <TracoFantasma largura="5rem" />}
                 </td>
-                <td className="px-4 py-3 text-legenda">
+                <td className="px-4 py-2 text-right text-legenda">
                   {linha.meta === undefined ? (
                     ''
                   ) : linha.meta === 'sua-meta' ? (
-                    <span className="font-semibold text-cinza-texto">{SUA_META}</span>
+                    <span className="whitespace-nowrap font-semibold text-cinza-texto">{SUA_META}</span>
                   ) : (
                     <span className="numero">
                       {formatar(linha.meta.alvo, linha.formato)}
@@ -169,14 +169,14 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
                     </span>
                   )}
                 </td>
-                <td className="w-28 px-4 py-3">
+                <td className="w-28 px-4 py-2">
                   {comDado ? (
                     linha.tendencia && <Tendencia pontos={linha.tendencia} rotulo={linha.nome} formato={linha.formato} altura={32} />
                   ) : (
                     <Silhueta tipo="linha" formato="selo" className="h-8 w-24" />
                   )}
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-4 py-2">
                   <SeloOrigem {...linha.origem} />
                 </td>
               </tr>

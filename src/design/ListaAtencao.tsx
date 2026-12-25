@@ -1,13 +1,13 @@
 import { AvisoDeFrescor } from './AvisoDeFrescor'
-import { ChipDeIcone } from './ChipDeIcone'
+import { CabecalhoDeBloco } from './CabecalhoDeBloco'
 import { EstadoVazio } from './EstadoVazio'
 import { Icone } from './Icone'
 import { CLASSE_DO_TOM, TEXTO_DO_TOM, TOM_DA_GRAVIDADE, type EstadoDoDado, type Gravidade } from './estado'
 import { dataHora, haQuantoTempo } from './formato'
 import { avaliacaoParada, naoAtualizado, semAvaliacaoDesde } from './frescor'
 import type { NomeDoIcone } from './icones'
+import { LinhaDeLista } from './LinhaDeLista'
 import { umPorChave } from './ordenacao'
-import { MarcaDeExemplo } from './MarcaDeExemplo'
 import { Pilula } from './Pilula'
 import { TracoFantasma } from './Silhueta'
 import { Superficie } from './Superficie'
@@ -69,7 +69,7 @@ function ListaFantasma() {
 }
 
 const ICONE: Record<Gravidade, NomeDoIcone> = { critica: 'critico', atencao: 'atencao', informativa: 'info' }
-const PALAVRA: Record<Gravidade, string> = { critica: 'crítico', atencao: 'atenção', informativa: 'aviso' }
+const PALAVRA: Record<Gravidade, string> = { critica: 'crítico', atencao: 'atenção', informativa: 'informativo' }
 const ORDEM: Gravidade[] = ['critica', 'atencao', 'informativa']
 
 /** "Precisa da sua atenção": no máximo 7 itens, um por causa. */
@@ -87,19 +87,14 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
 
   return (
     <Superficie como="section" aria-label={TITULO_DA_ATENCAO} className={`flex flex-col gap-3 ${className}`.trim()}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <ChipDeIcone icone="sino" tamanho="medio" />
-          <h2 className="text-titulo font-semibold">{TITULO_DA_ATENCAO}</h2>
-          {deExemplo && <MarcaDeExemplo />}
-        </div>
+      <CabecalhoDeBloco icone="sino" titulo={TITULO_DA_ATENCAO} deExemplo={deExemplo}>
         {reservado && vazio && <EstadoVazio tipo={vazio} tamanho="marca" />}
         {vazio === null && unicos.length > 0 && pior && (
           <p data-contagem className={`text-corpo font-semibold ${TEXTO_DO_TOM[TOM_DA_GRAVIDADE[pior]]}`}>
             <span className="numero">{unicos.length}</span> {unicos.length === 1 ? 'precisa de ação' : 'precisam de ação'}
           </p>
         )}
-      </div>
+      </CabecalhoDeBloco>
 
       {semAtualizacaoDesde && <AvisoDeFrescor>{naoAtualizado(semAtualizacaoDesde)}</AvisoDeFrescor>}
       {parada && avaliadoEm && <AvisoDeFrescor>{semAvaliacaoDesde(avaliadoEm)}</AvisoDeFrescor>}
@@ -128,36 +123,42 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
             {visiveis.map((item) => {
               const tom = TOM_DA_GRAVIDADE[item.gravidade]
               return (
-                <li key={item.id} data-causa={item.causa} className="linha-de-lista flex min-h-11 items-center gap-3 py-1 pl-1 pr-4">
-                  <span
-                    aria-hidden="true"
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-pilula ${CLASSE_DO_TOM[tom]}`}
-                  >
-                    <Icone nome={ICONE[item.gravidade]} />
-                  </span>
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <p className="text-corpo font-medium leading-tight">{item.titulo}</p>
-                    <p className={`mt-1 text-legenda leading-tight ${TEXTO_DO_TOM[tom]}`}>
-                      <span className="font-semibold">{PALAVRA[item.gravidade]}</span> · {item.detalhe}
-                      {item.desde && <span> · {haQuantoTempo(item.desde, agora)}</span>}
-                    </p>
-                  </div>
-                  <Pilula tom="neutro" className="hidden lg:inline-flex">
-                    {item.area}
-                  </Pilula>
-                  {item.referenciaAbrir && /^https?:\/\//i.test(item.referenciaAbrir) && (
-                    <a
-                      href={item.referenciaAbrir}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="botao-leve min-h-10 shrink-0 px-3 text-legenda"
+                <LinhaDeLista
+                  key={item.id}
+                  data-causa={item.causa}
+                  marca={
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-pilula ${CLASSE_DO_TOM[tom]}`}
                     >
-                      abrir no sistema dono
-                      <Icone nome="abrir-fora" tamanho={16} />
-                      <span className="sr-only">: {item.titulo} (abre em outra aba)</span>
-                    </a>
-                  )}
-                </li>
+                      <Icone nome={ICONE[item.gravidade]} tamanho={16} />
+                    </span>
+                  }
+                  acao={
+                    <>
+                      <Pilula tom="neutro" className="hidden 2xl:inline-flex">
+                        {item.area}
+                      </Pilula>
+                      {item.referenciaAbrir && /^https?:\/\//i.test(item.referenciaAbrir) && (
+                        <a href={item.referenciaAbrir} target="_blank" rel="noopener noreferrer" className="botao-leve shrink-0 px-3 text-legenda">
+                          Abrir no sistema de origem
+                          <Icone nome="abrir-fora" tamanho={16} />
+                          <span className="sr-only">: {item.titulo} (abre em outra aba)</span>
+                        </a>
+                      )}
+                    </>
+                  }
+                >
+                  <p title={item.titulo} className="line-clamp-2 text-corpo font-medium leading-tight">
+                    {item.titulo}
+                  </p>
+                  <p className={`mt-1 text-legenda leading-tight ${TEXTO_DO_TOM[tom]}`}>
+                    <span className="font-semibold">{PALAVRA[item.gravidade]}</span>
+                    {/* Sem largura para a pílula da área, ela vem escrita aqui. */}
+                    <span className="2xl:hidden"> · {item.area}</span> · {item.detalhe}
+                    {item.desde && <span> · {haQuantoTempo(item.desde, agora)}</span>}
+                  </p>
+                </LinhaDeLista>
               )
             })}
           </ul>
@@ -174,7 +175,7 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
                   onClick={aoVerAlertas}
                   className="inline-flex min-h-10 items-center gap-1 rounded-controle px-2 font-semibold text-destaque-texto underline-offset-2 hover:underline"
                 >
-                  ver alertas
+                  Ver alertas
                   <Icone nome="direita" tamanho={16} />
                 </button>
               )}

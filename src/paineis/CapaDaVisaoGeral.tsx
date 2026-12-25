@@ -6,6 +6,7 @@ import { corDoPainel, situacaoDoSemaforo, useSemaforo } from '../dados/useSemafo
 import { Link } from 'react-router-dom'
 import { AvisoDeFrescor } from '../design/AvisoDeFrescor'
 import { BarraDeMeta } from '../design/BarraDeMeta'
+import { CabecalhoDeBloco } from '../design/CabecalhoDeBloco'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
 import { EstadoVazio } from '../design/EstadoVazio'
@@ -13,7 +14,6 @@ import { naoAtualizado, recalculoParado, SEM_RECALCULO_REGISTRADO, semRecalculoD
 import { Icone } from '../design/Icone'
 import type { NomeDoIcone } from '../design/icones'
 import { iconeDoPainel } from '../design/iconesDosPaineis'
-import { MarcaDeExemplo } from '../design/MarcaDeExemplo'
 import { Semaforo } from '../design/Semaforo'
 import { Silhueta } from '../design/Silhueta'
 import { Superficie } from '../design/Superficie'
@@ -33,20 +33,14 @@ interface Propriedades {
   estado: EstadoDoDado
 }
 
-function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; estado: EstadoDoDado; deExemplo: boolean; aviso?: string | null }) {
+/** Cabeçalho de bloco da capa: o estado da leitura e o aviso de cor velha ficam à direita. */
+function TopoDoBloco(props: { id: string; icone: NomeDoIcone; titulo: string; estado: EstadoDoDado; deExemplo: boolean; aviso?: string | null }) {
   const vazio = vazioDoEstado(props.estado)
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-3">
-        <ChipDeIcone icone={props.icone} tamanho="medio" />
-        <h2 id={props.id} className="text-titulo font-semibold">
-          {props.titulo}
-        </h2>
-        {props.deExemplo && <MarcaDeExemplo />}
-      </div>
+    <CabecalhoDeBloco id={props.id} icone={props.icone} titulo={props.titulo} deExemplo={props.deExemplo}>
       {!props.deExemplo && vazio && <EstadoVazio tipo={vazio} tamanho="marca" />}
       {props.aviso && <AvisoDeFrescor>{props.aviso}</AvisoDeFrescor>}
-    </div>
+    </CabecalhoDeBloco>
   )
 }
 
@@ -80,7 +74,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
     <div data-capa className="contents">
       <div className="grade-3">
         <Superficie como="section" aria-labelledby="capa-mes" className="flex flex-col gap-4">
-          <Cabecalho id="capa-mes" icone="dinheiro" titulo={TITULO_DO_MES} estado={estado} deExemplo={exemplo !== null} />
+          <TopoDoBloco id="capa-mes" icone="dinheiro" titulo={TITULO_DO_MES} estado={estado} deExemplo={exemplo !== null} />
           <BarraDeMeta
             rotulo={TITULO_DO_MES}
             forma="rosca"
@@ -106,7 +100,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
         </Superficie>
 
         <Superficie como="section" aria-labelledby="capa-areas" className="flex flex-col gap-3 [container-type:inline-size]">
-          <Cabecalho
+          <TopoDoBloco
             id="capa-areas"
             icone="visao-geral"
             titulo={TITULO_DAS_AREAS}
@@ -114,20 +108,22 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
             deExemplo={exemplo !== null}
             aviso={ultimaBoa ? naoAtualizado(ultimaBoa) : semRecalculo}
           />
-          <ul data-areas className="grid flex-1 grid-cols-2 gap-2 [@container(min-width:420px)]:grid-cols-3">
+          <ul data-areas className="grid flex-1 grid-cols-1 gap-2 [@container(min-width:280px)]:grid-cols-2 [@container(min-width:420px)]:grid-cols-3">
             {areas.map((area) => (
               <li key={area.slug} className="flex">
                 <Link
                   to={`/painel/${area.slug}${recorteNaUrl(area.n)}`}
                   data-area={area.slug}
-                  className="linha-de-lista group flex min-h-[5.25rem] flex-1 flex-col justify-between gap-3 p-3 hover:bg-realce"
+                  className="linha-de-lista group flex min-h-20 flex-1 flex-col justify-between gap-3 p-3 hover:bg-realce"
                 >
                   <span className="flex items-center justify-between gap-2">
-                    <ChipDeIcone icone={iconeDoPainel(area.slug)} tamanho="medio" />
+                    <ChipDeIcone icone={iconeDoPainel(area.slug)} tamanho="pequeno" />
                     <Semaforo cor={exemplo ? exemplo.semaforoDeExemplo(area.slug) : corDoPainel(semaforo.dados.cores, area.n, empresa)?.cor} />
                   </span>
                   <span className="flex items-center justify-between gap-1 px-1 text-corpo font-medium leading-tight">
-                    <span className="min-w-0 truncate">{area.nome}</span>
+                    <span title={area.nome} className="min-w-0 truncate">
+                      {area.nome}
+                    </span>
                     <span className="shrink-0 text-suave group-hover:text-destaque-texto">
                       <Icone nome="direita" tamanho={16} />
                     </span>
@@ -145,7 +141,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
 
       {etapas.length > 0 && (
         <Superficie como="section" aria-labelledby="capa-jornada" className="flex flex-col gap-4">
-          <Cabecalho id="capa-jornada" icone="jornada" titulo={TITULO_DA_JORNADA} estado={estado} deExemplo={exemplo !== null} />
+          <TopoDoBloco id="capa-jornada" icone="jornada" titulo={TITULO_DA_JORNADA} estado={estado} deExemplo={exemplo !== null} />
           <TrilhaDeEtapas
             rotulo={TITULO_DA_JORNADA}
             estado={efetivo}

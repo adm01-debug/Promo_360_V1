@@ -1,10 +1,14 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { supabase } from '../dados/cliente'
 import { mensagemDeErroDeAcesso } from './acesso'
 import { useAcesso } from './contexto'
-import { Marca } from '../casca/Marca'
-import { Aviso, CampoDeCodigo } from './PecasDaEntrada'
+import { Aviso } from '../design/Aviso'
+import { Campo } from '../design/Campo'
+import { LinkDeTexto } from '../design/LinkDeTexto'
+import { SENHA_SALVA } from './avisos'
+import { CartaoDeEntrada } from './CartaoDeEntrada'
+import { CampoDeCodigo } from './PecasDaEntrada'
 import { PedidoDeLink } from './PedidoDeLink'
 
 function FormularioDeLogin({
@@ -18,12 +22,20 @@ function FormularioDeLogin({
 }) {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
+  const [tentou, setTentou] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
 
-  async function entrar(evento: FormEvent) {
+  async function entrar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (!supabase) return
+    setTentou(true)
+    if (!email.trim() || !senha) {
+      // O foco vai para o primeiro campo que falta.
+      const campo = evento.currentTarget.elements.namedItem(email.trim() ? 'senha' : 'email')
+      if (campo instanceof HTMLInputElement) campo.focus()
+      return
+    }
     setEnviando(true)
     setErro(null)
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha })
@@ -32,39 +44,37 @@ function FormularioDeLogin({
   }
 
   return (
-    <form onSubmit={entrar} className="flex flex-col gap-4">
+    <form onSubmit={entrar} noValidate className="flex flex-col gap-4">
       {acessoEncerrado && <Aviso>Seu acesso foi encerrado. Procure o Departamento Pessoal.</Aviso>}
       {sessaoExpirada && !acessoEncerrado && <Aviso tom="neutro">Sua sessão terminou. Entre de novo.</Aviso>}
-      <label className="flex flex-col gap-1 text-corpo font-medium">
-        E-mail
-        <input
-          className="campo"
-          type="email"
-          autoComplete="username"
-          required
-          autoFocus
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-corpo font-medium">
-        Senha
-        <input
-          className="campo"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={senha}
-          onChange={(e) => setSenha(e.target.value)}
-        />
-      </label>
+      <Campo
+        rotulo="E-mail"
+        name="email"
+        type="email"
+        autoComplete="username"
+        required
+        autoFocus
+        valor={email}
+        aoMudar={setEmail}
+        erro={tentou && !email.trim() ? 'Informe o e-mail.' : null}
+      />
+      <Campo
+        rotulo="Senha"
+        name="senha"
+        type="password"
+        autoComplete="current-password"
+        required
+        valor={senha}
+        aoMudar={setSenha}
+        erro={tentou && !senha ? 'Informe a senha.' : null}
+      />
       {erro && <Aviso>{erro}</Aviso>}
       <button className="botao" type="submit" disabled={enviando}>
         {enviando ? 'Entrando…' : 'Entrar'}
       </button>
-      <button type="button" className="self-start text-legenda font-semibold text-texto underline" onClick={aoPedirLink}>
+      <LinkDeTexto aoClicar={aoPedirLink} className="self-start">
         Esqueci a senha / primeiro acesso
-      </button>
+      </LinkDeTexto>
       <p className="text-legenda text-suave">
         O acesso é criado pelo Departamento Pessoal. Aqui não há cadastro de conta.
       </p>
@@ -105,9 +115,9 @@ function ConfirmacaoDoFator() {
       <button className="botao" type="submit" disabled={enviando || codigo.length !== 6}>
         {enviando ? 'Conferindo…' : 'Confirmar'}
       </button>
-      <Link to="/entrar/perdi-o-autenticador" className="text-legenda font-semibold text-texto underline">
+      <LinkDeTexto para="/entrar/perdi-o-autenticador" className="self-start">
         Perdi o autenticador
-      </Link>
+      </LinkDeTexto>
     </form>
   )
 }
@@ -198,6 +208,7 @@ export function Entrar() {
   const { etapa, usuario, sessaoExpirada, acessoEncerrado = false, erro, sair, conferirDeNovo } = useAcesso()
   const local = useLocation()
   const [pedindoLink, setPedindoLink] = useState(false)
+  const senhaSalva = (local.state as { aviso?: string } | null)?.aviso === SENHA_SALVA
 
   if (etapa === 'autenticado') {
     const destino = (local.state as { de?: string } | null)?.de
@@ -207,10 +218,7 @@ export function Entrar() {
   let conteudo: ReactNode
   if (!supabase) {
     conteudo = (
-      <Aviso>
-        Ambiente não configurado: faltam VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY (veja o
-        arquivo .env.example).
-      </Aviso>
+      <Aviso>O sistema ainda não foi configurado. Avise o desenvolvedor.</Aviso>
     )
   } else if (etapa === 'carregando') {
     conteudo = <Aviso tom="neutro">Conferindo o acesso…</Aviso>
@@ -239,23 +247,22 @@ export function Entrar() {
   const comSessao = etapa !== 'sem_sessao' && etapa !== 'carregando' && usuario !== null
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <section className="cartao flex w-full max-w-sm flex-col gap-6 p-7">
-        <header className="flex flex-col gap-3">
-          <Marca />
-          <p className="text-corpo text-suave">Painel de gestão da diretoria</p>
-        </header>
-        {erro && <Aviso>{erro}</Aviso>}
-        {conteudo}
-        {comSessao && (
-          <p className="text-legenda text-suave">
-            Entrando como {usuario.email}.{' '}
-            <button type="button" className="font-semibold text-texto underline" onClick={() => void sair()}>
-              Sair
-            </button>
-          </p>
-        )}
-      </section>
-    </main>
+    <CartaoDeEntrada titulo="Entrar" apoio="Painel de gestão da diretoria">
+      {senhaSalva && (
+        <Aviso tom="sucesso">
+          {etapa === 'confirmar_fator' || etapa === 'cadastrar_fator'
+            ? 'Senha salva. Falta só a segunda etapa.'
+            : 'Senha salva. Entre com a nova senha.'}
+        </Aviso>
+      )}
+      {erro && <Aviso>{erro}</Aviso>}
+      {conteudo}
+      {comSessao && (
+        <p className="flex flex-wrap items-center gap-x-2 text-legenda text-suave">
+          Entrando como {usuario.email}.
+          <LinkDeTexto aoClicar={() => void sair()}>Sair</LinkDeTexto>
+        </p>
+      )}
+    </CartaoDeEntrada>
   )
 }

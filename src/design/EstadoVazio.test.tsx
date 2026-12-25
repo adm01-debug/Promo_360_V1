@@ -52,7 +52,7 @@ describe('EstadoVazio', () => {
     const aoAcionar = vi.fn()
     render(<EstadoVazio tipo="erro" acao={{ aoAcionar }} />)
     expect(screen.getByRole('alert').textContent).toContain('não foi possível carregar')
-    fireEvent.click(screen.getByRole('button', { name: 'tentar de novo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect(aoAcionar).toHaveBeenCalledTimes(1)
   })
 

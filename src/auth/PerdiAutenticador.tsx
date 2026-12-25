@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { pedirTrocaDoAutenticador } from '../dados/trocaDeAutenticador'
+import { Aviso } from '../design/Aviso'
+import { LinkDeTexto } from '../design/LinkDeTexto'
+import { CartaoDeEntrada } from './CartaoDeEntrada'
 import { useAcesso } from './contexto'
 
 type Situacao = 'parado' | 'enviando' | 'registrado' | 'erro'
@@ -27,9 +29,8 @@ export function PerdiAutenticador() {
   const entrouComASenha = etapa === 'confirmar_fator' || etapa === 'cadastrar_fator'
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <section className="cartao flex w-full max-w-sm flex-col gap-4 p-7 text-corpo">
-        <h1 className="text-subtitulo font-semibold">Perdi o autenticador</h1>
+    <CartaoDeEntrada titulo="Perdi o autenticador">
+      <div className="flex flex-col gap-4 text-corpo">
         {etapa === 'carregando' ? (
           <p role="status" className="text-suave">
             Conferindo o acesso…
@@ -39,7 +40,7 @@ export function PerdiAutenticador() {
             Para pedir a troca, entre primeiro com o seu e-mail e a sua senha. O pedido aparece na etapa do código.
           </p>
         ) : situacao === 'registrado' ? (
-          <p role="status">Pedido registrado. Procure o dono ou o desenvolvedor para confirmar que é você.</p>
+          <Aviso tom="sucesso">Pedido registrado. Procure o dono ou o desenvolvedor para confirmar que é você.</Aviso>
         ) : (
           <>
             <p className="text-suave">
@@ -48,17 +49,17 @@ export function PerdiAutenticador() {
               autenticador novo.
             </p>
             {situacao === 'erro' && (
-              <p role="alert">Não foi possível registrar o pedido. Confira a internet e tente de novo.</p>
+              <Aviso>Não foi possível registrar o pedido. Confira a internet e tente de novo.</Aviso>
             )}
             <button className="botao" type="button" onClick={() => void pedir()} disabled={situacao === 'enviando'}>
               {situacao === 'enviando' ? 'Registrando…' : situacao === 'erro' ? 'Tentar de novo' : 'Registrar o pedido de troca'}
             </button>
           </>
         )}
-        <Link to="/entrar" className="text-legenda font-semibold text-texto underline">
+        <LinkDeTexto para="/entrar" className="self-start">
           Voltar para a entrada
-        </Link>
-      </section>
-    </main>
+        </LinkDeTexto>
+      </div>
+    </CartaoDeEntrada>
   )
 }

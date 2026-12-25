@@ -13,7 +13,7 @@ import {
 } from '../dados/useComparacao'
 import { useOpcoes, type Opcao } from '../dados/useFiltros'
 import { PERIODO_DO_MOTOR, type Recorte } from '../dados/useRecorte'
-import { ChipDeIcone } from '../design/ChipDeIcone'
+import { CabecalhoDeBloco } from '../design/CabecalhoDeBloco'
 import { ComparacaoLadoALado } from '../design/ComparacaoLadoALado'
 import { EstadoVazio } from '../design/EstadoVazio'
 import type { NomeDoIcone } from '../design/icones'
@@ -57,15 +57,7 @@ function Bloco({ titulo, nota, icone, children }: { titulo: string; nota: string
   const id = useId()
   return (
     <Superficie como="section" aria-labelledby={id} className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <ChipDeIcone icone={icone} tamanho="medio" />
-        <div className="flex min-w-0 flex-col">
-          <h2 id={id} className="text-titulo font-semibold">
-            {titulo}
-          </h2>
-          <p className="text-legenda text-suave">{nota}</p>
-        </div>
-      </div>
+      <CabecalhoDeBloco id={id} icone={icone} titulo={titulo} nota={nota} />
       {children}
     </Superficie>
   )
@@ -95,7 +87,7 @@ export function Comparar({ painel, recorte, pessoas, comparar = compararPessoas 
             {pessoas.map((p) => {
               const marcada = escolhidas.includes(p.chave)
               return (
-                <label key={p.chave} className="flex min-h-9 items-center gap-2 text-corpo">
+                <label key={p.chave} className="flex min-h-controle-p items-center gap-2 text-corpo">
                   <input
                     type="checkbox"
                     checked={marcada}
@@ -103,7 +95,9 @@ export function Comparar({ painel, recorte, pessoas, comparar = compararPessoas 
                     onChange={() => setEscolhidas((atual) => (marcada ? atual.filter((c) => c !== p.chave) : [...atual, p.chave]))}
                     className="h-4 w-4 accent-[rgb(var(--destaque))]"
                   />
-                  <span className="min-w-0 truncate">{p.rotulo}</span>
+                  <span title={p.rotulo} className="min-w-0 truncate">
+                    {p.rotulo}
+                  </span>
                 </label>
               )
             })}
@@ -164,7 +158,7 @@ export function Dia({ recorte, pessoas, ler = lerLinhaDoDia }: { recorte: Recort
 
   if (pessoas.length === 0) return <p className="text-corpo text-cinza-texto">{SEM_NOMES_PARA_O_DIA}</p>
   const nome = pessoas.find((p) => p.chave === pessoa)?.rotulo
-  const campo = 'h-10 rounded-controle border border-borda-controle bg-superficie px-3 text-corpo text-texto'
+  const campo = 'campo min-h-controle-m w-auto'
 
   return (
     <>

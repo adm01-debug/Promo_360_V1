@@ -109,7 +109,7 @@ describe('molde único nos 13 painéis', () => {
     const { container } = abrir('/painel/financeiro')
     expect(screen.getByText('você não tem acesso a este conteúdo')).toBeTruthy()
     expect(container.querySelector('[data-vazio="sem-permissao"]')).toBeTruthy()
-    expect(screen.queryByRole('heading', { level: 1 })).toBeNull()
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('você não tem acesso a este conteúdo')
     expect(container.querySelector('[data-painel]')).toBeNull()
     expect(container.querySelector('main')?.textContent).not.toContain('Financeiro')
   })
@@ -127,16 +127,16 @@ describe('MoldeDePainel', () => {
     const { container } = molde(ficha)
     expect(ficha.entrada.length).toBeGreaterThan(5)
     expect(container.querySelectorAll('[data-cartao-numero]')).toHaveLength(5)
-    const verTodos = screen.getByRole('button', { name: `ver todos os ${ficha.entrada.length} números` })
+    const verTodos = screen.getByRole('button', { name: `Ver todos os ${ficha.entrada.length} números` })
     expect(verTodos.getAttribute('aria-expanded')).toBe('false')
     ativarPeloTeclado(verTodos, 'Enter')
     expect(container.querySelectorAll('[data-cartao-numero]')).toHaveLength(ficha.entrada.length)
-    expect(screen.getByRole('button', { name: 'mostrar só os cinco primeiros' }).getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByRole('button', { name: 'Mostrar só os cinco primeiros' }).getAttribute('aria-expanded')).toBe('true')
   })
 
   it('ficha com cinco números ou menos não tem "ver todos"', () => {
     molde(fichaDe(5))
-    expect(screen.queryByRole('button', { name: /ver todos/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Ver todos/ })).toBeNull()
   })
 
   it('as famílias começam fechadas e abrem a tabela, com a meta em branco em cada linha', () => {
@@ -148,7 +148,7 @@ describe('MoldeDePainel', () => {
     fireEvent.click(botao)
     const tabela = screen.getByRole('table', { name: familia.pergunta })
     expect(within(tabela).getAllByRole('row')).toHaveLength(familia.indicadores.length + 1)
-    expect(within(tabela).getAllByText('[SUA META]')).toHaveLength(familia.indicadores.length)
+    expect(within(tabela).getAllByText('meta a definir')).toHaveLength(familia.indicadores.length)
     expect(tabela.textContent).not.toMatch(/\b0\b/)
   })
 
@@ -158,9 +158,12 @@ describe('MoldeDePainel', () => {
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${numero.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`) }))
     const gaveta = screen.getByRole('dialog', { name: numero.nome })
     expect(within(gaveta).getByText(numero.o_que_e)).toBeTruthy()
-    expect(within(gaveta).getByText(/P07\.E\.01/)).toBeTruthy()
-    expect(within(gaveta).getByText('[SUA META]')).toBeTruthy()
-    expect(within(gaveta).getByText(/fonte ainda não ligada/)).toBeTruthy()
+    // O código fica no fim da gaveta, não no subtítulo.
+    expect(within(gaveta).getByText('Código no catálogo: P07.E.01')).toBeTruthy()
+    expect(gaveta.querySelector('header')?.textContent).not.toMatch(/P\d\d\./)
+    expect(gaveta.tabIndex).toBe(-1)
+    expect(within(gaveta).getByText('meta a definir')).toBeTruthy()
+    expect(within(gaveta).getByText(/fonte: aguardando implantação/)).toBeTruthy()
     fireEvent.keyDown(gaveta, { key: 'Escape' })
     expect(screen.queryByRole('dialog')).toBeNull()
   })

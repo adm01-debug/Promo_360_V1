@@ -1,6 +1,7 @@
 // Etapa 230: quem recebe cada aviso e por qual canal. Telefone e e-mail não ficam aqui: o Zapp resolve pela pessoa.
 import { useState } from 'react'
 import { gravarAdministracao, useAdmin, type LinhasDaAdministracao } from '../dados/useAdmin'
+import { Superficie } from '../design/Superficie'
 import { Pilula } from '../design/Pilula'
 import { inteiroOpcional } from './campos'
 import { Cabecalho, Conteudo, Escolha, Formulario, SeletorDePainel, Texto } from './comum'
@@ -172,7 +173,7 @@ function SetoresDosPapeis({ aoMudar }: { aoMudar: () => void }) {
   const papeis = useAdmin('administracao_papeis', {})
   const [aberto, setAberto] = useState<Papel | null>(null)
   return (
-    <section className="cartao flex flex-col gap-2 p-5">
+    <Superficie como="section" className="flex flex-col gap-2">
       <h3 className="text-subtitulo font-semibold">Quem é o RH e quem é a TI</h3>
       <p className="text-corpo text-suave">Escolha o setor uma vez. O aviso vai para quem coordena esse setor no Departamento Pessoal.</p>
       <Conteudo leitura={papeis}>
@@ -207,7 +208,7 @@ function SetoresDosPapeis({ aoMudar }: { aoMudar: () => void }) {
           aoFechar={() => setAberto(null)}
         />
       )}
-    </section>
+    </Superficie>
   )
 }
 
@@ -255,7 +256,7 @@ export function Destinatarios() {
           const itens = destinatarios.dados.filter((d) => d.grupo === g.grupo)
           const semDono = !itens.some((d) => d.ativo && d.resolvido)
           return (
-            <section key={g.grupo} data-grupo={g.grupo} className="cartao flex flex-col gap-2 p-5">
+            <Superficie como="section" key={g.grupo} data-grupo={g.grupo} className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-col gap-1">
                   <h3 className="text-subtitulo font-semibold">{nomeDoGrupo(g.grupo)}</h3>
@@ -279,10 +280,10 @@ export function Destinatarios() {
                 </div>
               </div>
               <Lista itens={itens} aoEditar={editar} />
-            </section>
+            </Superficie>
           )
         })}
-        <section className="cartao flex flex-col gap-2 p-5">
+        <Superficie como="section" className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-subtitulo font-semibold">Regras com destinatário próprio</h3>
             <button type="button" className="botao-leve" onClick={() => setAberto({ alvo: null, atual: null })}>
@@ -299,7 +300,7 @@ export function Destinatarios() {
               </div>
             )
           })}
-        </section>
+        </Superficie>
       </Conteudo>
       {aberto && <Editar {...aberto} aoGravado={destinatarios.recarregar} aoFechar={() => setAberto(null)} />}
     </section>

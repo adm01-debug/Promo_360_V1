@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useAcesso } from '../auth/contexto'
 import { gravarAdministracao, useAdmin, type LimiteDaRegra, type LinhasDaAdministracao } from '../dados/useAdmin'
+import { Superficie } from '../design/Superficie'
 import { dia } from '../design/formato'
 import { Pilula } from '../design/Pilula'
 import { acerto, comUnidade, exigirNumero, numeroNaTela } from './campos'
@@ -91,7 +92,7 @@ export function Alertas() {
       <Conteudo leitura={leitura} vazio="nenhuma regra neste painel">
         <ul className="flex flex-col gap-3">
           {leitura.dados.map((r) => (
-            <li key={r.codigo} data-regra={r.codigo} className="cartao flex flex-col gap-3 p-5">
+            <Superficie como="li" key={r.codigo} data-regra={r.codigo} className="flex flex-col gap-3">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 max-w-leitura flex-1 basis-72 flex-col gap-1">
                   <h3 className="text-corpo font-semibold">{r.nome}</h3>
@@ -131,7 +132,7 @@ export function Alertas() {
                     ))}
                 </div>
               )}
-            </li>
+            </Superficie>
           ))}
         </ul>
       </Conteudo>

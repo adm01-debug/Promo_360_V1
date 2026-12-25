@@ -6,20 +6,21 @@ import { podeVerPainel } from '../auth/permissoes'
 import { temBanco } from '../dados/leituraDoMotor'
 import { useSaudeFontes } from '../dados/useSaudeFontes'
 import { AvisoDeFrescor } from '../design/AvisoDeFrescor'
+import { CabecalhoDeBloco } from '../design/CabecalhoDeBloco'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
 import { EstadoVazio } from '../design/EstadoVazio'
-import { formatar, haQuantoTempo, partesDoValor } from '../design/formato'
+import { formatar, haQuantoTempo } from '../design/formato'
 import { avaliacaoParada, naoAtualizado, semAvaliacaoDesde } from '../design/frescor'
 import { Icone } from '../design/Icone'
-import type { NomeDoIcone } from '../design/icones'
-import { MarcaDeExemplo } from '../design/MarcaDeExemplo'
+import { LinhaDeLista } from '../design/LinhaDeLista'
 import { Pilula } from '../design/Pilula'
 import { SeletorEmPilulas } from '../design/SeletorEmPilulas'
 import { Semaforo } from '../design/Semaforo'
 import { Silhueta, TracoFantasma } from '../design/Silhueta'
 import { Superficie } from '../design/Superficie'
 import { Tendencia } from '../design/Tendencia'
+import { ValorComUnidade } from '../design/ValorComUnidade'
 import { FONTE_NAO_LIGADA, LUGAR_RESERVADO, vazioDoEstado } from '../design/textosDeEstado'
 import { useExemplo } from '../exemplo/contexto'
 import { codigoDaEntrada } from './codigos'
@@ -44,18 +45,6 @@ import {
   TITULO_DOS_ALERTAS_DO_PAINEL,
   VER_AS_REGRAS,
 } from './textos'
-
-function Titulo(props: { id: string; icone: NomeDoIcone; children: string; deExemplo?: boolean }) {
-  return (
-    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-      <ChipDeIcone icone={props.icone} tamanho="medio" />
-      <h2 id={props.id} className="text-titulo font-semibold">
-        {props.children}
-      </h2>
-      {props.deExemplo && <MarcaDeExemplo />}
-    </div>
-  )
-}
 
 const MAXIMO_DE_ALERTAS = 4
 
@@ -84,12 +73,9 @@ export function AlertasDoPainel({
   const id = `alertas-do-painel-${ficha.n}`
   return (
     <Superficie como="section" aria-labelledby={id} data-alertas-do-painel className={`flex flex-col gap-3 ${className}`.trim()}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Titulo id={id} icone="sino">
-          {TITULO_DOS_ALERTAS_DO_PAINEL}
-        </Titulo>
+      <CabecalhoDeBloco id={id} icone="sino" titulo={TITULO_DOS_ALERTAS_DO_PAINEL}>
         {alertas.length > 0 && <Pilula tom="neutro">{contagemDeAlertas(alertas.length)}</Pilula>}
-      </div>
+      </CabecalhoDeBloco>
       {alertas.length === 0 ? (
         <p className="text-corpo text-suave">{SEM_ALERTA_PREVISTO}</p>
       ) : (
@@ -99,22 +85,21 @@ export function AlertasDoPainel({
           {parada && avaliadoEm && <AvisoDeFrescor>{semAvaliacaoDesde(avaliadoEm)}</AvisoDeFrescor>}
           <ul className="flex flex-col gap-2">
             {alertas.slice(0, MAXIMO_DE_ALERTAS).map((alerta) => (
-              <li key={alerta.nome} className="linha-de-lista flex min-h-11 items-center gap-3 py-1 pl-1 pr-4">
-                <ChipDeIcone icone="sino" tamanho="medio" tom="neutro" />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-corpo font-medium leading-tight" title={alerta.nome}>
-                    {alerta.nome}
-                  </span>
-                  <span className="mt-1 truncate text-legenda leading-tight text-suave">chega: {alerta.quando}</span>
+              <LinhaDeLista key={alerta.nome} marca={<ChipDeIcone icone="sino" tamanho="pequeno" tom="neutro" />}>
+                <span className="truncate text-corpo font-medium leading-tight" title={alerta.nome}>
+                  {alerta.nome}
                 </span>
-              </li>
+                <span className="mt-1 truncate text-legenda leading-tight text-suave" title={alerta.quando}>
+                  Chega: {alerta.quando}
+                </span>
+              </LinhaDeLista>
             ))}
           </ul>
           <p className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-borda pt-3 text-legenda text-suave">
             <span data-alertas-ativos={ativos ?? undefined}>{ativos !== null && ativos > 0 ? alertasAtivosAgora(ativos) : semFrescor ? '' : NENHUM_ALERTA_ATIVO}</span>
             <a
               href={`#alertas-${ficha.n}`}
-              className="inline-flex min-h-10 items-center gap-1 rounded-controle font-semibold text-destaque-texto underline-offset-2 hover:underline"
+              className="inline-flex min-h-controle-m items-center gap-1 rounded-controle font-semibold text-destaque-texto underline-offset-2 hover:underline"
             >
               {VER_AS_REGRAS}
               <Icone nome="direita" tamanho={16} />
@@ -140,22 +125,11 @@ export function CartaoDeTendencia({ ficha, estado, className = '' }: { ficha: Fi
 
   return (
     <Superficie como="section" aria-labelledby={id} data-tendencia-do-painel className={`flex flex-col ${className}`.trim()}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Titulo id={id} icone="tendencia" deExemplo={exemplo !== null}>
-          {TITULO_DA_TENDENCIA}
-        </Titulo>
+      <CabecalhoDeBloco id={id} icone="tendencia" titulo={TITULO_DA_TENDENCIA} deExemplo={exemplo !== null}>
         <SeletorEmPilulas rotulo="Janela da tendência" opcoes={JANELAS_DA_TENDENCIA} valor={janela} aoMudar={setJanela} />
-      </div>
+      </CabecalhoDeBloco>
       {numero && (
-        <p className="numero flex items-baseline gap-1 pt-3 text-numero-grande font-semibold">
-          {partesDoValor(formatar(numero.valor, numero.formato)).prefixo && (
-            <span className="text-subtitulo font-normal text-suave">{partesDoValor(formatar(numero.valor, numero.formato)).prefixo}</span>
-          )}
-          {partesDoValor(formatar(numero.valor, numero.formato)).numero}
-          {partesDoValor(formatar(numero.valor, numero.formato)).unidade && (
-            <span className="text-subtitulo font-normal text-suave">{partesDoValor(formatar(numero.valor, numero.formato)).unidade}</span>
-          )}
-        </p>
+        <ValorComUnidade texto={formatar(numero.valor, numero.formato)} className="pt-3" />
       )}
       {principal && (
         <p className="line-clamp-2 pt-2 text-legenda text-suave" title={principal.nome}>
@@ -224,39 +198,45 @@ export function SaudeDasFontes({
 
   return (
     <Superficie como="section" aria-labelledby={id} data-saude-das-fontes className={`flex flex-col gap-3 ${className}`.trim()}>
-      <Titulo id={id} icone="pulso" deExemplo={exemplo !== null}>
-        {TITULO_DAS_FONTES}
-      </Titulo>
+      <CabecalhoDeBloco id={id} icone="pulso" titulo={TITULO_DAS_FONTES} deExemplo={exemplo !== null} />
       {podeVer && saude.situacao === 'erro' && !saude.lidoEm && <EstadoVazio tipo="erro" tamanho="marca" />}
       {podeVer && saude.situacao === 'erro' && saude.lidoEm && <AvisoDeFrescor>{naoAtualizado(saude.lidoEm)}</AvisoDeFrescor>}
-      <ul className="flex flex-col gap-2">
+      {/* A lista divide a altura livre do cartão por igual entre as linhas: não sobra bloco vazio. */}
+      <ul className="flex flex-1 flex-col gap-2">
         {visiveis.map((nome) => {
           const linha = podeVer ? situacaoDaLinha(nome, saude.fontes) : null
           return (
-            <li key={nome} className="linha-de-lista flex min-h-9 items-center gap-3 px-4 py-2">
-              {exemplo ? (
-                <Semaforo cor={exemplo.semaforoDeExemplo(`fonte:${nome}`) === 'vermelho' ? 'amarelo' : 'verde'} compacto />
-              ) : linha && linha.cor !== 'cinza' ? (
-                <Semaforo cor={linha.cor} rotulo={linha.texto} compacto />
-              ) : (
-                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-pilula border border-dashed border-borda-controle" />
-              )}
-              <span className="min-w-0 flex-1 truncate text-corpo font-medium leading-tight" title={nome}>
+            <LinhaDeLista
+              key={nome}
+              className="flex-1"
+              marca={
+                exemplo ? (
+                  <Semaforo cor={exemplo.semaforoDeExemplo(`fonte:${nome}`) === 'vermelho' ? 'amarelo' : 'verde'} compacto />
+                ) : linha && linha.cor !== 'cinza' ? (
+                  <Semaforo cor={linha.cor} rotulo={linha.texto} compacto />
+                ) : (
+                  <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-pilula border border-dashed border-borda-controle" />
+                )
+              }
+              acao={
+                exemplo ? (
+                  <span className="shrink-0 text-corpo text-suave">{haQuantoTempo(exemplo.atualizacaoDeExemplo(nome))}</span>
+                ) : linha ? (
+                  <span className="shrink-0 text-corpo text-suave">{linha.texto}</span>
+                ) : (
+                  <TracoFantasma largura="3rem" />
+                )
+              }
+            >
+              <span className="truncate text-corpo font-medium leading-tight" title={nome}>
                 {nome}
               </span>
-              {exemplo ? (
-                <span className="shrink-0 text-corpo text-suave">{haQuantoTempo(exemplo.atualizacaoDeExemplo(nome))}</span>
-              ) : linha ? (
-                <span className="shrink-0 text-corpo text-suave">{linha.texto}</span>
-              ) : (
-                <TracoFantasma largura="3rem" />
-              )}
-            </li>
+            </LinhaDeLista>
           )
         })}
         {restantes > 0 && <li className="text-legenda text-suave">{maisFontes(restantes)}</li>}
       </ul>
-      <p className="mt-auto flex items-center gap-2 border-t border-borda pt-3 text-legenda text-suave">
+      <p className="flex items-center gap-2 border-t border-borda pt-3 text-legenda text-suave">
         <Icone nome="fonte" tamanho={16} />
         {contagemDeFontes(nomes.length)}
         {!exemplo && ligacao && <span>· {ligacao}</span>}

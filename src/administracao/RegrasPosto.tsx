@@ -1,8 +1,10 @@
 // Etapa 231: a regra do tempo fora por cargo e por setor, com exceção por pessoa. Turno e posto vêm do DP.
 import { useState } from 'react'
 import { gravarAdministracao, useAdmin, type LinhasDaAdministracao } from '../dados/useAdmin'
+import { Superficie } from '../design/Superficie'
 import { dia } from '../design/formato'
 import { Pilula } from '../design/Pilula'
+import { SUA_META } from '../design/textosDeEstado'
 import { escreverPausas, inteiroOpcional, lerPausas, lerZonas } from './campos'
 import { Cabecalho, Conteudo, Escolha, Formulario, Marcacoes, Texto } from './comum'
 
@@ -99,7 +101,7 @@ function Editar(props: Contexto & { regra: Regra | null; excecao: Excecao | null
       <Texto rotulo="Zonas de trabalho válidas" nota={`Separe por vírgula. Banheiro e vestiário nunca entram.${herda}`} valor={zonas} aoMudar={setZonas} />
       <Texto rotulo="Vira alerta depois de (min)" nota={ehExcecao ? herda.trim() : 'Em branco, não vira alerta.'} valor={alerta} aoMudar={setAlerta} modo="numeric" />
       <Marcacoes rotulo={`Quem vê${ehExcecao ? ' (nenhum = herda)' : ''}`} opcoes={QUEM_VE} marcadas={quemVe} aoMudar={setQuemVe} />
-      {!ehExcecao && <Texto rotulo="Mínimo de pessoas no setor" nota="Em branco: [SUA META]." valor={efetivo} aoMudar={setEfetivo} modo="numeric" />}
+      {!ehExcecao && <Texto rotulo="Mínimo de pessoas no setor" nota={`Em branco: ${SUA_META}.`} valor={efetivo} aoMudar={setEfetivo} modo="numeric" />}
       <Escolha
         rotulo='Detalhe "onde esteve"'
         nota={ondeEsteveLiberado ? undefined : 'Travado: depende das chaves jurídicas "onde esteve" e "tempo fora por pessoa", que estão desligadas.'}
@@ -147,7 +149,7 @@ export function RegrasPosto() {
     <section className="flex flex-col gap-5">
       <Cabecalho titulo="Tempo fora por cargo e por setor">Cada cargo e cada setor com a sua regra de "em posto". Sem regra, o indicador mostra "regra não cadastrada", em cinza.</Cabecalho>
 
-      <section className="cartao flex flex-col gap-2 p-5">
+      <Superficie como="section" className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-subtitulo font-semibold">Regras</h3>
           {temAlvo && (
@@ -173,9 +175,9 @@ export function RegrasPosto() {
             ))}
           </ul>
         </Conteudo>
-      </section>
+      </Superficie>
 
-      <section className="cartao flex flex-col gap-2 p-5">
+      <Superficie como="section" className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-subtitulo font-semibold">Exceções por pessoa</h3>
           {temPessoa && (
@@ -201,10 +203,10 @@ export function RegrasPosto() {
             ))}
           </ul>
         </Conteudo>
-      </section>
+      </Superficie>
 
       {setores.length > 0 && (
-        <section className="cartao flex flex-col gap-2 p-5">
+        <Superficie como="section" className="flex flex-col gap-2">
           <h3 className="text-subtitulo font-semibold">Turno de cada setor</h3>
           <p className="text-corpo text-suave">Vem do Departamento Pessoal e só muda lá.</p>
           <ul>
@@ -215,7 +217,7 @@ export function RegrasPosto() {
               </li>
             ))}
           </ul>
-        </section>
+        </Superficie>
       )}
 
       {aberto && (

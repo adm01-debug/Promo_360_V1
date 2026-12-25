@@ -125,7 +125,7 @@ export function Marcacoes(props: {
     <fieldset className="flex flex-col gap-1">
       <legend className="pb-1 text-corpo font-medium">{props.rotulo}</legend>
       {props.opcoes.map((o) => (
-        <label key={o.id} className="flex min-h-9 items-center gap-2 text-corpo">
+        <label key={o.id} className="flex min-h-controle-p items-center gap-2 text-corpo">
           <input
             type="checkbox"
             checked={props.marcadas.includes(o.id)}

@@ -93,7 +93,7 @@ export function ComparacaoLadoALado({ indicador, grupo, pessoas, media, melhor, 
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {ordenadas.map((pessoa) => (
               <li key={pessoa.id} data-pessoa={pessoa.id} className="flex flex-col gap-1 rounded-controle border border-borda bg-relevo p-4">
-                <p className="truncate text-corpo font-medium">{pessoa.nome}</p>
+                <p title={pessoa.nome} className="truncate text-corpo font-medium">{pessoa.nome}</p>
                 {pessoa.valor === null ? (
                   <p className="text-titulo font-semibold text-cinza-texto">{SEM_DADO}</p>
                 ) : (

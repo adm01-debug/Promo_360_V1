@@ -10,24 +10,38 @@ Referência: `docs/design/REFERENCIA-VISUAL.md` (Kinora, Q91; verde-limão, Q92)
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `--fundo` | `241 243 245` | `5 5 6` | Fundo da página |
+| `--pagina` | `228 232 234` | `0 0 0` | Fora da moldura da janela |
+| `--fundo` | `245 247 248` | `5 5 6` | Fundo da página |
 | `--superficie` | `255 255 255` | `14 16 17` | Cartão, trilho, topo, gaveta |
-| `--relevo` | `245 246 248` | `24 27 29` | Degrau acima da superfície: linha em foco, controle dentro do cartão |
-| `--borda` | `226 229 233` | `38 41 43` | Divisória e contorno de controle |
+| `--relevo` | `242 244 245` | `18 20 21` | Degrau acima da superfície: linha em foco, controle dentro do cartão |
+| `--realce` | `240 242 243` | `28 29 31` | Item sob o ponteiro, seletor em pílula |
+| `--borda` | `229 231 235` | `30 30 31` | Divisória e contorno de controle |
 | `--borda-controle` | `128 135 145` | `112 118 126` | Borda de campo, seletor e botão leve: 3:1 contra a superfície (etapa 029) |
-| `--texto` | `10 12 14` | `244 245 246` | Texto principal e números |
-| `--suave` | `92 98 108` | `160 166 174` | Rótulo, legenda, unidade |
-| `--lateral` | `247 248 250` | `9 10 11` | Barra lateral e painel de marca da entrada: um degrau entre o fundo e o cartão |
+| `--lateral` | `238 241 242` | `0 0 0` | Barra lateral e painel de marca da entrada: um degrau entre o fundo e o cartão |
+| `--campo` | `238 241 242` | `23 24 24` | Busca do topo |
+| `--texto` | `10 10 10` | `255 255 255` | Texto principal e números |
+| `--texto-secundario` | `64 67 63` | `213 216 215` | Texto do seletor em pílula |
+| `--sutil` | `99 103 104` | `178 180 182` | Saudação e pergunta do cabeçalho |
+| `--suave` | `104 105 105` | `142 142 142` | Rótulo, legenda, unidade |
 | `--destaque` | `154 230 0` | `154 230 0` | A única cor de destaque (Q92): botão principal, série do gráfico, item ativo |
-| `--sobre-destaque` | `18 24 4` | `18 24 4` | Texto sobre o destaque: sempre escuro |
-| `--destaque-texto` | `58 102 0` | `154 230 0` | Texto e ícone na cor de destaque; no claro, tom fechado para passar no contraste |
+| `--sobre-destaque` | `16 20 1` | `16 20 1` | Texto sobre o destaque: sempre escuro |
+| `--destaque-texto` | `76 122 2` | `154 230 0` | Texto e ícone na cor de destaque; no claro, tom fechado para passar no contraste |
 | `--destaque-suave` | `236 249 208` | `30 44 8` | Pílula do item ativo, fundo do ícone em círculo |
-| `--foco` | `58 102 0` | `154 230 0` | Anel de foco (2 px) |
-| `--cinza-fundo` / `--cinza-texto` | `233 236 240` / `84 90 100` | `36 39 42` / `176 182 190` | "sem dado", "aguardando implantação": cinza nunca é verde |
-| `--ok-fundo` / `--ok-texto` | `214 243 233` / `0 104 79` | `8 56 44` / `110 231 190` | Semáforo "ok": verde fechado e azulado, diferente do destaque |
-| `--ambar-fundo` / `--ambar-texto` | `255 237 213` / `138 66 0` | `70 44 10` / `255 200 140` | Semáforo "atenção" |
-| `--critico-fundo` / `--critico-texto` | `254 226 226` / `170 20 20` | `84 22 22` / `255 196 196` | Semáforo "crítico" |
-| `--erro-fundo` / `--erro-texto` | `253 226 226` / `153 27 27` | `80 24 24` / `254 202 202` | Falha da tela (não é estado de indicador) |
+| `--barra` | `76 122 2` | `154 230 0` | Preenchimento de barra de progresso sobre a trilha (3:1) |
+| `--foco` | `76 122 2` | `154 230 0` | Anel de foco (2 px) |
+| `--trilha` | `230 233 230` | `35 35 37` | Trilha de barra e de anel |
+| `--bolha` | `49 51 52` | `49 51 52` | Fundo do rótulo flutuante do gráfico |
+| `--bolha-texto` | `255 255 255` | `255 255 255` | Texto do rótulo flutuante |
+| `--cinza-fundo` | `233 236 240` | `36 39 42` | Fundo de "sem dado" e "aguardando implantação": cinza nunca é verde |
+| `--cinza-texto` | `84 90 100` | `176 182 190` | Texto de "sem dado" e "aguardando implantação" |
+| `--ok-fundo` | `214 243 233` | `8 56 44` | Semáforo "ok" |
+| `--ok-texto` | `0 104 79` | `110 231 190` | Semáforo "ok": verde fechado, diferente do destaque |
+| `--ambar-fundo` | `255 237 213` | `70 44 10` | Semáforo "atenção" |
+| `--ambar-texto` | `138 66 0` | `255 200 140` | Semáforo "atenção" |
+| `--critico-fundo` | `254 226 226` | `84 22 22` | Semáforo "crítico" |
+| `--critico-texto` | `170 20 20` | `255 196 196` | Semáforo "crítico" |
+| `--erro-fundo` | `253 226 226` | `80 24 24` | Falha da tela (não é estado de indicador) |
+| `--erro-texto` | `153 27 27` | `254 202 202` | Falha da tela |
 
 Estado nunca vem só pela cor: `Pilula` e `Semaforo` sempre trazem ícone e texto. A cor de destaque nunca indica estado.
 
@@ -54,17 +68,39 @@ O plano chama estes tokens de "vidro". Por decisão do dono (Q91) o valor é o c
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--raio-cartao` | `20px` | Cartão (o plano citava 28 px; vale a referência do Kinora) |
-| `--raio-controle` | `10px` | Botão, campo, seletor, item do trilho (o plano citava 14 px) |
+| `--raio-cartao` | `20px` | Cartão |
+| `--raio-controle` | `12px` | Botão, campo, seletor, item do menu |
+| `--raio-painel` | `var(--raio-controle)` | Painel interno: o mesmo do controle |
+| `--raio-item` | `var(--raio-controle)` | Linha de lista: o mesmo do controle |
+| `--raio-bolha` | `8px` | Rótulo flutuante, marca, topo de barra |
 | `--raio-pilula` | `999px` | Pílula e ponto |
-| `--espaco-1` … `--espaco-12` | `4px` … `48px` | Passos de 4 px; respiro interno do cartão = `--espaco-6` (24 px) |
-| `--texto-numero-grande` | `2.5rem` | Número de destaque |
-| `--texto-numero` | `1.75rem` | Número do cartão |
-| `--texto-titulo` | `1.0625rem` | Título de cartão (peso 600) |
-| `--texto-corpo` | `0.875rem` | Texto corrido |
-| `--texto-legenda` | `0.75rem` | Rótulo e legenda |
-| `--largura-trilho` / `--largura-trilho-recolhido` | `232px` / `76px` | Barra lateral aberta e recolhida |
-| `--altura-topo` | `68px` | Topo |
+| `--vao-da-grade` | `16px` | Vão entre cartões |
+| `--texto-vitrine` | `2.25rem` | `text-vitrine`: chamada da tela de entrada |
+| `--texto-pagina` | `1.5rem` | `text-cabecalho`: título da página |
+| `--texto-numero-grande` | `1.75rem` | `text-numero-grande`: número do cartão |
+| `--texto-numero` | `1.25rem` | `text-numero`: número ao lado de ícone |
+| `--texto-titulo` | `1.125rem` | `text-titulo`: título de bloco |
+| `--texto-subtitulo` | `1rem` | `text-subtitulo`: título de cartão e unidade |
+| `--texto-corpo` | `0.875rem` | `text-corpo`: texto corrido e controle |
+| `--texto-legenda` | `0.75rem` | `text-legenda`: rótulo e legenda; piso da escala |
+| `--largura-trilho` | `248px` | Barra lateral aberta (216 px até 1440 px de janela) |
+| `--largura-trilho-recolhido` | `80px` | Barra lateral recolhida |
+| `--altura-topo` | `70px` | Topo |
+| `--largura-conteudo` | `1600px` | `max-w-conteudo`: largura máxima da página |
+| `--duracao` | `200ms` | `duration-padrao`: única duração de transição |
+| `--curva` | `cubic-bezier(0.2, 0, 0, 1)` | `ease-padrao`: única curva |
+
+Nomes que vivem em `tailwind.config.ts`:
+
+| Nome | Valor | Uso |
+|---|---|---|
+| `controle-p` / `controle-m` / `controle-g` | 32 / 40 / 44 px | Altura de controle: dentro de linha, padrão, formulário |
+| `z-base`, `z-fixo`, `z-lateral`, `z-topo`, `z-popover`, `z-gaveta`, `z-aviso` | 1, 10, 21, 30, 40, 50, 60 | Camadas, de baixo para cima (a moldura da janela usa 40 e 41, em CSS) |
+| `tracking-rotulo`, `tracking-marca`, `tracking-codigo` | 0,08 / 0,18 / 0,3 em | Rótulo em caixa alta, marca e código de 6 dígitos |
+| `largo:`, `amplo:` | 1500 e 1700 px | Larguras em que o topo mostra mais texto |
+| `max-w-leitura` | 48 rem | Coluna de leitura |
+
+O que confere: `npm run design:conferir` (nenhum valor solto nas telas), `npm run telas:medir` (limites medidos em navegador) e `src/design/documentacao.test.ts` (esta página igual a `tokens.css`).
 
 ## Onde o plano diverge da referência
 
@@ -72,11 +108,11 @@ O plano chama estes tokens de "vidro". Por decisão do dono (Q91) o valor é o c
 |---|---|---|
 | "destaque em preto" | destaque verde-limão `#9ae600` | Q92 |
 | "vidro fosco com desfoque" | cartão sólido, sem desfoque | Q91, `REFERENCIA-VISUAL.md` |
-| raio 28 px e 14 px | 20 px e 10 px | `REFERENCIA-VISUAL.md`, item "Cartão" |
+| raio 28 px e 14 px | 20 px e 12 px | `REFERENCIA-VISUAL.md`, item "Cartão" |
 
 ## Passada de fidelidade (23–27/12/2026): medidas adotadas da referência
 
-Os valores abaixo foram medidos na referência e passaram a valer nos nossos tokens e componentes. O código é nosso: nenhum HTML, CSS, nome de classe, ícone, imagem ou texto do template entrou no repositório.
+Os valores abaixo foram medidos na referência em dezembro de 2026. O plano de design (`docs/auditoria-design/PLANO-150.md`) ajustou depois a escala de texto, os espaços, os raios e os discos de ícone: **onde esta tabela diverge das tabelas de cima, valem as de cima**. O código é nosso: nenhum HTML, CSS, nome de classe, ícone, imagem ou texto do template entrou no repositório.
 
 | O quê | Medida adotada |
 |---|---|

@@ -1,5 +1,5 @@
-import type { KeyboardEvent } from 'react'
-import { NavLink } from 'react-router-dom'
+import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { useBuscaDoRecorte } from '../dados/useRecorte'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import { Esqueleto } from '../design/Esqueleto'
@@ -26,6 +26,8 @@ interface Propriedades {
   semaforos?: Readonly<Record<string, CorDoSemaforo>>
   /** Estado da leitura das permissões. */
   estado?: 'ok' | 'carregando' | 'erro'
+  /** Lê as permissões de novo, quando a leitura falhou. */
+  aoRecarregar?: () => void
   /** Encerra a sessão. O botão fica no pé da barra, como na referência. */
   aoSair?: () => void
 }
@@ -40,7 +42,7 @@ const classeDoItem =
 
 function Item(props: { para: string; icone: NomeDoIcone; nome: string; recolhido: boolean; cor?: CorDoSemaforo | null; comPonto?: boolean }) {
   return (
-    <NavLink to={props.para} className={classeDoItem(props.recolhido)} title={props.recolhido ? props.nome : undefined} data-item-do-trilho>
+    <NavLink to={props.para} className={classeDoItem(props.recolhido)} title={props.nome} data-item-do-trilho>
       <span className="relative z-base flex shrink-0">
         <Icone nome={props.icone} />
         {props.comPonto && props.recolhido && (
@@ -87,11 +89,19 @@ export function TrilhoLateral({
   recolhido = false,
   semaforos,
   estado = 'ok',
+  aoRecarregar,
   aoSair,
 }: Propriedades) {
   const grupos = estado === 'ok' ? gruposVisiveis(podeVer) : []
-  const recuo = recolhido ? 'px-4' : 'px-[22px]'
+  const recuo = recolhido ? 'px-4' : 'px-6'
   const recorteNaUrl = useBuscaDoRecorte()
+  const { pathname } = useLocation()
+  const menu = useRef<HTMLElement>(null)
+
+  // Em janela baixa o menu rola: o painel aberto fica sempre à vista.
+  useEffect(() => {
+    menu.current?.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: 'nearest' })
+  }, [pathname, estado])
 
   return (
     <aside
@@ -105,7 +115,7 @@ export function TrilhoLateral({
         <Marca compacta={recolhido} />
       </div>
 
-      <nav aria-label="Painéis" onKeyDown={aoTeclar} className={`flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pb-3 pt-2 [@media(max-height:831px)]:gap-0 ${recuo}`}>
+      <nav ref={menu} aria-label="Painéis" onKeyDown={aoTeclar} className={`flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pb-3 pt-2 [@media(max-height:831px)]:gap-0 ${recuo}`}>
         {estado === 'carregando' && (
           <div className="flex flex-col gap-2 pt-2">
             <Esqueleto forma="numero" rotulo="Carregando os painéis liberados" className="[&>span:first-child]:w-full" />
@@ -113,7 +123,17 @@ export function TrilhoLateral({
             <Esqueleto forma="numero" className="[&>span:first-child]:w-full" />
           </div>
         )}
-        {estado === 'erro' && <EstadoVazio tipo="erro" tamanho="cartao" titulo="não foi possível ler as suas permissões" />}
+        {estado === 'erro' && (
+          <EstadoVazio
+            tipo="erro"
+            tamanho="cartao"
+            titulo="não foi possível ler as suas permissões"
+            acao={aoRecarregar && { aoAcionar: aoRecarregar }}
+          />
+        )}
+        {estado === 'ok' && grupos.length === 0 && (
+          <EstadoVazio tipo="sem-permissao" tamanho="cartao" titulo="Nenhum painel liberado" detalhe="Quem libera o acesso é o dono." />
+        )}
         {grupos.map(({ grupo, paineis }) => (
           <div key={grupo.id} role="group" aria-label={grupo.titulo} data-grupo={grupo.id} className="flex flex-col gap-1 [@media(max-height:831px)]:gap-0">
             {/* Grupo de um painel só não repete o título; recolhido, o título vira uma divisória em degradê. */}
@@ -121,7 +141,7 @@ export function TrilhoLateral({
               (recolhido ? (
                 <hr className="lateral-divisor my-2" />
               ) : (
-                <p aria-hidden="true" className="truncate px-1 pb-1 pt-3 text-legenda font-medium uppercase tracking-rotulo text-suave [@media(max-height:831px)]:pb-0 [@media(max-height:831px)]:pt-2">
+                <p aria-hidden="true" title={grupo.titulo} className="truncate px-1 pb-1 pt-3 text-legenda font-medium text-suave [@media(max-height:831px)]:pb-0 [@media(max-height:831px)]:pt-2">
                   {grupo.titulo}
                 </p>
               ))}
