@@ -2,6 +2,13 @@
 begin;
 set local search_path = extensions, pg_catalog;
 select plan(18);
+
+-- O padrão é guardar tudo (100 anos). Aqui o prazo curto é recolocado, só nesta transação, para provar a rotina.
+update config.politica_retencao p set manter_dias = v.dias
+  from (values ('ingestao.item_aceito', 2), ('ingestao.execucao_coleta', 14), ('ingestao.rejeitado', 30),
+               ('ingestao.evento_recebido_corpo', 30), ('ingestao.evento_recebido', 90), ('ingestao.ultimo_aplicado', 35),
+               ('ingestao.coleta_diaria', 400), ('ingestao.uso_diario', 400), ('medida.rodada', 30)) as v(objeto, dias)
+ where p.objeto = v.objeto;
 select teste.criar_personagens();
 
 -- 19. Item recusado: a porta volta a ser chamada sem `desde`, no máximo uma vez por hora.

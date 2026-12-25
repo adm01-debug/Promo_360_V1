@@ -38,8 +38,8 @@ select is((select count(*) from config.politica_retencao where btrim(fonte) <> '
 select is((select manter_dias from config.politica_retencao where objeto = 'acesso.registro_acesso'), 1825, '060: registro de acesso guardado por 1825 dias');
 update config.politica_retencao set manter_dias = 20 where objeto = 'ingestao.execucao_coleta';
 select is(
-  (select valor_anterior ->> 'manter_dias' from config.historico_alteracao where tabela = 'config.politica_retencao' and operacao = 'UPDATE'),
-  '14', '060: alteração de uma linha gera histórico');
+  (select valor_anterior ->> 'manter_dias' from config.historico_alteracao where tabela = 'config.politica_retencao' and operacao = 'UPDATE' and valor_novo ->> 'manter_dias' = '20'),
+  '36500', '060: alteração de uma linha gera histórico');
 select teste.entrar('leitor_com');
 select throws_ok($$ select * from config.uso_do_banco() $$, '42501', null, '060: leitor recebe 42501 em config.uso_do_banco()');
 select is((select count(*) from config.politica_retencao), 0::bigint, '060: leitor lê 0 linhas da política de retenção');
