@@ -3,7 +3,8 @@ begin;
 set local search_path = extensions, pg_catalog;
 select plan(10);
 select teste.criar_personagens();
-delete from alerta.atencao; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
+-- alerta.pendencia: o vigia (cron do banco descartável) pode ter criado uma antes deste teste.
+delete from alerta.pendencia; delete from alerta.atencao; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
 delete from medida.serie_diaria; delete from medida.valor_atual;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
 values ('simulador', 'Simulador local', 'teste', 'http://127.0.0.1:9/x', true, now(), 'em_implantacao');
