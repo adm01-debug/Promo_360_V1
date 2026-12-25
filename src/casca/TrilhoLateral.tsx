@@ -1,5 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useBuscaDoRecorte } from '../dados/useRecorte'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import { Esqueleto } from '../design/Esqueleto'
@@ -184,7 +184,7 @@ export function TrilhoLateral({
         )}
       </div>
       {aoSair && (
-        <div className={`relative flex shrink-0 flex-col py-2 ${recuo}`}>
+        <div className={`relative flex shrink-0 py-2 ${recolhido ? 'flex-col' : 'items-center justify-between'} ${recuo}`}>
           <span aria-hidden="true" className="topo-borda !bottom-auto top-0" />
           <button
             type="button"
@@ -195,6 +195,14 @@ export function TrilhoLateral({
             <Icone nome="sair" />
             <span className={recolhido ? 'sr-only' : undefined}>Sair</span>
           </button>
+          <Link
+            to="/guia"
+            title={recolhido ? 'Guia de uso' : undefined}
+            className={`item-do-trilho flex min-h-11 items-center gap-2 text-corpo [@media(max-height:831px)]:min-h-7 ${recolhido ? 'w-12 justify-center self-center px-0' : 'px-3'}`}
+          >
+            <Icone nome="pergunta" />
+            <span className={recolhido ? 'sr-only' : undefined}>Guia</span>
+          </Link>
         </div>
       )}
     </aside>

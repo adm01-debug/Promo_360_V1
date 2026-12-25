@@ -56,6 +56,13 @@ describe('cada rota tem um título (h1) e o nome na aba', () => {
     expect(document.title).toBe(`${titulo} · Promo 360`)
   })
 
+  it('recarregar a página volta para o mesmo endereço, com os filtros', async () => {
+    // Ao recarregar, a sessão ainda não voltou: a rota manda para a entrada e guarda de onde veio.
+    abrir('/painel/financeiro?periodo=mes-anterior&cliente=9', SEM_SESSAO)
+    await umTitulo('Entrar')
+    expect((window.history.state as { usr?: { de?: string } }).usr?.de).toBe('/painel/financeiro?periodo=mes-anterior&cliente=9')
+  })
+
   it('/painel/financeiro aberto', async () => {
     abrir('/painel/financeiro')
     await umTitulo('Financeiro')

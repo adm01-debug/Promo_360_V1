@@ -22,8 +22,10 @@ const SENTIDO: Record<string, Sentido> = { maior_melhor: 'maior-melhor', menor_m
 export function formatoDaUnidade(unidade: string | null): { formato: Formato; fator: number } {
   switch (unidade) {
     case 'BRL':
+    case 'R$':
       return { formato: 'moeda', fator: 1 }
     case '%':
+    case 'pct':
       return { formato: 'percentual', fator: 1 }
     case 'min':
       return { formato: 'duracao', fator: 1 }
