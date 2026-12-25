@@ -74,6 +74,19 @@ Campos opcionais; quem não manda nada continua valendo como está.
 - **`etapa`** (1.2) é a etapa da jornada do pedido, em `P01.F4`. **Nunca** vai em `setor`, que é departamento do DP: ali o
   item é recusado. Mande a chave que o sistema já usa e o nome em `dimensoes`.
 
+## Linha do pedido
+
+Para o pedido aparecer em `/pedido/<chave>`, cada sistema manda, das etapas que são dele, itens com `recorte.pedido` e
+`recorte.etapa`, `periodo.tipo` `agora` e `periodo.inicio` no dia em que a etapa começou. O nome da etapa vai em `dimensoes`.
+
+| Código | Valor | Unidade |
+|---|---|---|
+| `P06.F3.I02` | tempo total na etapa | `min` ou `h` |
+| `P10.F12.I04` | parte desse tempo que foi trabalho | `pct` |
+| `P10.F12.I05` | quantas vezes o pedido voltou à etapa | `voltas` |
+
+Sem o evento de início do trabalho, mande só o tempo total: a tela diz o que falta. Nunca `pessoa` nesses itens.
+
 ## Os três enganos que derrubam a leitura inteira ou o item
 
 - **Hora sem o fuso certo.** `gerado_em` e `sinal_de_vida` precisam de `±HH:MM`. No Postgres,

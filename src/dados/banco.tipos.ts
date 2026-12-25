@@ -200,6 +200,9 @@ export type Database = {
               "codigo": string,"comparacao": Json,"estado": string,"familia": string,"fonte": string,"fonte_estado": string,"gerado_em": string,"meta": Json,"n_amostra": number,"na_entrada": boolean,"nome": string,"periodo_fim": string,"periodo_inicio": string,"periodo_tipo": string,"referencia_abrir": string,"sentido": string,"unidade": string,"valido_ate": string,"valor": number
             }[]
                            },
+"ficha_colaborador":
+{ Args: { "p_periodo"?: Json,"p_pessoa": string }; Returns: Json
+                           },
 "indicadores":
 { Args: { "p_painel": number,"p_periodo"?: Json,"p_recorte"?: Json }; Returns: {
               "codigo": string,"comparacao": Json,"estado": string,"familia": string,"fonte": string,"fonte_estado": string,"gerado_em": string,"meta": Json,"n_amostra": number,"na_entrada": boolean,"nome": string,"periodo_fim": string,"periodo_inicio": string,"periodo_tipo": string,"referencia_abrir": string,"sentido": string,"unidade": string,"valido_ate": string,"valor": number
@@ -208,6 +211,11 @@ export type Database = {
 "linha_do_dia":
 { Args: { "p_dia"?: string,"p_pessoa": string }; Returns: {
               "estado": string,"fim": string,"fonte": string,"gerado_em": string,"inicio": string,"trilha": string
+            }[]
+                           },
+"linha_do_pedido":
+{ Args: { "p_pedido": string }; Returns: {
+              "espera_min": number,"etapa": string,"fonte": string,"gerado_em": string,"inicio": string,"referencia_abrir": string,"rotulo": string,"total_min": number,"trabalhado_min": number,"voltas": number
             }[]
                            },
 "marcar_atencao_vista":

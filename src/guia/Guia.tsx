@@ -87,6 +87,7 @@ export function Guia() {
 
       <Parte titulo="Escolher empresa, período e detalhe">
         <p>Empresa e período ficam no topo e valem para todos os painéis. O botão Filtros mostra os que existem naquele painel, como cliente, fornecedor ou pedido.</p>
+        <p>Com uma pessoa escolhida no filtro, aparece o botão para abrir a ficha dela. Com um pedido escolhido, o botão para ver onde ele esperou.</p>
         <p>Filtro sem nenhum número mostra isso por escrito: o painel nunca mostra o total no lugar do filtrado.</p>
       </Parte>
 
@@ -104,7 +105,7 @@ export function Guia() {
 
       <Parte titulo="Blocos desligados">
         <p>Comparação entre pessoas, linha do dia e outros blocos sobre pessoas nascem desligados. Cada um só liga em Administração, Chaves jurídicas, com o parecer do advogado e o termo de ciência registrados. Desligar é imediato.</p>
-        <p>Cada consulta a números de uma pessoa fica registrada no Histórico.</p>
+        <p>Cada abertura de ficha de colaborador fica registrada no Histórico.</p>
       </Parte>
 
       <Parte titulo="O que o painel não faz">
