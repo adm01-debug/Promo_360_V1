@@ -196,12 +196,12 @@ describe('parâmetros', () => {
 })
 
 describe('metas', () => {
-  it('todo resultado-chave da ficha tem linha, e o que não tem meta mostra [SUA META]', async () => {
+  it('todo resultado-chave da ficha tem linha, e o que não tem meta mostra "meta a definir"', async () => {
     banco.respostas.okr_metas = [{ trecho: 'conversão de orçamentos acima de 30% (meta já escrita pelo dono)', meta: 30, unidade: '%', sentido: 'maior_melhor', indicador_codigo: 'P02.E.03' }]
     const { container } = abrir('metas')
     await waitFor(() => expect(container.querySelectorAll('[data-resultado-chave]').length).toBeGreaterThan(3))
     const linhas = container.querySelectorAll('[data-resultado-chave]').length
-    expect(screen.getAllByText('[SUA META]')).toHaveLength(linhas - 1)
+    expect(screen.getAllByText('meta a definir')).toHaveLength(linhas - 1)
     fireEvent.click(screen.getByRole('button', { name: /Definir: conversão de orçamentos/ }))
     fireEvent.change(gaveta().getByLabelText('Meta'), { target: { value: '35' } })
     escreverMotivo()
@@ -215,7 +215,7 @@ describe('metas', () => {
     banco.erros.okr_metas = { code: '500', message: 'x' }
     const { container } = abrir('metas')
     await waitFor(() => expect(container.querySelector('[data-vazio="erro"]')).toBeTruthy())
-    expect(screen.queryByText('[SUA META]')).toBeNull()
+    expect(screen.queryByText('meta a definir')).toBeNull()
   })
 
   it('meta do Champions é só leitura; meta em branco grava nulo, nunca zero', async () => {

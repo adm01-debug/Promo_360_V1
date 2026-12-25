@@ -52,9 +52,9 @@ describe('CartaoNumero', () => {
     expect(container.querySelector('time')).not.toBeNull()
   })
 
-  it('meta="sua-meta" mostra "[SUA META]"; com meta mostra o alvo e o percentual atingido', () => {
+  it('meta="sua-meta" mostra "meta a definir"; com meta mostra o alvo e o percentual atingido', () => {
     render(<CartaoNumero {...base} valor={50} estado="ok" meta="sua-meta" />)
-    expect(screen.getByText('[SUA META]').className).toContain('text-cinza-texto')
+    expect(screen.getByText('meta a definir').className).toContain('text-cinza-texto')
     cleanup()
     const { container } = render(<CartaoNumero {...base} valor={50} estado="ok" meta={{ alvo: 100, atingido: 50 }} />)
     expect(container.querySelector('[data-meta]')?.textContent).toContain('100')
@@ -130,6 +130,6 @@ describe('CartaoNumero', () => {
   it('sem `aoAbrir` não há botão; sem origem diz que a fonte não está ligada', () => {
     render(<CartaoNumero {...base} valor={50} estado="ok" />)
     expect(screen.queryByRole('button')).toBeNull()
-    expect(screen.getByText('fonte ainda não ligada')).toBeTruthy()
+    expect(screen.getByText('fonte: aguardando implantação')).toBeTruthy()
   })
 })

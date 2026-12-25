@@ -95,7 +95,7 @@ describe('estados da página do painel', () => {
     expect(obter).toHaveBeenCalledTimes(1)
 
     obter.mockResolvedValue({ estado: 'aguardando implantação' })
-    fireEvent.click(screen.getByRole('button', { name: 'tentar de novo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Gravação' })).toBeTruthy()
     expect(obter).toHaveBeenCalledTimes(2)
   })
@@ -106,7 +106,7 @@ describe('estados da página do painel', () => {
     await waitFor(() => expect(container.querySelector('[data-vazio="sem-permissao"]')).toBeTruthy())
     expect(screen.queryByText(/Gravação/)).toBeNull()
     expect(screen.queryByRole('alert')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'tentar de novo' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
   })
 
   it('sem o painel liberado nas permissões: "sem permissão" e a ficha nem é pedida', () => {

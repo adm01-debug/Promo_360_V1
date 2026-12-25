@@ -115,7 +115,7 @@ describe('RotaProtegida com as permissões do banco', () => {
 
   it('/painel/rentabilidade sem permissão mostra "sem permissão" e registra o acesso negado', () => {
     abrir('/painel/rentabilidade', pronto(LEITOR))
-    expect(screen.getByText(/Sem permissão para esta área/)).toBeTruthy()
+    expect(screen.getByText(/você não tem acesso a este conteúdo/)).toBeTruthy()
     expect(screen.queryByText('painel aberto')).toBeNull()
     expect(screen.queryByText(/Rentabilidade|margem/i)).toBeNull()
     expect(registrarAcesso).toHaveBeenCalledTimes(1)
@@ -173,7 +173,7 @@ describe('RotaProtegida com as permissões do banco', () => {
     expect(registrarAcesso).toHaveBeenCalledWith('painel_aberto', 7)
     cleanup()
     abrir('/', pronto({ ...LEITOR, paineis: [] }))
-    expect(screen.getByText(/Nenhum painel foi liberado/)).toBeTruthy()
+    expect(screen.getByText(/nenhum painel foi liberado/)).toBeTruthy()
   })
 })
 

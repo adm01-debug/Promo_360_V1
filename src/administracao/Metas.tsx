@@ -29,7 +29,7 @@ const SENTIDOS = [
 
 const EmBranco = () => <span className="text-corpo font-semibold text-cinza-texto">{SUA_META}</span>
 
-/** Vazio volta a [SUA META]; número inválido não grava. */
+/** Vazio volta a "meta a definir"; número inválido não grava. */
 function valorDaMeta(texto: string): number | null {
   return numeroDigitado(texto) === null ? null : exigirNumero(texto, 'Meta')
 }
@@ -154,7 +154,7 @@ function MetasDosOkrs({ painel }: { painel: number }) {
   }, [painel, tentativa])
 
   if (ficha?.painel !== painel || metas.situacao === 'carregando') return <EstadoVazio tipo="carregando" />
-  // Sem saber as metas de hoje, [SUA META] seria mentira.
+  // Sem saber as metas de hoje, "meta a definir" seria mentira.
   if (ficha.falhou || (metas.situacao === 'erro' && metas.lidoEm === null)) {
     return (
       <EstadoVazio

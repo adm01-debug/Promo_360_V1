@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { gravarAdministracao, useAdmin, type LinhasDaAdministracao } from '../dados/useAdmin'
 import { dia } from '../design/formato'
 import { Pilula } from '../design/Pilula'
+import { SUA_META } from '../design/textosDeEstado'
 import { escreverPausas, inteiroOpcional, lerPausas, lerZonas } from './campos'
 import { Cabecalho, Conteudo, Escolha, Formulario, Marcacoes, Texto } from './comum'
 
@@ -99,7 +100,7 @@ function Editar(props: Contexto & { regra: Regra | null; excecao: Excecao | null
       <Texto rotulo="Zonas de trabalho válidas" nota={`Separe por vírgula. Banheiro e vestiário nunca entram.${herda}`} valor={zonas} aoMudar={setZonas} />
       <Texto rotulo="Vira alerta depois de (min)" nota={ehExcecao ? herda.trim() : 'Em branco, não vira alerta.'} valor={alerta} aoMudar={setAlerta} modo="numeric" />
       <Marcacoes rotulo={`Quem vê${ehExcecao ? ' (nenhum = herda)' : ''}`} opcoes={QUEM_VE} marcadas={quemVe} aoMudar={setQuemVe} />
-      {!ehExcecao && <Texto rotulo="Mínimo de pessoas no setor" nota="Em branco: [SUA META]." valor={efetivo} aoMudar={setEfetivo} modo="numeric" />}
+      {!ehExcecao && <Texto rotulo="Mínimo de pessoas no setor" nota={`Em branco: ${SUA_META}.`} valor={efetivo} aoMudar={setEfetivo} modo="numeric" />}
       <Escolha
         rotulo='Detalhe "onde esteve"'
         nota={ondeEsteveLiberado ? undefined : 'Travado: depende das chaves jurídicas "onde esteve" e "tempo fora por pessoa", que estão desligadas.'}
