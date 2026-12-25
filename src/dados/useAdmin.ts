@@ -53,7 +53,7 @@ export interface LinhasDaAdministracao {
   >
   administracao_historico: ComNulos<
     LinhaDe<'administracao_historico'>,
-    'registro' | 'valor_anterior' | 'valor_novo' | 'autor_nome' | 'autor_perfil' | 'motivo'
+    'registro' | 'registro_nome' | 'valor_anterior' | 'valor_novo' | 'autor_nome' | 'autor_perfil' | 'motivo'
   >
   administracao_acessos: ComNulos<LinhaDe<'administracao_acessos'>, 'usuario_nome' | 'usuario_perfil' | 'painel' | 'alvo_nome' | 'nivel_aal'>
   admin_usuarios: ComNulos<LinhaDe<'admin_usuarios'>, 'pessoa_id' | 'nome_exibicao' | 'motivo_inativo'>

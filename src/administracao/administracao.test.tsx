@@ -284,8 +284,8 @@ describe('alertas', () => {
 describe('quem recebe', () => {
   beforeEach(() => {
     banco.respostas.administracao_grupos_de_aviso = [
-      { grupo: 'erro_integracao', regras: 1, regras_na_hora: 1 },
-      { grupo: 'risco_furto', regras: 50, regras_na_hora: 23 },
+      { grupo: 'erro_integracao', regras: 1, regras_na_hora: 1, dono_alcancavel: true },
+      { grupo: 'risco_furto', regras: 50, regras_na_hora: 23, dono_alcancavel: true },
     ]
     banco.respostas.administracao_destinatarios = [
       { id: 'd-1', regra_codigo: null, regra_nome: null, grupo: 'erro_integracao', pessoa_id: null, pessoa_nome: null, papel: 'ti', canal: 'whatsapp', modo: 'imediato', ordem: 1, escalona_apos_min: null, ativo: true, resolvido: false },
@@ -298,6 +298,13 @@ describe('quem recebe', () => {
     expect(container.querySelector('[data-grupo="erro_integracao"] [data-tom="critico"]')).toBeTruthy()
     expect(within(container.querySelector('[data-grupo="risco_furto"]') as HTMLElement).getByText('sem cadastro: vai só ao dono')).toBeTruthy()
     expect(container.textContent).not.toMatch(/@|\(\d{2}\)/)
+  })
+
+  it('sem cadastro e com o dono sem vínculo no DP, diz que não chega', async () => {
+    banco.respostas.administracao_grupos_de_aviso = [{ grupo: 'risco_furto', regras: 50, regras_na_hora: 23, dono_alcancavel: false }]
+    const { container } = abrir('destinatarios')
+    await screen.findByText(/o dono ainda não tem vínculo no DP/)
+    expect(container.querySelector('[data-grupo="risco_furto"] [data-tom="critico"]')).toBeTruthy()
   })
 
   it('se não consegue ler quem recebe, não diz que o grupo está sem cadastro', async () => {
@@ -461,7 +468,7 @@ describe('chaves jurídicas', () => {
 
 describe('histórico', () => {
   const alteracao = (id: number) => ({
-    id, tabela: 'config.parametro', registro: 'sessao.inatividade_min', operacao: 'UPDATE', valor_anterior: { valor: 30, atualizado_em: 'a' }, valor_novo: { valor: 45, atualizado_em: 'b' },
+    id, tabela: 'config.parametro', registro: 'sessao.inatividade_min', registro_nome: 'Sem uso por quantos minutos', operacao: 'UPDATE', valor_anterior: { valor: 30, atualizado_em: 'a' }, valor_novo: { valor: 45, atualizado_em: 'b' },
     autor_nome: null, autor_perfil: 'master', quando: '2026-12-25T12:00:00Z', motivo: 'reunião',
   })
 

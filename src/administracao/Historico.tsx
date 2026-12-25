@@ -76,7 +76,7 @@ function Alteracoes({ filtros, tela, pagina, aoPaginar }: { filtros: Filtros; te
                   <td className={celula}>
                     <p>
                       {OPERACAO[h.operacao] ?? h.operacao}
-                      {h.registro && <span className="text-suave"> · {h.registro}</span>}
+                      {h.registro_nome && <span className="text-suave"> · {PERFIL[h.registro_nome] ?? h.registro_nome}</span>}
                     </p>
                     <ul className="text-legenda text-suave">
                       {camposMudados(h.valor_anterior, h.valor_novo).map((c) => (
@@ -157,18 +157,20 @@ export function Historico() {
   return (
     <section className="flex flex-col gap-5">
       <Cabecalho titulo="Histórico">Toda mudança feita na administração e quem abriu cada painel. Nada aqui pode ser alterado nem apagado.</Cabecalho>
-      <SeletorEmPilulas
-        rotulo="O que mostrar"
-        opcoes={[
-          { id: 'alteracoes', rotulo: 'Alterações' },
-          { id: 'acessos', rotulo: 'Acessos' },
-        ]}
-        valor={aba}
-        aoMudar={(id) => {
-          setAba(id)
-          setPagina(0)
-        }}
-      />
+      <div>
+        <SeletorEmPilulas
+          rotulo="O que mostrar"
+          opcoes={[
+            { id: 'alteracoes', rotulo: 'Alterações' },
+            { id: 'acessos', rotulo: 'Acessos' },
+          ]}
+          valor={aba}
+          aoMudar={(id) => {
+            setAba(id)
+            setPagina(0)
+          }}
+        />
+      </div>
       <div className="grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Escolha
           rotulo="Pessoa"

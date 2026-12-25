@@ -269,9 +269,10 @@ begin
 end;
 $$;
 
--- Os grupos de regras que podem ter destinatário, e quantas regras há em cada um.
+-- Os grupos de regras que podem ter destinatário, e quantas regras há em cada um. Grupo sem cadastro cai no
+-- dono; `dono_alcancavel` falso = a conta do dono ainda não tem vínculo com o DP e o aviso não chega a ninguém.
 create function api.administracao_grupos_de_aviso()
-returns table (grupo text, regras bigint, regras_na_hora bigint)
+returns table (grupo text, regras bigint, regras_na_hora bigint, dono_alcancavel boolean)
 language plpgsql
 stable
 security definer
@@ -282,7 +283,8 @@ begin
     raise exception 'só o dono e o desenvolvedor, com as duas etapas' using errcode = '42501';
   end if;
   return query
-    select r.grupo_destinatario, count(*), count(*) filter (where r.quando_avisar = 'na_hora')
+    select r.grupo_destinatario, count(*), count(*) filter (where r.quando_avisar = 'na_hora'),
+           exists (select 1 from acesso.usuario u where u.perfil_codigo = 'master' and u.ativo and u.pessoa_id is not null)
     from alerta.regra r where r.ativa group by r.grupo_destinatario order by 1;
 end;
 $$;
@@ -378,10 +380,10 @@ begin
 end;
 $$;
 
--- Histórico com filtros e o nome de quem mudou. Datas no fuso da empresa; máximo de 100 linhas por página.
+-- Histórico com filtros, o nome de quem mudou e o nome do que mudou (`registro` é o código interno). Datas no fuso da empresa; máximo de 100 linhas por página.
 create function api.administracao_historico(p_limite integer default 50, p_deslocamento integer default 0, p_tabela text default null,
                                             p_autor uuid default null, p_desde date default null, p_ate date default null)
-returns table (id bigint, tabela text, registro text, operacao text, valor_anterior jsonb, valor_novo jsonb,
+returns table (id bigint, tabela text, registro text, registro_nome text, operacao text, valor_anterior jsonb, valor_novo jsonb,
                autor_nome text, autor_perfil text, quando timestamptz, motivo text)
 language plpgsql
 stable
@@ -393,8 +395,28 @@ begin
     raise exception 'só o dono e o desenvolvedor, com as duas etapas' using errcode = '42501';
   end if;
   return query
-    select h.id, h.tabela, h.registro, h.operacao, h.valor_anterior, h.valor_novo, p.nome_exibicao, h.autor_perfil, h.quando, h.motivo
+    select h.id, h.tabela, h.registro,
+           case
+             when h.tabela in ('config.parametro', 'config.chave') then l.v ->> 'descricao'
+             when h.tabela = 'config.okr_meta' then l.v ->> 'trecho'
+             when h.tabela = 'config.meta' then
+               (select i.nome from medida.indicador i where i.codigo = l.v ->> 'indicador_codigo') || ' · ' || (l.v ->> 'periodo')
+             when h.tabela in ('config.limite_alerta', 'alerta.fase_silencio', 'config.destinatario_aviso') then coalesce(
+               (select r.nome from alerta.regra r where r.codigo = coalesce(l.v ->> 'regra_codigo', l.v ->> 'regra')
+                  and (r.nivel <> 'pessoa' or acesso.eh_master())),
+               l.v ->> 'grupo')
+             when h.tabela = 'config.regra_posto' then concat_ws(' · ',
+               (select s.nome_exibicao from nucleo.setor s where s.id = (l.v ->> 'setor_id')::uuid),
+               (select c.nome_exibicao from nucleo.cargo c where c.id = (l.v ->> 'cargo_id')::uuid))
+             when h.tabela = 'config.excecao_pessoa' then
+               (select q.nome_exibicao from nucleo.pessoa_ref q where q.id = (l.v ->> 'pessoa_id')::uuid)
+             when h.tabela like 'acesso.%' then
+               (select coalesce(q.nome_exibicao, x.perfil_codigo) from acesso.usuario x left join nucleo.pessoa_ref q on q.id = x.pessoa_id
+                where x.id = (case when h.tabela = 'acesso.usuario' then l.v ->> 'id' else l.v ->> 'usuario_id' end)::uuid)
+           end,
+           h.operacao, h.valor_anterior, h.valor_novo, p.nome_exibicao, h.autor_perfil, h.quando, h.motivo
     from config.historico_alteracao h
+    cross join lateral (select coalesce(h.valor_novo, h.valor_anterior) as v) l
     left join acesso.usuario u on u.id = h.autor_id
     left join nucleo.pessoa_ref p on p.id = u.pessoa_id
     where (p_tabela is null or h.tabela = p_tabela)

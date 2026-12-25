@@ -6,7 +6,7 @@ export interface CampoMudado {
   depois: string
 }
 
-const SEM_INTERESSE = new Set(['id', 'atualizado_em', 'criado_em', 'liberado_em', 'liberado_por', 'usuario_id'])
+const SEM_INTERESSE = new Set(['id', 'atualizado_em', 'criado_em', 'liberado_em', 'liberado_por'])
 
 function escrever(valor: Json | undefined): string {
   if (valor === null || valor === undefined || valor === '') return 'em branco'
@@ -19,11 +19,11 @@ function escrever(valor: Json | undefined): string {
 
 const objeto = (v: Json | null): Record<string, Json | undefined> => (v && typeof v === 'object' && !Array.isArray(v) ? v : {})
 
-/** Só os campos que mudaram entre as duas versões da linha. */
+/** Só os campos que mudaram entre as duas versões da linha. Código interno (`…_id`) fica de fora: a tela mostra o nome. */
 export function camposMudados(anterior: Json | null, novo: Json | null): CampoMudado[] {
   const a = objeto(anterior)
   const n = objeto(novo)
   return [...new Set([...Object.keys(a), ...Object.keys(n)])]
-    .filter((campo) => !SEM_INTERESSE.has(campo) && JSON.stringify(a[campo] ?? null) !== JSON.stringify(n[campo] ?? null))
+    .filter((campo) => !SEM_INTERESSE.has(campo) && !campo.endsWith('_id') && JSON.stringify(a[campo] ?? null) !== JSON.stringify(n[campo] ?? null))
     .map((campo) => ({ campo: campo.replace(/_/g, ' '), antes: escrever(a[campo]), depois: escrever(n[campo]) }))
 }

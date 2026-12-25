@@ -189,7 +189,14 @@ export function Destinatarios() {
                 </div>
                 <div className="flex items-center gap-3">
                   {semDono && itens.length > 0 && <Pilula tom="critico" icone="critico">não chega a ninguém</Pilula>}
-                  {itens.length === 0 && <Pilula tom="ambar">sem cadastro: vai só ao dono</Pilula>}
+                  {itens.length === 0 &&
+                    (g.dono_alcancavel ? (
+                      <Pilula tom="ambar">sem cadastro: vai só ao dono</Pilula>
+                    ) : (
+                      <Pilula tom="critico" icone="critico">
+                        sem cadastro, e o dono ainda não tem vínculo no DP
+                      </Pilula>
+                    ))}
                   <button type="button" className="botao-leve" onClick={() => setAberto({ alvo: { tipo: 'grupo', grupo: g.grupo }, atual: null })}>
                     Incluir{' '}<span className="sr-only">em {nomeDoGrupo(g.grupo)}</span>
                   </button>
