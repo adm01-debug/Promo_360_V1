@@ -4,7 +4,7 @@
 -- qual é a TI; quem é o coordenador desse setor vem do DP, então a troca lá vale aqui sem ninguém mexer.
 -- A conta "papel → pessoa" estava copiada em três rotinas e vira uma função só. Quem acumula dois papéis
 -- recebe um aviso só, e pessoa desligada no DP deixa de receber.
--- Verificação: 20270104000000_papeis_de_aviso.verify.sql · Reversão: supabase/rollback/20270104000000_papeis_de_aviso.down.sql
+-- Verificação: 20270105000000_papeis_de_aviso.verify.sql · Reversão: supabase/rollback/20270105000000_papeis_de_aviso.down.sql
 
 create table config.papel_setor (
   papel text primary key check (papel in ('coordenador_rh', 'ti')),

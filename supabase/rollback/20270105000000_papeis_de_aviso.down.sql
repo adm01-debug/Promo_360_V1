@@ -1,4 +1,4 @@
--- Desfaz 20270104000000_papeis_de_aviso.sql. Perde a escolha de qual setor é o RH e qual é a TI (fica no histórico).
+-- Desfaz 20270105000000_papeis_de_aviso.sql. Perde a escolha de qual setor é o RH e qual é a TI (fica no histórico).
 drop function if exists api.administracao_definir_papel(text, uuid, text);
 drop function if exists api.administracao_papeis();
 
