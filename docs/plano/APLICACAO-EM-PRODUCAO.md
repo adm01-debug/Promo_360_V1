@@ -474,7 +474,7 @@ Liberado pelo dono em 24/12. Verificação de cada migration ok; 70 migrations, 
 
 Liberado pelo dono em 24/12. Verificação de cada migration ok; 77 migrations, 0 tabela sem RLS, 10 rotinas agendadas.
 
-## Lote F9-1 — metas dos OKRs (etapa 228, parte) · **não aplicado: aguarda liberação do dono**
+## Lote F9-1 — metas dos OKRs (etapa 228, parte) · **aplicado em 24/12/2026** (ver a seção da PR #42)
 
 | Ordem | Migration | Etapa | md5 |
 |---|---|---|---|
@@ -492,7 +492,7 @@ Cria `config.okr_meta` (3 metas já escritas pelo dono) e `api.okr_metas(n)`. A 
 
 Liberado pelo dono em 24/12. Verificação de cada uma ok; 80 migrations, 56 de 274 regras ligadas.
 
-## Correções dos defeitos de 24/12 — **não aplicado: aguarda liberação do dono**
+## Correções dos defeitos de 24/12 — **aplicado em 24/12/2026** (ver a seção da PR #42)
 
 | Ordem | Migration | Etapa | md5 |
 |---|---|---|---|
@@ -511,3 +511,13 @@ Duas fontes no mesmo número passam a respeitar a fonte dona (a outra fica em `m
 | `20270101000200_fila_porta_do_zapp.sql` | `6420d9a642eeff866c2df631affee47b` |
 
 Liberado pelo dono em 24/12. Verificação de cada uma ok.
+
+## Administração, papéis de aviso e etapa do pedido (PRs #49, #51 e #52) · **aplicado em 25/12/2026**
+
+| Ordem | Migration | md5 |
+|---|---|---|
+| 1 | `20270102000000_administracao_leituras.sql` | `d35578b81df244185cd4f942dc61ca59` |
+| 2 | `20270105000000_papeis_de_aviso.sql` | `ae81d714e2fcc0813324b1019f7deb5f` |
+| 3 | `20270106000000_dimensao_etapa.sql` | `4ac57880cbc1c7f1a32cae2592befe3e` |
+
+Liberado pelo dono em 25/12. As 13 conferências das três e as 10 das migrations cujas funções foram trocadas deram ok; 86 migrations no projeto, 0 tabelas sem RLS, 0 rotinas com falha. `20270103000000` (fonte `fast`, PR #47) e `20270104000000` (pausa de expurgos, PR #50) são de outras frentes e ainda não foram aplicadas.
