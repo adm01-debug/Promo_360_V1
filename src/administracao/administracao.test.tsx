@@ -201,7 +201,8 @@ describe('metas', () => {
     const { container } = abrir('metas')
     await waitFor(() => expect(container.querySelectorAll('[data-resultado-chave]').length).toBeGreaterThan(3))
     const linhas = container.querySelectorAll('[data-resultado-chave]').length
-    expect(screen.getAllByText('meta a definir')).toHaveLength(linhas - 1)
+    // Fora as lacunas do próprio texto do resultado (`data-em-branco`).
+    expect(screen.getAllByText('meta a definir').filter((e) => !e.hasAttribute('data-em-branco'))).toHaveLength(linhas - 1)
     fireEvent.click(screen.getByRole('button', { name: /Definir: conversão de orçamentos/ }))
     fireEvent.change(gaveta().getByLabelText('Meta'), { target: { value: '35' } })
     escreverMotivo()

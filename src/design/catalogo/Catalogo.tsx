@@ -439,7 +439,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           </div>
         </Secao>
 
-        <Secao nome="ListaAtencao" nota="No máximo 7 itens, um por causa. A única ação é abrir no sistema dono.">
+        <Secao nome="ListaAtencao" nota="No máximo 7 itens, um por causa. A única ação é abrir no sistema de origem.">
           <div className="grid gap-4 xl:grid-cols-2">
             <ListaAtencao itens={ITENS_DE_ATENCAO} agora={AGORA_DA_DEMONSTRACAO} aoVerAlertas={() => {}} />
             <div className="flex flex-col gap-4">
