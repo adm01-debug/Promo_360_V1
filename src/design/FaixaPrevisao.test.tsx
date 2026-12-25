@@ -13,7 +13,7 @@ const base = {
   fato: 80,
   estimado: 40,
   selo: 'estimativa-simples' as const,
-  acerto: 82,
+  erroMedio: 9,
   previstaEm: '2026-12-23T12:00:00Z',
   formato: 'inteiro' as const,
   estado: 'ok' as const,
@@ -43,12 +43,20 @@ describe('FaixaPrevisao', () => {
     expect(container.textContent).not.toContain('120')
   })
 
-  it('`acerto={null}` mostra "acerto ainda não medido"', () => {
-    const { container } = render(<FaixaPrevisao {...base} acerto={null} />)
+  it('previsão feita só de fatos aparece sem faixa', () => {
+    const { container } = render(<FaixaPrevisao {...base} selo="baseada-em-fatos" faixa={null} meta={200} anterior={110} />)
+    expect(container.querySelector('[data-mais-provavel]')?.textContent).toBe('120')
+    expect(container.textContent).not.toContain('Faixa')
+    expect(container.textContent).toContain('Meta: 200')
+    expect(container.querySelector('[data-anterior]')?.textContent).toBe('Antes era 110')
+  })
+
+  it('sem medições, mostra "acerto ainda não medido"', () => {
+    const { container } = render(<FaixaPrevisao {...base} erroMedio={null} />)
     expect(container.querySelector('[data-acerto]')?.textContent).toBe('acerto ainda não medido')
     cleanup()
     render(<FaixaPrevisao {...base} />)
-    expect(screen.getByText('82%')).toBeTruthy()
+    expect(screen.getByText('9%')).toBeTruthy()
   })
 
   it('mostra o mais provável, a faixa, fato × estimado e a data, tudo como recebeu', () => {

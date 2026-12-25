@@ -173,6 +173,8 @@ A única superfície que a tela enxerga.
 | `api.comparar_pessoas(integer,text[],jsonb,jsonb)` | `select * from api.comparar_pessoas(7, array['dp-ficticio-master','dp-ficticio-dev'])` (autoriza) | negado | responde | negado | negado | negado | negado | negado | negado |
 | `api.linha_do_dia(text,date)` | `select * from api.linha_do_dia('dp-ficticio-master')` (autoriza) | negado | responde | negado | negado | negado | negado | negado | negado |
 | `api.ficha_colaborador(text,jsonb)` | `select api.ficha_colaborador('dp-ficticio-leitor_sem')` (autoriza) | negado | negado | negado | negado | negado | responde | negado | negado |
+| `api.previsoes(integer,text)` | `select 1 from api.previsoes(7)` (linhas) | negado | vazio | vazio | responde | vazio | responde | vazio | vazio |
+| `api.previsao_confianca()` | `select 1 from api.previsao_confianca()` (linhas) | negado | vazio | vazio | responde | responde | responde | vazio | vazio |
 | `api.linha_do_pedido(text)` | `select * from api.linha_do_pedido('ped-1')` (autoriza) | negado | responde | negado | negado | negado | responde | negado | negado |
 | `api.alertas(integer)` | `select 1 from api.alertas(7)` (linhas) | negado | vazio | negado | responde | negado | responde | negado | negado |
 | `api.atencao()` | `select 1 from api.atencao()` (linhas) | negado | vazio | negado | negado | negado | responde | negado | negado |
@@ -185,4 +187,4 @@ A única superfície que a tela enxerga.
 | `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 130 sondas × 8 personagens.
+Total: 132 sondas × 8 personagens.
