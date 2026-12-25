@@ -601,6 +601,13 @@
       "lote": "F5-3",
       "etapa": "118",
       "aplicada_em_producao": "2026-12-25"
+    },
+    {
+      "nome": "20270107000000_pausa_rotinas_de_expurgo.sql",
+      "md5": "0ac2d6bdc1efc86b36c0efee3499d3ed",
+      "lote": "F3-1",
+      "etapa": "083",
+      "aplicada_em_producao": null
     }
   ]
 }
