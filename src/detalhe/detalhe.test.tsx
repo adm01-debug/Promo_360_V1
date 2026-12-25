@@ -110,5 +110,8 @@ describe('caminho até o detalhe', () => {
     ver('pessoa=dp 1&pedido=77')
     expect(screen.getByRole('link', { name: 'Abrir a ficha do colaborador' }).getAttribute('href')).toBe('/pessoa/dp%201')
     expect(screen.getByRole('link', { name: 'Ver a linha do pedido' }).getAttribute('href')).toBe('/pedido/77')
+    cleanup()
+    ver('pedido=77&periodo=mes-anterior&cliente=9')
+    expect(screen.getByRole('link').getAttribute('href')).toBe('/pedido/77?periodo=mes-anterior')
   })
 })

@@ -43,7 +43,7 @@ export function RotaProtegida({ painel, exigeAdministracao = false }: Props) {
     if (aRegistrar && usuarioId) void registrarAcesso(aRegistrar, exigeAdministracao ? undefined : numero)
   }, [aRegistrar, numero, exigeAdministracao, usuarioId])
 
-  if (!autenticado) return <Navigate to="/entrar" replace state={{ de: local.pathname }} />
+  if (!autenticado) return <Navigate to="/entrar" replace state={{ de: local.pathname + local.search }} />
   if (!comPermissao) return <Outlet />
 
   if (situacao === 'carregando') {

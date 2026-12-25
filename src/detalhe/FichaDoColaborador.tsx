@@ -45,7 +45,7 @@ const ICONE: Readonly<Record<string, NomeDoIcone>> = {
 function Bloco({ nome, titulo, nota, icone, children }: { nome: string; titulo: string; nota?: string; icone: NomeDoIcone; children: ReactNode }) {
   const id = useId()
   return (
-    <Superficie como="section" aria-labelledby={id} data-bloco={nome} className="flex min-w-0 flex-col gap-3">
+    <Superficie como="section" aria-labelledby={id} data-bloco={nome} className="mb-[var(--vao-da-grade)] flex break-inside-avoid flex-col gap-3">
       <CabecalhoDeBloco id={id} icone={icone} titulo={titulo} nota={nota} />
       {children}
     </Superficie>
@@ -123,7 +123,7 @@ export function FichaDoColaborador({ ler = lerFichaDoColaborador }: { ler?: type
       ) : (
         <>
           {situacao === 'erro' && <EstadoVazio tipo="erro" tamanho="cartao" acao={{ aoAcionar: recarregar }} />}
-          <div className="grid items-start gap-[var(--vao-da-grade)] lg:grid-cols-2">
+          <div className="gap-[var(--vao-da-grade)] lg:columns-2">
             <Cadastro cadastro={ficha.cadastro} />
             {ficha.blocos.map(({ bloco, numeros }) => {
               const texto = BLOCOS_DA_FICHA[bloco]
