@@ -32,6 +32,7 @@ export const NOME_DO_FILTRO: Record<Filtro, string> = {
   rota: 'Rota ou destino',
   camera: 'Câmera ou zona',
   sistema: 'Sistema',
+  etapa: 'Etapa do pedido',
 }
 
 /** Por que o campo está desligado: quem precisa enviar para ele ter opções. */
