@@ -2,5 +2,3 @@
 3c05ab9660f1b7815c49ae5b1637b76e84098770:supabase/migrations/20261225101900_alerta_despacho.sql:generic-api-key:195
 34d8f5d9e6d98bf9e28253c0f988568997b8ede2:.promo-tarefas.lock:generic-api-key:10
 9820b6a3d9a8ef8c66b1c91e98c126a10a5f9d24:.promo-tarefas.lock:generic-api-key:10
-f4f6eceab415542235bd17ec5f799fa91953d044:supabase/migrations/20270110000000_fonte_champions.sql:generic-api-key:19
-f4f6eceab415542235bd17ec5f799fa91953d044:supabase/migrations/20270110000000_fonte_champions.verify.sql:generic-api-key:2
