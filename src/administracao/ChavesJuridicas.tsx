@@ -65,8 +65,8 @@ export function ChavesJuridicas() {
         <ul className="flex flex-col gap-3">
           {leitura.dados.map((c) => (
             <li key={c.codigo} data-chave={c.codigo} className="cartao flex flex-wrap items-center justify-between gap-3 p-5">
-              <div className="flex min-w-0 max-w-3xl flex-1 basis-72 flex-col gap-1">
-                <p className="text-sm font-medium">{c.descricao}</p>
+              <div className="flex min-w-0 max-w-leitura flex-1 basis-72 flex-col gap-1">
+                <p className="text-corpo font-medium">{c.descricao}</p>
                 <p className="text-legenda text-suave">
                   {c.parecer_referencia
                     ? `Parecer: ${c.parecer_referencia}, de ${c.parecer_autor ?? 'autor não registrado'}, ${dia(c.parecer_data)} · Termo: ${c.termo_ciencia_referencia ?? 'não registrado'}, ${dia(c.termo_ciencia_data)}`
@@ -98,7 +98,7 @@ export function ChavesJuridicas() {
           aoGravado={leitura.recarregar}
           aoFechar={() => setDesligar(null)}
         >
-          <p className="text-sm">O bloco some do painel na hora. O parecer e o termo continuam registrados.</p>
+          <p className="text-corpo">O bloco some do painel na hora. O parecer e o termo continuam registrados.</p>
         </Formulario>
       )}
     </section>

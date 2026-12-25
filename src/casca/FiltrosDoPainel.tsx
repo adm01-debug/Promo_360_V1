@@ -68,19 +68,19 @@ export function BotaoDeFiltros(props: PropriedadesDoBotao) {
         aria-expanded={aberto}
         aria-controls={id}
         onClick={() => aoAbrir(!aberto)}
-        className="pilula-seletor flex h-9 items-center gap-2 px-3.5 text-corpo font-medium hover:text-texto"
+        className="pilula-seletor flex h-9 items-center gap-2 px-4 text-corpo font-medium hover:text-texto"
       >
         <Icone nome="filtro" tamanho={16} />
         {FILTROS}
         {props.aplicados > 0 && (
-          <span className="numero rounded-pilula bg-destaque px-1.5 text-legenda font-semibold text-sobre-destaque">{props.aplicados}</span>
+          <span className="numero rounded-pilula bg-destaque px-2 text-legenda font-semibold text-sobre-destaque">{props.aplicados}</span>
         )}
       </button>
       {aberto && (
         <section
           id={id}
           aria-label="Filtros deste painel"
-          className="absolute left-0 top-11 z-40 flex max-h-[min(70vh,34rem)] w-[min(34rem,calc(100vw-2rem))] max-sm:fixed max-sm:inset-x-3 max-sm:top-20 max-sm:w-auto flex-col gap-3 overflow-y-auto rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
+          className="absolute left-0 top-11 z-popover flex max-h-[min(70vh,34rem)] w-[min(34rem,calc(100vw-2rem))] max-sm:fixed max-sm:inset-x-3 max-sm:top-20 max-sm:w-auto flex-col gap-3 overflow-y-auto rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
         >
           <CamposDeFiltro {...props} />
         </section>
@@ -128,7 +128,7 @@ function CamposDeFiltro({ painel, filtros, situacao, opcoes, falhaNasOpcoes, rec
                   const escolhido = evento.target.value || null
                   aoFiltrar(campo.filtro, escolhido, lista?.find((o) => o.chave === escolhido)?.departamento)
                 }}
-                className="h-10 w-full min-w-0 rounded-controle border border-borda-controle bg-superficie px-2.5 text-corpo text-texto disabled:border-dashed disabled:text-cinza-texto"
+                className="h-10 w-full min-w-0 rounded-controle border border-borda-controle bg-superficie px-3 text-corpo text-texto disabled:border-dashed disabled:text-cinza-texto"
               >
                 <option value="">{TODOS_DO_FILTRO}</option>
                 {valor && !lista?.some((o) => o.chave === valor) && <option value={valor}>{valor}</option>}
@@ -185,7 +185,7 @@ export function FiltrosAplicados({ recorte, filtros, opcoes, aoTirar, aoLimpar }
           type="button"
           data-filtro-aplicado={filtro}
           onClick={() => aoTirar(filtro)}
-          className="flex min-h-8 max-w-[18rem] items-center gap-1.5 rounded-pilula border border-borda bg-relevo px-3 text-legenda text-texto hover:border-borda-controle"
+          className="flex min-h-8 max-w-[18rem] items-center gap-2 rounded-pilula border border-borda bg-relevo px-3 text-legenda text-texto hover:border-borda-controle"
         >
           <span className="truncate">
             <span className="text-suave">{nome}:</span> {texto}

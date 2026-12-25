@@ -57,13 +57,13 @@ function Bloco({ titulo, nota, icone, children }: { titulo: string; nota: string
   const id = useId()
   return (
     <Superficie como="section" aria-labelledby={id} className="flex flex-col gap-4">
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-3">
         <ChipDeIcone icone={icone} tamanho="medio" />
         <div className="flex min-w-0 flex-col">
           <h2 id={id} className="text-titulo font-semibold">
             {titulo}
           </h2>
-          <p className="text-rotulo text-suave">{nota}</p>
+          <p className="text-legenda text-suave">{nota}</p>
         </div>
       </div>
       {children}
@@ -90,8 +90,8 @@ export function Comparar({ painel, recorte, pessoas, comparar = compararPessoas 
         }}
       >
         <fieldset className="w-full">
-          <legend className="pb-1.5 text-legenda font-medium text-suave">{`Pessoas (${escolhidas.length} de ${MAXIMO_LADO_A_LADO})`}</legend>
-          <div className="grid max-h-52 gap-x-4 overflow-y-auto rounded-controle border border-borda px-3 py-1.5 sm:grid-cols-2 lg:grid-cols-3">
+          <legend className="pb-2 text-legenda font-medium text-suave">{`Pessoas (${escolhidas.length} de ${MAXIMO_LADO_A_LADO})`}</legend>
+          <div className="grid max-h-52 gap-x-4 overflow-y-auto rounded-controle border border-borda px-3 py-2 sm:grid-cols-2 lg:grid-cols-3">
             {pessoas.map((p) => {
               const marcada = escolhidas.includes(p.chave)
               return (
@@ -164,7 +164,7 @@ export function Dia({ recorte, pessoas, ler = lerLinhaDoDia }: { recorte: Recort
 
   if (pessoas.length === 0) return <p className="text-corpo text-cinza-texto">{SEM_NOMES_PARA_O_DIA}</p>
   const nome = pessoas.find((p) => p.chave === pessoa)?.rotulo
-  const campo = 'h-10 rounded-controle border border-borda-controle bg-superficie px-2.5 text-corpo text-texto'
+  const campo = 'h-10 rounded-controle border border-borda-controle bg-superficie px-3 text-corpo text-texto'
 
   return (
     <>

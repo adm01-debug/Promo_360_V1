@@ -46,7 +46,7 @@ export function OkrsDoPainel({ okrs, metas, falhouAoLerMetas = false, comparavel
       <div className="grid items-start gap-[var(--vao-da-grade)] lg:grid-cols-2">
         {objetivosDaFicha(okrs).map((okr) => (
           <Superficie key={okr.objetivo} respiro="nenhum" data-okr className="overflow-hidden">
-            <h3 className="border-b border-borda px-5 py-4 text-[0.9375rem] font-semibold leading-snug">
+            <h3 className="border-b border-borda px-5 py-4 text-corpo font-semibold leading-snug">
               <ComEmBranco texto={okr.objetivo} />
             </h3>
             <ul className="divide-y divide-borda">
@@ -54,12 +54,12 @@ export function OkrsDoPainel({ okrs, metas, falhouAoLerMetas = false, comparavel
                 const meta = metas.find((m) => m.trecho === resultado)
                 const lido = meta ? atingimento(meta, comparavel && meta.indicadorCodigo ? numeroDe(meta.indicadorCodigo) : null) : null
                 return (
-                  <li key={resultado} data-resultado-chave className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 px-5 py-3.5">
+                  <li key={resultado} data-resultado-chave className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 py-4">
                     <p className="min-w-0 flex-1 basis-64 text-corpo">
                       <ComEmBranco texto={resultado} />
                     </p>
                     {lido && (
-                      <p data-meta-do-okr className="flex flex-col items-end text-rotulo text-suave">
+                      <p data-meta-do-okr className="flex flex-col items-end text-legenda text-suave">
                         <span>
                           {META_DO_OKR} <span className="numero font-semibold text-texto">{formatar(lido.alvo, lido.formato)}</span>
                         </span>

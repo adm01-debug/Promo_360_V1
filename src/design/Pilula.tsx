@@ -15,7 +15,7 @@ export function Pilula({ children, tom = 'neutro', icone, className = '' }: Prop
   return (
     <span
       data-tom={tom}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-pilula px-2.5 py-1 text-legenda font-semibold ${CLASSE_DO_TOM[tom]} ${className}`.trim()}
+      className={`inline-flex shrink-0 items-center gap-2 rounded-pilula px-3 py-1 text-legenda font-semibold ${CLASSE_DO_TOM[tom]} ${className}`.trim()}
     >
       {icone && <Icone nome={icone} tamanho={16} />}
       {children}

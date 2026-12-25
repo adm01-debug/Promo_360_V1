@@ -18,7 +18,7 @@ export function SeletorEmPilulas<T extends string>({ rotulo, opcoes, valor, aoMu
             type="button"
             aria-pressed={ativa}
             onClick={() => aoMudar(opcao.id)}
-            className={`min-h-[30px] rounded-pilula px-3 text-rotulo font-medium ${
+            className={`min-h-[30px] rounded-pilula px-3 text-corpo font-medium ${
               ativa ? 'bg-superficie text-texto shadow-sombra-1' : 'text-texto-secundario hover:text-texto'
             }`}
           >

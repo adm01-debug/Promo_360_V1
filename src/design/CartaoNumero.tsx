@@ -49,9 +49,9 @@ export function Valor({ texto }: { texto: string }) {
   const { prefixo, numero, unidade } = partesDoValor(texto)
   return (
     <p className="numero flex w-max min-w-0 max-w-full flex-wrap items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
-      {prefixo && <span className="text-base font-normal text-suave">{prefixo}</span>}
+      {prefixo && <span className="text-subtitulo font-normal text-suave">{prefixo}</span>}
       <span data-valor>{numero}</span>
-      {unidade && <span className="text-base font-normal text-suave">{unidade}</span>}
+      {unidade && <span className="text-subtitulo font-normal text-suave">{unidade}</span>}
     </p>
   )
 }
@@ -115,7 +115,7 @@ export function CartaoNumero({
       className={`relative flex min-w-0 flex-col ${className}`.trim()}
     >
       {/* A largura que conta é a do cartão, não a da janela: estreito, o minigráfico desce para baixo do texto. */}
-      <div data-cabecalho className="flex flex-wrap items-start gap-x-2.5 gap-y-2 [container-type:inline-size]">
+      <div data-cabecalho className="flex flex-wrap items-start gap-x-3 gap-y-2 [container-type:inline-size]">
         {!grande && <ChipDeIcone icone={icone} tamanho="medio" className="shrink-0" />}
         <div className="flex min-h-11 min-w-0 flex-1 items-start">
           <h3 className="text-subtitulo font-semibold text-texto">
@@ -123,7 +123,7 @@ export function CartaoNumero({
               <button
                 type="button"
                 onClick={aoAbrir}
-                className="block rounded-sm text-left after:absolute after:inset-0 after:rounded-cartao"
+                className="block rounded-bolha text-left after:absolute after:inset-0 after:rounded-cartao"
               >
                 <span data-rotulo title={rotulo} className="line-clamp-2 [overflow-wrap:anywhere]">
                   {rotulo}
@@ -149,10 +149,10 @@ export function CartaoNumero({
 
       {temValor ? (
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pt-3">
-          <div className="flex min-w-min flex-1 basis-0 flex-col gap-1.5">
+          <div className="flex min-w-min flex-1 basis-0 flex-col gap-2">
             <Valor texto={formatar(valor, formato)} />
             {mediana != null && (
-              <p className="text-rotulo text-suave">
+              <p className="text-legenda text-suave">
                 mediana <span className="numero font-medium text-texto">{formatar(mediana, formato)}</span>
               </p>
             )}
@@ -161,13 +161,13 @@ export function CartaoNumero({
           {meta && (
             <div className="flex shrink-0 items-stretch gap-4 [@media(max-height:900px)]:basis-full">
               <span aria-hidden="true" className="w-px bg-borda [@media(max-height:900px)]:hidden" />
-              <p data-meta className="flex flex-col gap-1 text-rotulo text-suave [@media(max-height:900px)]:flex-row [@media(max-height:900px)]:flex-wrap [@media(max-height:900px)]:items-baseline [@media(max-height:900px)]:gap-x-2">
+              <p data-meta className="flex flex-col gap-1 text-legenda text-suave [@media(max-height:900px)]:flex-row [@media(max-height:900px)]:flex-wrap [@media(max-height:900px)]:items-baseline [@media(max-height:900px)]:gap-x-2">
                 <span>Meta</span>
                 {meta === 'sua-meta' ? (
                   <span className="font-semibold text-cinza-texto">{SUA_META}</span>
                 ) : (
                   <>
-                    <span className="numero text-[1.375rem] font-semibold leading-none text-texto [@media(max-height:900px)]:text-corpo">{formatar(meta.alvo, formato)}</span>
+                    <span className="numero text-numero font-semibold leading-none text-texto [@media(max-height:900px)]:text-corpo">{formatar(meta.alvo, formato)}</span>
                     {meta.atingido !== null && <span className="numero">{percentual(meta.atingido, 0)} atingido</span>}
                   </>
                 )}
@@ -183,7 +183,7 @@ export function CartaoNumero({
 
       {/* Não encolhe (encolhida, a última linha saía cortada ao meio). Em janela baixa, com valor, a frase sai do cartão. */}
       {legenda && (!temValor || grande) && (
-        <p className={`shrink-0 pt-2 text-rotulo leading-snug text-suave ${temValor ? 'line-clamp-2 [@media(max-height:900px)]:hidden' : reservado ? 'line-clamp-3' : ''}`.trim()}>{legenda}</p>
+        <p className={`shrink-0 pt-2 text-legenda leading-snug text-suave ${temValor ? 'line-clamp-2 [@media(max-height:900px)]:hidden' : reservado ? 'line-clamp-3' : ''}`.trim()}>{legenda}</p>
       )}
 
       {/* O gráfico ocupa o que sobra do cartão. */}

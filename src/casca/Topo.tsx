@@ -138,7 +138,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
   )
 
   return (
-    <header className="topo sticky top-[var(--moldura-borda)] z-30">
+    <header className="topo sticky top-[var(--moldura-borda)] z-topo">
       <span aria-hidden="true" className="topo-borda" />
       {/* Uma linha só: o recorte fica inteiro; abaixo de 1500 px o estado dos dados fica só no ícone. */}
       <div className="flex min-h-[var(--altura-topo)] flex-wrap items-center gap-2 px-4 md:h-[var(--altura-topo)] md:flex-nowrap">
@@ -188,18 +188,18 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
             className="flex items-center"
           >
             {atualizadoEm ? (
-              <span className="flex items-center gap-1.5 whitespace-nowrap text-legenda text-suave">
+              <span className="flex items-center gap-2 whitespace-nowrap text-legenda text-suave">
                 <Icone nome="relogio" tamanho={16} />
                 atualizado {haQuantoTempo(atualizadoEm, agora)}
               </span>
             ) : (
               <Pilula tom="cinza" icone="ampulheta">
-                <span className="sr-only min-[1500px]:not-sr-only">{`dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}</span>
+                <span className="sr-only largo:not-sr-only">{`dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}</span>
               </Pilula>
             )}
           </span>
           <ChaveDeExemplo />
-          <form role="search" onSubmit={aoBuscar} className="campo-do-topo relative hidden h-[42px] w-[176px] items-center min-[1500px]:w-[228px] md:flex">
+          <form role="search" onSubmit={aoBuscar} className="campo-do-topo relative hidden h-[42px] w-[176px] items-center largo:w-[228px] md:flex">
             <span aria-hidden="true" className="pointer-events-none absolute left-[17px] text-suave">
               <Icone nome="busca" tamanho={16} />
             </span>
@@ -247,7 +247,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
                 <section
                   id={idDosAlertas}
                   aria-label="Alertas"
-                  className="absolute right-0 top-12 z-40 w-80 rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
+                  className="absolute right-0 top-12 z-popover w-80 rounded-cartao border border-borda bg-superficie p-4 shadow-sombra-2"
                 >
                   <EstadoVazio
                     tipo="aguardando-implantacao"
@@ -261,7 +261,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
         </div>
       </div>
       {temFiltro(aplicavel) && (
-        <div data-filtros-aplicados className="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-4 pb-2">
+        <div data-filtros-aplicados className="flex flex-wrap items-center gap-x-2 gap-y-2 px-4 pb-2">
           {recorte.setor && migalhas}
           <FiltrosAplicados
             recorte={aplicavel}

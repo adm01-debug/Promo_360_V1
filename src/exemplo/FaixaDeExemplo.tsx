@@ -13,7 +13,7 @@ export function FaixaDeExemplo() {
       <p
         role="status"
         data-faixa-de-exemplo
-        className="faixa-exemplo fixed inset-x-0 bottom-0 z-50 flex min-h-11 items-center justify-center gap-2 px-4 text-center text-corpo font-bold tracking-[0.04em]"
+        className="faixa-exemplo fixed inset-x-0 bottom-0 z-aviso flex min-h-11 items-center justify-center gap-2 px-4 text-center text-corpo font-bold"
       >
         <Icone nome="exemplo" tamanho={20} />
         {AVISO_DE_EXEMPLO}

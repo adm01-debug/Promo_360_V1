@@ -25,7 +25,7 @@ export function AvisoDosNumeros({ leituras, filtrado, aoLimpar }: Propriedades) 
     <div
       role={falhou ? 'alert' : 'status'}
       data-aviso-dos-numeros
-      className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-controle border border-borda bg-relevo px-3.5 py-2 text-corpo"
+      className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-controle border border-borda bg-relevo px-4 py-2 text-corpo"
     >
       <Icone nome={falhou ? 'erro' : restrito ? 'cadeado' : 'info'} tamanho={16} />
       <span className="min-w-0 flex-1">{texto}</span>

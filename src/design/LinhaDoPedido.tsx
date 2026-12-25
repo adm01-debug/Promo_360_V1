@@ -33,12 +33,12 @@ export function LinhaDoPedido({ rotulo, etapas, estado = 'ok', aoAbrir }: Propri
   return (
     <figure aria-label={rotulo} className="flex flex-col gap-3">
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 text-legenda text-suave">
-        <span className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-3 w-5 rounded-sm bg-texto" />
+        <span className="flex items-center gap-2">
+          <span aria-hidden="true" className="h-3 w-5 rounded-pilula bg-texto" />
           trabalhado
         </span>
-        <span className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="padrao-espera h-3 w-5 rounded-sm" />
+        <span className="flex items-center gap-2">
+          <span aria-hidden="true" className="padrao-espera h-3 w-5 rounded-pilula" />
           espera
         </span>
       </figcaption>
@@ -48,7 +48,7 @@ export function LinhaDoPedido({ rotulo, etapas, estado = 'ok', aoAbrir }: Propri
           const semTempo = etapa.trabalhado === null && etapa.espera === null
           const tipo = vazioDaEtapa ?? (semTempo ? 'aguardando-implantacao' : null)
           return (
-            <li key={etapa.nome} data-etapa={etapa.nome} className="grid grid-cols-[10rem_1fr] items-center gap-3 py-2.5">
+            <li key={etapa.nome} data-etapa={etapa.nome} className="grid grid-cols-[10rem_1fr] items-center gap-3 py-3">
               <p className="text-corpo font-medium">
                 <span className="numero mr-1 text-suave">{indice + 1}.</span>
                 {aoAbrir && tipo === null ? (
@@ -67,7 +67,7 @@ export function LinhaDoPedido({ rotulo, etapas, estado = 'ok', aoAbrir }: Propri
               {tipo !== null ? (
                 <EstadoVazio tipo={tipo} tamanho="cartao" detalhe="" />
               ) : (
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <div aria-hidden="true" className="flex h-4 overflow-hidden rounded-pilula bg-relevo">
                     {etapa.trabalhado !== null && (
                       <div data-barra="trabalhado" className="bg-texto" style={{ width: `${(etapa.trabalhado / maior) * 100}%` }} />

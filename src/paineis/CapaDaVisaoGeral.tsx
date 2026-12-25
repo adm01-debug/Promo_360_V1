@@ -37,7 +37,7 @@ function Cabecalho(props: { id: string; icone: NomeDoIcone; titulo: string; esta
   const vazio = vazioDoEstado(props.estado)
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-3">
         <ChipDeIcone icone={props.icone} tamanho="medio" />
         <h2 id={props.id} className="text-titulo font-semibold">
           {props.titulo}
@@ -120,13 +120,13 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
                 <Link
                   to={`/painel/${area.slug}${recorteNaUrl(area.n)}`}
                   data-area={area.slug}
-                  className="linha-de-lista group flex min-h-[5.25rem] flex-1 flex-col justify-between gap-3 p-2.5 hover:bg-realce"
+                  className="linha-de-lista group flex min-h-[5.25rem] flex-1 flex-col justify-between gap-3 p-3 hover:bg-realce"
                 >
                   <span className="flex items-center justify-between gap-2">
                     <ChipDeIcone icone={iconeDoPainel(area.slug)} tamanho="medio" />
                     <Semaforo cor={exemplo ? exemplo.semaforoDeExemplo(area.slug) : corDoPainel(semaforo.dados.cores, area.n, empresa)?.cor} />
                   </span>
-                  <span className="flex items-center justify-between gap-1 px-1 text-[0.90625rem] font-medium leading-tight">
+                  <span className="flex items-center justify-between gap-1 px-1 text-corpo font-medium leading-tight">
                     <span className="min-w-0 truncate">{area.nome}</span>
                     <span className="shrink-0 text-suave group-hover:text-destaque-texto">
                       <Icone nome="direita" tamanho={16} />

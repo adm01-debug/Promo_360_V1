@@ -17,7 +17,7 @@ export function Administracao() {
     <article className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <h1 className="text-cabecalho font-semibold tracking-tight">Administração</h1>
-        <p className="text-sm text-suave">Área só do dono e do desenvolvedor. Toda mudança pede o motivo e fica no histórico.</p>
+        <p className="text-corpo text-suave">Área só do dono e do desenvolvedor. Toda mudança pede o motivo e fica no histórico.</p>
       </header>
       <nav aria-label="Telas da administração" className="flex flex-wrap gap-2">
         {TELAS.map((tela) => (
@@ -25,7 +25,7 @@ export function Administracao() {
             key={tela.caminho}
             to={`/administracao/${tela.caminho}`}
             className={({ isActive }) =>
-              `inline-flex min-h-10 items-center rounded-pilula border px-4 text-sm font-medium ${
+              `inline-flex min-h-10 items-center rounded-pilula border px-4 text-corpo font-medium ${
                 isActive ? 'border-destaque bg-destaque-suave text-destaque-texto' : 'border-borda bg-superficie text-texto hover:bg-realce'
               }`
             }

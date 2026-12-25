@@ -10,14 +10,14 @@ export function PaginaInicial() {
 
   if (situacao === 'carregando') {
     return (
-      <p role="status" className="text-sm text-suave">
+      <p role="status" className="text-corpo text-suave">
         Conferindo o que você pode ver…
       </p>
     )
   }
   if (situacao === 'erro') {
     return (
-      <div role="alert" className="flex flex-col items-start gap-3 text-sm">
+      <div role="alert" className="flex flex-col items-start gap-3 text-corpo">
         <p>Não foi possível conferir as suas permissões. Nada foi aberto.</p>
         <button className="botao" type="button" onClick={() => recarregarPermissoes?.()}>
           Tentar de novo
@@ -27,7 +27,7 @@ export function PaginaInicial() {
   }
   const primeiro = PAINEIS.find((painel) => podeVerPainel(leitura?.permissoes, painel))
   if (!primeiro) {
-    return <p className="text-sm text-suave">Nenhum painel foi liberado para você ainda. Quem libera o acesso é o dono.</p>
+    return <p className="text-corpo text-suave">Nenhum painel foi liberado para você ainda. Quem libera o acesso é o dono.</p>
   }
   return <Navigate to={`/painel/${primeiro.slug}`} replace />
 }

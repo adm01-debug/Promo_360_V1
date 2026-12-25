@@ -9,9 +9,9 @@
 /* O que não muda com o tema. */
 :root {
   --raio-cartao: 20px;
-  --raio-painel: 16px;
+  --raio-painel: var(--raio-controle);
   --raio-controle: 12px;
-  --raio-item: 11px;
+  --raio-item: var(--raio-controle);
   --raio-bolha: 8px;
   --raio-pilula: 999px;
 
@@ -25,12 +25,13 @@
   --espaco-10: 40px;
   --espaco-12: 48px;
   /* Vão entre os cartões da grade do painel. */
-  --vao-da-grade: 14px;
+  --vao-da-grade: 16px;
 
   /* Escala de texto: tamanho / altura de linha. */
+  --texto-vitrine: 2.25rem; /* 36 px — chamada da tela de entrada */
   --texto-pagina: 1.5rem; /* 24 px — título do painel */
   --texto-numero-grande: 1.75rem; /* 28 px — número do cartão de gráfico */
-  --texto-numero: 1.3125rem; /* 21 px — número ao lado do disco de ícone */
+  --texto-numero: 1.25rem; /* 20 px — número ao lado do disco de ícone */
   --texto-titulo: 1.125rem; /* 18 px — título de cartão */
   --texto-subtitulo: 1rem; /* 16 px — título de cartão e unidade */
   --texto-corpo: 0.875rem; /* 14 px */
@@ -42,9 +43,13 @@
   --moldura-raio: 22px;
   --moldura-borda: calc(var(--moldura-recuo) + 1px);
   --largura-trilho: 248px;
-  --largura-trilho-recolhido: 76px;
+  --largura-trilho-recolhido: 80px;
   --altura-topo: 70px;
   --largura-conteudo: 1600px;
+
+  /* Movimento: uma duração e uma curva. */
+  --duracao: 200ms;
+  --curva: cubic-bezier(0.2, 0, 0, 1);
 }
 @media (max-width: 1499.98px) {
   :root {
@@ -845,10 +850,10 @@
 }
 
 .gaveta-entra {
-  animation: gaveta-entra 180ms ease-out;
+  animation: gaveta-entra var(--duracao) var(--curva);
 }
 .veu-entra {
-  animation: surge 180ms ease-out;
+  animation: surge var(--duracao) var(--curva);
 }
 
 /* Movimento reduzido: nenhum deslizamento; no máximo troca de opacidade. */

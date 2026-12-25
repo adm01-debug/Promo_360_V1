@@ -98,7 +98,7 @@ export function TabelaIndicadores({ titulo, linhas, aoAbrir, estado = 'ok' }: Pr
     <div className="max-h-[32rem] overflow-auto">
       <table className="w-full border-collapse text-corpo">
         <caption className="sr-only">{titulo}</caption>
-        <thead className="cabecalho-fixo sticky top-0 z-10 bg-superficie text-legenda text-suave">
+        <thead className="cabecalho-fixo sticky top-0 z-fixo bg-superficie text-legenda text-suave">
           <tr>
             <Cabecalho coluna="nome" rotulo="Indicador" ordem={ordem} aoOrdenar={ordenar} />
             <Cabecalho coluna="valor" rotulo="Valor" ordem={ordem} aoOrdenar={ordenar} alinhar="direita" />

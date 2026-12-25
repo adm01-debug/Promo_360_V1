@@ -84,8 +84,8 @@ export function LinhaDoDia({ rotulo, trilhas, escala, explicado, estado = 'ok', 
         )}
         <ul aria-label="Legenda" className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-legenda text-suave">
           {ESTADOS_DO_TRECHO.map((estadoDoTrecho) => (
-            <li key={estadoDoTrecho} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className={`h-3 w-5 rounded-sm ${PADRAO[estadoDoTrecho]}`} />
+            <li key={estadoDoTrecho} className="flex items-center gap-2">
+              <span aria-hidden="true" className={`h-3 w-5 rounded-pilula ${PADRAO[estadoDoTrecho]}`} />
               {TEXTO_DO_TRECHO[estadoDoTrecho]}
             </li>
           ))}
@@ -121,7 +121,7 @@ export function LinhaDoDia({ rotulo, trilhas, escala, explicado, estado = 'ok', 
                       title={descricao}
                       aria-label={descricao}
                       onClick={() => aoAbrir(trilha.nome, trecho)}
-                      className={`${classe} focus-visible:z-10`}
+                      className={`${classe} focus-visible:z-fixo`}
                       style={estilo}
                     />
                   ) : (

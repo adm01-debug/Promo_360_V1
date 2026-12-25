@@ -8,7 +8,7 @@ export function Paginas({ pagina, naPagina, aoMudar }: { pagina: number; naPagin
       <button type="button" className="botao-leve" disabled={pagina === 0} onClick={() => aoMudar(pagina - 1)}>
         Mais recentes
       </button>
-      <span className="text-sm text-suave">Página {pagina + 1}</span>
+      <span className="text-corpo text-suave">Página {pagina + 1}</span>
       <button type="button" className="botao-leve" disabled={naPagina < POR_PAGINA} onClick={() => aoMudar(pagina + 1)}>
         Mais antigos
       </button>

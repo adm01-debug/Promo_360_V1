@@ -173,14 +173,14 @@ function SetoresDosPapeis({ aoMudar }: { aoMudar: () => void }) {
   const [aberto, setAberto] = useState<Papel | null>(null)
   return (
     <section className="cartao flex flex-col gap-2 p-5">
-      <h3 className="text-base font-semibold">Quem é o RH e quem é a TI</h3>
-      <p className="text-sm text-suave">Escolha o setor uma vez. O aviso vai para quem coordena esse setor no Departamento Pessoal.</p>
+      <h3 className="text-subtitulo font-semibold">Quem é o RH e quem é a TI</h3>
+      <p className="text-corpo text-suave">Escolha o setor uma vez. O aviso vai para quem coordena esse setor no Departamento Pessoal.</p>
       <Conteudo leitura={papeis}>
         <ul>
           {papeis.dados.map((p) => (
             <li key={p.papel} data-papel={p.papel} className="flex flex-wrap items-center justify-between gap-3 border-t border-borda py-3">
-              <div className="flex flex-col gap-0.5">
-                <p className="text-sm font-medium">{rotuloDoPapel(p.papel)}</p>
+              <div className="flex flex-col gap-1">
+                <p className="text-corpo font-medium">{rotuloDoPapel(p.papel)}</p>
                 <p className="text-legenda text-suave">{p.setor_nome ? `${p.setor_nome} · ${p.pessoa_nome ?? 'setor sem coordenador no DP'}` : 'setor não escolhido'}</p>
               </div>
               <div className="flex items-center gap-3">
@@ -216,8 +216,8 @@ function Lista({ itens, aoEditar }: { itens: readonly Destinatario[]; aoEditar: 
     <ul>
       {itens.map((d) => (
         <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-borda py-3">
-          <div className="flex flex-col gap-0.5">
-            <p className="text-sm font-medium">{quemE(d)}</p>
+          <div className="flex flex-col gap-1">
+            <p className="text-corpo font-medium">{quemE(d)}</p>
             <p className="text-legenda text-suave">
               {CANAIS[d.canal] ?? d.canal} · {d.modo === 'imediato' ? 'na hora' : 'no resumo do dia'}
               {d.ordem > 1 && ` · substituto, depois de ${d.escalona_apos_min} min sem leitura`}
@@ -257,8 +257,8 @@ export function Destinatarios() {
           return (
             <section key={g.grupo} data-grupo={g.grupo} className="cartao flex flex-col gap-2 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-col gap-0.5">
-                  <h3 className="text-base font-semibold">{nomeDoGrupo(g.grupo)}</h3>
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-subtitulo font-semibold">{nomeDoGrupo(g.grupo)}</h3>
                   <p className="text-legenda text-suave">
                     {g.regras} {g.regras === 1 ? 'regra' : 'regras'}, {g.regras_na_hora} na hora
                   </p>
@@ -284,17 +284,17 @@ export function Destinatarios() {
         })}
         <section className="cartao flex flex-col gap-2 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-base font-semibold">Regras com destinatário próprio</h3>
+            <h3 className="text-subtitulo font-semibold">Regras com destinatário próprio</h3>
             <button type="button" className="botao-leve" onClick={() => setAberto({ alvo: null, atual: null })}>
               Incluir em uma regra
             </button>
           </div>
-          {porRegra.length === 0 && <p className="text-sm text-suave">Nenhuma: todas seguem o grupo.</p>}
+          {porRegra.length === 0 && <p className="text-corpo text-suave">Nenhuma: todas seguem o grupo.</p>}
           {[...new Set(porRegra.map((d) => d.regra_codigo))].map((codigo) => {
             const itens = porRegra.filter((d) => d.regra_codigo === codigo)
             return (
               <div key={codigo} className="flex flex-col gap-1 pt-2">
-                <h4 className="text-sm font-semibold">{itens[0]?.regra_nome}</h4>
+                <h4 className="text-corpo font-semibold">{itens[0]?.regra_nome}</h4>
                 <Lista itens={itens} aoEditar={editar} />
               </div>
             )
