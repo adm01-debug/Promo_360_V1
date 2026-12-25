@@ -216,11 +216,11 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 203 | Construir o detalhe e a saúde das filas do painel Sistemas | F7 | C | a fazer | — | — |
 | 204 | Ligar os alertas e os objetivos do painel Sistemas | F7 | C | a fazer | — | — |
 | 205 | Validar o painel Sistemas com dado real | F7 | C | a fazer | — | — |
-| 206 | Montar os dados da ficha do colaborador | F7 | E | em curso | #NPR | `125_telas_de_detalhe.sql` → 20 itens ok (dono vê todos os blocos; quem coordena vê só o próprio time e só o liberado; fora do time, dev e sem duas etapas: 42501; abertura registrada). Desvio: comparação e linha do dia continuam nas funções próprias, atrás das chaves. Falta aplicar em produção |
-| 207 | Construir a tela da ficha do colaborador | F7 | E | em curso | #NPR | `src/detalhe/detalhe.test.tsx` → 7 testes; conferida no navegador como dono e como leitor. Desvios: rota `/pessoa/:chave`; advertências e treinamentos juntos. Falta a migration em produção e os resumos por IA |
+| 206 | Montar os dados da ficha do colaborador | F7 | E | em curso | [#56](https://github.com/adm01-debug/Promo_360_V1/pull/56) | `125_telas_de_detalhe.sql` → 20 itens ok (dono vê todos os blocos; quem coordena vê só o próprio time e só o liberado; fora do time, dev e sem duas etapas: 42501; abertura registrada). Desvio: comparação e linha do dia continuam nas funções próprias, atrás das chaves. Falta aplicar em produção |
+| 207 | Construir a tela da ficha do colaborador | F7 | E | em curso | [#56](https://github.com/adm01-debug/Promo_360_V1/pull/56) | `src/detalhe/detalhe.test.tsx` → 7 testes; conferida no navegador como dono e como leitor. Desvios: rota `/pessoa/:chave`; advertências e treinamentos juntos. Falta a migration em produção e os resumos por IA |
 | 208 | Montar os trechos da linha do dia | F7 | E | a fazer | — | — |
 | 209 | Construir o componente LinhaDoDia e a tela do dia | F7 | E | a fazer | — | — |
-| 210 | Montar a linha do pedido e o componente LinhaDoPedido | F7 | E | em curso | #NPR | lida do contrato que já existe (`recorte.pedido` + `recorte.etapa`), sem tabela nem rotina nova; `125_telas_de_detalhe.sql` prova da carga até a leitura. Desvio: rota `/pedido/:chave`. Falta a migration em produção e os sistemas mandarem o tempo por etapa |
+| 210 | Montar a linha do pedido e o componente LinhaDoPedido | F7 | E | em curso | [#56](https://github.com/adm01-debug/Promo_360_V1/pull/56) | lida do contrato que já existe (`recorte.pedido` + `recorte.etapa`), sem tabela nem rotina nova; `125_telas_de_detalhe.sql` prova da carga até a leitura. Desvio: rota `/pedido/:chave`. Falta a migration em produção e os sistemas mandarem o tempo por etapa |
 | 211 | Gerar os indícios e medir a taxa de descarte | F7 | E | a fazer | — | — |
 | 212 | Montar os dados da comparação entre pessoas | F7 | E | a fazer | — | — |
 | 213 | Construir a tela da comparação entre pessoas | F7 | E | a fazer | — | — |
