@@ -46,5 +46,7 @@ describe('cabeçalhos de proteção', () => {
     expect(todos.get('x-content-type-options')).toBe('nosniff')
     expect(todos.get('referrer-policy')).toBe('no-referrer')
     expect(todos.get('permissions-policy')).toContain('camera=()')
+    // O endereço também responde em http://: isto faz o navegador usar só https depois da primeira visita.
+    expect(todos.get('strict-transport-security')).toBe('max-age=31536000')
   })
 })
