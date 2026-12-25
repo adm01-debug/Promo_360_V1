@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useAcesso } from '../auth/contexto'
 import { gravarAdministracao, useAdmin, type LinhasDaAdministracao } from '../dados/useAdmin'
+import { Superficie } from '../design/Superficie'
 import { dataHora, dia } from '../design/formato'
 import { Pilula } from '../design/Pilula'
 import { PAINEIS } from '../paineis/fichas'
@@ -70,7 +71,7 @@ function Alternar({ ligado, rotulo, desabilitado, aoClicar }: { ligado: boolean;
       aria-pressed={ligado}
       disabled={desabilitado}
       onClick={aoClicar}
-      className={`inline-flex min-h-9 items-center rounded-pilula border px-3 text-legenda font-medium disabled:opacity-60 ${
+      className={`inline-flex min-h-controle-p items-center rounded-pilula border px-3 text-legenda font-medium disabled:opacity-60 ${
         ligado ? 'border-destaque bg-destaque-suave text-destaque-texto' : 'border-borda bg-superficie text-suave hover:bg-realce'
       }`}
     >
@@ -83,18 +84,18 @@ function Alternar({ ligado, rotulo, desabilitado, aoClicar }: { ligado: boolean;
 function CartaoDoUsuario({ usuario: u, ehDono, aoMudar }: { usuario: Usuario; ehDono: boolean; aoMudar: (m: Mudanca) => void }) {
   const editavel = ehDono && u.ativo
   return (
-    <li data-usuario={u.usuario_id} className="cartao flex flex-col gap-3 p-5">
+    <Superficie como="li" data-usuario={u.usuario_id} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <h3 className="text-sm font-semibold">{nomeDe(u)}</h3>
+        <div className="flex flex-col gap-1">
+          <h3 className="text-corpo font-semibold">{nomeDe(u)}</h3>
           <p className="text-legenda text-suave">
             {PERFIL[u.perfil] ?? u.perfil} · desde {dia(u.criado_em)}
           </p>
         </div>
         {!u.ativo && <Pilula tom="cinza">desativado{u.motivo_inativo ? `: ${u.motivo_inativo}` : ''}</Pilula>}
       </div>
-      {u.perfil === 'master' && <p className="text-sm text-suave">Vê os 13 painéis e todos os dados sensíveis.</p>}
-      {u.perfil === 'dev' && <p className="text-sm text-suave">Vê só o painel Sistemas e a administração. Não recebe número do negócio nem dado sensível.</p>}
+      {u.perfil === 'master' && <p className="text-corpo text-suave">Vê os 13 painéis e todos os dados sensíveis.</p>}
+      {u.perfil === 'dev' && <p className="text-corpo text-suave">Vê só o painel Sistemas e a administração. Não recebe número do negócio nem dado sensível.</p>}
       {u.perfil === 'leitor' && (
         <>
           <div role="group" aria-label={`Painéis de ${nomeDe(u)}`} className="flex flex-wrap gap-2">
@@ -126,7 +127,7 @@ function CartaoDoUsuario({ usuario: u, ehDono, aoMudar }: { usuario: Usuario; eh
           </div>
         </>
       )}
-    </li>
+    </Superficie>
   )
 }
 
@@ -144,15 +145,15 @@ export function Usuarios() {
       <Cabecalho titulo="Usuários e o que cada um vê">
         A pessoa nasce no Departamento Pessoal (Central de Acessos). Aqui o dono só libera os painéis e os dados sensíveis; quem é desligado lá perde o acesso.
       </Cabecalho>
-      {!ehDono && <p className="text-sm text-suave">Só o dono muda o que cada um vê.</p>}
+      {!ehDono && <p className="text-corpo text-suave">Só o dono muda o que cada um vê.</p>}
 
       {abertos.length > 0 && (
-        <section className="cartao flex flex-col gap-2 p-5">
-          <h3 className="text-base font-semibold">Pedidos de troca do autenticador</h3>
+        <Superficie como="section" className="flex flex-col gap-2">
+          <h3 className="text-subtitulo font-semibold">Pedidos de troca do autenticador</h3>
           <ul>
             {abertos.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-borda py-3">
-                <p className="text-sm">
+                <p className="text-corpo">
                   {p.nome_exibicao ?? 'Usuário sem vínculo com o Departamento Pessoal'} <span className="text-suave">· pediu em {dataHora(p.pedido_em)}</span>
                 </p>
                 <button
@@ -177,7 +178,7 @@ export function Usuarios() {
               </li>
             ))}
           </ul>
-        </section>
+        </Superficie>
       )}
 
       <Conteudo leitura={usuarios} vazio="nenhum usuário nesta página">
@@ -199,7 +200,7 @@ export function Usuarios() {
           aoGravado={usuarios.recarregar}
           aoFechar={() => setMudanca(null)}
         >
-          <p className="text-sm">{mudanca.efeito}</p>
+          <p className="text-corpo">{mudanca.efeito}</p>
         </Formulario>
       )}
     </section>

@@ -10,8 +10,8 @@ import { nomeDeQuem } from './campos'
 /** Título da tela, com uma frase sobre o que ela faz. */
 export function Cabecalho({ titulo, children }: { titulo: string; children?: ReactNode }) {
   return (
-    <header className="flex max-w-3xl flex-col gap-1">
-      <h2 className="text-xl font-semibold tracking-tight">{titulo}</h2>
+    <header className="flex max-w-leitura flex-col gap-1">
+      <h2 className="text-titulo font-semibold tracking-tight">{titulo}</h2>
       {children && <p className="text-corpo text-suave">{children}</p>}
     </header>
   )
@@ -55,8 +55,8 @@ export function Mudou(props: { antes: string | null; quem: string | null; quando
 export function Campo({ rotulo, nota, children }: { rotulo: string; nota?: string; children: (id: string) => ReactNode }) {
   const id = useId()
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-corpo font-medium">
         {rotulo}
       </label>
       {children(id)}
@@ -123,9 +123,9 @@ export function Marcacoes(props: {
 }) {
   return (
     <fieldset className="flex flex-col gap-1">
-      <legend className="pb-1 text-sm font-medium">{props.rotulo}</legend>
+      <legend className="pb-1 text-corpo font-medium">{props.rotulo}</legend>
       {props.opcoes.map((o) => (
-        <label key={o.id} className="flex min-h-9 items-center gap-2 text-sm">
+        <label key={o.id} className="flex min-h-controle-p items-center gap-2 text-corpo">
           <input
             type="checkbox"
             checked={props.marcadas.includes(o.id)}
@@ -192,7 +192,7 @@ export function Formulario(props: {
     <Gaveta aberta titulo={props.titulo} subtitulo={props.subtitulo} aoFechar={props.aoFechar}>
       <form className="flex flex-col gap-5" onSubmit={(e) => void enviar(e)} noValidate>
         {props.aviso && (
-          <p role="note" className="rounded-controle bg-ambar-fundo px-3 py-2 text-sm text-ambar-texto">
+          <p role="note" className="rounded-controle bg-ambar-fundo px-3 py-2 text-corpo text-ambar-texto">
             {props.aviso}
           </p>
         )}
@@ -201,7 +201,7 @@ export function Formulario(props: {
           {(id) => <textarea id={id} className="campo py-2" rows={3} value={motivo} onChange={(e) => setMotivo(e.target.value)} />}
         </Campo>
         {erro && (
-          <p role="alert" className="text-sm text-critico-texto">
+          <p role="alert" className="text-corpo text-critico-texto">
             {erro}
           </p>
         )}

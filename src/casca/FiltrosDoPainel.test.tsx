@@ -57,7 +57,7 @@ describe('filtros do painel', () => {
 
   it('erro na leitura oferece tentar de novo', () => {
     const { aoRecarregar } = montar('', { situacao: 'erro' })
-    fireEvent.click(screen.getByRole('button', { name: 'tentar de novo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect(aoRecarregar).toHaveBeenCalled()
   })
 

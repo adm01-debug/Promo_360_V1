@@ -18,6 +18,7 @@ const PASSOS: Passo[] = [
   { nome: 'lint', comando: 'npm', argumentos: ['run', '--silent', 'lint'] },
   { nome: 'test', comando: 'npm', argumentos: ['run', '--silent', 'test'] },
   { nome: 'conferir-contraste', comando: 'npx', argumentos: ['tsx', 'scripts/conferir-contraste.ts'] },
+  { nome: 'design:conferir', comando: 'npm', argumentos: ['run', '--silent', 'design:conferir'] },
   { nome: 'build', comando: 'npm', argumentos: ['run', '--silent', 'build'] },
   { nome: 'conferir-pacote', comando: 'npx', argumentos: ['tsx', 'scripts/conferir-pacote.ts'] },
   {

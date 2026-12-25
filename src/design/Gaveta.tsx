@@ -17,7 +17,7 @@ interface Propriedades {
   rodape?: ReactNode
 }
 
-const LARGURA = { media: 'max-w-xl', larga: 'max-w-3xl' } as const
+const LARGURA = { media: 'max-w-xl', larga: 'max-w-leitura' } as const
 
 const FOCAVEIS =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
@@ -75,18 +75,19 @@ export function Gaveta({ aberta, titulo, subtitulo, aoFechar, largura = 'media',
   const vazio = vazioDoEstado(estado)
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex justify-end" onKeyDown={aoTeclar}>
+    <div className="fixed inset-0 z-gaveta flex justify-end" onKeyDown={aoTeclar}>
       <div data-veu aria-hidden="true" className="veu veu-entra absolute inset-0" onClick={aoFechar} />
       <div
         ref={painel}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby={idDoTitulo}
-        className={`gaveta-entra relative flex h-full w-full flex-col border-l border-borda bg-superficie shadow-sombra-3 ${LARGURA[largura]}`}
+        className={`gaveta-entra relative flex outline-none h-full w-full flex-col border-l border-borda bg-superficie shadow-sombra-3 ${LARGURA[largura]}`}
       >
         <header className="flex items-start justify-between gap-4 border-b border-borda px-6 py-5">
           <div className="flex min-w-0 flex-col gap-1">
-            <h2 id={idDoTitulo} className="text-xl font-semibold tracking-tight">
+            <h2 id={idDoTitulo} className="text-titulo font-semibold tracking-tight">
               {titulo}
             </h2>
             {subtitulo && <p className="text-corpo text-suave">{subtitulo}</p>}
@@ -95,7 +96,7 @@ export function Gaveta({ aberta, titulo, subtitulo, aoFechar, largura = 'media',
             ref={botaoFechar}
             type="button"
             onClick={aoFechar}
-            className="botao-leve h-10 min-h-10 w-10 shrink-0 px-0"
+            className="botao-leve w-controle-m shrink-0 px-0"
             aria-label="Fechar o detalhe"
           >
             <Icone nome="fechar" />

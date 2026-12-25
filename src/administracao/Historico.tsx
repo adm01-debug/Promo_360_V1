@@ -1,6 +1,7 @@
 // Etapa 234: tudo o que foi mudado na administração e quem abriu o quê. Só leitura; nada sai daqui.
 import { useState } from 'react'
 import { useAdmin } from '../dados/useAdmin'
+import { Superficie } from '../design/Superficie'
 import { dataHora } from '../design/formato'
 import { SeletorEmPilulas } from '../design/SeletorEmPilulas'
 import { PAINEIS } from '../paineis/fichas'
@@ -56,8 +57,8 @@ function Alteracoes({ filtros, tela, pagina, aoPaginar }: { filtros: Filtros; te
   return (
     <>
       <Conteudo leitura={leitura} vazio="nenhuma alteração com estes filtros">
-        <div className="cartao overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
+        <Superficie respiro="nenhum" className="overflow-x-auto">
+          <table className="w-full border-collapse text-corpo">
             <caption className="sr-only">Alterações na administração</caption>
             <thead className="text-left text-legenda text-suave">
               <tr>
@@ -92,7 +93,7 @@ function Alteracoes({ filtros, tela, pagina, aoPaginar }: { filtros: Filtros; te
               ))}
             </tbody>
           </table>
-        </div>
+        </Superficie>
       </Conteudo>
       <Paginas pagina={pagina} naPagina={leitura.dados.length} aoMudar={aoPaginar} />
     </>
@@ -110,8 +111,8 @@ function Acessos({ filtros, pagina, aoPaginar }: { filtros: Filtros; pagina: num
   return (
     <>
       <Conteudo leitura={leitura} vazio="nenhum acesso com estes filtros">
-        <div className="cartao overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
+        <Superficie respiro="nenhum" className="overflow-x-auto">
+          <table className="w-full border-collapse text-corpo">
             <caption className="sr-only">Acessos ao painel</caption>
             <thead className="text-left text-legenda text-suave">
               <tr>
@@ -136,7 +137,7 @@ function Acessos({ filtros, pagina, aoPaginar }: { filtros: Filtros; pagina: num
               ))}
             </tbody>
           </table>
-        </div>
+        </Superficie>
       </Conteudo>
       <Paginas pagina={pagina} naPagina={leitura.dados.length} aoMudar={aoPaginar} />
     </>

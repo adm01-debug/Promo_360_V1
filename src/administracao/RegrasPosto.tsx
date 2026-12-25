@@ -1,8 +1,10 @@
 // Etapa 231: a regra do tempo fora por cargo e por setor, com exceção por pessoa. Turno e posto vêm do DP.
 import { useState } from 'react'
 import { gravarAdministracao, useAdmin, type LinhasDaAdministracao } from '../dados/useAdmin'
+import { Superficie } from '../design/Superficie'
 import { dia } from '../design/formato'
 import { Pilula } from '../design/Pilula'
+import { SUA_META } from '../design/textosDeEstado'
 import { escreverPausas, inteiroOpcional, lerPausas, lerZonas } from './campos'
 import { Cabecalho, Conteudo, Escolha, Formulario, Marcacoes, Texto } from './comum'
 
@@ -86,7 +88,7 @@ function Editar(props: Contexto & { regra: Regra | null; excecao: Excecao | null
       aoFechar={props.aoFechar}
     >
       {ehExcecao ? (
-        excecao ? <p className="text-sm font-medium">{excecao.pessoa_nome}</p> : <Escolha rotulo="Pessoa" valor={pessoa} opcoes={daLista('pessoa', 'Escolha a pessoa')} aoMudar={setPessoa} />
+        excecao ? <p className="text-corpo font-medium">{excecao.pessoa_nome}</p> : <Escolha rotulo="Pessoa" valor={pessoa} opcoes={daLista('pessoa', 'Escolha a pessoa')} aoMudar={setPessoa} />
       ) : (
         <>
           <Escolha rotulo="Setor" valor={setor} opcoes={daLista('setor', 'Qualquer setor')} aoMudar={setSetor} />
@@ -99,7 +101,7 @@ function Editar(props: Contexto & { regra: Regra | null; excecao: Excecao | null
       <Texto rotulo="Zonas de trabalho válidas" nota={`Separe por vírgula. Banheiro e vestiário nunca entram.${herda}`} valor={zonas} aoMudar={setZonas} />
       <Texto rotulo="Vira alerta depois de (min)" nota={ehExcecao ? herda.trim() : 'Em branco, não vira alerta.'} valor={alerta} aoMudar={setAlerta} modo="numeric" />
       <Marcacoes rotulo={`Quem vê${ehExcecao ? ' (nenhum = herda)' : ''}`} opcoes={QUEM_VE} marcadas={quemVe} aoMudar={setQuemVe} />
-      {!ehExcecao && <Texto rotulo="Mínimo de pessoas no setor" nota="Em branco: [SUA META]." valor={efetivo} aoMudar={setEfetivo} modo="numeric" />}
+      {!ehExcecao && <Texto rotulo="Mínimo de pessoas no setor" nota={`Em branco: ${SUA_META}.`} valor={efetivo} aoMudar={setEfetivo} modo="numeric" />}
       <Escolha
         rotulo='Detalhe "onde esteve"'
         nota={ondeEsteveLiberado ? undefined : 'Travado: depende das chaves jurídicas "onde esteve" e "tempo fora por pessoa", que estão desligadas.'}
@@ -147,22 +149,22 @@ export function RegrasPosto() {
     <section className="flex flex-col gap-5">
       <Cabecalho titulo="Tempo fora por cargo e por setor">Cada cargo e cada setor com a sua regra de "em posto". Sem regra, o indicador mostra "regra não cadastrada", em cinza.</Cabecalho>
 
-      <section className="cartao flex flex-col gap-2 p-5">
+      <Superficie como="section" className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-base font-semibold">Regras</h3>
+          <h3 className="text-subtitulo font-semibold">Regras</h3>
           {temAlvo && (
             <button type="button" className="botao-leve" onClick={() => setAberto({ tipo: 'regra', regra: null, excecao: null })}>
               Incluir regra
             </button>
           )}
         </div>
-        {opcoes.situacao === 'sem_dado' && <p className="text-sm text-suave">Os setores, os cargos e as pessoas ainda não chegaram do Departamento Pessoal. Quando chegarem, você cadastra as regras aqui.</p>}
+        {opcoes.situacao === 'sem_dado' && <p className="text-corpo text-suave">Os setores, os cargos e as pessoas ainda não chegaram do Departamento Pessoal. Quando chegarem, você cadastra as regras aqui.</p>}
         <Conteudo leitura={regras} vazio="nenhuma regra cadastrada">
           <ul>
             {regras.dados.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-borda py-3">
-                <div className="flex min-w-0 flex-1 basis-72 flex-col gap-0.5">
-                  <p className="text-sm font-medium">{[r.setor_nome, r.cargo_nome].filter(Boolean).join(' · ')}</p>
+                <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1">
+                  <p className="text-corpo font-medium">{[r.setor_nome, r.cargo_nome].filter(Boolean).join(' · ')}</p>
                   <Resumo item={r} />
                 </div>
                 {vencida(r.vigente_ate) && <Pilula tom="cinza">vencida</Pilula>}
@@ -173,11 +175,11 @@ export function RegrasPosto() {
             ))}
           </ul>
         </Conteudo>
-      </section>
+      </Superficie>
 
-      <section className="cartao flex flex-col gap-2 p-5">
+      <Superficie como="section" className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-base font-semibold">Exceções por pessoa</h3>
+          <h3 className="text-subtitulo font-semibold">Exceções por pessoa</h3>
           {temPessoa && (
             <button type="button" className="botao-leve" onClick={() => setAberto({ tipo: 'excecao', regra: null, excecao: null })}>
               Incluir exceção
@@ -188,8 +190,8 @@ export function RegrasPosto() {
           <ul>
             {excecoes.dados.map((e) => (
               <li key={e.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-borda py-3">
-                <div className="flex min-w-0 flex-1 basis-72 flex-col gap-0.5">
-                  <p className="text-sm font-medium">{e.pessoa_nome}</p>
+                <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1">
+                  <p className="text-corpo font-medium">{e.pessoa_nome}</p>
                   <Resumo item={e} />
                   <p className="text-legenda text-suave">Motivo: {e.motivo}</p>
                 </div>
@@ -201,21 +203,21 @@ export function RegrasPosto() {
             ))}
           </ul>
         </Conteudo>
-      </section>
+      </Superficie>
 
       {setores.length > 0 && (
-        <section className="cartao flex flex-col gap-2 p-5">
-          <h3 className="text-base font-semibold">Turno de cada setor</h3>
-          <p className="text-sm text-suave">Vem do Departamento Pessoal e só muda lá.</p>
+        <Superficie como="section" className="flex flex-col gap-2">
+          <h3 className="text-subtitulo font-semibold">Turno de cada setor</h3>
+          <p className="text-corpo text-suave">Vem do Departamento Pessoal e só muda lá.</p>
           <ul>
             {setores.map((s) => (
-              <li key={s.id} className="flex justify-between gap-3 border-t border-borda py-2 text-sm">
+              <li key={s.id} className="flex justify-between gap-3 border-t border-borda py-2 text-corpo">
                 <span>{s.nome}</span>
                 <span className="text-suave">{s.escala ?? 'escala não cadastrada (usando 08h–18h)'}</span>
               </li>
             ))}
           </ul>
-        </section>
+        </Superficie>
       )}
 
       {aberto && (

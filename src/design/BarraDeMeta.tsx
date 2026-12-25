@@ -39,12 +39,12 @@ export function BarraDeMeta({ rotulo, partes, meta, formato = 'moeda-curta', est
   const ultima = partes.length - 1
 
   const legenda = (
-    <dl className={`grid min-w-0 gap-x-3 gap-y-3 ${rosca ? 'min-w-[13rem] flex-1 grid-cols-2' : 'grid-cols-2 2xl:grid-cols-4'}`}>
+    <dl className={`grid min-w-0 gap-x-3 gap-y-3 ${rosca ? 'min-w-52 flex-1 grid-cols-2' : 'grid-cols-2 2xl:grid-cols-4'}`}>
       {[...partes, { rotulo: 'Meta', valor: meta }].map((parte, i) => (
         <div key={parte.rotulo} className="flex min-w-0 flex-col gap-1">
           {/* Na tela o valor vem antes do nome (a ordem na marcação continua nome → valor). */}
-          <dt className="order-2 truncate pl-5 text-corpo leading-snug text-suave">{parte.rotulo}</dt>
-          <dd className={`numero order-1 flex items-center gap-2.5 font-semibold leading-tight ${rosca ? 'text-[1.0625rem]' : 'text-[1.25rem]'}`}>
+          <dt title={parte.rotulo} className="order-2 truncate pl-5 text-corpo leading-snug text-suave">{parte.rotulo}</dt>
+          <dd className={`numero order-1 flex items-center gap-3 font-semibold leading-tight ${rosca ? 'text-subtitulo' : 'text-numero'}`}>
             <span
               aria-hidden="true"
               style={comDado && rosca && i < ultima ? { background: COR_DA_FATIA[i % COR_DA_FATIA.length] } : undefined}
@@ -78,15 +78,15 @@ export function BarraDeMeta({ rotulo, partes, meta, formato = 'moeda-curta', est
         {comDado ? (
           <Rosca
             rotulo={descricao}
-            tamanho={168}
+            tamanho={160}
             total={meta}
             fatias={partes.map((parte, i) => ({ rotulo: parte.rotulo, valor: parte.valor ?? 0, prevista: i === ultima }))}
           >
-            <span className="numero text-[0.9375rem] font-semibold leading-none">{formatar(soma, formato)}</span>
-            {meta !== null && <span className="mt-1 text-[0.6875rem] text-suave">de {formatar(meta, formato)}</span>}
+            <span className="numero text-corpo font-semibold leading-none">{formatar(soma, formato)}</span>
+            {meta !== null && <span className="mt-1 text-legenda text-suave">de {formatar(meta, formato)}</span>}
           </Rosca>
         ) : (
-          <Silhueta tipo="rosca" className="h-[168px] w-[168px]" />
+          <Silhueta tipo="rosca" className="h-40 w-40" />
         )}
         {legenda}
       </div>
@@ -104,7 +104,7 @@ export function BarraDeMeta({ rotulo, partes, meta, formato = 'moeda-curta', est
           </div>
           {meta !== null && (
             <span className="absolute bottom-0 top-0 flex flex-col items-center" style={{ left: `${(meta / escala) * 100}%` }}>
-              <span className="-translate-x-1/2 whitespace-nowrap text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-suave">meta</span>
+              <span className="-translate-x-1/2 whitespace-nowrap text-legenda font-semibold uppercase tracking-rotulo text-suave">meta</span>
               <span className="w-0.5 flex-1 rounded-pilula bg-texto" />
             </span>
           )}

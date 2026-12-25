@@ -192,7 +192,7 @@ export function Tendencia({
         <div
           aria-hidden="true"
           data-bolha
-          className="absolute z-[1] -translate-x-1/2"
+          className="absolute z-base -translate-x-1/2"
           style={{ left: `clamp(2.25rem, ${variante === 'barras' ? ((emFoco.indice + 0.5) / pontos.length) * 100 : emFoco.x}%, calc(100% - 2.25rem))`, bottom: `calc(${100 - emFoco.y}% + 12px)` }}
         >
           <div className="bolha numero">{formatar(ultimo?.valor, formato)}</div>
