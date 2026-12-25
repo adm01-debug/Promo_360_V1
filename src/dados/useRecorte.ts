@@ -1,11 +1,11 @@
 // O recorte da tela (período, empresa, nível e demais filtros) mora no endereço: sobrevive a recarregar
 // e pode ser reaberto. Vale para os números principais e o detalhe do painel (Q54).
-import { useCallback, useMemo } from 'react'
+import { useCallback, useMemo, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 export const TODAS_AS_EMPRESAS = 'todas'
 
-/** O painel abre em "este mês", contra o mês anterior e a meta (Q29). O padrão virá de `config.parametro` (F9). */
+/** O painel abre em "este mês", contra o mês anterior e a meta (Q29); o dono muda em `periodo.padrao` (administração). */
 export const PERIODOS = [
   { id: 'hoje', rotulo: 'Hoje' },
   { id: 'esta-semana', rotulo: 'Esta semana' },
@@ -27,6 +27,29 @@ export const PERIODO_DO_MOTOR: Readonly<Record<string, string>> = {
   'mes-anterior': 'mes_anterior',
   'este-trimestre': 'este_trimestre',
   'este-ano': 'este_ano',
+}
+
+// O período com que o painel abre, lido de `config.parametro`. Até a leitura voltar, vale PERIODO_PADRAO.
+let periodoPadrao: Periodo = PERIODO_PADRAO
+const ouvintes = new Set<() => void>()
+
+/** Recebe a palavra do banco (`este_mes`). Palavra desconhecida ou nula: volta ao padrão da tela. */
+export function definirPeriodoPadrao(doBanco: string | null): void {
+  const achado = PERIODOS.find((p) => PERIODO_DO_MOTOR[p.id] === doBanco)
+  const novo = achado ? achado.id : PERIODO_PADRAO
+  if (novo === periodoPadrao) return
+  periodoPadrao = novo
+  ouvintes.forEach((avisar) => avisar())
+}
+
+function usePeriodoPadrao(): Periodo {
+  return useSyncExternalStore(
+    (avisar) => {
+      ouvintes.add(avisar)
+      return () => ouvintes.delete(avisar)
+    },
+    () => periodoPadrao,
+  )
 }
 
 const TODOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
@@ -93,7 +116,7 @@ export function recorteDe(parametros: URLSearchParams): Recorte {
   }
   return {
     empresa: parametros.get('empresa') || TODAS_AS_EMPRESAS,
-    periodo: ehPeriodo(periodo) ? periodo : PERIODO_PADRAO,
+    periodo: ehPeriodo(periodo) ? periodo : periodoPadrao,
     nivel: pessoa ? 'pessoa' : setor ? 'departamento' : 'empresa',
     setor,
     pessoa,
@@ -109,7 +132,7 @@ export function comRecorte(atuais: URLSearchParams, recorte: Recorte): URLSearch
     else proximos.set(chave, valor)
   }
   escrever('empresa', recorte.empresa, TODAS_AS_EMPRESAS)
-  escrever('periodo', recorte.periodo, PERIODO_PADRAO)
+  escrever('periodo', recorte.periodo, periodoPadrao)
   escrever('setor', recorte.setor)
   escrever('pessoa', recorte.pessoa)
   escrever('nivel', recorte.pessoa ? 'pessoa' : recorte.setor ? 'departamento' : null)
@@ -185,7 +208,10 @@ export function useBuscaDoRecorte(): (destino?: number) => string {
 
 export function useRecorte() {
   const [parametros, setParametros] = useSearchParams()
-  const recorte = useMemo(() => recorteDe(parametros), [parametros])
+  const padrao = usePeriodoPadrao()
+  // `padrao` entra porque recorteDe lê o período padrão quando o endereço não traz um.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const recorte = useMemo(() => recorteDe(parametros), [parametros, padrao])
 
   /** Troca empresa ou período, mantendo o resto. */
   const mudar = useCallback(

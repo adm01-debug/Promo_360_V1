@@ -580,6 +580,13 @@
       "lote": "F4-3",
       "etapa": "101",
       "aplicada_em_producao": "2026-12-24"
+    },
+    {
+      "nome": "20270102000000_administracao_leituras.sql",
+      "md5": "d35578b81df244185cd4f942dc61ca59",
+      "lote": "F9-2",
+      "etapa": "227",
+      "aplicada_em_producao": null
     }
   ]
 }

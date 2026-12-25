@@ -103,6 +103,64 @@ export type Database = {
               "ativo": boolean,"criado_em": string,"dados_sensiveis": (string)[],"eh_coordenador_comercial": boolean,"motivo_inativo": string,"nome_exibicao": string,"paineis": (number)[],"perfil": string,"pessoa_id": string,"usuario_id": string
             }[]
                            },
+"administracao_acessos":
+{ Args: { "p_ate"?: string,"p_desde"?: string,"p_deslocamento"?: number,"p_limite"?: number,"p_usuario"?: string }; Returns: {
+              "alvo_nome": string,"id": number,"nivel_aal": string,"painel": number,"quando": string,"tipo": string,"usuario_nome": string,"usuario_perfil": string
+            }[]
+                           },
+"administracao_alertas":
+{ Args: { "p_painel": number }; Returns: {
+              "codigo": string,"com_desfecho": number,"confirmados": number,"disparos": number,"fase": string,"ligada_a_numero": boolean,"limites": Json,"nome": string,"quando_avisar": string,"seguranca_fisica": boolean,"silencio_fim_maximo": string,"silencio_inicio": string,"texto_regra": string
+            }[]
+                           },
+"administracao_chaves":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "codigo": string,"descricao": string,"ligada": boolean,"ligada_em": string,"parecer_autor": string,"parecer_data": string,"parecer_referencia": string,"termo_ciencia_data": string,"termo_ciencia_referencia": string
+            }[]
+                           },
+"administracao_definir_meta_okr":
+{ Args: { "p_meta": number,"p_motivo": string,"p_painel": number,"p_sentido": string,"p_trecho": string,"p_unidade": string }; Returns: undefined
+                           },
+"administracao_destinatarios":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "ativo": boolean,"canal": string,"escalona_apos_min": number,"grupo": string,"id": string,"modo": string,"ordem": number,"papel": string,"pessoa_id": string,"pessoa_nome": string,"regra_codigo": string,"regra_nome": string,"resolvido": boolean
+            }[]
+                           },
+"administracao_excecoes":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "alerta_apos_min": number,"detalhe_onde_esteve": boolean,"id": string,"motivo": string,"pausas_previstas": Json,"pessoa_id": string,"pessoa_nome": string,"quem_ve": (string)[],"sinais_em_posto": (string)[],"tolerancia_saida_curta_min": number,"vigente_ate": string,"vigente_de": string,"zonas_validas": (string)[]
+            }[]
+                           },
+"administracao_grupos_de_aviso":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "dono_alcancavel": boolean,"grupo": string,"regras": number,"regras_na_hora": number
+            }[]
+                           },
+"administracao_historico":
+{ Args: { "p_ate"?: string,"p_autor"?: string,"p_desde"?: string,"p_deslocamento"?: number,"p_limite"?: number,"p_tabela"?: string }; Returns: {
+              "autor_nome": string,"autor_perfil": string,"id": number,"motivo": string,"operacao": string,"quando": string,"registro": string,"registro_nome": string,"tabela": string,"valor_anterior": Json,"valor_novo": Json
+            }[]
+                           },
+"administracao_metas":
+{ Args: { "p_painel": number,"p_periodo": string }; Returns: {
+              "editavel": boolean,"indicador_codigo": string,"mudou_motivo": string,"mudou_quando": string,"mudou_quem": string,"nome": string,"origem": string,"sentido": string,"unidade": string,"valor": number,"valor_anterior": number
+            }[]
+                           },
+"administracao_opcoes":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "escala": string,"id": string,"nome": string,"tipo": string
+            }[]
+                           },
+"administracao_parametros":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "chave": string,"descricao": string,"estado": string,"fonte": string,"mudou_motivo": string,"mudou_quando": string,"mudou_quem": string,"tipo": string,"unidade": string,"valor": Json,"valor_anterior": Json
+            }[]
+                           },
+"administracao_regras_posto":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "alerta_apos_min": number,"cargo_id": string,"cargo_nome": string,"detalhe_onde_esteve": boolean,"efetivo_minimo": number,"id": string,"pausas_previstas": Json,"quem_ve": (string)[],"setor_id": string,"setor_nome": string,"sinais_em_posto": (string)[],"tolerancia_saida_curta_min": number,"vigente_ate": string,"vigente_de": string,"zonas_validas": (string)[]
+            }[]
+                           },
 "alertas":
 { Args: { "p_painel": number }; Returns: {
               "aberta_em": string,"atualizada_em": string,"desfecho": string,"em_silencio": boolean,"estado": string,"fonte": string,"gravidade": string,"id": number,"limite_usado": number,"nivel": string,"nome": string,"olhado_em": string,"referencia_abrir": string,"regra": string,"segundo_sinal_estado": string,"setor": string,"valor_observado": number
