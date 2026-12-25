@@ -70,6 +70,7 @@ select teste.sair();
 update config.chave set ligada = true, parecer_referencia = 'ficticio', parecer_data = current_date, parecer_autor = 'teste',
   termo_ciencia_referencia = 'ficticio', termo_ciencia_data = current_date
 where codigo in ('comparacao_entre_pessoas', 'linha_do_dia_individual');
+insert into nucleo.termo_ciencia_ref (pessoa_id, versao, assinado_em, sistema_origem) select id, 'ficticio', current_date, 'teste' from nucleo.pessoa_ref;
 select teste.entrar('master');
 select is((select string_agg(valor::text || ':' || estado || ':' || coalesce(posicao::text, '-'), ' ' order by valor)
            from api.comparar_pessoas(7, array['dp-ficticio-leitor_sem','dp-ficticio-leitor_com']) where codigo = 'P07.E.01'),

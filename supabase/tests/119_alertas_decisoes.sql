@@ -88,6 +88,7 @@ select is(pg_temp.abertas(), null, 'sem casos e no limite, todas encerram');
 select set_config('p360.motivo', 'teste 119', true);
 update config.chave set ligada = true, parecer_referencia = 'teste', parecer_data = date '2027-01-01', parecer_autor = 'teste',
   termo_ciencia_referencia = 'teste', termo_ciencia_data = date '2027-01-01' where codigo = 'tempo_fora_por_pessoa';
+insert into nucleo.termo_ciencia_ref (pessoa_id, versao, assinado_em, sistema_origem) select id, 'teste', date '2026-01-01', 'teste' from nucleo.pessoa_ref;
 select alerta.avaliar(timestamptz '2027-01-04 10:41-03');
 select is(pg_temp.abertas(), null, 'pessoa: com 2 dias de ausência longa não abre');
 select pg_temp.ler(false, timestamptz '2027-01-04 10:50-03');
