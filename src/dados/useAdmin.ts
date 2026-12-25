@@ -37,6 +37,7 @@ export interface LinhasDaAdministracao {
     LinhaDe<'administracao_destinatarios'>,
     'regra_codigo' | 'regra_nome' | 'grupo' | 'pessoa_id' | 'pessoa_nome' | 'papel' | 'escalona_apos_min'
   >
+  administracao_papeis: ComNulos<LinhaDe<'administracao_papeis'>, 'setor_id' | 'setor_nome' | 'pessoa_nome'>
   administracao_grupos_de_aviso: LinhaDe<'administracao_grupos_de_aviso'>
   administracao_regras_posto: ComNulos<
     LinhaDe<'administracao_regras_posto'>,
@@ -97,6 +98,7 @@ export function useAdmin<F extends LeituraDaAdministracao>(funcao: F, argumentos
 export type GravacaoDaAdministracao =
   | Exclude<Extract<keyof Funcoes, `admin_${string}`>, LeituraDaAdministracao | 'admin_historico' | 'admin_registro_acesso'>
   | 'administracao_definir_meta_okr'
+  | 'administracao_definir_papel'
   | 'decidir_silencio'
 
 /** Diz à pessoa por que não gravou. As recusas escritas no banco já vêm em português. */

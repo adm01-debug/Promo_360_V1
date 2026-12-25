@@ -587,6 +587,13 @@
       "lote": "F9-2",
       "etapa": "227",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270104000000_papeis_de_aviso.sql",
+      "md5": "7185ec65844c2361a546e43f5feb06a8",
+      "lote": "F9-2",
+      "etapa": "230",
+      "aplicada_em_producao": null
     }
   ]
 }
