@@ -136,7 +136,7 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
                   }
                   acao={
                     <>
-                      <Pilula tom="neutro" className="hidden lg:inline-flex">
+                      <Pilula tom="neutro" className="hidden 2xl:inline-flex">
                         {item.area}
                       </Pilula>
                       {item.referenciaAbrir && /^https?:\/\//i.test(item.referenciaAbrir) && (
@@ -153,7 +153,9 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
                     {item.titulo}
                   </p>
                   <p className={`mt-1 text-legenda leading-tight ${TEXTO_DO_TOM[tom]}`}>
-                    <span className="font-semibold">{PALAVRA[item.gravidade]}</span> · {item.detalhe}
+                    <span className="font-semibold">{PALAVRA[item.gravidade]}</span>
+                    {/* Sem largura para a pílula da área, ela vem escrita aqui. */}
+                    <span className="2xl:hidden"> · {item.area}</span> · {item.detalhe}
                     {item.desde && <span> · {haQuantoTempo(item.desde, agora)}</span>}
                   </p>
                 </LinhaDeLista>

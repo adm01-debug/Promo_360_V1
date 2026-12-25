@@ -172,7 +172,7 @@ function FamiliaDeIndicadores(props: {
           className="flex min-h-controle-g w-full items-center gap-3 rounded-cartao px-5 py-2 text-left hover:bg-relevo focus-visible:-outline-offset-2"
         >
           <ChipDeIcone icone="pergunta" tamanho="pequeno" />
-          <span title={props.familia.pergunta} className="min-w-0 flex-1 truncate text-corpo font-medium leading-snug">{props.familia.pergunta}</span>
+          <span title={props.familia.pergunta} className="min-w-0 flex-1 text-corpo font-medium leading-snug md:truncate">{props.familia.pergunta}</span>
           <span className="flex shrink-0 items-center gap-3 text-legenda text-suave">
             {exemplo && <MarcaDeExemplo />}
             <span className="pilula-seletor px-3 py-1 font-medium">{contagemDeIndicadores(linhas.length)}</span>

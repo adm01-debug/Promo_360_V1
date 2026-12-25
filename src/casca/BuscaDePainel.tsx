@@ -36,14 +36,14 @@ export function BuscaDePainel({ paineis }: { paineis: readonly PainelDoCatalogo[
   }
 
   return (
-    <form role="search" onSubmit={aoBuscar} className="campo-do-topo relative hidden h-controle-m w-44 items-center largo:w-56 md:flex">
+    <form role="search" onSubmit={aoBuscar} className="campo-do-topo relative hidden h-controle-m w-40 items-center largo:w-56 md:flex">
       <span aria-hidden="true" className="pointer-events-none absolute left-4 text-suave">
         <Icone nome="busca" tamanho={16} />
       </span>
       <input
         type="search"
         aria-label="Ir para o painel"
-        placeholder="Ir para o painel…"
+        placeholder="Buscar painel"
         list={`${id}-lista`}
         aria-describedby={semResultado ? `${id}-aviso` : undefined}
         value={busca}
@@ -52,7 +52,7 @@ export function BuscaDePainel({ paineis }: { paineis: readonly PainelDoCatalogo[
           setSemResultado(false)
           irPara(evento.target.value, true)
         }}
-        className="h-full w-full rounded-controle bg-transparent pl-11 pr-3 text-corpo text-texto placeholder:text-suave"
+        className="h-full w-full rounded-controle bg-transparent pl-10 pr-1 text-corpo text-texto placeholder:text-suave"
       />
       <datalist id={`${id}-lista`}>
         {paineis.map((painel) => (

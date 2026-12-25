@@ -108,7 +108,7 @@ export function CapaDaVisaoGeral({ ficha, areas, estado }: Propriedades) {
             deExemplo={exemplo !== null}
             aviso={ultimaBoa ? naoAtualizado(ultimaBoa) : semRecalculo}
           />
-          <ul data-areas className="grid flex-1 grid-cols-2 gap-2 [@container(min-width:420px)]:grid-cols-3">
+          <ul data-areas className="grid flex-1 grid-cols-1 gap-2 [@container(min-width:280px)]:grid-cols-2 [@container(min-width:420px)]:grid-cols-3">
             {areas.map((area) => (
               <li key={area.slug} className="flex">
                 <Link

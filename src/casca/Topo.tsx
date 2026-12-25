@@ -131,7 +131,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
           {!recorte.setor && <div className="sr-only">{migalhas}</div>}
         </div>
 
-        <div className="ml-auto flex min-w-0 items-center gap-3 max-md:flex-wrap md:shrink-0">
+        <div className="ml-auto flex min-w-0 items-center gap-2 max-md:flex-wrap md:shrink-0">
           <span
             data-ultima-atualizacao
             title={atualizadoEm ? undefined : `dados: ${TITULO_DO_VAZIO['aguardando-implantacao']}`}

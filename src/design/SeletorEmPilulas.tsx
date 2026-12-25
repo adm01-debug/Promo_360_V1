@@ -9,7 +9,7 @@ interface Propriedades<T extends string> {
 /** Seletor em pílulas dentro do cartão (janela do gráfico). Botões nativos: Tab e Enter funcionam. */
 export function SeletorEmPilulas<T extends string>({ rotulo, opcoes, valor, aoMudar }: Propriedades<T>) {
   return (
-    <div role="group" aria-label={rotulo} data-seletor-em-pilulas className="pilula-seletor inline-flex shrink-0 p-1">
+    <div role="group" aria-label={rotulo} data-seletor-em-pilulas className="pilula-seletor inline-flex max-w-full flex-wrap p-1">
       {opcoes.map((opcao) => {
         const ativa = opcao.id === valor
         return (

@@ -29,7 +29,7 @@ export function TrilhaDeEtapas({ rotulo, etapas, estado }: Propriedades) {
         const temValor = comDado && etapa.quantidade !== null
         const gargalo = temValor && etapa.gargalo
         return (
-          <li key={etapa.nome} data-etapa={etapa.nome} className="relative flex min-w-20 flex-1 flex-col items-center gap-2 px-1">
+          <li key={etapa.nome} data-etapa={etapa.nome} className="relative flex min-w-16 flex-1 flex-col items-center gap-2 px-1">
             <div className={`flex w-full flex-col items-center justify-end gap-1 ${comDado ? 'h-20' : 'h-10'}`}>
               {temValor ? (
                 <>
