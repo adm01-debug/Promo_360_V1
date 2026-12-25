@@ -225,15 +225,15 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 212 | Montar os dados da comparação entre pessoas | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | `api.comparar_pessoas`, atrás da chave jurídica. Falta dado real |
 | 213 | Construir a tela da comparação entre pessoas | F7 | E | em curso | [#34](https://github.com/adm01-debug/Promo_360_V1/pull/34) | comparação lado a lado no painel Pessoas, atrás da chave jurídica. Falta dado real |
 | 214 | Ler a contagem e o desfecho do canal de aviso anônimo | F7 | E | a fazer | — | — |
-| 215 | Combinar o contrato do livro de previsões e a previsão única | F8 | F | a fazer | — | — |
-| 216 | Criar o espelho do livro: `previsao.leitura`, `previsao.acerto` e `previsao.ler_livro()` | F8 | F | a fazer | — | — |
-| 217 | Construir `FaixaPrevisao` e o cartão padrão de previsão | F8 | F | em curso | [#13](https://github.com/adm01-debug/Promo_360_V1/pull/13) | `FaixaPrevisao` pronta e testada. Falta o cartão padrão e a leitura do livro de previsões (215 e 216) |
-| 218 | Mostrar a escada de maturidade e a regra de subir de degrau | F8 | F | a fazer | — | — |
+| 215 | Combinar o contrato do livro de previsões e a previsão única | F8 | F | em curso | PRLINK | `docs/contratos/livro-de-previsoes.md`. Desvio: os dois blocos vão na porta que o Fator X já terá, sem segunda porta. Falta resposta do Fator X, do Champions e do Finance e o custo aprovado pelo dono |
+| 216 | Criar o espelho do livro: `previsao.leitura`, `previsao.acerto` e `previsao.ler_livro()` | F8 | F | em curso | PRLINK | `20270112000000_livro_de_previsoes.sql`; `128_livro_de_previsoes.sql` → 27 itens ok. Desvio: sem rotina `coleta-livro-previsoes`; o livro vem na coleta do Fator X. Falta aplicar em produção |
+| 217 | Construir `FaixaPrevisao` e o cartão padrão de previsão | F8 | F | em curso | PRLINK | cartões em 6 painéis (`src/previsoes/PrevisoesDoPainel.tsx`), testados em todos os estados. Falta o gráfico do detalhe, que depende de haver série, e o dado real |
+| 218 | Mostrar a escada de maturidade e a regra de subir de degrau | F8 | F | em curso | PRLINK | catálogo com 20 previsões, dono, dado mínimo e dia; degrau e aviso de "pior que a conta simples" na página de conferência. Falta o dado real |
 | 219 | Ligar a previsão de vendas do dia 1 e a divisão por empresa | F8 | F | a fazer | — | — |
 | 220 | Ligar o caixa em 13 semanas, os cenários e a semana que cruza o mínimo | F8 | F | a fazer | — | — |
 | 221 | Ligar impostos em três estados com ficha tributária por empresa | F8 | F | a fazer | — | — |
 | 222 | Ligar as demais previsões do catálogo nos painéis donos | F8 | F | a fazer | — | — |
-| 223 | Construir a página "posso confiar?" e a rotina `acerto-previsoes` | F8 | F | a fazer | — | — |
+| 223 | Construir a página "posso confiar?" e a rotina `acerto-previsoes` | F8 | F | em curso | PRLINK | `/previsoes/confianca` (`src/previsoes/PossoConfiar.tsx`), fora do menu. Desvio: sem rotina `acerto-previsoes`; o acerto vem na coleta. Falta a conferência própria contra o realizado |
 | 224 | Derivar alertas de previsão com entrada dupla e saída com folga | F8 | F | a fazer | — | — |
 | 225 | Mostrar os resumos por IA com conferência de números e pendências | F8 | F | a fazer | — | — |
 | 226 | Travar o resumo de ligações na chave jurídica e acompanhar o custo de IA | F8 | F | a fazer | — | — |

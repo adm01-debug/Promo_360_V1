@@ -13,7 +13,9 @@
     "sinal_de_vida": { "$ref": "#/$defs/instante" },
     "data_de_estreia": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/data" }] },
     "itens": { "type": "array", "items": { "$ref": "#/$defs/item" } },
-    "dimensoes": { "type": "array", "items": { "$ref": "#/$defs/dimensao" } }
+    "dimensoes": { "type": "array", "items": { "$ref": "#/$defs/dimensao" } },
+    "previsoes": { "description": "Só o Fator X. Cada entrada é conferida em previsao.guardar_livro; ver docs/contratos/livro-de-previsoes.md.", "type": "array" },
+    "acertos": { "description": "Só o Fator X. Idem.", "type": "array" }
   },
   "$defs": {
     "instante": {

@@ -17,6 +17,7 @@ import { RotaDoPainel } from './paineis/registro'
 const Guia = lazy(() => import('./guia/Guia').then((m) => ({ default: m.Guia })))
 const FichaDoColaborador = lazy(() => import('./detalhe/FichaDoColaborador').then((m) => ({ default: m.FichaDoColaborador })))
 const PaginaDoPedido = lazy(() => import('./detalhe/PaginaDoPedido').then((m) => ({ default: m.PaginaDoPedido })))
+const PossoConfiar = lazy(() => import('./previsoes/PossoConfiar').then((m) => ({ default: m.PossoConfiar })))
 const RotasDaAdministracao = lazy(() => import('./administracao/RotasDaAdministracao'))
 
 // Só em desenvolvimento, e fora do pacote principal: no pacote de produção `import.meta.env.DEV`
@@ -82,6 +83,7 @@ export function App() {
               <Route path="guia" element={<Suspense fallback={<Carregando />}><Guia /></Suspense>} />
               <Route path="pessoa/:chave" element={<Suspense fallback={<Carregando />}><FichaDoColaborador /></Suspense>} />
               <Route path="pedido/:chave" element={<Suspense fallback={<Carregando />}><PaginaDoPedido /></Suspense>} />
+              <Route path="previsoes/confianca" element={<Suspense fallback={<Carregando />}><PossoConfiar /></Suspense>} />
               <Route element={<RotaProtegida exigeAdministracao />}>
                 <Route
                   path="administracao/*"
