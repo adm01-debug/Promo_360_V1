@@ -14,6 +14,8 @@ import { PaginaDeEstado } from './PaginaDeEstado'
 import { PaginaNaoEncontrada } from './PaginaNaoEncontrada'
 import { RotaDoPainel } from './paineis/registro'
 
+const FichaDoColaborador = lazy(() => import('./detalhe/FichaDoColaborador').then((m) => ({ default: m.FichaDoColaborador })))
+const PaginaDoPedido = lazy(() => import('./detalhe/PaginaDoPedido').then((m) => ({ default: m.PaginaDoPedido })))
 const RotasDaAdministracao = lazy(() => import('./administracao/RotasDaAdministracao'))
 
 // Só em desenvolvimento, e fora do pacote principal: no pacote de produção `import.meta.env.DEV`
@@ -76,6 +78,8 @@ export function App() {
               <Route path="painel/:slug" element={<RotaProtegida painel="da-rota" />}>
                 <Route index element={<RotaDoPainel />} />
               </Route>
+              <Route path="pessoa/:chave" element={<Suspense fallback={<Carregando />}><FichaDoColaborador /></Suspense>} />
+              <Route path="pedido/:chave" element={<Suspense fallback={<Carregando />}><PaginaDoPedido /></Suspense>} />
               <Route element={<RotaProtegida exigeAdministracao />}>
                 <Route
                   path="administracao/*"
