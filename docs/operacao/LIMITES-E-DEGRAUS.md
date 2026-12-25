@@ -6,7 +6,7 @@ Medido em produção em 25/12/2026, sem nenhum sistema ligado ainda.
 |---|---|---|
 | Tamanho do banco | 21,8 MB (4,4%) | 500 MB |
 | Chamadas de função no mês | 0 | 500 mil |
-| Rotinas com falha em 2 dias | 0 de 10.092 execuções | — |
+| Rotinas com falha em 2 dias | 0 de 8.070 execuções | — |
 | Rotina de 1 minuto mais demorada | 0,98 s (`recalculo-medidas`) | 60 s |
 
 O tamanho aparece no painel Sistemas ("Crescimento do banco") e a regra "Banco perto do limite do plano" abre em 80%, em silêncio.
