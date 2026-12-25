@@ -80,7 +80,7 @@ describe('SeloOrigem', () => {
 
   it('sem fonte não mostra hora inventada', () => {
     const { container } = render(<SeloOrigem atualizadoEm="2026-12-23T16:00:00Z" agora={agora} />)
-    expect(screen.getByText('fonte ainda não ligada')).toBeTruthy()
+    expect(screen.getByText('fonte: aguardando implantação')).toBeTruthy()
     expect(container.querySelector('time')).toBeNull()
     expect(container.textContent).not.toMatch(/\d/)
   })
@@ -105,7 +105,7 @@ describe('SeloOrigem', () => {
 
   it('a referência abre o item no sistema dono em aba nova; endereço estranho é ignorado', () => {
     render(<SeloOrigem fonte="Sistema A" referenciaAbrir="https://sistema-a.exemplo.invalid/item/1" />)
-    const ligacao = screen.getByRole('link', { name: /abrir no Sistema A/ })
+    const ligacao = screen.getByRole('link', { name: /Abrir no Sistema A/ })
     expect(ligacao.getAttribute('target')).toBe('_blank')
     expect(ligacao.getAttribute('rel')).toBe('noopener noreferrer')
     cleanup()

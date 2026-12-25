@@ -15,7 +15,8 @@ import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
 import { useMetasOkr, type MetaDoOkr } from '../dados/useMetasOkr'
 import { recorteNoPainel, temFiltro, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
-import { CartaoNumero, Valor } from '../design/CartaoNumero'
+import { CabecalhoDeBloco } from '../design/CabecalhoDeBloco'
+import { CartaoNumero } from '../design/CartaoNumero'
 import { Comparacao } from '../design/Comparacao'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
@@ -36,6 +37,7 @@ import { TabelaIndicadores, type LinhaDeIndicador } from '../design/TabelaIndica
 import { Tendencia } from '../design/Tendencia'
 import { SUA_META, TITULO_DO_VAZIO, vazioDoEstado } from '../design/textosDeEstado'
 import { useGaveta } from '../design/useGaveta'
+import { ValorComUnidade } from '../design/ValorComUnidade'
 import { useExemplo, type Exemplo } from '../exemplo/contexto'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
@@ -87,15 +89,7 @@ interface Propriedades {
 function Secao({ id, titulo, nota, icone, children }: { id: string; titulo: string; nota?: string; icone: NomeDoIcone; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="flex scroll-mt-24 flex-col gap-[var(--vao-da-grade)] pt-3">
-      <div className="flex items-center gap-2.5">
-        <ChipDeIcone icone={icone} tamanho="medio" />
-        <div className="flex min-w-0 flex-col">
-          <h2 id={id} className="text-titulo font-semibold">
-            {titulo}
-          </h2>
-          {nota && <p className="text-rotulo text-suave">{nota}</p>}
-        </div>
-      </div>
+      <CabecalhoDeBloco id={id} icone={icone} titulo={titulo} nota={nota} />
       {children}
     </section>
   )
@@ -168,20 +162,20 @@ function FamiliaDeIndicadores(props: {
   })
 
   return (
-    <Superficie respiro="nenhum" data-familia className={`overflow-hidden ${aberta ? 'lg:col-span-2' : ''}`}>
+    <Superficie respiro="nenhum" data-familia className="overflow-hidden">
       <h3>
         <button
           type="button"
           aria-expanded={aberta}
           aria-controls={id}
           onClick={() => setAberta((atual) => !atual)}
-          className="flex min-h-[4.25rem] w-full items-center gap-3 rounded-cartao px-5 py-3.5 text-left hover:bg-texto/[0.03]"
+          className="flex min-h-controle-g w-full items-center gap-3 rounded-cartao px-5 py-2 text-left hover:bg-relevo focus-visible:-outline-offset-2"
         >
-          <ChipDeIcone icone="pergunta" tamanho="medio" />
-          <span className="min-w-0 flex-1 text-[0.9375rem] font-medium leading-snug">{props.familia.pergunta}</span>
+          <ChipDeIcone icone="pergunta" tamanho="pequeno" />
+          <span title={props.familia.pergunta} className="min-w-0 flex-1 text-corpo font-medium leading-snug md:truncate">{props.familia.pergunta}</span>
           <span className="flex shrink-0 items-center gap-3 text-legenda text-suave">
             {exemplo && <MarcaDeExemplo />}
-            <span className="pilula-seletor px-3 py-1.5 font-medium">{contagemDeIndicadores(linhas.length)}</span>
+            <span className="pilula-seletor px-3 py-1 font-medium">{contagemDeIndicadores(linhas.length)}</span>
             <Icone nome={aberta ? 'acima' : 'abaixo'} tamanho={20} />
           </span>
         </button>
@@ -270,6 +264,13 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
     return detalhe ? numeroNaTela(detalhe, leituraDoDetalhe) : null
   }
 
+  /** Leva à seção "Alertas previstos" e deixa o foco no título dela. */
+  function irAosAlertas() {
+    const titulo = document.getElementById(`alertas-${ficha.n}`)
+    titulo?.scrollIntoView({ block: 'start' })
+    titulo?.focus({ preventScroll: true })
+  }
+
   const cartao = (numero: NumeroDeEntrada, i: number, grande: boolean) => {
     const codigo = codigoDaEntrada(ficha.n, i)
     const silhueta = silhuetaDoNumero(numero.nome)
@@ -318,8 +319,8 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
               <span aria-hidden="true" data-emblema className="emblema hidden md:flex">
                 <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="emblema" />
               </span>
-              <div className="relative flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <p data-saudacao className="text-base text-sutil">
+              <div className="relative flex flex-wrap items-center gap-x-3 gap-y-2">
+                <p data-saudacao className="text-corpo text-sutil">
                   {saudacao()}
                 </p>
                 <Pilula tom={tomDoEstado(ficha.estado)}>{ficha.estado}</Pilula>
@@ -328,7 +329,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 <h1 title={ficha.nome} className="line-clamp-2 min-w-0 text-cabecalho font-semibold tracking-tight [overflow-wrap:anywhere]">{ficha.nome}</h1>
                 <ChipDeIcone icone={iconeDoPainel(slug)} tamanho="medio" quadrado className="shrink-0" />
               </div>
-              <p title={ficha.pergunta} className="relative mt-4 line-clamp-3 max-w-full text-[0.9375rem] leading-[1.7] text-sutil md:pr-32">
+              <p title={ficha.pergunta} className="relative mt-4 line-clamp-3 max-w-full text-corpo text-sutil md:pr-32">
                 {ficha.pergunta}
               </p>
               <div className="relative mt-auto flex flex-col gap-2 pt-4">
@@ -337,7 +338,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                     <li
                       key={item.rotulo}
                       title={item.inteiro}
-                      className={`flex flex-1 flex-row items-center gap-2 whitespace-nowrap ${i > 0 ? 'border-borda max-sm:mt-3 max-sm:border-t max-sm:pt-3 sm:ml-3.5 sm:border-l sm:pl-3.5' : ''}`}
+                      className={`flex flex-1 flex-row items-center gap-2 whitespace-nowrap ${i > 0 ? 'border-borda max-sm:mt-3 max-sm:border-t max-sm:pt-3 sm:ml-4 sm:border-l sm:pl-4' : ''}`}
                     >
                       <Icone nome={item.icone} tamanho={16} />
                       <span className="numero text-numero font-semibold">{item.total}</span>
@@ -346,14 +347,14 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                   ))}
                 </ul>
                 <details className="group text-corpo">
-                  <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-controle text-legenda font-medium text-suave hover:text-texto">
+                  <summary className="inline-flex min-h-controle-m cursor-pointer list-none items-center gap-2 rounded-controle text-legenda font-medium text-suave hover:text-texto">
                     <Icone nome="info" tamanho={16} />
                     {SOBRE_O_PAINEL}
                     <span className="flex transition-transform group-open:rotate-180">
                       <Icone nome="abaixo" tamanho={16} />
                     </span>
                   </summary>
-                  <dl className="grid gap-x-8 gap-y-1.5 pb-1 pt-2 sm:grid-cols-[max-content_1fr]">
+                  <dl className="grid gap-x-8 gap-y-2 pb-1 pt-2 sm:grid-cols-[max-content_1fr]">
                     <dt className="font-medium">{NOTA_DO_ESTADO}</dt>
                     <dd className="text-suave">{ficha.estado_nota}</dd>
                     <dt className="font-medium">Recorte</dt>
@@ -385,7 +386,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
               type="button"
               aria-expanded={todos}
               onClick={() => setTodos((atual) => !atual)}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-cartao border border-dashed border-borda-controle/70 px-6 text-corpo font-semibold text-suave hover:bg-texto/[0.03] hover:text-texto"
+              className="flex min-h-controle-m w-full items-center justify-center gap-2 rounded-cartao border border-dashed border-borda-controle/70 px-6 text-corpo font-semibold text-suave hover:bg-relevo hover:text-texto"
             >
               <Icone nome={todos ? 'acima' : 'abaixo'} tamanho={20} />
               {todos ? VER_SO_OS_PRIMEIROS : verTodos(ficha.entrada.length)}
@@ -396,7 +397,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         {ficha.n === 1 && <CapaDaVisaoGeral ficha={ficha} areas={outrasAreas} estado={estado} />}
 
         {/* Linha do meio: o primeiro bloco é "precisa da sua atenção" na Visão geral e os alertas do painel nos demais. */}
-        <div data-linha-do-meio className="grade-2">
+        <div data-linha-do-meio className={`grade-2 ${exemplo ? '' : 'items-start [grid-auto-rows:auto]'}`.trim()}>
           {ficha.n === 1 ? (
             // Sem hora de avaliação a lista não diz "tudo certo": mostra o lugar reservado, em cinza.
             <ListaAtencao
@@ -405,6 +406,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
               estado={exemplo || atencaoSituacao === 'pronto' ? 'ok' : estadoSemNumero(atencaoSituacao, estado, temBanco)}
               semAtualizacaoDesde={exemplo ? null : ultimaBoaDeQuemFalhou(atencaoLida)}
               deExemplo={exemplo !== null}
+              aoVerAlertas={irAosAlertas}
             />
           ) : (
             <AlertasDoPainel
@@ -433,7 +435,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         </Secao>
 
         <Secao id={`familias-${ficha.n}`} titulo={TITULO_DAS_FAMILIAS} nota={NOTA_DAS_FAMILIAS} icone="pergunta">
-          <div className="grid items-start gap-[var(--vao-da-grade)] lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-[var(--vao-da-grade)]">
             {ficha.familias.map((familia, f) => (
               <FamiliaDeIndicadores
                 key={familia.pergunta}
@@ -463,9 +465,9 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
               {grupo.grupo && <h3 className="border-b border-borda px-5 py-4 text-titulo font-semibold">{grupo.grupo}</h3>}
               <ul className="divide-y divide-borda">
                 {grupo.alertas.map((alerta) => (
-                  <li key={alerta.nome} className="flex flex-col gap-1.5 px-5 py-4">
+                  <li key={alerta.nome} className="flex flex-col gap-2 px-5 py-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-[0.90625rem] font-medium">{alerta.nome}</p>
+                      <p className="text-corpo font-medium">{alerta.nome}</p>
                       <Pilula tom="cinza" icone="sino">{`Chega: ${alerta.quando}`}</Pilula>
                     </div>
                     <p className="text-corpo text-suave">{alerta.regra}</p>
@@ -485,22 +487,22 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
       <Gaveta
         aberta={gaveta.aberta}
         titulo={detalhe?.nome ?? ficha.nome}
-        subtitulo={detalhe ? `${detalhe.codigo} · ${detalhe.grupo}` : (gaveta.codigo ?? undefined)}
+        subtitulo={detalhe?.grupo}
         aoFechar={gaveta.fechar}
         rodape={<SeloOrigem {...aberto?.origem} />}
       >
         {detalhe ? (
           <div className="flex flex-col gap-6">
             {aberto && aberto.valor !== null && (
-              <div data-valor-da-gaveta className="flex flex-col items-start gap-1.5">
-                <Valor texto={formatar(aberto.valor, aberto.formato)} />
+              <div data-valor-da-gaveta className="flex flex-col items-start gap-2">
+                <ValorComUnidade texto={formatar(aberto.valor, aberto.formato)} />
                 {aberto.comparacao && <Comparacao {...aberto.comparacao} />}
                 {aberto.deExemplo && <MarcaDeExemplo />}
               </div>
             )}
             {detalhe.definicao && (
               <div className="flex flex-col gap-1">
-                <h3 className="text-legenda font-medium uppercase tracking-[0.08em] text-suave">Definição</h3>
+                <h3 className="text-legenda font-medium uppercase tracking-rotulo text-suave">Definição</h3>
                 <p className="text-corpo">{detalhe.definicao}</p>
               </div>
             )}
@@ -523,13 +525,14 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
               </dd>
             </dl>
             <div className="flex flex-col gap-2">
-              <h3 className="text-legenda font-medium uppercase tracking-[0.08em] text-suave">Fontes previstas do painel</h3>
+              <h3 className="text-legenda font-medium uppercase tracking-rotulo text-suave">Fontes previstas do painel</h3>
               <ul className="flex flex-col gap-1 text-corpo text-suave">
                 {ficha.fontes.map((fonte) => (
                   <li key={fonte}>{fonte}</li>
                 ))}
               </ul>
             </div>
+            <p className="text-legenda text-suave">Código no catálogo: {detalhe.codigo}</p>
           </div>
         ) : (
           <EstadoVazio tipo="sem-dado" titulo={TITULO_DO_VAZIO['sem-dado']} detalhe={ITEM_NAO_ENCONTRADO} />

@@ -1,5 +1,5 @@
 -- Etapa 083 · lote F3-1 · guardar tudo: os prazos que faziam as rotinas apagarem passam a 100 anos.
--- Verificação: 20270104000000_pausa_rotinas_de_expurgo.verify.sql · Reversão: supabase/rollback/20270104000000_pausa_rotinas_de_expurgo.down.sql
+-- Verificação: 20270107000000_pausa_rotinas_de_expurgo.verify.sql · Reversão: supabase/rollback/20270107000000_pausa_rotinas_de_expurgo.down.sql
 --
 -- As rotinas continuam rodando (resumo, uso do dia, recálculo); só deixam de achar o que apagar.
 -- Continuam com prazo curto apenas as respostas do pg_net e o histórico do agendador (dado técnico).

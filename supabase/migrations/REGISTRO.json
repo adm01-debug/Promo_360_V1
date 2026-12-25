@@ -582,8 +582,29 @@
       "aplicada_em_producao": "2026-12-24"
     },
     {
-      "nome": "20270104000000_pausa_rotinas_de_expurgo.sql",
-      "md5": "fde4f7a776d50f751b4b63dcd8e4c656",
+      "nome": "20270102000000_administracao_leituras.sql",
+      "md5": "d35578b81df244185cd4f942dc61ca59",
+      "lote": "F9-2",
+      "etapa": "227",
+      "aplicada_em_producao": "2026-12-25"
+    },
+    {
+      "nome": "20270105000000_papeis_de_aviso.sql",
+      "md5": "ae81d714e2fcc0813324b1019f7deb5f",
+      "lote": "F9-2",
+      "etapa": "230",
+      "aplicada_em_producao": "2026-12-25"
+    },
+    {
+      "nome": "20270106000000_dimensao_etapa.sql",
+      "md5": "4ac57880cbc1c7f1a32cae2592befe3e",
+      "lote": "F5-3",
+      "etapa": "118",
+      "aplicada_em_producao": "2026-12-25"
+    },
+    {
+      "nome": "20270107000000_pausa_rotinas_de_expurgo.sql",
+      "md5": "0ac2d6bdc1efc86b36c0efee3499d3ed",
       "lote": "F3-1",
       "etapa": "083",
       "aplicada_em_producao": null

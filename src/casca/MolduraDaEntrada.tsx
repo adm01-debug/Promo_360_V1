@@ -20,12 +20,12 @@ export function MolduraDaEntrada({ children }: { children: ReactNode }) {
   return (
     <div data-moldura-da-entrada className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <Fundo />
-      <aside aria-label="Sobre o Promo 360" className="lateral hidden flex-col justify-between gap-10 p-12 lg:flex">
+      <aside aria-label="Sobre o Promo 360" className="lateral hidden flex-col justify-center gap-12 p-12 lg:flex">
         <Marca />
         <div className="flex max-w-md flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <p className="text-legenda font-semibold uppercase tracking-[0.14em] text-suave">Painel de gestão da diretoria</p>
-            <p className="text-4xl font-semibold leading-tight tracking-tight">
+            <p className="text-legenda font-semibold uppercase tracking-rotulo text-suave">Painel de gestão da diretoria</p>
+            <p className="text-vitrine font-semibold tracking-tight">
               A empresa inteira, <span className="text-destaque-texto">em uma tela só.</span>
             </p>
           </div>

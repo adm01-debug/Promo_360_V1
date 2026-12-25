@@ -34,6 +34,7 @@ values ('A-P07-G0-01', medida.obter_recorte(), 7, 'empresa', 9, 5, 'resumo', 'at
 insert into alerta.atencao (causa, titulo, painel, quantidade, desde, gravidade, posicao) values ('causa-ficticia', 'Item fictício', 7, 1, now(), 'resumo', 1);
 insert into medida.estado_semaforo (painel, empresa, cor, numero_chave, motivo, desde, fonte) values (7, 'todas', 'cinza', 'P01.F5.I07', 'sem meta cadastrada', now(), 'promo360');
 insert into config.limite_alerta (regra_codigo, nome_limite, valor, fonte) values ('A-P07-G0-03', 'limite fictício', 3, 'teste');
+insert into config.papel_setor (papel, setor_id) values ('ti', 'bbbbbbbb-0000-4000-8000-000000000001');
 insert into config.regra_posto (setor_id, alerta_apos_min, vigente_de) values ('bbbbbbbb-0000-4000-8000-000000000001', 20, date '2026-01-01');
 insert into config.excecao_pessoa (pessoa_id, alerta_apos_min, motivo, vigente_de)
 select id, 45, 'exceção fictícia', date '2026-01-01' from nucleo.pessoa_ref where chave_dp = 'dp-ficticio-leitor_sem';
@@ -68,6 +69,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('config.meta', 'linhas', $$select 1 from config.meta$$, 'negado vazio vazio vazio vazio responde vazio vazio'),
   ('config.limite_alerta', 'linhas', $$select 1 from config.limite_alerta$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('config.destinatario_aviso', 'linhas', $$select 1 from config.destinatario_aviso$$, 'negado vazio vazio vazio vazio responde responde vazio'),
+  ('config.papel_setor', 'linhas', $$select 1 from config.papel_setor$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('config.chave', 'linhas', $$select 1 from config.chave$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('config.regra_posto', 'linhas', $$select 1 from config.regra_posto$$, 'negado vazio vazio vazio vazio responde responde vazio'),
   ('config.excecao_pessoa', 'linhas', $$select 1 from config.excecao_pessoa$$, 'negado vazio vazio vazio vazio responde responde vazio'),
@@ -82,6 +84,8 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('config.amarelo_venceu(timestamp with time zone,timestamp with time zone)', 'autoriza', $$select config.amarelo_venceu(now(), now())$$, 'negado negado negado negado negado negado negado negado'),
   ('config.valor_numerico(text)', 'autoriza', $$select config.valor_numerico('banco.teto_mb')$$, 'negado negado negado negado negado negado negado negado'),
   ('config.exigir_motivo(text)', 'autoriza', $$select config.exigir_motivo('x')$$, 'negado negado negado negado negado negado negado negado'),
+  ('config.ultima_alteracao(text,text)', 'autoriza', $$select * from config.ultima_alteracao('x', 'x')$$, 'negado negado negado negado negado negado negado negado'),
+  ('config.fim_do_periodo(text)', 'autoriza', $$select config.fim_do_periodo('2027')$$, 'negado negado negado negado negado negado negado negado'),
   ('config.limite_de_pagina(integer)', 'autoriza', $$select config.limite_de_pagina(10)$$, 'negado negado negado negado negado negado negado negado'),
   ('acesso.exige_aal2()', 'bool', $$select acesso.exige_aal2()$$, 'negado nao sim sim sim sim sim sim'),
   ('acesso.usuario_ativo()', 'bool', $$select acesso.usuario_ativo()$$, 'negado nao sim sim sim sim sim nao'),
@@ -121,6 +125,21 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('api.admin_historico(integer,integer,text)', 'linhas', $$select 1 from api.admin_historico(100, 0, 'config.meta')$$, 'negado negado negado negado negado responde vazio negado'),
   ('api.admin_registro_acesso(integer,integer,uuid)', 'linhas', $$select 1 from api.admin_registro_acesso()$$, 'negado negado negado negado negado responde responde negado'),
   ('api.admin_pedidos_recuperacao(integer,integer)', 'linhas', $$select 1 from api.admin_pedidos_recuperacao()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_parametros()', 'linhas', $$select 1 from api.administracao_parametros()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_metas(integer,text)', 'linhas', $$select 1 from api.administracao_metas(7, '2099')$$, 'negado negado negado negado negado responde negado negado'),
+  ('api.administracao_definir_meta_okr(integer,text,numeric,text,text,text)', 'autoriza', $$select api.administracao_definir_meta_okr(null, null, null, null, null, null)$$, 'negado negado negado negado negado responde negado negado'),
+  ('api.administracao_alertas(integer)', 'linhas', $$select 1 from api.administracao_alertas(7)$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_destinatarios()', 'linhas', $$select 1 from api.administracao_destinatarios()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_grupos_de_aviso()', 'linhas', $$select 1 from api.administracao_grupos_de_aviso()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_regras_posto()', 'linhas', $$select 1 from api.administracao_regras_posto()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_excecoes()', 'linhas', $$select 1 from api.administracao_excecoes()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_opcoes()', 'linhas', $$select 1 from api.administracao_opcoes()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_papeis()', 'linhas', $$select 1 from api.administracao_papeis()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_definir_papel(text,uuid,text)', 'autoriza', $$select api.administracao_definir_papel(null, null, null)$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_chaves()', 'linhas', $$select 1 from api.administracao_chaves()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_historico(integer,integer,text,uuid,date,date)', 'linhas', $$select 1 from api.administracao_historico()$$, 'negado negado negado negado negado responde responde negado'),
+  ('api.administracao_historico(integer,integer,text,uuid,date,date)', 'linhas', $$select 1 from api.administracao_historico(100, 0, 'config.meta')$$, 'negado negado negado negado negado responde vazio negado'),
+  ('api.administracao_acessos(integer,integer,uuid,date,date)', 'linhas', $$select 1 from api.administracao_acessos()$$, 'negado negado negado negado negado responde responde negado'),
   ('api.indicadores(integer,jsonb,jsonb)', 'linhas', $$select 1 from api.indicadores(7)$$, 'negado vazio negado responde negado responde negado negado'),
   ('api.entrada(integer,jsonb,jsonb)', 'linhas', $$select 1 from api.entrada(7)$$, 'negado vazio negado responde negado responde negado negado'),
   ('api.opcoes_filtro(integer,text,jsonb)', 'linhas', $$select 1 from api.opcoes_filtro(7, 'departamento')$$, 'negado vazio negado responde negado responde negado negado'),

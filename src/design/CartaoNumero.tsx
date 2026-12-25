@@ -4,12 +4,13 @@ import { Comparacao, type DadosDaComparacao } from './Comparacao'
 import { EstadoVazio } from './EstadoVazio'
 import type { NomeDoIcone } from './icones'
 import type { EstadoDoDado } from './estado'
-import { formatar, partesDoValor, percentual, type Formato } from './formato'
+import { formatar, percentual, type Formato } from './formato'
 import { MarcaDeExemplo } from './MarcaDeExemplo'
 import { SeloOrigem, type Origem } from './SeloOrigem'
 import { Silhueta, type TipoDeSilhueta } from './Silhueta'
 import { Superficie } from './Superficie'
 import { SUA_META, vazioDoEstado } from './textosDeEstado'
+import { ValorComUnidade } from './ValorComUnidade'
 
 /** Meta em branco ('sua-meta') ou com alvo e o percentual atingido, ambos calculados pelo banco. */
 export type Meta = 'sua-meta' | { alvo: number; atingido: number | null }
@@ -45,19 +46,12 @@ interface Propriedades {
   className?: string
 }
 
-export function Valor({ texto }: { texto: string }) {
-  const { prefixo, numero, unidade } = partesDoValor(texto)
-  return (
-    <p className="numero flex w-max min-w-0 max-w-full flex-wrap items-baseline gap-x-1 text-numero-grande font-semibold text-texto">
-      {prefixo && <span className="text-base font-normal text-suave">{prefixo}</span>}
-      <span data-valor>{numero}</span>
-      {unidade && <span className="text-base font-normal text-suave">{unidade}</span>}
-    </p>
-  )
-}
-
 /** Estados em que o cartão guarda o lugar do gráfico: há o que esperar. Erro e falta de acesso não desenham nada. */
 const COM_LUGAR_RESERVADO = new Set(['sem-dado', 'aguardando-implantacao', 'historico-em-formacao'])
+
+/** Cartão que abre o detalhe: sobe com o ponteiro e o contorno de foco é o do cartão inteiro. */
+const CLICAVEL =
+  'hover:shadow-sombra-2 has-[button:focus-visible]:outline has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-2 has-[button:focus-visible]:outline-foco'
 
 const COM_SELO = new Set(['aguardando-implantacao', 'historico-em-formacao'])
 
@@ -67,7 +61,7 @@ const BAIXA_ANEL = '[@media(max-height:900px)]:h-28 [@media(max-height:900px)]:w
 /** Tamanho da silhueta de cada forma, no cartão de gráfico da primeira linha e nos demais. */
 function classeDaSilhueta(silhueta: TipoDeSilhueta, grande: boolean): string {
   if (silhueta === 'anel' || silhueta === 'rosca') return grande ? `h-40 w-40 ${BAIXA_ANEL}` : 'h-28 w-28'
-  if (silhueta === 'medidor') return grande ? 'h-[7.5rem] w-52 [@media(max-height:900px)]:h-[4.5rem] [@media(max-height:900px)]:w-32' : 'h-24 w-40'
+  if (silhueta === 'medidor') return grande ? 'h-28 w-52 [@media(max-height:900px)]:h-20 [@media(max-height:900px)]:w-32' : 'h-24 w-40'
   if (silhueta === 'barra-meta') return 'h-8 w-full'
   return 'min-h-0 w-full flex-1'
 }
@@ -112,10 +106,10 @@ export function CartaoNumero({
       data-codigo={codigo}
       data-estado={temValor ? 'ok' : vazio}
       data-tamanho={tamanho}
-      className={`relative flex min-w-0 flex-col ${className}`.trim()}
+      className={`relative flex min-w-0 flex-col ${aoAbrir ? CLICAVEL : ''} ${className}`.trim()}
     >
       {/* A largura que conta é a do cartão, não a da janela: estreito, o minigráfico desce para baixo do texto. */}
-      <div data-cabecalho className="flex flex-wrap items-start gap-x-2.5 gap-y-2 [container-type:inline-size]">
+      <div data-cabecalho className="flex flex-wrap items-start gap-x-3 gap-y-2 [container-type:inline-size]">
         {!grande && <ChipDeIcone icone={icone} tamanho="medio" className="shrink-0" />}
         <div className="flex min-h-11 min-w-0 flex-1 items-start">
           <h3 className="text-subtitulo font-semibold text-texto">
@@ -123,7 +117,7 @@ export function CartaoNumero({
               <button
                 type="button"
                 onClick={aoAbrir}
-                className="block rounded-sm text-left after:absolute after:inset-0 after:rounded-cartao"
+                className="block rounded-bolha text-left focus-visible:outline-none after:absolute after:inset-0 after:rounded-cartao"
               >
                 <span data-rotulo title={rotulo} className="line-clamp-2 [overflow-wrap:anywhere]">
                   {rotulo}
@@ -149,10 +143,10 @@ export function CartaoNumero({
 
       {temValor ? (
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pt-3">
-          <div className="flex min-w-min flex-1 basis-0 flex-col gap-1.5">
-            <Valor texto={formatar(valor, formato)} />
+          <div className="flex min-w-min flex-1 basis-0 flex-col gap-2">
+            <ValorComUnidade texto={formatar(valor, formato)} />
             {mediana != null && (
-              <p className="text-rotulo text-suave">
+              <p className="text-legenda text-suave">
                 mediana <span className="numero font-medium text-texto">{formatar(mediana, formato)}</span>
               </p>
             )}
@@ -161,13 +155,13 @@ export function CartaoNumero({
           {meta && (
             <div className="flex shrink-0 items-stretch gap-4 [@media(max-height:900px)]:basis-full">
               <span aria-hidden="true" className="w-px bg-borda [@media(max-height:900px)]:hidden" />
-              <p data-meta className="flex flex-col gap-1 text-rotulo text-suave [@media(max-height:900px)]:flex-row [@media(max-height:900px)]:flex-wrap [@media(max-height:900px)]:items-baseline [@media(max-height:900px)]:gap-x-2">
+              <p data-meta className="flex flex-col gap-1 text-legenda text-suave [@media(max-height:900px)]:flex-row [@media(max-height:900px)]:flex-wrap [@media(max-height:900px)]:items-baseline [@media(max-height:900px)]:gap-x-2">
                 <span>Meta</span>
                 {meta === 'sua-meta' ? (
                   <span className="font-semibold text-cinza-texto">{SUA_META}</span>
                 ) : (
                   <>
-                    <span className="numero text-[1.375rem] font-semibold leading-none text-texto [@media(max-height:900px)]:text-corpo">{formatar(meta.alvo, formato)}</span>
+                    <span className="numero text-numero font-semibold leading-none text-texto [@media(max-height:900px)]:text-corpo">{formatar(meta.alvo, formato)}</span>
                     {meta.atingido !== null && <span className="numero">{percentual(meta.atingido, 0)} atingido</span>}
                   </>
                 )}
@@ -183,7 +177,7 @@ export function CartaoNumero({
 
       {/* Não encolhe (encolhida, a última linha saía cortada ao meio). Em janela baixa, com valor, a frase sai do cartão. */}
       {legenda && (!temValor || grande) && (
-        <p className={`shrink-0 pt-2 text-rotulo leading-snug text-suave ${temValor ? 'line-clamp-2 [@media(max-height:900px)]:hidden' : reservado ? 'line-clamp-3' : ''}`.trim()}>{legenda}</p>
+        <p title={legenda} className={`shrink-0 pt-2 text-legenda leading-snug text-suave ${temValor ? 'line-clamp-2 [@media(max-height:900px)]:hidden' : reservado ? 'line-clamp-3' : ''}`.trim()}>{legenda}</p>
       )}
 
       {/* O gráfico ocupa o que sobra do cartão. */}

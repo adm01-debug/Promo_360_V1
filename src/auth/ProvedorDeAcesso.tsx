@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { definirAoPerderSessao, supabase, type Session } from '../dados/cliente'
-import { lerParametroNumerico } from '../dados/parametros'
+import { lerParametroDeTexto, lerParametroNumerico } from '../dados/parametros'
+import { definirPeriodoPadrao } from '../dados/useRecorte'
 import { registrarAcesso } from '../dados/registroDeAcesso'
 import { usePermissoes } from '../dados/usePermissoes'
 import { etapaDeAcesso, mensagemDeErroDeAcesso, type Etapa, type Usuario } from './acesso'
@@ -72,7 +73,7 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
     const usuario: Usuario = { id: sessao.user.id, email: sessao.user.email ?? '' }
     const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
     if (error || !data) {
-      setErro('Não foi possível conferir a confirmação em duas etapas.')
+      setErro('Não foi possível conferir a confirmação em duas etapas. Tente entrar de novo.')
       setEstado({ etapa: 'falha', usuario })
       return
     }
@@ -160,6 +161,18 @@ export function ProvedorDeAcesso({ children }: { children: ReactNode }) {
     [encerrar, idAutenticado],
   )
   const { recarregar: recarregarPermissoes, ...permissoes } = usePermissoes(idAutenticado, aoLerPermissoes)
+
+  // O painel abre no período que o dono escolheu (`periodo.padrao`).
+  useEffect(() => {
+    if (!idAutenticado) return
+    let cancelado = false
+    void lerParametroDeTexto('periodo.padrao').then((periodo) => {
+      if (!cancelado) definirPeriodoPadrao(periodo)
+    })
+    return () => {
+      cancelado = true
+    }
+  }, [idAutenticado])
 
   // Sem uso pelo tempo do parâmetro `sessao.inatividade_min`, a tela sai sozinha.
   useEffect(() => {

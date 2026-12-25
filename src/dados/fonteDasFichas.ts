@@ -59,20 +59,20 @@ const SEM_PERMISSAO_NO_BANCO = '42501'
 
 async function fichaDoBanco(n: number, cliente: ClienteDasFichas | null): Promise<unknown> {
   if (!cliente) {
-    throw new FalhaAoLerFicha('indisponivel', 'O endereço e a chave pública do banco não foram configurados.')
+    throw new FalhaAoLerFicha('indisponivel', 'O sistema ainda não foi configurado. Avise o desenvolvedor.')
   }
   let resposta: Awaited<ReturnType<ClienteDasFichas['rpc']>>
   try {
     resposta = await cliente.rpc('painel', { p_painel: n })
   } catch {
-    throw new FalhaAoLerFicha('indisponivel', 'O banco não respondeu.')
+    throw new FalhaAoLerFicha('indisponivel', 'Sem resposta do servidor. Confira a internet e tente de novo.')
   }
   const { data, error } = resposta
   if (!error) return data
   if (error.code === SEM_PERMISSAO_NO_BANCO) throw new FalhaAoLerFicha('sem-permissao', 'Sem acesso a este painel.')
   // O texto do erro do banco não vai para a tela; o código basta para quem for investigar.
   console.error(`leitura da ficha do painel ${n} falhou (${error.code ?? 'sem código'})`)
-  throw new FalhaAoLerFicha('indisponivel', `O banco respondeu com erro (código ${error.code ?? 'desconhecido'}).`)
+  throw new FalhaAoLerFicha('indisponivel', 'O servidor não conseguiu entregar este painel. Tente de novo em instantes.')
 }
 
 /** Ficha do painel `n`, já conferida. Lança erro com o motivo quando a origem responde fora do formato. */

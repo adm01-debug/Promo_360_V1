@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { registrarAcesso, type TipoDeAcesso } from '../dados/registroDeAcesso'
+import { PaginaDeEstado } from '../PaginaDeEstado'
 import { painelPorSlug } from '../paineis/fichas'
 import { useAcesso } from './contexto'
 import { podeAdministrar, podeVerPainel } from './permissoes'
@@ -47,25 +48,24 @@ export function RotaProtegida({ painel, exigeAdministracao = false }: Props) {
 
   if (situacao === 'carregando') {
     return (
-      <p role="status" className="text-sm text-suave">
-        Conferindo o que você pode ver…
-      </p>
+      <PaginaDeEstado aba="Carregando" tipo="carregando" titulo="Conferindo o que você pode ver" />
     )
   }
   if (situacao === 'erro') {
     return (
-      <div role="alert" className="flex flex-col items-start gap-3 text-sm">
-        <p>Não foi possível conferir as suas permissões. Nada foi aberto.</p>
-        <button className="botao" type="button" onClick={() => recarregarPermissoes?.()}>
-          Tentar de novo
-        </button>
-      </div>
+      <PaginaDeEstado
+        aba="Erro"
+        tipo="erro"
+        titulo="não foi possível conferir as suas permissões"
+        detalhe="Nada foi aberto. Tente de novo em instantes."
+        acao={{ aoAcionar: () => recarregarPermissoes?.() }}
+      />
     )
   }
   // Endereço de painel que não existe: a página do painel diz "não encontrado".
   if (painel === 'da-rota' && numero === undefined) return <Outlet />
   if (!liberado) {
-    return <p className="text-sm text-suave">Sem permissão para esta área. Quem libera o acesso é o dono.</p>
+    return <PaginaDeEstado aba="Sem acesso" tipo="sem-permissao" detalhe="Quem libera o acesso é o dono." />
   }
   return <Outlet />
 }

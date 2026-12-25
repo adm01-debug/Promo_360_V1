@@ -59,7 +59,7 @@ describe('formato em PT-BR', () => {
     expect(limpo(moedaCurta(1284530))).toBe('R$ 1,28 mi')
     expect(limpo(moedaCurta(12500))).toBe('R$ 12,5 mil')
     expect(limpo(moedaCurta(3_100_000_000))).toBe('R$ 3,10 bi')
-    expect(limpo(moedaCurta(-2_500_000))).toBe('-R$ 2,50 mi')
+    expect(limpo(moedaCurta(-2_500_000))).toBe('−R$ 2,50 mi')
     expect(limpo(moedaCurta(980))).toBe('R$ 980,00')
   })
 

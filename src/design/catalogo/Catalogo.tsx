@@ -1,6 +1,8 @@
 // Catálogo interno de componentes (/dev/componentes): cada componente da seção 3.5 da espinha,
 // em cada estado, sem nenhum dado de negócio. Só existe em desenvolvimento; fora do pacote principal.
 import { useState, type ReactNode } from 'react'
+import { Aviso } from '../Aviso'
+import { Campo } from '../Campo'
 import { BarraEtapas } from '../BarraEtapas'
 import { CartaoNumero } from '../CartaoNumero'
 import { Cascata } from '../Cascata'
@@ -29,6 +31,8 @@ import { TabelaIndicadores } from '../TabelaIndicadores'
 import { aplicarTema, aplicarVidro } from '../tema'
 import { Tendencia } from '../Tendencia'
 import { SUA_META, TIPOS_DE_VAZIO, contaAPartirDe, type SeloDePrevisao } from '../textosDeEstado'
+import { Escala } from './Escala'
+import { useTituloDaPagina } from '../../useTituloDaPagina'
 import { useTema, useVidro } from '../useAparencia'
 import {
   AGORA_DA_DEMONSTRACAO,
@@ -64,7 +68,7 @@ function Secao({ nome, nota, children }: { nome: string; nota: string; children:
   return (
     <section id={id} data-componente={nome} aria-labelledby={`titulo-${id}`} className="flex scroll-mt-24 flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 id={`titulo-${id}`} className="text-xl font-semibold tracking-tight">
+        <h2 id={`titulo-${id}`} className="text-titulo font-semibold tracking-tight">
           {nome}
         </h2>
         <p className="text-corpo text-suave">{nota}</p>
@@ -75,7 +79,7 @@ function Secao({ nome, nota, children }: { nome: string; nota: string; children:
 }
 
 const Legenda = ({ children }: { children: string }) => (
-  <p className="text-legenda font-medium uppercase tracking-[0.08em] text-suave">{children}</p>
+  <p className="text-legenda font-medium uppercase tracking-rotulo text-suave">{children}</p>
 )
 
 /** Cartões de número lado a lado, com minigráfico de barras: o molde da tela de entrada. */
@@ -140,11 +144,12 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
   const [empresa, setEmpresa] = useState('todas')
   const [periodo, setPeriodo] = useState('periodo-a')
   const [nivel, setNivel] = useState<NivelDaMigalha>('pessoa')
+  useTituloDaPagina('Componentes')
 
   if (!podeVer) {
     return (
-      <main className="mx-auto max-w-3xl p-8">
-        <EstadoVazio tipo="sem-permissao" tamanho="pagina" />
+      <main className="mx-auto max-w-leitura p-8">
+        <EstadoVazio tipo="sem-permissao" tamanho="pagina" nivel="h1" />
       </main>
     )
   }
@@ -154,13 +159,13 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
       <Fundo />
       <p
         role="note"
-        className="sticky top-0 z-40 flex items-center justify-center gap-2 bg-texto px-4 py-2 text-center text-legenda font-semibold text-superficie"
+        className="sticky top-0 z-topo flex items-center justify-center gap-2 bg-texto px-4 py-2 text-center text-legenda font-semibold text-superficie"
       >
         <Icone nome="info" tamanho={16} />
         {FAIXA_DE_AVISO}
       </p>
 
-      <main className="mx-auto flex max-w-[1400px] flex-col gap-12 px-8 py-8">
+      <main className="mx-auto flex max-w-conteudo flex-col gap-12 px-8 py-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <p className="text-corpo text-suave">Promo 360 · sistema de design</p>
@@ -188,6 +193,10 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
             </button>
           </div>
         </header>
+
+        <Secao nome="Escala" nota="Os únicos tamanhos, espaços, raios, sombras, alturas e camadas que as telas usam.">
+          <Escala />
+        </Secao>
 
         <Secao nome="Composição" nota="Os componentes juntos, no molde da tela de entrada de um painel.">
           <FileiraDeCartoes />
@@ -313,6 +322,21 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           </div>
         </Secao>
 
+        <Secao nome="Campo" nota="Rótulo, entrada e erro ligados: o leitor de tela lê o erro junto com o campo.">
+          <Superficie className="grid gap-4 sm:grid-cols-2">
+            <Campo rotulo="Sem erro" valor="texto de demonstração" aoMudar={() => {}} />
+            <Campo rotulo="Com erro" valor="" aoMudar={() => {}} erro="Informe o campo." />
+          </Superficie>
+        </Secao>
+
+        <Secao nome="Aviso" nota="Mensagem da tela. O erro interrompe o leitor de tela; os outros tons esperam a vez.">
+          <div className="flex flex-col gap-3">
+            <Aviso>Falha de demonstração. Tente de novo.</Aviso>
+            <Aviso tom="neutro">Aviso neutro de demonstração.</Aviso>
+            <Aviso tom="sucesso">Sucesso de demonstração.</Aviso>
+          </div>
+        </Secao>
+
         <Secao nome="SeloOrigem" nota="De onde veio o número e quando foi atualizado. Sem fonte, nenhuma hora é mostrada.">
           <Superficie className="flex flex-col gap-3">
             <SeloOrigem />
@@ -415,7 +439,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           </div>
         </Secao>
 
-        <Secao nome="ListaAtencao" nota="No máximo 7 itens, um por causa. A única ação é abrir no sistema dono.">
+        <Secao nome="ListaAtencao" nota="No máximo 7 itens, um por causa. A única ação é abrir no sistema de origem.">
           <div className="grid gap-4 xl:grid-cols-2">
             <ListaAtencao itens={ITENS_DE_ATENCAO} agora={AGORA_DA_DEMONSTRACAO} aoVerAlertas={() => {}} />
             <div className="flex flex-col gap-4">
@@ -595,7 +619,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
           <Superficie>
             <ul className="grid grid-cols-4 gap-3 text-legenda text-suave sm:grid-cols-6 xl:grid-cols-9">
               {NOMES_DE_ICONE.map((nome) => (
-                <li key={nome} className="flex flex-col items-center gap-1.5 text-center">
+                <li key={nome} className="flex flex-col items-center gap-2 text-center">
                   <span className="text-texto">
                     <Icone nome={nome} tamanho={24} />
                   </span>

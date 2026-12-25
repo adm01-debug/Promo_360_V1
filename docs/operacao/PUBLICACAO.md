@@ -18,7 +18,8 @@ npm run build && npx tsx scripts/conferir-pacote.ts && npx wrangler deploy
 - Só a URL e a chave pública entram no pacote. Nenhum segredo.
 - `wrangler.jsonc` entrega o `index.html` para qualquer caminho (a tela usa rotas do navegador). Não criar `dist/404.html`.
 - O comando antigo `wrangler pages deploy` não serve mais: o Pages passou a ser parte do Workers.
-- Conferir depois: `/`, `/entrar` e `/painel/gravacao` respondem 200.
+- Conferir depois: `/`, `/entrar` e `/painel/gravacao` respondem 200, e o nome do arquivo `assets/index-….js` na página é o do `dist/`. Logo depois do envio a borda ainda pode entregar a página anterior por alguns segundos.
+- Aba que já estava aberta procura arquivos da versão anterior; `src/versaoNova.ts` recarrega a página uma vez quando isso acontece.
 
 ## O que foi aplicado em produção em 23/12/2026 (liberado pelo dono no chat)
 
@@ -44,6 +45,10 @@ npm run build && npx tsx scripts/conferir-pacote.ts && npx wrangler deploy
 - **Porta de envio do Zapp:** existe no repositório do Zapp (`external-send-message`; contrato em `docs/integracoes/canal-mensagens-zapp.md` de lá) e a `enviar-aviso` fala esse contrato. `ZAPP_ALERTAS_URL` é o endereço dela e `ZAPP_ALERTAS_SEGREDO` é a chave do projeto do Promo 360 (cabeçalho `x-cron-secret`). Falta o dono: cadastrar o projeto e gerar a chave no Zapp, gravar os segredos e publicar. Até lá todo aviso fica só no painel (`aguardando_porta`, "sem canal"). Não verificado: chamada real à porta e telefone dos destinatários no espelho do Zapp.
 - **E-mail:** a porta só manda WhatsApp. Aviso do canal e-mail não é entregue a ela e fica "sem canal"; o envio por e-mail ainda não existe.
 - **Decisão a confirmar pelo dono:** o texto enviado não leva valores (o resumo vai só como aviso com o link do painel), porque a porta copia a mensagem para a caixa de atendimento do Zapp. Mandar os números por WhatsApp exige o aval do dono.
+
+## Administração, papéis de aviso e etapa do pedido, 25/12/2026 (liberado pelo dono no chat)
+
+- **Migrations:** 3 (`docs/plano/APLICACAO-EM-PRODUCAO.md`). Tela republicada a partir da main; as rotas respondem 200 e, sem login, a API responde 401.
 
 ## Não verificado
 

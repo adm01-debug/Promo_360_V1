@@ -1,10 +1,11 @@
 // A lógica dos filtros: endereço, troca de painel, limpar e o espelho do banco.
 import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import {
   buscaDoRecorte,
   comFiltro,
   comRecorte,
+  definirPeriodoPadrao,
   PAINEIS_DO_FILTRO,
   PERIODO_DO_MOTOR,
   PERIODOS,
@@ -23,6 +24,9 @@ describe('filtros no endereço', () => {
     const doBanco = Object.fromEntries(
       [...bloco.matchAll(/\('(\w+)', array\[([\d,]+)\]\)/g)].map((m) => [m[1] === 'departamento' ? 'setor' : m[1], m[2]!.split(',').map(Number)]),
     )
+    // A etapa do pedido entrou depois, na própria migration.
+    const etapa = readFileSync('supabase/migrations/20270106000000_dimensao_etapa.sql', 'utf8')
+    doBanco.etapa = [Number(/values \('etapa', (\d+)\)/.exec(etapa)?.[1])]
     expect(doBanco).toEqual(PAINEIS_DO_FILTRO)
   })
 
@@ -57,5 +61,19 @@ describe('filtros no endereço', () => {
     expect(outroSetor).toMatchObject({ setor: 's2', pessoa: null, filtros: { cliente: 'c1' } })
     expect(comFiltro(base, 'cliente', null).filtros).toEqual({ cargo: 'k' })
     expect(comRecorte(new URLSearchParams(), semFiltros(base)).toString()).toBe('periodo=hoje')
+  })
+})
+
+describe('período padrão escolhido na administração', () => {
+  afterEach(() => definirPeriodoPadrao(null))
+
+  it('vale quando o endereço não traz período; palavra desconhecida volta ao padrão', () => {
+    definirPeriodoPadrao('esta_semana')
+    expect(recorteDe(new URLSearchParams()).periodo).toBe('esta-semana')
+    expect(recorteDe(new URLSearchParams('periodo=hoje')).periodo).toBe('hoje')
+    // "Este mês" deixou de ser o padrão: passa a ir no endereço.
+    expect(comRecorte(new URLSearchParams(), { ...recorteDe(new URLSearchParams()), periodo: 'este-mes' }).get('periodo')).toBe('este-mes')
+    definirPeriodoPadrao('sempre')
+    expect(recorteDe(new URLSearchParams()).periodo).toBe('este-mes')
   })
 })

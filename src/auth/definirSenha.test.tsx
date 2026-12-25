@@ -361,3 +361,44 @@ describe('nada sensível sai da tela', () => {
     expect(window.location.href).not.toContain(TOKEN)
   })
 })
+
+describe('entrada: avisos e campos', () => {
+  const etapa = (qual: Acesso['etapa'], aviso?: string) => {
+    render(
+      <ContextoDeAcesso.Provider
+        value={{ etapa: qual, usuario: qual === 'sem_sessao' ? null : { id: 'u1', email: EMAIL }, sessaoExpirada: false, erro: null, sair: async () => {}, conferirDeNovo: async () => {} }}
+      >
+        <MemoryRouter initialEntries={[{ pathname: '/entrar', state: { aviso } }]}>
+          <Entrar />
+        </MemoryRouter>
+      </ContextoDeAcesso.Provider>,
+    )
+  }
+  afterEach(cleanup)
+
+  it('depois de salvar a senha, a entrada confirma', () => {
+    etapa('sem_sessao', 'senha-salva')
+    expect(screen.getByText('Senha salva. Entre com a nova senha.').getAttribute('role')).toBe('status')
+    cleanup()
+    etapa('confirmar_fator', 'senha-salva')
+    expect(screen.getByText('Senha salva. Falta só a segunda etapa.')).toBeTruthy()
+    cleanup()
+    etapa('sem_sessao')
+    expect(screen.queryByText(/Senha salva/)).toBeNull()
+  })
+
+  it('enviar vazio diz o que falta em cada campo, sem balão do navegador, e leva o foco ao primeiro', () => {
+    etapa('sem_sessao')
+    const email = screen.getByLabelText<HTMLInputElement>('E-mail')
+    const formulario = email.closest('form')!
+    expect(formulario.noValidate).toBe(true)
+    fireEvent.submit(formulario)
+    const aviso = screen.getByText('Informe o e-mail.')
+    expect(email.getAttribute('aria-invalid')).toBe('true')
+    expect(email.getAttribute('aria-describedby')).toBe(aviso.id)
+    expect(document.activeElement).toBe(email)
+    expect(screen.getByText('Informe a senha.')).toBeTruthy()
+    fireEvent.change(email, { target: { value: EMAIL } })
+    expect(screen.queryByText('Informe o e-mail.')).toBeNull()
+  })
+})

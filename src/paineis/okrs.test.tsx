@@ -53,7 +53,7 @@ describe('OKRs das fichas', () => {
   it('mostra meta em branco em cinza e o percentual onde há meta e número', () => {
     const okrs = ['Fechar mais: conversão de orçamentos acima de 30% (meta já escrita pelo dono); perdas em [SUA META]%.']
     const { container } = render(<OkrsDoPainel okrs={okrs} metas={[conversao]} comparavel numeroDe={() => numero} />)
-    expect(container.querySelector('[data-em-branco]')?.textContent).toBe('[SUA META]')
+    expect(container.querySelector('[data-em-branco]')?.textContent).toBe('meta a definir')
     expect(container.querySelector('[data-meta-do-okr]')?.textContent).toContain('80% da meta · fora da meta')
     expect(container.querySelectorAll('[data-meta-do-okr]')).toHaveLength(1)
   })

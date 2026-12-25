@@ -126,7 +126,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 113 | DP V3: pedir usuários do painel, coordenadores, canal anônimo e aviso de desligamento | F5 | C | a fazer | — | — |
 | 114 | DP V3: pedir escalas, posto, cobertura e destino do trabalho fora do expediente | F5 | C | a fazer | — | — |
 | 115 | DP V3: ligar a coleta, preencher as referências e provar | F5 | D | a fazer | — | — |
-| 116 | Champions: pedir pedidos, orçamentos, metas, etapas e os campos obrigatórios | F5 | D | a fazer | — | — |
+| 116 | Champions: pedir pedidos, orçamentos, metas, etapas e os campos obrigatórios | F5 | D | aguardando sistema dono | [#52](https://github.com/adm01-debug/Promo_360_V1/pull/52) | Pedido no mural (23/12 e 25/12). Porta criada (Champions #1764), mas a leitura de hoje seria recusada: `124_etapa_do_pedido.sql` → 12 itens ok. Faltam a hora com fuso certo, o link completo, a etapa no campo próprio e a chave por cabeçalho |
 | 117 | Champions: combinar empresa emissora, previsão única e o fim do módulo Diretoria | F5 | D | a fazer | — | — |
 | 118 | Champions: ligar a coleta e provar | F5 | D | a fazer | — | — |
 | 119 | Finance: pedir títulos, caixa, impostos, despesas e as três empresas | F5 | D | a fazer | — | — |
@@ -237,14 +237,14 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 224 | Derivar alertas de previsão com entrada dupla e saída com folga | F8 | F | a fazer | — | — |
 | 225 | Mostrar os resumos por IA com conferência de números e pendências | F8 | F | a fazer | — | — |
 | 226 | Travar o resumo de ligações na chave jurídica e acompanhar o custo de IA | F8 | F | a fazer | — | — |
-| 227 | Abrir a casca da administração com período padrão e parâmetros | F9 | F | a fazer | — | — |
-| 228 | Construir a tela de metas e OKRs do trimestre | F9 | F | a fazer | — | — |
-| 229 | Construir a tela de limites de alerta e fase de silêncio | F9 | F | a fazer | — | — |
-| 230 | Construir a tela de destinatários e canais | F9 | F | a fazer | — | — |
-| 231 | Construir a tela de regras de tempo fora por cargo e setor | F9 | E | a fazer | — | — |
-| 232 | Construir a tela de usuários e do que cada um vê | F9 | F | a fazer | — | — |
-| 233 | Construir a tela das chaves jurídicas com parecer e termo | F9 | E | a fazer | — | — |
-| 234 | Construir a tela de histórico de alterações e registro de acesso | F9 | F | a fazer | — | — |
+| 227 | Abrir a casca da administração com período padrão e parâmetros | F9 | F | feita | [#49](https://github.com/adm01-debug/Promo_360_V1/pull/49) | `122_administracao.sql` → 36 itens ok; `administracao.test.tsx` → 33 testes ok; gravado de ponta a ponta pela tela no banco descartável. Oito telas em `/administracao/*`; valor anterior e quem mudou em cada parâmetro; texto em campo numérico é recusado pelo banco; o painel abre no período escolhido. `caixa_minimo` e dia de compromisso entram com as telas de previsão. Em produção desde 25/12 |
+| 228 | Construir a tela de metas e OKRs do trimestre | F9 | F | feita | [#49](https://github.com/adm01-debug/Promo_360_V1/pull/49) | `122_administracao.sql` → 36 itens ok; `administracao.test.tsx` → 33 testes ok; gravado de ponta a ponta pela tela no banco descartável. Todo resultado-chave das fichas tem linha; em branco mostra [SUA META]; meta do Champions só leitura; período encerrado é recusado. Em produção desde 25/12 |
+| 229 | Construir a tela de limites de alerta e fase de silêncio | F9 | F | feita | [#49](https://github.com/adm01-debug/Promo_360_V1/pull/49) | `122_administracao.sql` → 36 itens ok; `administracao.test.tsx` → 33 testes ok; gravado de ponta a ponta pela tela no banco descartável. 274 regras lidas; promover, manter só no painel e devolver ao silêncio com motivo, só o dono. Em produção desde 25/12 |
+| 230 | Construir a tela de destinatários e canais | F9 | F | feita | [#49](https://github.com/adm01-debug/Promo_360_V1/pull/49), [#51](https://github.com/adm01-debug/Promo_360_V1/pull/51) | `122_administracao.sql` → 36 itens ok; `administracao.test.tsx` → 33 testes ok; gravado de ponta a ponta pela tela no banco descartável. Aviso que não chega a ninguém aparece em vermelho. Coordenador de RH e TI apontam para quem coordena, no DP, o setor escolhido na tela (`123_papeis_de_aviso.sql` → 17 itens ok; migration `20270105000000`). Em produção desde 25/12 |
+| 231 | Construir a tela de regras de tempo fora por cargo e setor | F9 | E | feita | [#49](https://github.com/adm01-debug/Promo_360_V1/pull/49) | `122_administracao.sql` → 36 itens ok; `administracao.test.tsx` → 33 testes ok; gravado de ponta a ponta pela tela no banco descartável. Banheiro e vestiário recusados na tela e no banco; "onde esteve" travado com as chaves desligadas; turno só leitura. Em produção desde 25/12 |
+| 232 | Construir a tela de usuários e do que cada um vê | F9 | F | feita | [#49](https://github.com/adm01-debug/Promo_360_V1/pull/49) | `122_administracao.sql` → 36 itens ok; `administracao.test.tsx` → 33 testes ok; gravado de ponta a ponta pela tela no banco descartável. Sem botão de criar, convidar ou excluir; Rentabilidade e margem só com a marca de Coordenador Comercial. Em produção desde 25/12 |
+| 233 | Construir a tela das chaves jurídicas com parecer e termo | F9 | E | feita | [#49](https://github.com/adm01-debug/Promo_360_V1/pull/49) | `122_administracao.sql` → 36 itens ok; `administracao.test.tsx` → 33 testes ok; gravado de ponta a ponta pela tela no banco descartável. Ligar exige parecer, termo e o código do autenticador de novo. **Falta conferir 100% das assinaturas do termo** (o dado é do DP); a tela avisa para confirmar lá. Em produção desde 25/12 |
+| 234 | Construir a tela de histórico de alterações e registro de acesso | F9 | F | feita | [#49](https://github.com/adm01-debug/Promo_360_V1/pull/49) | `122_administracao.sql` → 36 itens ok; `administracao.test.tsx` → 33 testes ok; gravado de ponta a ponta pela tela no banco descartável. Duas abas, filtros por pessoa, tela e data, paginação no banco; o desenvolvedor não vê meta. Em produção desde 25/12 |
 | 235 | Montar a pauta do advogado e registrar cada resposta | F10 | E | a fazer | — | — |
 | 236 | Montar a pauta do contador e a ficha tributária das três empresas | F10 | D | a fazer | — | — |
 | 237 | Usar o termo de ciência como portão dos blocos de colaboradores | F10 | E | a fazer | — | — |

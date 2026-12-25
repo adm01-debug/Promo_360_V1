@@ -2,11 +2,11 @@ import { useId } from 'react'
 import { Icone } from './Icone'
 import type { NomeDoIcone } from './icones'
 
-/** Disco e desenho, em px: as medidas da referência (34/21, 36/22 e 46/29). */
+/** Disco e desenho, em px: o desenho acompanha a altura do texto ao lado (16, 20 e 24). */
 const MEDIDA = {
-  pequeno: { disco: 34, icone: 21, selo: 40 },
-  medio: { disco: 36, icone: 22, selo: 44 },
-  grande: { disco: 46, icone: 29, selo: 44 },
+  pequeno: { disco: 28, icone: 16, selo: 40 },
+  medio: { disco: 32, icone: 20, selo: 44 },
+  grande: { disco: 40, icone: 24, selo: 44 },
   /** Ponto focal do cartão largo do painel. */
   emblema: { disco: 96, icone: 40, selo: 44 },
 } as const
@@ -62,7 +62,7 @@ export function ChipDeIcone({ icone, tamanho = 'medio', tom = 'destaque', quadra
         </defs>
       </svg>
       <span data-glifo-caixa className="contents">
-        <Icone nome={icone} tamanho={medida.icone} traco={tamanho === 'emblema' ? 1.5 : 2.25} cor={`url(#${id})`} />
+        <Icone nome={icone} tamanho={medida.icone} traco={tamanho === 'emblema' ? 1.5 : 2} cor={`url(#${id})`} />
       </span>
     </span>
   )

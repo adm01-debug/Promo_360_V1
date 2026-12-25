@@ -69,8 +69,8 @@ export default function EstadosDoMotor({ podeVer = true }: { podeVer?: boolean }
 
   if (!podeVer) {
     return (
-      <main className="mx-auto max-w-3xl p-8">
-        <EstadoVazio tipo="sem-permissao" tamanho="pagina" />
+      <main className="mx-auto max-w-leitura p-8">
+        <EstadoVazio tipo="sem-permissao" tamanho="pagina" nivel="h1" />
       </main>
     )
   }
@@ -82,7 +82,7 @@ export default function EstadosDoMotor({ podeVer = true }: { podeVer?: boolean }
         <p className="text-corpo text-suave">Página interna do desenvolvedor: o que cada hook de src/dados/ devolve agora. Não aparece no pacote de produção.</p>
         <label className="flex items-center gap-2 text-corpo">
           Painel
-          <select value={painel} onChange={(evento) => setPainel(Number(evento.target.value))} className="rounded-controle border border-borda bg-relevo px-2 py-1">
+          <select value={painel} onChange={(evento) => setPainel(Number(evento.target.value))} className="campo min-h-controle-m w-auto">
             {PAINEIS.map((p) => (
               <option key={p.n} value={p.n}>
                 {p.n} · {p.nome}
