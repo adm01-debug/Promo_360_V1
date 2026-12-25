@@ -32,10 +32,10 @@
     @apply vidro;
   }
   .campo {
-    @apply min-h-11 w-full rounded-controle border border-borda-controle bg-superficie px-3 text-corpo text-texto placeholder:text-suave;
+    @apply min-h-controle-g w-full rounded-controle border border-borda-controle bg-superficie px-3 text-corpo text-texto placeholder:text-suave;
   }
   .botao {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle bg-destaque px-5 text-corpo font-semibold text-sobre-destaque disabled:opacity-50;
+    @apply inline-flex min-h-controle-g items-center justify-center gap-2 rounded-controle bg-destaque px-5 text-corpo font-semibold text-sobre-destaque transition-[filter] duration-padrao enabled:hover:brightness-95 enabled:active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
   }
   /* Números: algarismos tabulares, para alinhar coluna pela direita. */
   .numero {
@@ -43,10 +43,10 @@
     font-feature-settings: 'tnum' 1, 'lnum' 1;
   }
   .botao-leve {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-controle border border-borda-controle bg-superficie px-4 text-corpo font-medium text-texto hover:bg-realce;
+    @apply inline-flex min-h-controle-m items-center justify-center gap-2 rounded-controle border border-borda-controle bg-superficie px-4 text-corpo font-medium text-texto hover:bg-realce enabled:active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
   }
   /* Botão só de ícone do topo: 40 px, canto de controle, sem fundo até passar o ponteiro. */
   .botao-de-icone {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-controle text-texto hover:bg-realce;
+    @apply flex h-controle-m w-controle-m shrink-0 items-center justify-center rounded-controle text-texto hover:bg-realce enabled:active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
   }
 }

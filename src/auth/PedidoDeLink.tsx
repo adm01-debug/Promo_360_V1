@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../dados/cliente'
+import { Aviso } from '../design/Aviso'
+import { Campo } from '../design/Campo'
+import { LinkDeTexto } from '../design/LinkDeTexto'
 import { ROTA_DE_DEFINIR_SENHA } from './chegadaPorLink'
-import { Aviso } from './PecasDaEntrada'
 
 type Situacao = 'parado' | 'enviando' | 'enviado'
 
@@ -20,12 +22,15 @@ const semConexao = (erro: ErroDeEnvio) => erro.name === 'AuthRetryableFetchError
  */
 export function PedidoDeLink({ aoVoltar }: { aoVoltar?: () => void }) {
   const [email, setEmail] = useState('')
+  const [tentou, setTentou] = useState(false)
   const [situacao, setSituacao] = useState<Situacao>('parado')
   const [erro, setErro] = useState<string | null>(null)
 
   async function pedir(evento: FormEvent) {
     evento.preventDefault()
     if (!supabase) return
+    setTentou(true)
+    if (!email.trim()) return
     setSituacao('enviando')
     setErro(null)
     let chegouAoServidor = true
@@ -46,9 +51,9 @@ export function PedidoDeLink({ aoVoltar }: { aoVoltar?: () => void }) {
   }
 
   const voltar = aoVoltar && (
-    <button type="button" className="self-start text-legenda font-semibold text-texto underline" onClick={aoVoltar}>
+    <LinkDeTexto aoClicar={aoVoltar} className="self-start">
       Voltar para a entrada
-    </button>
+    </LinkDeTexto>
   )
 
   if (situacao === 'enviado') {
@@ -64,22 +69,20 @@ export function PedidoDeLink({ aoVoltar }: { aoVoltar?: () => void }) {
   }
 
   return (
-    <form onSubmit={pedir} className="flex flex-col gap-4">
+    <form onSubmit={pedir} noValidate className="flex flex-col gap-4">
       <p className="text-corpo text-suave">
         Primeiro acesso ou senha esquecida: informe o seu e-mail e enviamos um link para definir a senha.
       </p>
-      <label className="flex flex-col gap-1 text-corpo font-medium">
-        E-mail
-        <input
-          className="campo"
-          type="email"
-          autoComplete="username"
-          required
-          autoFocus
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </label>
+      <Campo
+        rotulo="E-mail"
+        type="email"
+        autoComplete="username"
+        required
+        autoFocus
+        valor={email}
+        aoMudar={setEmail}
+        erro={tentou && !email.trim() ? 'Informe o e-mail.' : null}
+      />
       {erro && <Aviso>{erro}</Aviso>}
       <button className="botao" type="submit" disabled={situacao === 'enviando'}>
         {situacao === 'enviando' ? 'Enviando…' : 'Enviar o link'}

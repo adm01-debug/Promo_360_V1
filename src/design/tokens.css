@@ -628,6 +628,10 @@
   .grade-1 > [data-largo] {
     grid-column: 1 / -1;
   }
+  /* Cartão que sobra sozinho na última fileira ocupa a fileira inteira. */
+  .grade-2 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 @container (min-width: 1080px) {
   /* Primeira linha: cartão largo + dois cartões de gráfico. */
@@ -642,6 +646,15 @@
   .grade-2 {
     grid-template-columns: 1fr 1fr 1.03fr;
     grid-auto-rows: minmax(280px, auto);
+  }
+  .grade-2 > :last-child:nth-child(n) {
+    grid-column: auto;
+  }
+  .grade-2 > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+  .grade-2 > :last-child:nth-child(3n + 2) {
+    grid-column: span 2;
   }
   /* Linha de dois cartões. */
   .grade-3 {

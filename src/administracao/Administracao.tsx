@@ -1,5 +1,6 @@
 // A casca da administração (etapa 227): o menu das oito telas e a tela aberta.
 import { NavLink, Outlet } from 'react-router-dom'
+import { useTituloDaPagina } from '../useTituloDaPagina'
 
 const TELAS = [
   { caminho: 'parametros', nome: 'Parâmetros' },
@@ -13,6 +14,7 @@ const TELAS = [
 ] as const
 
 export function Administracao() {
+  useTituloDaPagina('Administração')
   return (
     <article className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">

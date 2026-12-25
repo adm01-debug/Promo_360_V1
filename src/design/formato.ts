@@ -22,30 +22,34 @@ const semCasas = new Intl.NumberFormat(LOCAL, { maximumFractionDigits: 0 })
 const decimal = (casas: number) =>
   new Intl.NumberFormat(LOCAL, { minimumFractionDigits: casas, maximumFractionDigits: casas })
 
+/** Um sinal de menos só (U+2212), do tamanho do "+", em todo número da tela. */
+const MENOS = '\u2212'
+const comMenos = (texto: string) => texto.replace('-', MENOS)
+
 /** R$ 1.284.530,00 */
 export function moeda(valor: Numero): string {
-  return ausente(valor) ? SEM_DADO : emReais.format(valor)
+  return ausente(valor) ? SEM_DADO : comMenos(emReais.format(valor))
 }
 
 /** R$ 1,28 mi · R$ 12,5 mil · R$ 3,10 bi. Abaixo de mil, escreve por inteiro. */
 export function moedaCurta(valor: Numero): string {
   if (ausente(valor)) return SEM_DADO
   const modulo = Math.abs(valor)
-  const sinal = valor < 0 ? '-' : ''
+  const sinal = valor < 0 ? MENOS : ''
   if (modulo >= 1e9) return `${sinal}R$\u00a0${decimal(2).format(modulo / 1e9)}\u00a0bi`
   if (modulo >= 1e6) return `${sinal}R$\u00a0${decimal(2).format(modulo / 1e6)}\u00a0mi`
   if (modulo >= 1e3) return `${sinal}R$\u00a0${decimal(1).format(modulo / 1e3)}\u00a0mil`
-  return emReais.format(valor)
+  return comMenos(emReais.format(valor))
 }
 
 /** Valor já em pontos percentuais: 14.2 → "14,2%". O formatador não calcula percentual. */
 export function percentual(valor: Numero, casas = 1): string {
-  return ausente(valor) ? SEM_DADO : `${decimal(casas).format(valor)}%`
+  return ausente(valor) ? SEM_DADO : comMenos(`${decimal(casas).format(valor)}%`)
 }
 
 /** 12845 → "12.845" */
 export function inteiro(valor: Numero): string {
-  return ausente(valor) ? SEM_DADO : semCasas.format(Math.round(valor))
+  return ausente(valor) ? SEM_DADO : comMenos(semCasas.format(Math.round(valor)))
 }
 
 export type UnidadeDeDuracao = 'min' | 'h' | 'dias-uteis'
@@ -90,6 +94,9 @@ export function hora(momento: Momento): string {
   return data ? soHora.format(data) : SEM_DADO
 }
 
+/** Hora cheia do eixo da linha do dia: 8 → "8 h". */
+export const horaCheia = (h: number) => `${h} h`
+
 /** "agora há pouco", "há 5 min", "há 3 h", "há 2 dias". Momento no futuro devolve a data por extenso. */
 export function haQuantoTempo(momento: Momento, agora: Date = new Date()): string {
   const data = comoData(momento)
@@ -128,7 +135,7 @@ export function formatar(valor: Numero, formato: Formato): string {
 export type Sentido = 'maior-melhor' | 'menor-melhor' | 'neutro'
 
 const UNIDADES = ['mi', 'mil', 'bi', '%', 'min', 'h', 'dias úteis', 'dia útil']
-const COM_UNIDADE = new RegExp(`^(-?)(R\\$)?\\s?([\\d.,]+)\\s?(${UNIDADES.join('|')})?$`)
+const COM_UNIDADE = new RegExp(`^([-\u2212]?)(R\\$)?\\s?([\\d.,]+)\\s?(${UNIDADES.join('|')})?$`)
 
 /** Separa "R$ 1,28 mi" em prefixo, número e unidade, para a unidade sair menor ao lado do número. */
 export function partesDoValor(texto: string): { prefixo: string; numero: string; unidade: string } {
@@ -140,7 +147,7 @@ export function partesDoValor(texto: string): { prefixo: string; numero: string;
 /** "+14,0%" / "-3,2%" / "0,0%": variação já calculada pelo banco, em pontos percentuais. */
 export function variacao(valor: Numero, casas = 1): string {
   if (ausente(valor)) return SEM_DADO
-  const sinal = valor > 0 ? '+' : valor < 0 ? '-' : ''
+  const sinal = valor > 0 ? '+' : valor < 0 ? MENOS : ''
   return `${sinal}${decimal(casas).format(Math.abs(valor))}%`
 }
 

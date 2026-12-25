@@ -1,7 +1,7 @@
 import { EstadoVazio } from './EstadoVazio'
 import { Icone } from './Icone'
 import type { EstadoDoDado } from './estado'
-import { percentual } from './formato'
+import { horaCheia, percentual } from './formato'
 import { Pilula } from './Pilula'
 import {
   ESCALA_NAO_CADASTRADA,
@@ -96,8 +96,8 @@ export function LinhaDoDia({ rotulo, trilhas, escala, explicado, estado = 'ok', 
         {trilhas.map((trilha) => (
           <div key={trilha.nome} data-trilha={trilha.nome} className="grid grid-cols-[9rem_1fr] items-center gap-3">
             <div className="min-w-0">
-              <p className="truncate text-corpo font-medium">{trilha.nome}</p>
-              <p className="truncate text-legenda text-suave">{trilha.fonte}</p>
+              <p title={trilha.nome} className="truncate text-corpo font-medium">{trilha.nome}</p>
+              <p title={trilha.fonte} className="truncate text-legenda text-suave">{trilha.fonte}</p>
             </div>
             {trilha.indisponivel ? (
               <p className="flex h-10 items-center gap-2 rounded-controle border border-dashed border-borda px-3 text-legenda text-cinza-texto">
@@ -145,7 +145,7 @@ export function LinhaDoDia({ rotulo, trilhas, escala, explicado, estado = 'ok', 
           <div className="relative h-4 text-legenda text-suave">
             {horas.map((h) => (
               <span key={h} className="numero absolute -translate-x-1/2" style={{ left: `${em(h * 60)}%` }}>
-                {String(h).padStart(2, '0')}h
+                {horaCheia(h)}
               </span>
             ))}
           </div>

@@ -29,6 +29,7 @@ import { TabelaIndicadores } from '../TabelaIndicadores'
 import { aplicarTema, aplicarVidro } from '../tema'
 import { Tendencia } from '../Tendencia'
 import { SUA_META, TIPOS_DE_VAZIO, contaAPartirDe, type SeloDePrevisao } from '../textosDeEstado'
+import { useTituloDaPagina } from '../../useTituloDaPagina'
 import { useTema, useVidro } from '../useAparencia'
 import {
   AGORA_DA_DEMONSTRACAO,
@@ -140,6 +141,7 @@ export default function Catalogo({ podeVer = true }: Propriedades) {
   const [empresa, setEmpresa] = useState('todas')
   const [periodo, setPeriodo] = useState('periodo-a')
   const [nivel, setNivel] = useState<NivelDaMigalha>('pessoa')
+  useTituloDaPagina('Componentes')
 
   if (!podeVer) {
     return (

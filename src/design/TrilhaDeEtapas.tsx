@@ -29,8 +29,8 @@ export function TrilhaDeEtapas({ rotulo, etapas, estado }: Propriedades) {
         const temValor = comDado && etapa.quantidade !== null
         const gargalo = temValor && etapa.gargalo
         return (
-          <li key={etapa.nome} data-etapa={etapa.nome} className="relative flex min-w-[4.5rem] flex-1 flex-col items-center gap-2 px-1">
-            <div className="flex h-20 w-full flex-col items-center justify-end gap-1">
+          <li key={etapa.nome} data-etapa={etapa.nome} className="relative flex min-w-20 flex-1 flex-col items-center gap-2 px-1">
+            <div className={`flex w-full flex-col items-center justify-end gap-1 ${comDado ? 'h-20' : 'h-10'}`}>
               {temValor ? (
                 <>
                   <span className={`numero text-legenda font-semibold ${gargalo ? 'text-ambar-texto' : 'text-texto'}`}>{inteiro(etapa.quantidade)}</span>
@@ -46,7 +46,7 @@ export function TrilhaDeEtapas({ rotulo, etapas, estado }: Propriedades) {
             </div>
             {/* A linha que liga este nó ao seguinte. */}
             {indice < etapas.length - 1 && (
-              <span aria-hidden="true" className="absolute left-1/2 top-[5.5rem] h-px w-full border-t border-dashed border-borda-controle/70" />
+              <span aria-hidden="true" className={`absolute left-1/2 h-px w-full border-t border-dashed border-borda-controle/70 ${comDado ? 'top-[5.5rem]' : 'top-[3rem]'}`} />
             )}
             <span
               aria-hidden="true"

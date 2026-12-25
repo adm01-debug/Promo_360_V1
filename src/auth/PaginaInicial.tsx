@@ -1,4 +1,5 @@
 import { Navigate } from 'react-router-dom'
+import { PaginaDeEstado } from '../PaginaDeEstado'
 import { PAINEIS } from '../paineis/fichas'
 import { useAcesso } from './contexto'
 import { podeVerPainel } from './permissoes'
@@ -10,24 +11,23 @@ export function PaginaInicial() {
 
   if (situacao === 'carregando') {
     return (
-      <p role="status" className="text-corpo text-suave">
-        Conferindo o que você pode ver…
-      </p>
+      <PaginaDeEstado aba="Carregando" tipo="carregando" titulo="Conferindo o que você pode ver" />
     )
   }
   if (situacao === 'erro') {
     return (
-      <div role="alert" className="flex flex-col items-start gap-3 text-corpo">
-        <p>Não foi possível conferir as suas permissões. Nada foi aberto.</p>
-        <button className="botao" type="button" onClick={() => recarregarPermissoes?.()}>
-          Tentar de novo
-        </button>
-      </div>
+      <PaginaDeEstado
+        aba="Erro"
+        tipo="erro"
+        titulo="não foi possível conferir as suas permissões"
+        detalhe="Nada foi aberto. Tente de novo em instantes."
+        acao={{ aoAcionar: () => recarregarPermissoes?.() }}
+      />
     )
   }
   const primeiro = PAINEIS.find((painel) => podeVerPainel(leitura?.permissoes, painel))
   if (!primeiro) {
-    return <p className="text-corpo text-suave">Nenhum painel foi liberado para você ainda. Quem libera o acesso é o dono.</p>
+    return <PaginaDeEstado aba="Início" tipo="sem-permissao" titulo="nenhum painel foi liberado para você ainda" detalhe="Quem libera o acesso é o dono." />
   }
   return <Navigate to={`/painel/${primeiro.slug}`} replace />
 }

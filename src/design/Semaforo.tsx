@@ -15,11 +15,23 @@ interface Propriedades {
   agora?: Date
 }
 
-const PONTO: Record<CorDoSemaforo, string> = {
-  verde: 'bg-ok-texto',
-  amarelo: 'bg-ambar-texto',
-  vermelho: 'bg-critico-texto',
-  cinza: 'bg-cinza-texto',
+const COR: Record<CorDoSemaforo, string> = {
+  verde: 'text-ok-texto',
+  amarelo: 'text-ambar-texto',
+  vermelho: 'text-critico-texto',
+  cinza: 'text-cinza-texto',
+}
+
+/** O sinal de 10 px tem forma além da cor: círculo cheio, triângulo, quadrado e círculo vazado. */
+function Forma({ cor }: { cor: CorDoSemaforo }) {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 10 10" width="10" height="10" data-forma={cor} className={`shrink-0 ${COR[cor]}`}>
+      {cor === 'verde' && <circle cx="5" cy="5" r="4" fill="currentColor" />}
+      {cor === 'amarelo' && <path d="M5 0.5 9.8 9.2H0.2Z" fill="currentColor" />}
+      {cor === 'vermelho' && <rect x="1" y="1" width="8" height="8" fill="currentColor" />}
+      {cor === 'cinza' && <circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />}
+    </svg>
+  )
 }
 
 export function Semaforo({ cor, rotulo, desde, compacto = false, agora }: Propriedades) {
@@ -31,7 +43,7 @@ export function Semaforo({ cor, rotulo, desde, compacto = false, agora }: Propri
   if (compacto) {
     return (
       <span data-semaforo={efetiva} title={texto} className="inline-flex items-center">
-        <span aria-hidden="true" className={`h-2 w-2 rounded-pilula ${PONTO[efetiva]}`} />
+        <Forma cor={efetiva} />
         <span className="sr-only">{texto}</span>
       </span>
     )
@@ -44,7 +56,7 @@ export function Semaforo({ cor, rotulo, desde, compacto = false, agora }: Propri
     >
       <Icone nome={ICONE_DO_SEMAFORO[efetiva]} tamanho={16} />
       <span>{texto}</span>
-      {quando && <span className="font-normal opacity-80">· {quando}</span>}
+      {quando && <span className="font-normal">· {quando}</span>}
     </span>
   )
 }
