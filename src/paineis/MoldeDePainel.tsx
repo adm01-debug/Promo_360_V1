@@ -43,6 +43,7 @@ import { useExemplo, type Exemplo } from '../exemplo/contexto'
 import { PrevisoesDoPainel } from '../previsoes/PrevisoesDoPainel'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
+import { RelogioOrcamento } from './RelogioOrcamento'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
 import { AberturaDoNumero } from './AberturaDoNumero'
 import { CanalAnonimo } from './CanalAnonimo'
@@ -404,6 +405,9 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         {ficha.n === 1 && (
           <CapaDaVisaoGeral ficha={ficha} areas={outrasAreas} estado={estado} numeros={indicadoresReais} leitura={leituraDoDetalhe} mesCorrente={recorte.periodo === 'este-mes'} recorte={recorte} />
         )}
+
+        {/* No modo de exemplo não entra: os trechos são só do que o motor devolve. */}
+        {ficha.n === 2 && aoVivo && <RelogioOrcamento numeros={indicadoresReais} leitura={leituraDoDetalhe} estado={semDetalhe} />}
 
         {/* Linha do meio: o primeiro bloco é "precisa da sua atenção" na Visão geral e os alertas do painel nos demais. */}
         <div data-linha-do-meio className={`grade-2 ${exemplo ? '' : 'items-start [grid-auto-rows:auto]'}`.trim()}>
