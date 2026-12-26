@@ -35,3 +35,11 @@ export function viesEmPalavras(vies: number, percentual: string): string {
 /** Previsões de venda que nascem de orçamento aberto, e orçamento não tem empresa (Q65): a divisão é estimada. */
 export const PREVISOES_SOBRE_ORCAMENTO: readonly string[] = ['PRV-01', 'PRV-02', 'PRV-03', 'PRV-04', 'PRV-05']
 export const MARCA_DA_DIVISAO = 'Por empresa: a parte dos orçamentos abertos é estimativa pelo histórico de cada cliente.'
+
+export const TITULO_DO_CAIXA = 'Caixa nas próximas 13 semanas'
+export const TITULO_DOS_CENARIOS = 'Quanto de azar o caixa aguenta'
+export const DEFINA_O_MINIMO = 'Defina o caixa mínimo na administração para ver se alguma semana fica abaixo dele.'
+export const MINIMO_NAO_LIDO = 'Não deu para ler o caixa mínimo. Nenhuma semana foi marcada.'
+export const MINIMO_SO_NO_TOTAL = 'O caixa mínimo vale para todas as empresas juntas; escolha "Todas" para comparar.'
+export const MARCA_APERTADA = 'mais apertada'
+export const MARCA_ABAIXO = 'abaixo do mínimo'

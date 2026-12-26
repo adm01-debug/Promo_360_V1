@@ -56,6 +56,16 @@ repetir é inofensivo, e mandar outro número para o mesmo dia não troca o que 
 
 Proibido: nome de pessoa ou de cliente, em qualquer campo de texto. Campo fora das tabelas é recusado.
 
+### Caixa: como publicar o PRV-10 e o PRV-11
+
+- **PRV-10**: uma linha por semana, `horizonte` de `semana-01` a `semana-13`, `cenario` `base`, `alvo_fim` no último dia da semana,
+  `valor` = saldo previsto no fim dela, `fato` e `estimado` = as partes desse saldo.
+- **PRV-11**: uma linha por choque, um por vez, com `horizonte` `atraso` (todos atrasam mais), `maior-cliente` (o maior cliente
+  não paga) ou `vendas-metade` (vendas novas caem pela metade). `valor` = o **menor** saldo das 13 semanas naquele choque e
+  `alvo_fim` = o fim da semana em que ele acontece.
+
+O caixa mínimo é do dono, fica no Promo 360 (`caixa.minimo`) e vale para as empresas juntas: o Fator X não precisa dele.
+
 ## 2. As 20 previsões
 
 Nome, pergunta, painel, dono do dado, dado mínimo e dia em que a previsão passa a valer ficam em `previsao.catalogo`
