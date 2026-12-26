@@ -20,6 +20,7 @@ function abrir(troca: Partial<Parameters<typeof AberturaDoNumero>[0]> = {}, ende
       lerHistorico={() => Promise.resolve([ponto('2027-01-13', 10), ponto('2027-01-15', 30)])}
       lerDimensoes={() => Promise.resolve(CORTES)}
       lerLista={() => Promise.resolve([linha('Cooperativa A', 900, { referenciaAbrir: 'https://exemplo.invalid/a' }), linha('Cooperativa B', 500)])}
+      lerOsCasos={() => Promise.resolve([])}
       {...troca}
     />,
   )
@@ -65,5 +66,21 @@ describe('abertura do número', () => {
     cleanup()
     abrir({ lerLista: () => Promise.reject(new FalhaDeLeitura('x', 'sem-permissao')) })
     expect(await screen.findByText('você não tem acesso a este conteúdo')).toBeTruthy()
+  })
+
+  it('um por um: quem, quando, o que segue aberto, a duração e a contagem', async () => {
+    const caso = { aberto: false, pessoa: null, cliente: null, tipo: null, valor: null, unidade: null, referenciaAbrir: null, fonte: 'dp', geradoEm: '2027-01-15T13:00:00Z', total: 3 }
+    abrir({
+      lerOsCasos: () =>
+        Promise.resolve([
+          { ...caso, quando: '2027-01-15T15:00:00+00:00', pessoa: 'Pessoa Um', tipo: 'atestado', valor: 2, unidade: 'dias_uteis' },
+          { ...caso, quando: '2027-01-14T13:30:00+00:00', cliente: 'Cooperativa Nove', tipo: 'ligacao-perdida', aberto: true },
+        ]),
+    })
+    expect(await screen.findByText('Pessoa Um · atestado')).toBeTruthy()
+    expect(screen.getByText('15/01/2027')).toBeTruthy()
+    expect(screen.getByText('Cooperativa Nove · ligacao-perdida')).toBeTruthy()
+    expect(screen.getByText(/14\/01.*segue aberto/)).toBeTruthy()
+    expect(screen.getByText('Os 2 mais recentes de 3')).toBeTruthy()
   })
 })

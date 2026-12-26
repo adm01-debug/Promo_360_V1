@@ -657,6 +657,13 @@
       "lote": "F6-1",
       "etapa": "143",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270117000000_casos_do_numero.sql",
+      "md5": "631f302d8621e3b0e3244c364e480daa",
+      "lote": "F6-2",
+      "etapa": "143",
+      "aplicada_em_producao": null
     }
   ]
 }
