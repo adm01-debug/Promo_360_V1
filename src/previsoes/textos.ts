@@ -31,3 +31,7 @@ export function horizonteEmPalavras(horizonte: string, cenario?: string | null):
 export function viesEmPalavras(vies: number, percentual: string): string {
   return vies === 0 ? 'nem a mais, nem a menos' : `prevê ${percentual} a ${vies > 0 ? 'mais' : 'menos'}`
 }
+
+/** Previsões de venda que nascem de orçamento aberto, e orçamento não tem empresa (Q65): a divisão é estimada. */
+export const PREVISOES_SOBRE_ORCAMENTO: readonly string[] = ['PRV-01', 'PRV-02', 'PRV-03', 'PRV-04', 'PRV-05']
+export const MARCA_DA_DIVISAO = 'Por empresa: a parte dos orçamentos abertos é estimativa pelo histórico de cada cliente.'

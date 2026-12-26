@@ -49,6 +49,23 @@ describe('previsões do painel', () => {
     expect(cartao('PRV-01').getByText('semana 4 · pior caso')).toBeTruthy()
   })
 
+  it('com uma empresa escolhida, a previsão sobre orçamentos diz que a divisão é estimativa (Q65)', async () => {
+    const render1 = (empresa: string) =>
+      render(
+        <MemoryRouter>
+          <PrevisoesDoPainel painel={2} empresa={empresa} ativo ler={() => Promise.resolve([CHEIA, { ...CHEIA, codigo: 'PRV-08', nome: 'A receber' }])} />
+        </MemoryRouter>,
+      )
+    render1('empresa-um')
+    await screen.findByText('Previsão cheia')
+    expect(cartao('PRV-01').getByText(/estimativa pelo histórico de cada cliente/)).toBeTruthy()
+    expect(cartao('PRV-08').queryByText(/histórico de cada cliente/)).toBeNull()
+    cleanup()
+    render1('todas')
+    await screen.findByText('Previsão cheia')
+    expect(screen.queryByText(/histórico de cada cliente/)).toBeNull()
+  })
+
   it('duas medições não bastam para dizer o acerto; previsão pior que a conta simples avisa', async () => {
     mostrar([{ ...CHEIA, medicoes: 2, piorQueSimples: true }])
     await screen.findByText('Previsão cheia')

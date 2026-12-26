@@ -9,6 +9,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { saudacao } from '../casca/saudacao'
 import { useAlertas } from '../dados/useAlertas'
 import { situacaoDaAtencao, useAtencao } from '../dados/useAtencao'
+import { useEnderecos } from '../dados/useEnderecos'
 import { useEntrada } from '../dados/useEntrada'
 import { temBanco, ultimaBoaDeQuemFalhou } from '../dados/leituraDoMotor'
 import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
@@ -205,6 +206,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   const entradaLida = useEntrada(ficha.n, aoVivo, recorte)
   const indicadoresLidos = useIndicadores(ficha.n, aoVivo, recorte)
   const atencaoLida = useAtencao(aoVivo && ficha.n === 1)
+  const enderecos = useEnderecos(aoVivo && temBanco && ficha.n === 1)
   const alertasLidos = useAlertas(ficha.n, aoVivo && ficha.n !== 1)
   const metasLidas = useMetasOkr(ficha.n, aoVivo && temBanco)
   const entradaReal = useMemo(() => porCodigo(aoVivo ? entradaLida.dados : []), [aoVivo, entradaLida.dados])
@@ -405,7 +407,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
           {ficha.n === 1 ? (
             // Sem hora de avaliação a lista não diz "tudo certo": mostra o lugar reservado, em cinza.
             <ListaAtencao
-              itens={exemplo ? exemplo.atencaoDeExemplo(outrasAreas.map((area) => area.nome)) : itensDeAtencao(atencaoLida.dados.itens)}
+              itens={exemplo ? exemplo.atencaoDeExemplo(outrasAreas.map((area) => area.nome)) : itensDeAtencao(atencaoLida.dados.itens, enderecos)}
               avaliadoEm={exemplo ? new Date() : (atencaoLida.dados.motor?.avaliadoEm ?? undefined)}
               estado={exemplo || atencaoSituacao === 'pronto' ? 'ok' : estadoSemNumero(atencaoSituacao, estado, temBanco)}
               semAtualizacaoDesde={exemplo ? null : ultimaBoaDeQuemFalhou(atencaoLida)}

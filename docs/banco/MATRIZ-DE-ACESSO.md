@@ -179,6 +179,7 @@ A única superfície que a tela enxerga.
 | `api.dimensoes_do_numero(integer,text)` | `select * from api.dimensoes_do_numero(7, 'P07.E.01')` (autoriza) | negado | negado | negado | responde | negado | responde | negado | negado |
 | `api.abertura(integer,text,text,jsonb,jsonb,integer)` | `select * from api.abertura(7, 'P07.E.01', 'departamento')` (autoriza) | negado | negado | negado | responde | negado | responde | negado | negado |
 | `api.casos(integer,text,jsonb,jsonb,integer)` | `select * from api.casos(7, 'P07.E.01')` (autoriza) | negado | negado | negado | responde | negado | responde | negado | negado |
+| `api.enderecos_das_fontes()` | `select * from api.enderecos_das_fontes()` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `api.comparar_pessoas(integer,text[],jsonb,jsonb)` | `select * from api.comparar_pessoas(7, array['dp-ficticio-master','dp-ficticio-dev'])` (autoriza) | negado | responde | negado | negado | negado | negado | negado | negado |
 | `api.termos_pendentes(text,text[])` | `select * from api.termos_pendentes('linha_do_dia_individual', '{}')` (autoriza) | negado | negado | negado | negado | negado | responde | negado | negado |
 | `api.linha_do_dia(text,date)` | `select * from api.linha_do_dia('dp-ficticio-master')` (autoriza) | negado | responde | negado | negado | negado | negado | negado | negado |
@@ -197,4 +198,4 @@ A única superfície que a tela enxerga.
 | `api.registrar_envio_de_aviso(bigint,text,text)` | `select api.registrar_envio_de_aviso(0, 'entregue')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `api.registrar_evento(uuid,text,text,text,timestamp with time zone,text,jsonb,text)` | `select api.registrar_evento(null, null, null, null, null)` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 
-Total: 142 sondas × 8 personagens.
+Total: 143 sondas × 8 personagens.

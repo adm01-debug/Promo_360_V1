@@ -4,6 +4,7 @@ import { useContext, useState } from 'react'
 import { ContextoDeAcesso } from '../auth/contexto'
 import { podeVerPainel } from '../auth/permissoes'
 import { temBanco } from '../dados/leituraDoMotor'
+import { useEnderecos } from '../dados/useEnderecos'
 import { useSaudeFontes } from '../dados/useSaudeFontes'
 import { AvisoDeFrescor } from '../design/AvisoDeFrescor'
 import { CabecalhoDeBloco } from '../design/CabecalhoDeBloco'
@@ -176,6 +177,7 @@ export function SaudeDasFontes({
   const acesso = useContext(ContextoDeAcesso)
   const podeVer = !exemplo && temBanco && podeVerPainel(acesso?.permissoes?.permissoes, 13)
   const saude = useSaudeFontes(podeVer)
+  const enderecos = useEnderecos(podeVer)
   const id = `fontes-${ficha.n}`
   const nomes = ficha.fontes.map(nomeDaFonte)
   const visiveis = nomes.slice(0, MAXIMO_DE_FONTES)
@@ -205,6 +207,7 @@ export function SaudeDasFontes({
       <ul className="flex flex-1 flex-col gap-2">
         {visiveis.map((nome) => {
           const linha = podeVer ? situacaoDaLinha(nome, saude.fontes) : null
+          const fila = podeVer ? enderecos.find((e) => e.fila !== null && codigosDaFonte(nome).includes(e.fonte))?.fila : undefined
           return (
             <LinhaDeLista
               key={nome}
@@ -222,7 +225,15 @@ export function SaudeDasFontes({
                 exemplo ? (
                   <span className="shrink-0 text-corpo text-suave">{haQuantoTempo(exemplo.atualizacaoDeExemplo(nome))}</span>
                 ) : linha ? (
-                  <span className="shrink-0 text-corpo text-suave">{linha.texto}</span>
+                  <span className="flex shrink-0 items-center gap-3 text-corpo text-suave">
+                    {linha.texto}
+                    {fila && (
+                      <a href={fila} target="_blank" rel="noopener noreferrer" className="botao-leve px-3 text-legenda">
+                        Abrir a fila
+                        <span className="sr-only"> de {nome} (abre em outra aba)</span>
+                      </a>
+                    )}
+                  </span>
                 ) : (
                   <TracoFantasma largura="3rem" />
                 )

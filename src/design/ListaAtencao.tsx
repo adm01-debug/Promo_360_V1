@@ -25,6 +25,8 @@ export interface ItemDeAtencao {
   desde: Date | string | null
   /** Abre o item no sistema dono, em aba nova. É a única ação: nada some por "lido". */
   referenciaAbrir?: string | null
+  /** Quadro de tarefas do sistema dono: o painel não grava nada, só abre (Q57). */
+  delegarEm?: string | null
 }
 
 interface Propriedades {
@@ -144,6 +146,13 @@ export function ListaAtencao({ itens, avaliadoEm, estado = 'ok', aoVerAlertas, a
                           Abrir no sistema de origem
                           <Icone nome="abrir-fora" tamanho={16} />
                           <span className="sr-only">: {item.titulo} (abre em outra aba)</span>
+                        </a>
+                      )}
+                      {item.delegarEm && /^https:\/\//i.test(item.delegarEm) && (
+                        <a href={item.delegarEm} target="_blank" rel="noopener noreferrer" className="botao-leve shrink-0 px-3 text-legenda">
+                          Delegar
+                          <Icone nome="abrir-fora" tamanho={16} />
+                          <span className="sr-only">: {item.titulo} (abre o quadro de tarefas em outra aba)</span>
                         </a>
                       )}
                     </>

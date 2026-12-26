@@ -14,6 +14,8 @@ export interface ItemPrecisaDeAtencao {
   gravidade: 'critico' | 'resumo'
   vistoEm: string | null
   referenciaAbrir: string | null
+  /** Sistema de onde o item veio. */
+  fonte?: string | null
 }
 
 export interface ListaDeAtencao {
@@ -44,6 +46,7 @@ export async function lerAtencao(): Promise<ListaDeAtencao> {
               gravidade: l.gravidade,
               vistoEm: l.visto_em,
               referenciaAbrir: l.referencia_abrir,
+              fonte: l.fonte,
             },
           ]
         : [],

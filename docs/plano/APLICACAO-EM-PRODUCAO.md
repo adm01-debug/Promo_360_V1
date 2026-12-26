@@ -553,3 +553,7 @@ Só três funções de leitura. As 3 conferências deram ok e, sem login, as dua
 ## Listas de casos, um por um · **ainda não aplicado, espera o dono**
 
 `20270117000000_casos_do_numero.sql`, depois da `20270116000000`. Sozinha não muda nada na tela: nenhum sistema manda casos ainda.
+
+## Botões "Delegar" e "Abrir a fila" (etapa 139) · **ainda não aplicado, espera o dono**
+
+`20270118000000_enderecos_das_fontes.sql`, depois da `20270117000000`. Sozinha não muda nada na tela: nenhum sistema manda endereço ainda.
