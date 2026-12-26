@@ -1,6 +1,7 @@
 // A capa do painel 01: a barra do mês, o semáforo das áreas e a jornada do pedido.
 // Enquanto nenhuma fonte está ligada, os três aparecem em traço fantasma — nenhum número é escrito.
 import type { NumeroDoPainel } from '../dados/useIndicadores'
+import { useFaturadoPorDia } from '../dados/useFaturadoPorDia'
 import { useJornada } from '../dados/useJornada'
 import { useBuscaDoRecorte, useRecorte, type Recorte } from '../dados/useRecorte'
 import { temBanco, ultimaBoaDeQuemFalhou } from '../dados/leituraDoMotor'
@@ -29,8 +30,9 @@ import { barraDoMes } from './barraDoMes'
 import { estadoSemNumero, type ContextoDaLeitura } from './dadosReais'
 import type { Ficha, PainelDoCatalogo } from './fichas'
 import { trilhaDaJornada } from './jornada'
+import { pontosPorDia } from './pontosPorDia'
 import { etapasDaJornada } from './natureza'
-import { ABRIR_O_PAINEL, ETAPAS_COM_OUTRO_NOME, SO_O_MES_CORRENTE, TITULO_DA_JORNADA, TITULO_DAS_AREAS, TITULO_DO_MES } from './textos'
+import { ABRIR_O_PAINEL, ETAPAS_COM_OUTRO_NOME, FATURADO_ACUMULADO, HISTORICO_NAO_LIDO, SO_O_MES_CORRENTE, TITULO_DA_JORNADA, TITULO_DAS_AREAS, TITULO_DO_MES } from './textos'
 
 interface Propriedades {
   ficha: Ficha
@@ -93,6 +95,9 @@ export function CapaDaVisaoGeral({ ficha, areas, estado, numeros, leitura, mesCo
     : (real ?? barraDoMes(new Map()))
   const estadoDoMes: EstadoDoDado = deExemplo ? 'ok' : (real?.faturado?.estado ?? estado)
   const jornada = exemplo?.jornadaDeExemplo(etapas.length)
+  const porDia = useFaturadoPorDia(exemplo === null && temBanco && mesCorrente, recorte)
+  // Um ponto só não faz desenho: fica o lugar guardado até haver dois dias.
+  const dias = !exemplo && mesCorrente && porDia.dados.length > 1 ? pontosPorDia(porDia.dados, 1) : []
   const porEtapa = useJornada(exemplo === null && temBanco, recorte)
   const trilha = trilhaDaJornada(etapas, exemplo ? [] : porEtapa.dados)
   const origemDaTrilha = exemplo ? undefined : porEtapa.dados[0]
@@ -110,10 +115,17 @@ export function CapaDaVisaoGeral({ ficha, areas, estado, numeros, leitura, mesCo
           <div className="relative mt-auto flex min-h-16 flex-1 flex-col justify-end gap-2">
             {exemplo && deExemplo ? (
               <Tendencia pontos={exemplo.serieDeExemplo('dia-a-dia-do-mes', 23, deExemplo.faturado / 12)} rotulo="Faturado por dia" formato="moeda-curta" variante="barras" preencher grade />
+            ) : dias.length > 0 ? (
+              <>
+                <div data-faturado-por-dia className="relative min-h-14 flex-1">
+                  <Tendencia pontos={dias} rotulo={FATURADO_ACUMULADO} formato="moeda-curta" variante="barras" preencher grade />
+                </div>
+                <p className="text-legenda text-suave">{FATURADO_ACUMULADO}</p>
+              </>
             ) : (
               <>
                 <Silhueta tipo="barras" className="min-h-14 w-full flex-1" />
-                <p className="text-legenda text-suave">{LUGAR_RESERVADO}</p>
+                <p className="text-legenda text-suave">{porDia.situacao === 'erro' && mesCorrente ? HISTORICO_NAO_LIDO : LUGAR_RESERVADO}</p>
               </>
             )}
           </div>
