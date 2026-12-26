@@ -12,6 +12,9 @@ select teste.criar_personagens();
 delete from alerta.atencao; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
 delete from medida.serie_diaria; delete from medida.valor_atual;
 update alerta.regra set indicador = null;
+-- A rotina do banco já pode ter marcado o começo (há teste que liga uma fonte e confirma a transação), e ele
+-- só é marcado uma vez: sem zerar aqui, o prazo não vence e o item de atenção não nasce.
+update alerta.fase_silencio set inicio = null, fim_minimo = null, fim_maximo = null;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
 values ('simulador', 'Simulador local', 'teste', 'http://127.0.0.1:9/x', true, now() - interval '40 days', 'em_implantacao');
 create temp table t as select medida.obter_recorte() as recorte;
