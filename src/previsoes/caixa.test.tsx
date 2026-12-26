@@ -43,6 +43,16 @@ describe('caixa em 13 semanas', () => {
     expect(semana('semana-01').textContent).not.toContain('abaixo do mínimo')
   })
 
+  it('a lista do celular traz as mesmas semanas e as mesmas marcas', async () => {
+    mostrar(SEMANAS, 500)
+    await waitFor(() => expect(resumo()).toBeTruthy())
+    const linhas = [...document.querySelectorAll<HTMLElement>('[data-semana-em-lista]')]
+    expect(linhas.map((l) => l.dataset.semanaEmLista)).toEqual(['semana-01', 'semana-02', 'semana-03'])
+    expect(linhas[2]!.textContent).toContain('mais apertada')
+    expect(linhas[1]!.textContent).toContain('abaixo do mínimo')
+    expect(linhas[0]!.textContent).not.toContain('abaixo do mínimo')
+  })
+
   it('sem mínimo definido, nenhuma semana é marcada e o dono é avisado', async () => {
     mostrar(SEMANAS, null)
     await screen.findByText(/Defina o caixa mínimo na administração/)
