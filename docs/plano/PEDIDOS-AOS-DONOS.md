@@ -50,6 +50,8 @@ Registro dos pedidos feitos pelo mural (`~/projetos/_registros/mural-agentes.md`
 
 (1) porta `indicadores-360` com presença do dia, faltas, atrasos pela tolerância do DP, atestados e afastamentos só com o tipo (nunca o motivo de saúde), férias, horas extras e banco de horas; (2) publicar a chave única `dp_colaborador_id` com nome de exibição, setor, cargo, chefe e unidade; (3) feriados (`calendario.feriado.*`) com a lista vigente; (4) valor e data da folha e dos encargos do mês seguinte; (5) trocar os colaboradores de demonstração pelos reais e informar a data. Para quê: P10, P04, P09 e horas úteis de todos os painéis.
 
+**Formato de (2) e (3), definido em 26/12/2026:** bloco `cadastros`, em `docs/contratos/cadastros.md`. Vale também para escalas, postos e coberturas (etapa 114) e para o termo (etapa 237).
+
 ### DP V3 — etapa 113
 
 (1) Central de Acessos: sistema `promo360`, papéis `master`, `dev`, `leitor`; enviar `acesso.provisionar` e `acesso.revogar`, com revogação no mesmo dia do desligamento; (2) informar o coordenador de cada setor e o de RH, com contato para aviso; (3) canal de aviso simples e anônimo, entregando só contagem e desfecho, nunca a identidade; (4) aviso de desligamento previsto e de aviso prévio, para a janela de 90 dias; (5) versão e data do termo de ciência por colaborador. Para quê: acesso (Q8, Q14), alerta de posto crítico (Q63), P10.F3.I07, P10.F3.I08, alerta `A-P11-G1-10`.
@@ -73,6 +75,8 @@ Publicar, por colaborador, a versão do termo de ciência assinada e a data (só
 ### Finance — etapa 119
 
 (1) cadastrar as três empresas emissoras reais e publicar a lista (id e nome de exibição); (2) conta a receber nascendo do pedido formalizado, com vencimento, cliente, empresa e data de pagamento; (3) títulos a pagar com vencimento, tipo, fornecedor e empresa; (4) saldo por conta com a data da última conciliação; (5) impostos pagos, guias emitidas e valores apurados por tributo e empresa; (6) despesas por categoria e centro de custo; (7) margem por pedido com receita líquida, impostos e custos lançados; (8) marcar o dado de teste. Para quê: P04, P03, P01.F3 e o seletor de empresa (Q54).
+
+**Formato de (1), definido em 26/12/2026:** bloco `cadastros.empresas`, em `docs/contratos/cadastros.md`.
 
 ### Finance — etapa 120
 
