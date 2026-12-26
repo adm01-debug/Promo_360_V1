@@ -23,6 +23,10 @@
     "casos": {
       "description": "Os casos por trás de um número. Cada um é conferido em medida.guardar_casos; ver docs/contratos/casos.md.",
       "type": "array"
+    },
+    "enderecos": {
+      "description": "Onde o dono mostra a própria fila e o quadro de tarefas (https).",
+      "type": "object"
     }
   },
   "$defs": {

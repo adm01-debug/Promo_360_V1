@@ -664,6 +664,13 @@
       "lote": "F6-2",
       "etapa": "143",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270118000000_enderecos_das_fontes.sql",
+      "md5": "4a94107f3da7a3be37d3b01ca913d1ec",
+      "lote": "F5-4",
+      "etapa": "139",
+      "aplicada_em_producao": null
     }
   ]
 }
