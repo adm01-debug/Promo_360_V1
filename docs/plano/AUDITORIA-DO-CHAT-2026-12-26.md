@@ -1,0 +1,54 @@
+# O que foi pedido no chat e ainda não está implementado (26/12/2026)
+
+Pedido do dono em 26/12. Lidas todas as mensagens dele desde 23/12, as respostas longas e os próximos passos propostos, e
+comparados com o código da `main`, o banco de produção (só leitura) e a `main` de 16 sistemas donos e do kit de tarefas.
+Complementa `PROGRESSO.md` (as 250 etapas) e `MATRIZ-FONTES.md` (de onde vem cada número).
+
+## 1. Falta construir no Promo 360 e o quadro não mostrava com clareza
+
+| # | Pedido do dono | O que falta | Evidência |
+|---|---|---|---|
+| L1 | Tudo por colaborador e departamento; três empresas juntas e separadas (Q31, Q54) | Nenhuma função grava pessoas, setores, cargos, escalas, feriados e empresas, e o contrato não tem bloco para isso. Mesmo que o DP e o Finance mandassem hoje, o painel não guardaria | `grep "insert into nucleo\."` só acha `nucleo.unidade`; produção: 0 pessoas, 0 setores, 0 empresas |
+| L2 | Ticket médio por vendedor, cliente e ramo; margem por vendedor, produto, pedido e cliente; lista do maior ao menor (23/12 11:44, Q41) | A tela filtra um de cada vez. Não há a lista com todos lado a lado, ordenada | nenhuma função de `api` devolve um número aberto por dimensão |
+| L3 | Ligações: para quem e quanto tempo; quem faltou, quem está de atestado, quem atrasou (23/12 11:44 a 11:48) | O contrato só leva número. Não há lista de nomes, ligações ou casos, nem tela para ela | `supabase/contratos/indicadores-360.v1.schema.json`, `$defs.item` |
+| L4 | Resumos de mensagens, ligações e e-mails (Q35) | Sem tabela, porta nem tela | etapas 134 e 225 `a fazer`; `medida.resumo_ia` não existe |
+| L5 | Avisos por WhatsApp **e e-mail** (Q9, Q15) | O envio por e-mail não existe: volta "sem canal" | `supabase/functions/enviar-aviso/handler.ts:6-8` |
+| L6 | Falhas do n8n no painel (pedido trazido pelo chat do n8n em 25/12) | Fonte e tipo de aviso não cadastrados | `PERGUNTAS-PENDENTES.md`, D10 |
+| L7 | 274 alertas | 56 vigiam um número; 25 pedem mudança no motor; 6 o próprio painel calcula | `NUMEROS-POR-SISTEMA.md` |
+| L8 | Componentes próprios de cada painel (jornada do pedido na Visão geral, barra do mês, matrizes) | Os 13 painéis usam um molde único | etapas 142 a 203 `em curso` |
+| L9 | Indícios do cruzamento Visão × Sentinela × tarefas (Q42) e canal anônimo (Q62) | Não iniciados | etapas 211 e 214 |
+| L10 | Vigia de fora e monitor de erros da tela | Projeto criado no Sentry em 26/12, sem código | etapa 247 |
+
+## 2. Construído e testado, fora de produção
+
+| Mudança | Efeito |
+|---|---|
+| `20270111000000` | espaço do banco e mensagens recusadas no painel Sistemas |
+| `20270112000000` | cartões das 20 previsões |
+| `20270113000000` | só aparece quem assinou o termo de ciência |
+
+A função `resumo-diario` está escrita e responde 404: não foi publicada.
+
+## 3. Depende de outros sistemas
+
+- Só o **Champions** está ligado (números a partir de 05/01/2027).
+- **Fast:** a porta está na `main`, mas não no ar: a checagem automática de 25/12 23:53 falhou e o deploy não rodou. A PR #1190
+  (data-limite de despacho, espera de arte e de material) segue aberta.
+- **Os outros 15 sistemas** não têm a porta na `main`: DP, Finance, Supply, Estoki, Loggi, Lalamove, Design, Gifts, Singu,
+  Zapp, Hello, Fuxico, Fator X, Sentinela e Visão.
+- **Zapp:** cadastro do "promo_360" para enviar WhatsApp aceito, à espera do ok do dono no chat do Zapp.
+- **Cópia de segurança:** a rotina semanal rodou em 25/12 sem o Promo 360, porque a PR #6 do `backup-supabase` está aberta desde 23/12.
+
+## 4. Depende do dono
+
+Lista e situação em `docs/juridico/PERGUNTAS-PENDENTES.md`, seção D. As que mais travam: cadastro das pessoas reais no DP (os
+resumos de 24 e 25/12 ficaram `sem_destinatario`), acesso da Danila (Q78), Coordenador Comercial, coordenadores de RH e de setor,
+desenvolvedor, terceira empresa, caixa mínimo, metas dos OKRs (3 de 109 com meta), logotipo, advogado (47 perguntas) e contador (46).
+
+## 5. Decidido não fazer
+
+Trocar a senha do banco (dono, 23/12), comprar o template, frete com veículo próprio, trazer dado do passado e apagar registros.
+
+## 6. Não verificado
+
+Entrada real sem a segunda etapa; números iguais nas duas pontas; envio real de WhatsApp; uso do painel com dado real.
