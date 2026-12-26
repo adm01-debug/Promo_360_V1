@@ -8,7 +8,8 @@ import { EstadoVazio } from '../design/EstadoVazio'
 import { FaixaPrevisao } from '../design/FaixaPrevisao'
 import { formatar } from '../design/formato'
 import { formatoDaUnidade } from '../paineis/dadosReais'
-import { faltamMeses, horizonteEmPalavras, NOTA_DAS_PREVISOES, precisaDe, ROTA_DA_CONFIANCA, TITULO_DAS_PREVISOES } from './textos'
+import { faltamMeses, horizonteEmPalavras, MARCA_DA_DIVISAO, NOTA_DAS_PREVISOES, precisaDe, PREVISOES_SOBRE_ORCAMENTO, ROTA_DA_CONFIANCA, TITULO_DAS_PREVISOES } from './textos'
+import { TODAS_AS_EMPRESAS } from '../dados/useRecorte'
 
 const ESTADO: Record<PrevisaoLida['situacao'], EstadoDoDado> = {
   pronto: 'ok',
@@ -22,7 +23,18 @@ const MEDICOES_MINIMAS = 3
 const VALIDADE_EM_MINUTOS = 36 * 60
 
 /** Uma previsão: a primeira linha é a principal; as outras são os demais prazos e cenários. */
-function CartaoPrevisao({ linhas, semAtualizacaoDesde, aoAbrirConfianca }: { linhas: [PrevisaoLida, ...PrevisaoLida[]]; semAtualizacaoDesde: Date | null; aoAbrirConfianca: () => void }) {
+function CartaoPrevisao({
+  linhas,
+  semAtualizacaoDesde,
+  aoAbrirConfianca,
+  dividida,
+}: {
+  linhas: [PrevisaoLida, ...PrevisaoLida[]]
+  semAtualizacaoDesde: Date | null
+  aoAbrirConfianca: () => void
+  /** Uma empresa só escolhida no topo. */
+  dividida: boolean
+}) {
   const [p, ...outras] = linhas
   const { formato, fator } = formatoDaUnidade(p.unidade)
   const vezes = (valor: number | null) => (valor === null ? null : valor * fator)
@@ -47,6 +59,11 @@ function CartaoPrevisao({ linhas, semAtualizacaoDesde, aoAbrirConfianca }: { lin
       detalheDoVazio={p.mesesQueFaltam ? faltamMeses(p.mesesQueFaltam) : precisaDe(p.dadoMinimo, p.dono)}
       aoAbrirConfianca={aoAbrirConfianca}
     >
+      {dividida && p.valor !== null && PREVISOES_SOBRE_ORCAMENTO.includes(p.codigo) && (
+        <p className="text-legenda text-suave" data-divisao-estimada>
+          {MARCA_DA_DIVISAO}
+        </p>
+      )}
       {outras.length > 0 && (
         <ul aria-label="Outros prazos e cenários" className="flex flex-col gap-1 border-t border-borda pt-3 text-legenda">
           {outras.map((o) => {
@@ -85,7 +102,7 @@ export function PrevisoesDoPainel({ painel, empresa, ativo, ler = lerPrevisoes }
       ) : (
         <div className="grid items-start gap-[var(--vao-da-grade)] md:grid-cols-2 xl:grid-cols-3">
           {[...porCodigo.values()].map((linhas) => (
-            <CartaoPrevisao key={linhas[0].codigo} linhas={linhas} semAtualizacaoDesde={ultimaBoaDeQuemFalhou(leitura)} aoAbrirConfianca={() => void navegar(ROTA_DA_CONFIANCA)} />
+            <CartaoPrevisao key={linhas[0].codigo} dividida={empresa !== TODAS_AS_EMPRESAS} linhas={linhas} semAtualizacaoDesde={ultimaBoaDeQuemFalhou(leitura)} aoAbrirConfianca={() => void navegar(ROTA_DA_CONFIANCA)} />
           ))}
         </div>
       )}

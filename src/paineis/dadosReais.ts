@@ -1,5 +1,6 @@
 // A ponte entre o que o motor devolve (src/dados/) e o que os componentes de design recebem.
 // Vale só fora do modo de exemplo: valor real e valor de exemplo nunca se misturam.
+import type { EnderecoDaFonte } from '../dados/useEnderecos'
 import type { AlertaAberto } from '../dados/useAlertas'
 import type { ItemPrecisaDeAtencao } from '../dados/useAtencao'
 import type { SituacaoDaLeitura } from '../dados/leituraDoMotor'
@@ -97,7 +98,7 @@ export function porCodigo(numeros: readonly NumeroDoPainel[]): ReadonlyMap<strin
 const GRAVIDADE: Record<ItemPrecisaDeAtencao['gravidade'], Gravidade> = { critico: 'critica', resumo: 'atencao' }
 
 /** Itens de `api.atencao()` no formato da `ListaAtencao`: um por causa, com a área de onde veio. */
-export function itensDeAtencao(itens: readonly ItemPrecisaDeAtencao[]): ItemDeAtencao[] {
+export function itensDeAtencao(itens: readonly ItemPrecisaDeAtencao[], enderecos: readonly EnderecoDaFonte[] = []): ItemDeAtencao[] {
   return itens.map((item) => ({
     id: String(item.id),
     causa: String(item.id),
@@ -107,6 +108,7 @@ export function itensDeAtencao(itens: readonly ItemPrecisaDeAtencao[]): ItemDeAt
     gravidade: GRAVIDADE[item.gravidade],
     desde: item.desde,
     referenciaAbrir: item.referenciaAbrir,
+    delegarEm: enderecos.find((e) => e.fonte === item.fonte)?.tarefas ?? null,
   }))
 }
 

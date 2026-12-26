@@ -210,6 +210,11 @@ export type Database = {
               "dimensao": string,"nome": string
             }[]
                            },
+"enderecos_das_fontes":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "fonte": string,"url_fila": string,"url_tarefas": string
+            }[]
+                           },
 "entrada":
 { Args: { "p_painel": number,"p_periodo"?: Json,"p_recorte"?: Json }; Returns: {
               "codigo": string,"comparacao": Json,"estado": string,"familia": string,"fonte": string,"fonte_estado": string,"gerado_em": string,"meta": Json,"n_amostra": number,"na_entrada": boolean,"nome": string,"periodo_fim": string,"periodo_inicio": string,"periodo_tipo": string,"referencia_abrir": string,"sentido": string,"unidade": string,"valido_ate": string,"valor": number

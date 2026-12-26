@@ -19,9 +19,9 @@ Complementa `PROGRESSO.md` (as 250 etapas) e `MATRIZ-FONTES.md` (de onde vem cad
 | L9 | Indícios do cruzamento Visão × Sentinela × tarefas (Q42) e canal anônimo (Q62) | Não iniciados | etapas 211 e 214 |
 | L10 | Vigia de fora e monitor de erros da tela | Projeto criado no Sentry em 26/12, sem código | etapa 247 |
 | L11 | Gráficos no padrão da referência (Q91) | **Construído em 26/12** (mesma migration): o detalhe de cada número desenha o histórico real. Falta no cartão da capa | `MoldeDePainel.tsx`, `desenhosDoNumero`; nenhuma ocorrência de `serie_diaria` em `src/` |
-| L12 | Botão "delegar", que abre o quadro de tarefas do sistema dono (Q57) | Não existe na tela | nenhuma ocorrência de "delegar" em `src/` |
-| L13 | Abrir a tela da fila de cada sistema (Q68) | Sem o campo `url_fila` e sem o botão | etapa 139 |
-| L14 | Marca "estimativa pelo histórico do cliente" ao dividir a previsão por empresa (Q65, Q90) | Não existe na tela | etapa 219 |
+| L12 | Botão "delegar", que abre o quadro de tarefas do sistema dono (Q57) | **Construído em 26/12**: "Delegar" abre o quadro que o sistema dono mandar (`20270118000000`, falta aplicar) | nenhuma ocorrência de "delegar" em `src/` |
+| L13 | Abrir a tela da fila de cada sistema (Q68) | **Construído em 26/12**: "Abrir a fila" com o endereço que o dono mandar (mesma migration) | etapa 139 |
+| L14 | Marca "estimativa pelo histórico do cliente" ao dividir a previsão por empresa (Q65, Q90) | **Construído em 26/12**: a marca aparece nas previsões sobre orçamentos com uma empresa escolhida | etapa 219 |
 | L15 | Quais trilhas valem para cada função, na administração (Q29) | A tela de regras de posto não tem o campo | `src/administracao/RegrasPosto.tsx` |
 
 ## 2. Construído e testado, fora de produção

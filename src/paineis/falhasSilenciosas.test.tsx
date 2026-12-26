@@ -31,6 +31,8 @@ interface Banco {
   doNumero: Record<string, unknown>
   /** Linhas de `api.saude_fontes`. */
   fontes: Record<string, unknown>[]
+  /** Linhas de `api.enderecos_das_fontes`. */
+  enderecos?: Record<string, unknown>[]
 }
 let banco: Banco
 
@@ -39,6 +41,7 @@ function responder(funcao: string, argumentos?: { p_painel?: number }) {
   const painel = argumentos?.p_painel ?? 1
   const codigo = `P${String(painel).padStart(2, '0')}.E.01`
   const dados: Record<string, unknown[]> = {
+    enderecos_das_fontes: banco.enderecos ?? [],
     entrada: [
       {
         codigo, nome: 'Número fictício', familia: null, na_entrada: true, unidade: 'pedidos', sentido: 'menor_melhor', valor: 12, n_amostra: null,
@@ -223,6 +226,15 @@ describe('saúde das fontes', () => {
     expect(linha('Champions').textContent).toContain('com erro')
     expect(linha('Fast').textContent).toContain('não ligada')
     expect(from).toHaveBeenCalledWith('saude_fontes')
+  })
+
+  it('"Abrir a fila" só na linha do sistema que mandou o endereço (Q68); o painel não reprocessa nada', async () => {
+    banco.fontes = [fonte('loggi', 'com_erro'), fonte('finance', 'viva_com_movimento')]
+    banco.enderecos = [{ fonte: 'loggi', url_fila: 'https://loggi.exemplo.invalid/fila', url_tarefas: null }]
+    await abrir(8)
+    expect(linha('Loggi').querySelector('a')?.getAttribute('href')).toBe('https://loggi.exemplo.invalid/fila')
+    expect(linha('Finance').querySelector('a')).toBeNull()
+    expect(fontes().textContent).not.toMatch(/reenviar|reprocessar/i)
   })
 
   it('nenhuma ligada só quando o banco diz', async () => {

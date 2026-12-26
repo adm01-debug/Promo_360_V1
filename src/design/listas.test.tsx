@@ -40,6 +40,15 @@ describe('ListaAtencao', () => {
     expect(container.textContent).not.toMatch(/lido|dispensar|ocultar/i)
   })
 
+  it('com o quadro de tarefas do dono, "Delegar" abre lá; sem ele, ou sem https, o botão não existe', () => {
+    render(<ListaAtencao itens={[{ ...item(1), delegarEm: 'https://sistema-a.exemplo.invalid/tarefas' }, { ...item(2), delegarEm: 'javascript:alert(1)' }, item(3)]} />)
+    const botoes = screen.getAllByRole('link', { name: /Delegar/ })
+    expect(botoes).toHaveLength(1)
+    expect(botoes[0]?.getAttribute('href')).toBe('https://sistema-a.exemplo.invalid/tarefas')
+    expect(botoes[0]?.getAttribute('target')).toBe('_blank')
+    expect(screen.queryAllByRole('button')).toHaveLength(0)
+  })
+
   it('cada item diz a gravidade em texto, além da cor', () => {
     render(<ListaAtencao itens={[item(1), item(2)]} />)
     expect(screen.getByText('crítico')).toBeTruthy()
