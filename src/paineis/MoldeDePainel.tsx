@@ -401,7 +401,9 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
           )}
         </div>
 
-        {ficha.n === 1 && <CapaDaVisaoGeral ficha={ficha} areas={outrasAreas} estado={estado} />}
+        {ficha.n === 1 && (
+          <CapaDaVisaoGeral ficha={ficha} areas={outrasAreas} estado={estado} numeros={indicadoresReais} leitura={leituraDoDetalhe} mesCorrente={recorte.periodo === 'este-mes'} />
+        )}
 
         {/* Linha do meio: o primeiro bloco é "precisa da sua atenção" na Visão geral e os alertas do painel nos demais. */}
         <div data-linha-do-meio className={`grade-2 ${exemplo ? '' : 'items-start [grid-auto-rows:auto]'}`.trim()}>

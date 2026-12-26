@@ -100,3 +100,4 @@ export const DESFECHOS: Readonly<Record<string, string>> = { em_apuracao: 'em ap
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
 /** `2027-02-01` → `fevereiro de 2027`. */
 export const mesPorExtenso = (dia: string) => `${MESES[Number(dia.slice(5, 7)) - 1] ?? dia} de ${dia.slice(0, 4)}`
+export const SO_O_MES_CORRENTE = 'Este desenho é do mês corrente; escolha “Este mês” para ver os números.'
