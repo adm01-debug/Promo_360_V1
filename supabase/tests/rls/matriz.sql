@@ -151,6 +151,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('api.serie(integer,text,jsonb,integer)', 'autoriza', $$select * from api.serie(7, 'P07.E.01')$$, 'negado negado negado responde negado responde negado negado'),
   ('api.dimensoes_do_numero(integer,text)', 'autoriza', $$select * from api.dimensoes_do_numero(7, 'P07.E.01')$$, 'negado negado negado responde negado responde negado negado'),
   ('api.abertura(integer,text,text,jsonb,jsonb,integer)', 'autoriza', $$select * from api.abertura(7, 'P07.E.01', 'departamento')$$, 'negado negado negado responde negado responde negado negado'),
+  ('api.casos(integer,text,jsonb,jsonb,integer)', 'autoriza', $$select * from api.casos(7, 'P07.E.01')$$, 'negado negado negado responde negado responde negado negado'),
   ('api.comparar_pessoas(integer,text[],jsonb,jsonb)', 'autoriza', $$select * from api.comparar_pessoas(7, array['dp-ficticio-master','dp-ficticio-dev'])$$, 'negado responde negado negado negado negado negado negado'),
   ('api.termos_pendentes(text,text[])', 'autoriza', $$select * from api.termos_pendentes('linha_do_dia_individual', '{}')$$, 'negado negado negado negado negado responde negado negado'),
   ('api.linha_do_dia(text,date)', 'autoriza', $$select * from api.linha_do_dia('dp-ficticio-master')$$, 'negado responde negado negado negado negado negado negado'),

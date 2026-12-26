@@ -19,6 +19,10 @@
     "cadastros": {
       "description": "Só o DP e o Finance. Cada registro é conferido em nucleo.guardar_cadastros; ver docs/contratos/cadastros.md.",
       "type": "object"
+    },
+    "casos": {
+      "description": "Os casos por trás de um número. Cada um é conferido em medida.guardar_casos; ver docs/contratos/casos.md.",
+      "type": "array"
     }
   },
   "$defs": {
