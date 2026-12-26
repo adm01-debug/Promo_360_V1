@@ -15,7 +15,11 @@
     "itens": { "type": "array", "items": { "$ref": "#/$defs/item" } },
     "dimensoes": { "type": "array", "items": { "$ref": "#/$defs/dimensao" } },
     "previsoes": { "description": "Só o Fator X. Cada entrada é conferida em previsao.guardar_livro; ver docs/contratos/livro-de-previsoes.md.", "type": "array" },
-    "acertos": { "description": "Só o Fator X. Idem.", "type": "array" }
+    "acertos": { "description": "Só o Fator X. Idem.", "type": "array" },
+    "cadastros": {
+      "description": "Só o DP e o Finance. Cada registro é conferido em nucleo.guardar_cadastros; ver docs/contratos/cadastros.md.",
+      "type": "object"
+    }
   },
   "$defs": {
     "instante": {
