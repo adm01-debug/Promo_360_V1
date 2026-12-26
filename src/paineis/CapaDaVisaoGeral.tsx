@@ -1,7 +1,8 @@
 // A capa do painel 01: a barra do mês, o semáforo das áreas e a jornada do pedido.
 // Enquanto nenhuma fonte está ligada, os três aparecem em traço fantasma — nenhum número é escrito.
 import type { NumeroDoPainel } from '../dados/useIndicadores'
-import { useBuscaDoRecorte, useRecorte } from '../dados/useRecorte'
+import { useJornada } from '../dados/useJornada'
+import { useBuscaDoRecorte, useRecorte, type Recorte } from '../dados/useRecorte'
 import { temBanco, ultimaBoaDeQuemFalhou } from '../dados/leituraDoMotor'
 import { corDoPainel, situacaoDoSemaforo, useSemaforo } from '../dados/useSemaforo'
 import { Link } from 'react-router-dom'
@@ -11,6 +12,7 @@ import { CabecalhoDeBloco } from '../design/CabecalhoDeBloco'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import type { EstadoDoDado } from '../design/estado'
 import { EstadoVazio } from '../design/EstadoVazio'
+import { formatar } from '../design/formato'
 import { naoAtualizado, recalculoParado, SEM_RECALCULO_REGISTRADO, semRecalculoDesde } from '../design/frescor'
 import { Icone } from '../design/Icone'
 import type { NomeDoIcone } from '../design/icones'
@@ -26,8 +28,9 @@ import { useExemplo } from '../exemplo/contexto'
 import { barraDoMes } from './barraDoMes'
 import { estadoSemNumero, type ContextoDaLeitura } from './dadosReais'
 import type { Ficha, PainelDoCatalogo } from './fichas'
+import { trilhaDaJornada } from './jornada'
 import { etapasDaJornada } from './natureza'
-import { ABRIR_O_PAINEL, SO_O_MES_CORRENTE, TITULO_DA_JORNADA, TITULO_DAS_AREAS, TITULO_DO_MES } from './textos'
+import { ABRIR_O_PAINEL, ETAPAS_COM_OUTRO_NOME, SO_O_MES_CORRENTE, TITULO_DA_JORNADA, TITULO_DAS_AREAS, TITULO_DO_MES } from './textos'
 
 interface Propriedades {
   ficha: Ficha
@@ -37,6 +40,8 @@ interface Propriedades {
   /** Os indicadores do painel no recorte da tela. */
   numeros: ReadonlyMap<string, NumeroDoPainel>
   leitura: ContextoDaLeitura
+  /** O filtro que vale neste painel. */
+  recorte: Recorte
   /** O período escolhido é o mês corrente, que é o único de que a barra fala. */
   mesCorrente: boolean
 }
@@ -52,11 +57,10 @@ function TopoDoBloco(props: { id: string; icone: NomeDoIcone; titulo: string; es
   )
 }
 
-export function CapaDaVisaoGeral({ ficha, areas, estado, numeros, leitura, mesCorrente }: Propriedades) {
+export function CapaDaVisaoGeral({ ficha, areas, estado, numeros, leitura, mesCorrente, recorte }: Propriedades) {
   const exemplo = useExemplo()
   const recorteNaUrl = useBuscaDoRecorte()
   const { empresa } = useRecorte().recorte
-  const efetivo: EstadoDoDado = exemplo ? 'ok' : estado
   // Cor de cada área lida do motor; no modo de exemplo nada é consultado. Sem linha, o semáforo fica cinza ("sem dado").
   const semaforo = useSemaforo(exemplo === null)
   // O selo do cabeçalho diz o que houve com a leitura das cores, e não o estado geral do painel.
@@ -89,6 +93,10 @@ export function CapaDaVisaoGeral({ ficha, areas, estado, numeros, leitura, mesCo
     : (real ?? barraDoMes(new Map()))
   const estadoDoMes: EstadoDoDado = deExemplo ? 'ok' : (real?.faturado?.estado ?? estado)
   const jornada = exemplo?.jornadaDeExemplo(etapas.length)
+  const porEtapa = useJornada(exemplo === null && temBanco, recorte)
+  const trilha = trilhaDaJornada(etapas, exemplo ? [] : porEtapa.dados)
+  const origemDaTrilha = exemplo ? undefined : porEtapa.dados[0]
+  const estadoDaTrilha: EstadoDoDado = exemplo || origemDaTrilha ? 'ok' : porEtapa.situacao === 'erro' ? 'erro' : estado
 
   return (
     <div data-capa className="contents">
@@ -153,17 +161,24 @@ export function CapaDaVisaoGeral({ ficha, areas, estado, numeros, leitura, mesCo
 
       {etapas.length > 0 && (
         <Superficie como="section" aria-labelledby="capa-jornada" className="flex flex-col gap-4">
-          <TopoDoBloco id="capa-jornada" icone="jornada" titulo={TITULO_DA_JORNADA} estado={estado} deExemplo={exemplo !== null} />
+          <TopoDoBloco id="capa-jornada" icone="jornada" titulo={TITULO_DA_JORNADA} estado={estadoDaTrilha} deExemplo={exemplo !== null} />
           <TrilhaDeEtapas
             rotulo={TITULO_DA_JORNADA}
-            estado={efetivo}
-            etapas={etapas.map((nome, i) => ({
-              nome,
-              quantidade: jornada?.[i]?.quantidade ?? null,
-              proporcao: jornada?.[i]?.proporcao ?? null,
-              gargalo: jornada?.[i]?.gargalo ?? false,
-            }))}
+            estado={estadoDaTrilha}
+            etapas={
+              jornada
+                ? etapas.map((nome, i) => ({ nome, quantidade: jornada[i]?.quantidade ?? null, proporcao: jornada[i]?.proporcao ?? null, gargalo: jornada[i]?.gargalo ?? false }))
+                : trilha.etapas
+            }
           />
+          {trilha.fora.length > 0 && (
+            <p className="text-legenda text-suave" data-etapas-fora>
+              {ETAPAS_COM_OUTRO_NOME} {trilha.fora.map((l) => `${l.rotulo} (${formatar(l.valor, 'inteiro')})`).join(', ')}.
+            </p>
+          )}
+          {origemDaTrilha && (
+            <SeloOrigem fonte={origemDaTrilha.fonte} atualizadoEm={origemDaTrilha.geradoEm} referenciaAbrir={origemDaTrilha.referenciaAbrir} semAtualizacaoDesde={ultimaBoaDeQuemFalhou(porEtapa)} />
+          )}
         </Superficie>
       )}
     </div>

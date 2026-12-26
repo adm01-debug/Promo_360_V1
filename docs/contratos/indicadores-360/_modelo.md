@@ -71,6 +71,9 @@ Campos opcionais; quem não manda nada continua valendo como está.
 - **`periodo.tipo`** aceita também `trimestre` e `ano`. Se a fonte não mandar, o Promo 360 só soma os meses nos
   indicadores marcados como acontecimento (hoje, só `P13.F2.I08`); foto do momento (em risco, aguardando, abertos) não é somada.
 
+- **Nome da etapa na Visão geral:** em `P01.F4.I02`, o rótulo (em `dimensoes`) ou a chave de `etapa` é um dos 14 nomes da ficha
+  (orçamento, aprovação do cliente, crédito, formalização, compra, fornecedor, triagem, gravação, manuseio, nota, expedição,
+  transporte, entrega, recebimento), com ou sem acento. Outro nome aparece escrito embaixo da trilha, fora dela.
 - **`etapa`** (1.2) é a etapa da jornada do pedido, em `P01.F4`. **Nunca** vai em `setor`, que é departamento do DP: ali o
   item é recusado. Mande a chave que o sistema já usa e o nome em `dimensoes`.
 
