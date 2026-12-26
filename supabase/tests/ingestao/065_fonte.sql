@@ -16,7 +16,7 @@ select is(
 select is(
   (select string_agg(column_name, ', ' order by ordinal_position) from information_schema.columns
    where table_schema = 'ingestao' and table_name = 'fonte'),
-  'codigo, nome, tipo, url_porta, nome_segredo_vault, estagio, critica, ativa, intervalo_s, deslocamento_s, tempo_limite_ms, ligada_em, tipos_aceitos, modo_assinatura, transicao_ate, credencial_recusada_em, atualizado_em, cabecalho_da_chave, prefixo_da_chave, cabecalhos_publicos',
+  'codigo, nome, tipo, url_porta, nome_segredo_vault, estagio, critica, ativa, intervalo_s, deslocamento_s, tempo_limite_ms, ligada_em, tipos_aceitos, modo_assinatura, transicao_ate, credencial_recusada_em, atualizado_em, cabecalho_da_chave, prefixo_da_chave, cabecalhos_publicos, url_fila, url_tarefas, enderecos_em',
   'colunas de ingestao.fonte: nenhuma guarda chave ou senha (cabecalhos_publicos só aceita valor público)');
 
 select throws_ok($$update ingestao.fonte set ativa = true where codigo = 'fast'$$, '23514', null,
