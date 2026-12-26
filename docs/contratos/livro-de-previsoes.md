@@ -14,6 +14,8 @@ Na mesma porta `indicadores-360` do Fator X (`docs/contratos/indicadores-360/LEI
 da resposta: `previsoes` e `acertos`. Sem segunda porta, segunda chave nem segunda rotina. Só a fonte `fatorx` escreve no
 livro; bloco vindo de outra é recusado com `dado_proibido`.
 
+`data_previsao` e `medido_em` não passam do dia em que a resposta foi gerada, e `alvo_fim` fica a menos de 10 anos dela.
+
 Entrada que não serve é recusada sozinha, com o motivo; as vizinhas entram. A primeira publicação de cada dia é a que vale:
 repetir é inofensivo, e mandar outro número para o mesmo dia não troca o que já foi guardado.
 

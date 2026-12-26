@@ -47,6 +47,4 @@ $$;
 
 drop function ingestao.recusas_pendentes();
 update medida.indicador set unidade = null, sentido = default, fonte = null, tipo_agregacao = default where codigo in ('P13.F2.I04', 'P13.F4.I06');
-select set_config('p360.motivo', 'reversão da etapa 201', false);
-delete from config.parametro where chave = 'banco.teto_mb';
-select set_config('p360.motivo', '', false);
+-- `banco.teto_mb` já existia antes desta etapa (20261223192800): fica.

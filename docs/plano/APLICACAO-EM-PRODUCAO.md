@@ -561,3 +561,15 @@ Só três funções de leitura. As 3 conferências deram ok e, sem login, as dua
 ## Canal de aviso anônimo (etapa 214) · **ainda não aplicado, espera o dono**
 
 `20270119000000_canal_anonimo.sql`, depois da `20270118000000`. Sozinha só faz o bloco dizer "aguardando implantação".
+
+## Aplicação das pendentes: ordem, ensaio e o que conferir (26/12/2026)
+
+Ordem: `20270111` → `20270112` → `20270113` → `20270114` → `20270116` → `20270117` → `20270118` → `20270119`
+(a `20270115`, da fonte Fast, está na PR #47 e espera o Fast). Depois de cada uma, rodar **só o `.verify.sql` dela**.
+
+**Ensaiado** em banco descartável com as 89 migrations de produção, o Champions ligado e 200 leituras: as oito entraram,
+as 28 linhas de verificação delas deram `ok`, e a leitura seguinte e as rotinas funcionaram. Os `.verify.sql` antigos que
+esperam "nenhuma fonte ligada" reprovam em qualquer banco com fonte ligada, como o de produção: não são sinal de erro.
+
+**Revisão independente** antes da produção achou cinco defeitos (um deles parava a coleta de todos os sistemas), corrigidos
+nas próprias migrations e cobertos por `135_revisao_antes_da_producao.sql`.
