@@ -53,6 +53,8 @@ declare
   v_id uuid;
   v_n integer := 0;
   v_mudou integer;
+  -- Registro recusado na primeira volta não pode mexer em nada na segunda.
+  v_recusados text[] := '{}';
 begin
   if p_cadastros is null then
     return 0;
@@ -104,6 +106,9 @@ begin
       end loop;
     end if;
 
+    if v.volta = 1 and (v.bloco || ':' || v.indice) = any (v_recusados) then
+      continue;
+    end if;
     if v_motivo is null then
       begin
         if v.volta = 1 then
@@ -231,6 +236,9 @@ begin
         when check_violation or not_null_violation or data_exception then
           v_motivo := 'esquema_invalido';
       end;
+    end if;
+    if v_motivo is not null and v.volta = 0 then
+      v_recusados := v_recusados || (v.bloco || ':' || v.indice);
     end if;
     if v_motivo is not null and (v.volta = 0 or v_motivo = 'chave_nao_casa') then
       -- Só a chave e o nome do campo ficam registrados; nunca o nome da pessoa.

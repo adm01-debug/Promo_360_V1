@@ -6,14 +6,16 @@
 create table medida.caso (
   fonte text not null references ingestao.fonte (codigo) on delete cascade,
   indicador text not null references medida.indicador (codigo),
-  chave text not null check (char_length(chave) between 1 and 120),
+  -- Identificador do sistema de origem: sem espaço nem arroba, para não virar nome ou e-mail.
+  chave text not null check (chave ~ '^[A-Za-z0-9._:-]{1,120}$'),
   quando timestamptz not null,
   dia date not null,
   -- Ainda está acontecendo (pedido parado, cliente esperando): vale em qualquer período corrente.
   aberto boolean not null default false,
   pessoa text,
   cliente text,
-  tipo text check (char_length(tipo) between 1 and 60 and tipo !~ '@' and tipo !~ '[0-9]{8}'),
+  -- Categoria em palavras ligadas por hífen: não cabe CPF, telefone, e-mail, código de doença nem frase.
+  tipo text check (char_length(tipo) <= 60 and tipo ~ '^[a-z]+([_-][a-z]+)*$'),
   valor numeric,
   unidade text check (char_length(unidade) between 1 and 20),
   referencia_abrir text check (referencia_abrir ~ '^https://'),

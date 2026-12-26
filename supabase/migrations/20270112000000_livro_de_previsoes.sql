@@ -18,7 +18,7 @@ comment on column previsao.catalogo.dia_compromisso is 'Em que dia a previsão p
 
 create table previsao.leitura (
   id bigint generated always as identity primary key,
-  codigo text not null references previsao.catalogo (codigo),
+  codigo text not null references previsao.catalogo (codigo) check (codigo ~ '^PRV-[0-9]{2}$'),
   empresa text not null default 'todas',
   horizonte text not null check (horizonte ~ '^[a-z0-9-]{1,20}$'),
   cenario text not null default 'base' check (cenario in ('base', 'pior', 'melhor')),
@@ -41,6 +41,9 @@ create table previsao.leitura (
   recebido_em timestamptz not null default clock_timestamp(),
   execucao_id bigint not null,
   constraint leitura_alvo_depois check (alvo_fim >= data_previsao),
+  -- Data no futuro (ou infinita) ficaria para sempre como "a mais nova", e o livro não se apaga.
+  constraint leitura_data_ate_hoje check (data_previsao <= (gerado_em at time zone 'America/Sao_Paulo')::date + 1),
+  constraint leitura_alvo_com_fim check (alvo_fim < data_previsao + 3660),
   constraint leitura_faixa_inteira check (num_nonnulls(faixa_min, faixa_max) in (0, 2) and (faixa_min is null or faixa_min <= faixa_max)),
   -- Fato não tem faixa; estimativa sem faixa não entra.
   constraint leitura_faixa_do_selo check ((selo = 'baseada-em-fatos') = (faixa_min is null) or valor is null),
@@ -51,7 +54,7 @@ comment on table previsao.leitura is 'A previsão de cada dia, como o Fator X pu
 
 create table previsao.acerto (
   id bigint generated always as identity primary key,
-  codigo text not null references previsao.catalogo (codigo),
+  codigo text not null references previsao.catalogo (codigo) check (codigo ~ '^PRV-[0-9]{2}$'),
   empresa text not null default 'todas',
   horizonte text not null check (horizonte ~ '^[a-z0-9-]{1,20}$'),
   medido_em date not null,
@@ -68,6 +71,7 @@ create table previsao.acerto (
   recebido_em timestamptz not null default clock_timestamp(),
   execucao_id bigint not null,
   constraint acerto_cobertura_inteira check (num_nonnulls(faixa_dentro, faixa_total) in (0, 2) and (faixa_dentro is null or faixa_dentro <= faixa_total)),
+  constraint acerto_medido_ate_hoje check (medido_em <= (gerado_em at time zone 'America/Sao_Paulo')::date + 1),
   constraint acerto_um_por_dia unique (codigo, empresa, horizonte, medido_em)
 );
 comment on table previsao.acerto is 'Quanto cada previsão acertou, medido pelo Fator X. Só entra linha nova.';

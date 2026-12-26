@@ -317,6 +317,9 @@ begin
   select ingestao.json_ou_nulo(r.content) into v_carga from net._http_response r where r.id = v_coleta.pedido_net_id;
   delete from net._http_response r where r.id = v_coleta.pedido_net_id;
 
+  -- Erro que ninguém previu fica nesta leitura: sem isto, ele abortava a rotina e parava a coleta de todos os sistemas.
+  begin
+
   if v_carga is null or jsonb_typeof(v_carga) <> 'object' then
     update ingestao.execucao_coleta e
     set resultado = 'contrato_invalido', itens_aceitos = 0, itens_rejeitados = 0, erro = 'a resposta não é um objeto JSON'
@@ -398,5 +401,13 @@ begin
       itens_aceitos = v_aceitos, itens_rejeitados = v_rejeitados
   where e.id = v_coleta.id;
   return 'ok';
+  exception when others then
+    -- Só o código do erro: a mensagem pode repetir o que veio na resposta.
+    update ingestao.execucao_coleta e
+    set resultado = 'contrato_invalido', itens_aceitos = 0, itens_rejeitados = v_total, erro = 'falha ao processar (' || sqlstate || ')'
+    where e.id = v_coleta.id;
+    insert into ingestao.rejeitado (fonte, execucao_id, motivo, campo) values (v_coleta.fonte, v_coleta.id, 'esquema_invalido', 'falha_interna');
+    return 'contrato_invalido';
+  end;
 end;
 $$;
