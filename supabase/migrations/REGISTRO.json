@@ -678,6 +678,13 @@
       "lote": "F7-3",
       "etapa": "214",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270120000000_caixa_minimo.sql",
+      "md5": "da0e70dde7f38bde47cd323aed10f0b3",
+      "lote": "F8-3",
+      "etapa": "220",
+      "aplicada_em_producao": null
     }
   ]
 }

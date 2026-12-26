@@ -573,3 +573,6 @@ esperam "nenhuma fonte ligada" reprovam em qualquer banco com fonte ligada, como
 
 **Revisão independente** antes da produção achou cinco defeitos (um deles parava a coleta de todos os sistemas), corrigidos
 nas próprias migrations e cobertos por `135_revisao_antes_da_producao.sql`.
+
+`20270120000000_caixa_minimo` (etapa 220) veio depois do pedido das oito: cria só o parâmetro do caixa mínimo, em branco.
+Pode entrar em seguida, com o `.verify.sql` dela; sem ela a tela pede para definir o mínimo e não marca nada.

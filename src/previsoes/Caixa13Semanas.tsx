@@ -1,0 +1,81 @@
+// PRV-10: as 13 semanas, quanto de cada uma é fato e quanto é estimativa, e onde o caixa aperta.
+import { dataHora, formatar } from '../design/formato'
+import { LinkDeTexto } from '../design/LinkDeTexto'
+import { Pilula } from '../design/Pilula'
+import { SeloOrigem } from '../design/SeloOrigem'
+import { Superficie } from '../design/Superficie'
+import { TEXTO_DO_SELO } from '../design/textosDeEstado'
+import { apertos, diaEMes, type LinhaComValor } from './caixa'
+import type { CaixaMinimo } from './useCaixaMinimo'
+import { DEFINA_O_MINIMO, MARCA_ABAIXO, MARCA_APERTADA, MINIMO_NAO_LIDO, MINIMO_SO_NO_TOTAL, ROTA_DA_CONFIANCA, TITULO_DO_CAIXA } from './textos'
+
+const reais = (valor: number | null) => (valor === null ? '—' : formatar(valor, 'moeda'))
+export function Caixa13Semanas({ semanas, minimo, total, semAtualizacaoDesde }: { semanas: LinhaComValor[]; minimo: CaixaMinimo; total: boolean; semAtualizacaoDesde: Date | null }) {
+  const [primeira] = semanas
+  if (!primeira) return null
+  const comparavel = total && typeof minimo === 'number' ? minimo : null
+  const { maisApertada, cruza } = apertos(semanas, comparavel)
+  const aviso = !total ? MINIMO_SO_NO_TOTAL : minimo === 'falha' ? MINIMO_NAO_LIDO : minimo === null ? DEFINA_O_MINIMO : null
+  const linhas: [string, (s: LinhaComValor) => string][] = [
+    ['Saldo previsto', (s) => reais(s.valor)],
+    ['Já é fato', (s) => reais(s.fato)],
+    ['Estimativa', (s) => reais(s.estimado)],
+    ['Faixa', (s) => (s.faixa ? `${reais(s.faixa.minimo)} a ${reais(s.faixa.maximo)}` : '—')],
+  ]
+  return (
+    <Superficie como="article" data-codigo={primeira.codigo} className="col-span-full flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-titulo font-semibold">{TITULO_DO_CAIXA}</h3>
+        <Pilula tom="destaque" icone="previsao">
+          previsão
+        </Pilula>
+      </div>
+      {comparavel !== null && (
+        <p className="text-corpo" data-resumo-do-caixa>
+          {cruza ? `Cruza o mínimo de ${reais(comparavel)} na semana até ${diaEMes(cruza.alvoFim)}.` : `Não cruza o mínimo de ${reais(comparavel)} nas semanas publicadas.`}
+        </p>
+      )}
+      {aviso && <p className="text-legenda text-suave">{aviso}</p>}
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={TITULO_DO_CAIXA}>
+        <table className="w-full border-separate border-spacing-x-3 border-spacing-y-1 text-legenda">
+          <thead>
+            <tr>
+              <th scope="col" className="sr-only">
+                Semana até
+              </th>
+              {semanas.map((s) => (
+                <th key={s.horizonte} scope="col" data-semana={s.horizonte} className="whitespace-nowrap text-right align-top font-semibold">
+                  até {diaEMes(s.alvoFim)}
+                  <span className="mt-1 flex flex-col items-end gap-1">
+                    {s === maisApertada && <Pilula tom="ambar">{MARCA_APERTADA}</Pilula>}
+                    {comparavel !== null && s.valor < comparavel && <Pilula tom="critico">{MARCA_ABAIXO}</Pilula>}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {linhas.map(([rotulo, texto]) => (
+              <tr key={rotulo}>
+                <th scope="row" className="whitespace-nowrap text-left font-normal text-suave">
+                  {rotulo}
+                </th>
+                {semanas.map((s) => (
+                  <td key={s.horizonte} className="numero whitespace-nowrap text-right">
+                    {texto(s)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-legenda text-suave">
+        {primeira.selo && `${TEXTO_DO_SELO[primeira.selo]} · `}
+        {primeira.geradoEm && `prevista em ${dataHora(new Date(primeira.geradoEm))} · `}
+        <LinkDeTexto para={ROTA_DA_CONFIANCA}>posso confiar?</LinkDeTexto>
+      </p>
+      <SeloOrigem fonte="Fator X" atualizadoEm={primeira.geradoEm} referenciaAbrir={primeira.explicacaoRef} limiteEmMinutos={36 * 60} semAtualizacaoDesde={semAtualizacaoDesde} />
+    </Superficie>
+  )
+}

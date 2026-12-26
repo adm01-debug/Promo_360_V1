@@ -10,6 +10,10 @@ import { formatar } from '../design/formato'
 import { formatoDaUnidade } from '../paineis/dadosReais'
 import { faltamMeses, horizonteEmPalavras, MARCA_DA_DIVISAO, NOTA_DAS_PREVISOES, precisaDe, PREVISOES_SOBRE_ORCAMENTO, ROTA_DA_CONFIANCA, TITULO_DAS_PREVISOES } from './textos'
 import { TODAS_AS_EMPRESAS } from '../dados/useRecorte'
+import { Caixa13Semanas } from './Caixa13Semanas'
+import { CenariosCaixa } from './CenariosCaixa'
+import { cenariosDoCaixa, PREVISAO_DO_CAIXA, PREVISAO_DOS_CENARIOS, semanasDoCaixa } from './caixa'
+import { lerCaixaMinimo, useCaixaMinimo } from './useCaixaMinimo'
 
 const ESTADO: Record<PrevisaoLida['situacao'], EstadoDoDado> = {
   pronto: 'ok',
@@ -81,10 +85,12 @@ function CartaoPrevisao({
   )
 }
 
-export function PrevisoesDoPainel({ painel, empresa, ativo, ler = lerPrevisoes }: { painel: number; empresa: string; ativo: boolean; ler?: typeof lerPrevisoes }) {
+export function PrevisoesDoPainel({ painel, empresa, ativo, ler = lerPrevisoes, lerMinimo = lerCaixaMinimo }: { painel: number; empresa: string; ativo: boolean; ler?: typeof lerPrevisoes; lerMinimo?: typeof lerCaixaMinimo }) {
   const navegar = useNavigate()
   const leitura = usePrevisoes(painel, empresa, ativo, ler)
   const { situacao, dados, recarregar } = leitura
+  const temCaixa = (dados ?? []).some((l) => l.codigo === PREVISAO_DO_CAIXA || l.codigo === PREVISAO_DOS_CENARIOS)
+  const minimo = useCaixaMinimo(ativo && temCaixa, lerMinimo)
   // Painel sem previsão, sem acesso ou banco que ainda não tem o livro: a seção não existe.
   if (!ativo || (dados === null ? situacao !== 'erro' : dados.length === 0)) return null
   const porCodigo = new Map<string, [PrevisaoLida, ...PrevisaoLida[]]>()
@@ -101,9 +107,17 @@ export function PrevisoesDoPainel({ painel, empresa, ativo, ler = lerPrevisoes }
         <EstadoVazio tipo="erro" tamanho="cartao" acao={{ aoAcionar: recarregar }} />
       ) : (
         <div className="grid items-start gap-[var(--vao-da-grade)] md:grid-cols-2 xl:grid-cols-3">
-          {[...porCodigo.values()].map((linhas) => (
-            <CartaoPrevisao key={linhas[0].codigo} dividida={empresa !== TODAS_AS_EMPRESAS} linhas={linhas} semAtualizacaoDesde={ultimaBoaDeQuemFalhou(leitura)} aoAbrirConfianca={() => void navegar(ROTA_DA_CONFIANCA)} />
-          ))}
+          {[...porCodigo.values()].map((linhas) => {
+            const [{ codigo }] = linhas
+            const comum = { minimo, total: empresa === TODAS_AS_EMPRESAS, semAtualizacaoDesde: ultimaBoaDeQuemFalhou(leitura) }
+            const semanas = codigo === PREVISAO_DO_CAIXA ? semanasDoCaixa(linhas) : []
+            if (semanas.length > 0) return <Caixa13Semanas key={codigo} {...comum} semanas={semanas} />
+            const cenarios = codigo === PREVISAO_DOS_CENARIOS ? cenariosDoCaixa(linhas) : []
+            if (cenarios.length > 0) return <CenariosCaixa key={codigo} {...comum} cenarios={cenarios} />
+            return (
+              <CartaoPrevisao key={codigo} dividida={empresa !== TODAS_AS_EMPRESAS} linhas={linhas} semAtualizacaoDesde={ultimaBoaDeQuemFalhou(leitura)} aoAbrirConfianca={() => void navegar(ROTA_DA_CONFIANCA)} />
+            )
+          })}
         </div>
       )}
     </section>

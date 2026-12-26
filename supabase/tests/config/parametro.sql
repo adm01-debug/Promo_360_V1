@@ -1,7 +1,7 @@
 -- Etapas 051, 056 e 057: parâmetros, histórico de alteração e as cargas iniciais.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(25);
+select plan(26);
 
 select teste.criar_personagens();
 
@@ -59,7 +59,8 @@ select is((select count(*) from config.parametro where chave like 'ponto.%'), 0:
 select is((select count(*) from config.parametro where valor is null and estado <> 'a_confirmar'), 0::bigint, 'nenhum parâmetro vigente sem valor');
 -- Os parâmetros da ingestão (F3: chaves ingestao.* e edge.*) são contados nos testes de supabase/tests/ingestao/;
 -- os do motor (F4: chaves medida.* e motor.*), nos testes das etapas 085 a 108.
-select is((select count(*) from config.parametro where chave !~ '^(teste|ingestao|edge|medida|motor)\.'), 62::bigint, 'ao todo, 62 parâmetros carregados na F2 (28 + 27 + 4 + 3)');
+select is((select count(*) from config.parametro where chave !~ '^(teste|ingestao|edge|medida|motor|caixa)\.'), 62::bigint, 'ao todo, 62 parâmetros carregados na F2 (28 + 27 + 4 + 3)');
+select is((select valor from config.parametro where chave = 'caixa.minimo'), null::jsonb, '220: o caixa mínimo nasce em branco, para o dono definir');
 select is((select count(*) from config.parametro where chave ~ '^(ingestao|edge)\.'), 6::bigint, 'mais 6 da ingestão (F3 e a releitura completa)');
 select is(
   (select count(*) from config.historico_alteracao where tabela = 'config.parametro' and operacao = 'UPDATE' and registro = 'sistemas.fora_do_ar_min'),
