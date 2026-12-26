@@ -43,6 +43,7 @@ import { PrevisoesDoPainel } from '../previsoes/PrevisoesDoPainel'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
+import { AberturaDoNumero } from './AberturaDoNumero'
 import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo, type ContextoDaLeitura, type NumeroNaTela } from './dadosReais'
 import { AbrirDetalhe } from './AbrirDetalhe'
 import { AvisoDosNumeros } from './AvisoDosNumeros'
@@ -504,6 +505,16 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
                 {aberto.comparacao && <Comparacao {...aberto.comparacao} />}
                 {aberto.deExemplo && <MarcaDeExemplo />}
               </div>
+            )}
+            {aoVivo && temBanco && (
+              <AberturaDoNumero
+                key={detalhe.codigo}
+                painel={ficha.n}
+                codigo={detalhe.codigo}
+                nome={detalhe.nome}
+                unidade={(entradaReal.get(detalhe.codigo) ?? indicadoresReais.get(detalhe.codigo))?.unidade ?? null}
+                recorte={recorte}
+              />
             )}
             {detalhe.definicao && (
               <div className="flex flex-col gap-1">

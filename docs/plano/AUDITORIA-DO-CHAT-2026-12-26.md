@@ -9,7 +9,7 @@ Complementa `PROGRESSO.md` (as 250 etapas) e `MATRIZ-FONTES.md` (de onde vem cad
 | # | Pedido do dono | O que falta | Evidência |
 |---|---|---|---|
 | L1 | Tudo por colaborador e departamento; três empresas juntas e separadas (Q31, Q54) | **Construído em 26/12, depois da auditoria** (`20270114000000`, falta aplicar e o DP e o Finance mandarem). Antes: nenhuma função gravava pessoas, setores, cargos, escalas, feriados e empresas | `grep "insert into nucleo\."` só acha `nucleo.unidade`; produção: 0 pessoas, 0 setores, 0 empresas |
-| L2 | Ticket médio por vendedor, cliente e ramo; margem por vendedor, produto, pedido e cliente; lista do maior ao menor (23/12 11:44, Q41) | A tela filtra um de cada vez. Não há a lista com todos lado a lado, ordenada | nenhuma função de `api` devolve um número aberto por dimensão |
+| L2 | Ticket médio por vendedor, cliente e ramo; margem por vendedor, produto, pedido e cliente; lista do maior ao menor (23/12 11:44, Q41) | **Construído em 26/12** (`20270116000000`, falta aplicar e os sistemas mandarem o detalhe). Antes: a tela filtrava um de cada vez | nenhuma função de `api` devolve um número aberto por dimensão |
 | L3 | Ligações: para quem e quanto tempo; quem faltou, quem está de atestado, quem atrasou (23/12 11:44 a 11:48) | O contrato só leva número. Não há lista de nomes, ligações ou casos, nem tela para ela | `supabase/contratos/indicadores-360.v1.schema.json`, `$defs.item` |
 | L4 | Resumos de mensagens, ligações e e-mails (Q35) | Sem tabela, porta nem tela | etapas 134 e 225 `a fazer`; `medida.resumo_ia` não existe |
 | L5 | Avisos por WhatsApp **e e-mail** (Q9, Q15) | O envio por e-mail não existe: volta "sem canal" | `supabase/functions/enviar-aviso/handler.ts:6-8` |
@@ -18,7 +18,7 @@ Complementa `PROGRESSO.md` (as 250 etapas) e `MATRIZ-FONTES.md` (de onde vem cad
 | L8 | Componentes próprios de cada painel (jornada do pedido na Visão geral, barra do mês, matrizes) | Os 13 painéis usam um molde único | etapas 142 a 203 `em curso` |
 | L9 | Indícios do cruzamento Visão × Sentinela × tarefas (Q42) e canal anônimo (Q62) | Não iniciados | etapas 211 e 214 |
 | L10 | Vigia de fora e monitor de erros da tela | Projeto criado no Sentry em 26/12, sem código | etapa 247 |
-| L11 | Gráficos no padrão da referência (Q91) | Só são desenhados com os dados de exemplo. O banco guarda a série diária, mas nenhuma função de `api` a entrega e a tela real não a pede | `MoldeDePainel.tsx`, `desenhosDoNumero`; nenhuma ocorrência de `serie_diaria` em `src/` |
+| L11 | Gráficos no padrão da referência (Q91) | **Construído em 26/12** (mesma migration): o detalhe de cada número desenha o histórico real. Falta no cartão da capa | `MoldeDePainel.tsx`, `desenhosDoNumero`; nenhuma ocorrência de `serie_diaria` em `src/` |
 | L12 | Botão "delegar", que abre o quadro de tarefas do sistema dono (Q57) | Não existe na tela | nenhuma ocorrência de "delegar" em `src/` |
 | L13 | Abrir a tela da fila de cada sistema (Q68) | Sem o campo `url_fila` e sem o botão | etapa 139 |
 | L14 | Marca "estimativa pelo histórico do cliente" ao dividir a previsão por empresa (Q65, Q90) | Não existe na tela | etapa 219 |
