@@ -576,3 +576,7 @@ nas próprias migrations e cobertos por `135_revisao_antes_da_producao.sql`.
 
 `20270120000000_caixa_minimo` (etapa 220) veio depois do pedido das oito: cria só o parâmetro do caixa mínimo, em branco.
 Pode entrar em seguida, com o `.verify.sql` dela; sem ela a tela pede para definir o mínimo e não marca nada.
+
+**Ensaio refeito com as nove (26/12, tarde):** banco descartável com as 89 migrations de produção, fonte ligada e 200
+leituras; as nove entraram, as 29 linhas dos `.verify.sql` delas deram `ok`, e a leitura seguinte e as rotinas funcionaram.
+Produção lida no mesmo dia: última migration `fonte_champions`, sem leitura com erro em 24 horas.
