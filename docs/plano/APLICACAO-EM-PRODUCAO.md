@@ -549,3 +549,7 @@ Só três funções de leitura. As 3 conferências deram ok e, sem login, as dua
 ## Histórico e lista do maior ao menor (etapas 143 a 203) · **ainda não aplicado, espera o dono**
 
 `20270116000000_abertura_do_numero.sql`, depois da `20270113000000`. Só funções de leitura. Sem ela, o detalhe do número continua como hoje.
+
+## Listas de casos, um por um · **ainda não aplicado, espera o dono**
+
+`20270117000000_casos_do_numero.sql`, depois da `20270116000000`. Sozinha não muda nada na tela: nenhum sistema manda casos ainda.

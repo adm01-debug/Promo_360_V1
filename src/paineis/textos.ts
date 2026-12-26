@@ -78,6 +78,9 @@ export const LEITURA_DA_SERIE: Readonly<Record<string, string>> = {
   semana: 'Cada ponto é o acumulado da semana até o dia.',
   mes: 'Cada ponto é o acumulado do mês até o dia.',
 }
+export const TITULO_DOS_CASOS = 'Um por um'
+export const SEGUE_ABERTO = 'segue aberto'
+export const contagemDosCasos = (mostrados: number, total: number) => (total > mostrados ? `Os ${mostrados} mais recentes de ${total}` : total === 1 ? '1 caso' : `${total} casos`)
 export const TITULO_DA_LISTA = 'Do maior ao menor'
 export const contagemDaLista = (mostradas: number, total: number) => (total > mostradas ? `As ${mostradas} maiores de ${total}` : total === 1 ? '1 linha' : `${total} linhas`)
 export const TITULO_DOS_OKRS = 'Objetivos do trimestre (OKRs)'

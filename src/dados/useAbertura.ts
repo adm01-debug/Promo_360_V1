@@ -29,6 +29,7 @@ export interface LinhaDaAbertura {
 }
 
 export const MAXIMO_DA_ABERTURA = 50
+export const MAXIMO_DE_CASOS = 100
 export const DIAS_DA_SERIE = 90
 
 /** `null`: o banco ainda não tem a função (migration por aplicar) ou não há ambiente. */
@@ -67,6 +68,41 @@ export async function lerAbertura(painel: number, codigo: string, dimensao: stri
     fonte: l.fonte,
     geradoEm: l.gerado_em,
     referenciaAbrir: (l.referencia_abrir as string | null) ?? null,
+    total: l.total,
+  }))
+}
+
+export interface CasoLido {
+  quando: string
+  aberto: boolean
+  pessoa: string | null
+  cliente: string | null
+  tipo: string | null
+  valor: number | null
+  unidade: string | null
+  referenciaAbrir: string | null
+  fonte: string
+  geradoEm: string
+  total: number
+}
+
+/** Os casos por trás do número. `null`: o banco ainda não tem a função. */
+export async function lerCasos(painel: number, codigo: string, recorte: Record<string, string>, periodo: string): Promise<CasoLido[] | null> {
+  if (!supabase) return null
+  const { data, error } = await supabase.rpc('casos', { p_painel: painel, p_codigo: codigo, p_recorte: recorte, p_periodo: { periodo }, p_limite: MAXIMO_DE_CASOS })
+  if (error?.code === AUSENTE_NO_BANCO) return null
+  if (error) throw falhaDoBanco('casos do número', error.code)
+  return data.map((l) => ({
+    quando: l.quando,
+    aberto: l.aberto,
+    pessoa: (l.pessoa as string | null) ?? null,
+    cliente: (l.cliente as string | null) ?? null,
+    tipo: (l.tipo as string | null) ?? null,
+    valor: (l.valor as number | null) ?? null,
+    unidade: (l.unidade as string | null) ?? null,
+    referenciaAbrir: (l.referencia_abrir as string | null) ?? null,
+    fonte: l.fonte,
+    geradoEm: l.gerado_em,
     total: l.total,
   }))
 }

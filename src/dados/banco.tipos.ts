@@ -184,6 +184,11 @@ export type Database = {
               "atualizado_em": string,"desde": string,"fonte": string,"gravidade": string,"id": number,"mais": number,"painel": number,"posicao": number,"quantidade": number,"referencia_abrir": string,"titulo": string,"visto_em": string
             }[]
                            },
+"casos":
+{ Args: { "p_codigo": string,"p_limite"?: number,"p_painel": number,"p_periodo"?: Json,"p_recorte"?: Json }; Returns: {
+              "aberto": boolean,"cliente": string,"fonte": string,"gerado_em": string,"pessoa": string,"quando": string,"referencia_abrir": string,"tipo": string,"total": number,"unidade": string,"valor": number
+            }[]
+                           },
 "comparar_pessoas":
 { Args: { "p_painel": number,"p_periodo"?: Json,"p_pessoas": (string)[],"p_recorte"?: Json }; Returns: {
               "codigo": string,"estado": string,"fonte": string,"gerado_em": string,"grupo": string,"grupo_tamanho": number,"media_grupo": number,"melhor_grupo": number,"n_amostra": number,"nome": string,"periodo_inicio": string,"pessoa": string,"pessoa_nome": string,"posicao": number,"sentido": string,"unidade": string,"valor": number
