@@ -402,7 +402,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         </div>
 
         {ficha.n === 1 && (
-          <CapaDaVisaoGeral ficha={ficha} areas={outrasAreas} estado={estado} numeros={indicadoresReais} leitura={leituraDoDetalhe} mesCorrente={recorte.periodo === 'este-mes'} />
+          <CapaDaVisaoGeral ficha={ficha} areas={outrasAreas} estado={estado} numeros={indicadoresReais} leitura={leituraDoDetalhe} mesCorrente={recorte.periodo === 'este-mes'} recorte={recorte} />
         )}
 
         {/* Linha do meio: o primeiro bloco é "precisa da sua atenção" na Visão geral e os alertas do painel nos demais. */}
