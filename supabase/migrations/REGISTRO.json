@@ -650,6 +650,13 @@
       "lote": "F5-3",
       "etapa": "115",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270116000000_abertura_do_numero.sql",
+      "md5": "b8400abcd60cf6bea6faa841b13d537f",
+      "lote": "F6-1",
+      "etapa": "143",
+      "aplicada_em_producao": null
     }
   ]
 }

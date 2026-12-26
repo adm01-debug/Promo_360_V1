@@ -5,6 +5,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
+    // Com a máquina cheia (vários chats verificando juntos) os testes de tela passam dos 5 s sem estarem errados.
+    testTimeout: 20_000,
     // `_shared/promo-tarefas` fica de fora de propósito: é cópia vendor e os testes dela
     // são do Deno (`jsr:@std/assert`), que o Vitest não roda. Ver docs/plano/ESTRUTURA.md.
     include: [

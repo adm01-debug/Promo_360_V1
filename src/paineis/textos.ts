@@ -70,6 +70,16 @@ export const SEM_NOMES_PARA_O_DIA = 'Ainda não há nomes para escolher: o Depar
 export const termoPendente = (nomes: readonly string[]) => `Termo de ciência pendente: ${nomes.join(', ')}. Sem o termo assinado, o painel não mostra a pessoa.`
 export const SEM_TRECHOS = 'nenhuma fonte entregou trechos desse dia'
 
+export const TITULO_DO_HISTORICO = (dias: number) => `Histórico (até ${dias} dias)`
+/** Como ler cada ponto, conforme o tipo que a fonte manda. */
+export const LEITURA_DA_SERIE: Readonly<Record<string, string>> = {
+  agora: 'Um valor por dia.',
+  dia: 'Um valor por dia.',
+  semana: 'Cada ponto é o acumulado da semana até o dia.',
+  mes: 'Cada ponto é o acumulado do mês até o dia.',
+}
+export const TITULO_DA_LISTA = 'Do maior ao menor'
+export const contagemDaLista = (mostradas: number, total: number) => (total > mostradas ? `As ${mostradas} maiores de ${total}` : total === 1 ? '1 linha' : `${total} linhas`)
 export const TITULO_DOS_OKRS = 'Objetivos do trimestre (OKRs)'
 export const NOTA_DOS_OKRS = '“Meta a definir” é meta ainda em branco: sem meta, não há percentual atingido.'
 export const SEM_OKR = 'Nenhum objetivo previsto na ficha.'
