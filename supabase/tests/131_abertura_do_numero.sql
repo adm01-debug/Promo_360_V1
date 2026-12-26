@@ -1,7 +1,7 @@
 -- Etapa 143: ao abrir um número, a série no tempo e a lista do maior ao menor, sem misturar recortes nem furar o sigilo.
 begin;
 set local search_path = extensions, pg_catalog;
-select plan(26);
+select plan(25);
 select teste.criar_personagens();
 delete from medida.serie_diaria; delete from medida.valor_atual;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)

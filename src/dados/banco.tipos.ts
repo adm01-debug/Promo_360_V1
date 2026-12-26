@@ -41,7 +41,12 @@ export type Database = {
                 }
           }
           Functions: {
-            "admin_definir_destinatario":
+            "abertura":
+{ Args: { "p_codigo": string,"p_dimensao": string,"p_limite"?: number,"p_painel": number,"p_periodo"?: Json,"p_recorte"?: Json }; Returns: {
+              "chave": string,"fonte": string,"gerado_em": string,"n_amostra": number,"referencia_abrir": string,"rotulo": string,"sentido": string,"total": number,"unidade": string,"valor": number
+            }[]
+                           },
+"admin_definir_destinatario":
 { Args: { "p_destinatario": Json,"p_motivo": string }; Returns: string
                            },
 "admin_definir_excecao_pessoa":
@@ -195,6 +200,11 @@ export type Database = {
               "dimensao": string,"dono": string,"nome": string,"opcoes": number
             }[]
                            },
+"dimensoes_do_numero":
+{ Args: { "p_codigo": string,"p_painel": number }; Returns: {
+              "dimensao": string,"nome": string
+            }[]
+                           },
 "entrada":
 { Args: { "p_painel": number,"p_periodo"?: Json,"p_recorte"?: Json }; Returns: {
               "codigo": string,"comparacao": Json,"estado": string,"familia": string,"fonte": string,"fonte_estado": string,"gerado_em": string,"meta": Json,"n_amostra": number,"na_entrada": boolean,"nome": string,"periodo_fim": string,"periodo_inicio": string,"periodo_tipo": string,"referencia_abrir": string,"sentido": string,"unidade": string,"valido_ate": string,"valor": number
@@ -267,6 +277,11 @@ export type Database = {
 "semaforo":
 { Args: Record<PropertyKey, never>; Returns: {
               "atualizado_em": string,"cor": string,"desde": string,"empresa": string,"fonte": string,"meta": number,"motivo": string,"numero_chave": string,"painel": number,"valor": number
+            }[]
+                           },
+"serie":
+{ Args: { "p_codigo": string,"p_dias"?: number,"p_painel": number,"p_recorte"?: Json }; Returns: {
+              "dia": string,"n_amostra": number,"periodo_tipo": string,"unidade": string,"valor": number
             }[]
                            },
 "situacao_do_motor":

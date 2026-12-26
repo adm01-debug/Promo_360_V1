@@ -545,3 +545,7 @@ Só três funções de leitura. As 3 conferências deram ok e, sem login, as dua
 ## Cadastros do DP e do Finance (etapas 115 e 121) · **ainda não aplicado, espera o dono**
 
 `20270114000000_cadastros_do_dono.sql`, depois da `20270113000000` (usa a tabela do termo). Sozinha não muda nada na tela: nenhum sistema manda o bloco ainda.
+
+## Histórico e lista do maior ao menor (etapas 143 a 203) · **ainda não aplicado, espera o dono**
+
+`20270116000000_abertura_do_numero.sql`, depois da `20270113000000`. Só funções de leitura. Sem ela, o detalhe do número continua como hoje.
