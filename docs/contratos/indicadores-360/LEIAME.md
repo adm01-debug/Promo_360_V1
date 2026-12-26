@@ -1,4 +1,4 @@
-# Contrato `indicadores-360` — versão 1.6
+# Contrato `indicadores-360` — versão 1.7
 
 O que cada sistema dono entrega na porta somente-leitura `indicadores-360` e como o Promo 360 a lê.
 Decisão do dono: Q70 (23/12/2026). Formato: seção 3.4 da espinha (`docs/plano/PLANO.md`).
@@ -28,6 +28,7 @@ Resposta (`200`, JSON):
 | `cadastros` | não | Só o DP (pessoas, setores, cargos, escalas, feriados, termo…) e o Finance (empresas): `docs/contratos/cadastros.md`, desde a versão 1.4 |
 | `casos` | não | A lista por trás de um número: `docs/contratos/casos.md`, desde a versão 1.5 |
 | `enderecos` | não | `{ "fila": "https://…", "tarefas": "https://…" }`: a tela da fila de integração e o quadro de tarefas do dono, desde a versão 1.6. Endereço que deixa de vir sai |
+| `avisos_anonimos` | não | Só o DP: `docs/contratos/canal-anonimo.md`, desde a versão 1.7 |
 
 Cada item:
 

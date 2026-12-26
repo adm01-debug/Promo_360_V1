@@ -557,3 +557,7 @@ Só três funções de leitura. As 3 conferências deram ok e, sem login, as dua
 ## Botões "Delegar" e "Abrir a fila" (etapa 139) · **ainda não aplicado, espera o dono**
 
 `20270118000000_enderecos_das_fontes.sql`, depois da `20270117000000`. Sozinha não muda nada na tela: nenhum sistema manda endereço ainda.
+
+## Canal de aviso anônimo (etapa 214) · **ainda não aplicado, espera o dono**
+
+`20270119000000_canal_anonimo.sql`, depois da `20270118000000`. Sozinha só faz o bloco dizer "aguardando implantação".

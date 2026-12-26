@@ -92,3 +92,11 @@ export const PERCENTUAL_SO_DO_TOTAL = 'percentual só no total da empresa, neste
 export const METAS_NAO_LIDAS = 'Não foi possível ler as metas agora. Os objetivos abaixo estão completos.'
 export const atingidoDaMeta = (valor: string, parte: string, dentro: boolean) =>
   `${valor} · ${parte} da meta · ${dentro ? 'dentro' : 'fora'} da meta`
+
+export const TITULO_DO_CANAL = 'Canal de aviso anônimo'
+export const NOTA_DO_CANAL = 'O painel mostra quantos avisos chegaram e como terminaram, e nunca mostra quem avisou.'
+export const CANAL_SEM_DADO = 'Vem do Departamento Pessoal, dono do canal.'
+export const DESFECHOS: Readonly<Record<string, string>> = { em_apuracao: 'em apuração', procedente: 'procedentes', improcedente: 'improcedentes', sem_apuracao: 'sem apuração' }
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+/** `2027-02-01` → `fevereiro de 2027`. */
+export const mesPorExtenso = (dia: string) => `${MESES[Number(dia.slice(5, 7)) - 1] ?? dia} de ${dia.slice(0, 4)}`

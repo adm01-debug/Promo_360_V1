@@ -45,6 +45,7 @@ import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPa
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
 import { AberturaDoNumero } from './AberturaDoNumero'
+import { CanalAnonimo } from './CanalAnonimo'
 import { alertasAtivos, descricaoDoRecorte, estadoSemNumero, itensDeAtencao, numeroNaTela, porCodigo, type ContextoDaLeitura, type NumeroNaTela } from './dadosReais'
 import { AbrirDetalhe } from './AbrirDetalhe'
 import { AvisoDosNumeros } from './AvisoDosNumeros'
@@ -461,6 +462,8 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
         </Secao>
 
         <PessoasDoPainel painel={ficha.n} recorte={recorte} ativo={aoVivo} />
+
+        <CanalAnonimo painel={ficha.n} ativo={aoVivo && temBanco} />
 
         <Secao id={`alertas-${ficha.n}`} titulo={TITULO_DOS_ALERTAS} nota={NOTA_DOS_ALERTAS} icone="sino">
           {grupos.length === 0 && (

@@ -16,7 +16,7 @@ Complementa `PROGRESSO.md` (as 250 etapas) e `MATRIZ-FONTES.md` (de onde vem cad
 | L6 | Falhas do n8n no painel (pedido trazido pelo chat do n8n em 25/12) | Fonte e tipo de aviso não cadastrados | `PERGUNTAS-PENDENTES.md`, D10 |
 | L7 | 274 alertas | 56 vigiam um número; 25 pedem mudança no motor; 6 o próprio painel calcula | `NUMEROS-POR-SISTEMA.md` |
 | L8 | Componentes próprios de cada painel (jornada do pedido na Visão geral, barra do mês, matrizes) | Os 13 painéis usam um molde único | etapas 142 a 203 `em curso` |
-| L9 | Indícios do cruzamento Visão × Sentinela × tarefas (Q42) e canal anônimo (Q62) | Não iniciados | etapas 211 e 214 |
+| L9 | Indícios do cruzamento Visão × Sentinela × tarefas (Q42) e canal anônimo (Q62) | Canal anônimo **construído em 26/12** (`20270119000000`, falta aplicar e o DP criar o canal). Os indícios do cruzamento seguem não iniciados | etapas 211 e 214 |
 | L10 | Vigia de fora e monitor de erros da tela | Projeto criado no Sentry em 26/12, sem código | etapa 247 |
 | L11 | Gráficos no padrão da referência (Q91) | **Construído em 26/12** (mesma migration): o detalhe de cada número desenha o histórico real. Falta no cartão da capa | `MoldeDePainel.tsx`, `desenhosDoNumero`; nenhuma ocorrência de `serie_diaria` em `src/` |
 | L12 | Botão "delegar", que abre o quadro de tarefas do sistema dono (Q57) | **Construído em 26/12**: "Delegar" abre o quadro que o sistema dono mandar (`20270118000000`, falta aplicar) | nenhuma ocorrência de "delegar" em `src/` |
