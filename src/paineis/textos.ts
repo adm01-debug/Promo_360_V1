@@ -104,3 +104,5 @@ export const SO_O_MES_CORRENTE = 'Este desenho é do mês corrente; escolha “E
 export const ETAPAS_COM_OUTRO_NOME = 'Etapas informadas com outro nome:'
 export const FATURADO_ACUMULADO = 'Faturado acumulado no mês, dia a dia'
 export const HISTORICO_NAO_LIDO = 'Não deu para ler o histórico do faturado.'
+export const TITULO_DO_RELOGIO = 'O relógio do orçamento'
+export const NOTA_DO_RELOGIO = 'Quanto tempo cada trecho leva, como o Champions informa. Os trechos não são somados.'
