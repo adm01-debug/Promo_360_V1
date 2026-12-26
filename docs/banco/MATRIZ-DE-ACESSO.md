@@ -44,7 +44,7 @@ Referências da empresa (pessoas, setores, postos, escalas, feriados) e a régua
 | `nucleo.termo_ciencia_ref` | `select 1 from nucleo.termo_ciencia_ref` (linhas) | negado | vazio | vazio | vazio | vazio | responde | responde | vazio |
 | `nucleo.unidade` | `select 1 from nucleo.unidade` (linhas) | negado | vazio | responde | responde | responde | responde | responde | vazio |
 | `nucleo.campos_do_cadastro(text)` | `select nucleo.campos_do_cadastro('pessoas')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
-| `nucleo.guardar_cadastros(text,bigint,jsonb,timestamptz)` | `select nucleo.guardar_cadastros('dp', 1, '{}', now())` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
+| `nucleo.guardar_cadastros(text,bigint,jsonb,timestamp with time zone)` | `select nucleo.guardar_cadastros('dp', 1, '{}', now())` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `nucleo.id_da_chave(text,text)` | `select nucleo.id_da_chave('setor', 'x')` (autoriza) | negado | negado | negado | negado | negado | negado | negado | negado |
 | `nucleo.dias_uteis_entre(date,date,uuid)` | `select nucleo.dias_uteis_entre(date '2027-01-04', date '2027-01-08', null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
 | `nucleo.eh_dia_util(date,uuid)` | `select nucleo.eh_dia_util(date '2027-01-04', null)` (exec) | negado | responde | responde | responde | responde | responde | responde | responde |
