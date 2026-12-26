@@ -41,7 +41,7 @@ verificar_tudo() {
       echo "$saida" >&2
       falhar "verificação $(basename "$irmao") parou com erro de SQL"
     }
-    if echo "$saida" | grep -vE '^ok(:|$)' | grep -q .; then
+    if grep -qvE '^ok(:|$)' <<<"$saida"; then
       echo "$saida" | grep -vE '^ok(:|$)' >&2
       falhar "verificação $(basename "$irmao") reprovou"
     fi
