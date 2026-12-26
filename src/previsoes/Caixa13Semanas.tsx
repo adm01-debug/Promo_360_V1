@@ -10,20 +10,22 @@ import type { CaixaMinimo } from './useCaixaMinimo'
 import { DEFINA_O_MINIMO, MARCA_ABAIXO, MARCA_APERTADA, MINIMO_NAO_LIDO, MINIMO_SO_NO_TOTAL, ROTA_DA_CONFIANCA, TITULO_DO_CAIXA } from './textos'
 
 const reais = (valor: number | null) => (valor === null ? '—' : formatar(valor, 'moeda'))
+/** Na tabela, curto para caberem mais semanas; o valor inteiro fica no `title` da célula. */
+const curto = (valor: number | null) => (valor === null ? '—' : formatar(valor, 'moeda-curta'))
 export function Caixa13Semanas({ semanas, minimo, total, semAtualizacaoDesde }: { semanas: LinhaComValor[]; minimo: CaixaMinimo; total: boolean; semAtualizacaoDesde: Date | null }) {
   const [primeira] = semanas
   if (!primeira) return null
   const comparavel = total && typeof minimo === 'number' ? minimo : null
   const { maisApertada, cruza } = apertos(semanas, comparavel)
   const aviso = !total ? MINIMO_SO_NO_TOTAL : minimo === 'falha' ? MINIMO_NAO_LIDO : minimo === null ? DEFINA_O_MINIMO : null
-  const linhas: [string, (s: LinhaComValor) => string][] = [
-    ['Saldo previsto', (s) => reais(s.valor)],
-    ['Já é fato', (s) => reais(s.fato)],
-    ['Estimativa', (s) => reais(s.estimado)],
-    ['Faixa', (s) => (s.faixa ? `${reais(s.faixa.minimo)} a ${reais(s.faixa.maximo)}` : '—')],
+  const linhas: [string, (s: LinhaComValor, escrever: (v: number | null) => string) => string][] = [
+    ['Saldo previsto', (s, e) => e(s.valor)],
+    ['Já é fato', (s, e) => e(s.fato)],
+    ['Estimativa', (s, e) => e(s.estimado)],
+    ['Faixa', (s, e) => (s.faixa ? `${e(s.faixa.minimo)} a\n${e(s.faixa.maximo)}` : '—')],
   ]
   return (
-    <Superficie como="article" data-codigo={primeira.codigo} className="col-span-full flex flex-col gap-3">
+    <Superficie como="article" data-codigo={primeira.codigo} className="col-span-full flex min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-titulo font-semibold">{TITULO_DO_CAIXA}</h3>
         <Pilula tom="destaque" icone="previsao">
@@ -61,8 +63,8 @@ export function Caixa13Semanas({ semanas, minimo, total, semAtualizacaoDesde }: 
                   {rotulo}
                 </th>
                 {semanas.map((s) => (
-                  <td key={s.horizonte} className="numero whitespace-nowrap text-right">
-                    {texto(s)}
+                  <td key={s.horizonte} className="numero whitespace-pre text-right align-top" title={texto(s, reais)}>
+                    {texto(s, curto)}
                   </td>
                 ))}
               </tr>
