@@ -37,7 +37,8 @@ A função `resumo-diario` está escrita e responde 404: não foi publicada.
 - **Os outros 15 sistemas** não têm a porta na `main`: DP, Finance, Supply, Estoki, Loggi, Lalamove, Design, Gifts, Singu,
   Zapp, Hello, Fuxico, Fator X, Sentinela e Visão.
 - **Zapp:** cadastro do "promo_360" para enviar WhatsApp aceito, à espera do ok do dono no chat do Zapp.
-- **Cópia de segurança:** a rotina semanal rodou em 25/12 sem o Promo 360, porque a PR #6 do `backup-supabase` está aberta desde 23/12.
+- **Cópia de segurança:** a rotina semanal de 25/12 19:00 não copiou nenhum sistema ("Nenhum token em tokens.txt"). Além disso, o
+  Promo 360 ainda não está na lista dela: a PR #6 do `backup-supabase` está aberta desde 23/12.
 
 ## 4. Depende do dono
 
