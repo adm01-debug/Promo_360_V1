@@ -102,3 +102,5 @@ const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julh
 export const mesPorExtenso = (dia: string) => `${MESES[Number(dia.slice(5, 7)) - 1] ?? dia} de ${dia.slice(0, 4)}`
 export const SO_O_MES_CORRENTE = 'Este desenho é do mês corrente; escolha “Este mês” para ver os números.'
 export const ETAPAS_COM_OUTRO_NOME = 'Etapas informadas com outro nome:'
+export const FATURADO_ACUMULADO = 'Faturado acumulado no mês, dia a dia'
+export const HISTORICO_NAO_LIDO = 'Não deu para ler o histórico do faturado.'
