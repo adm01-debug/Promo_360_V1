@@ -49,10 +49,11 @@ while IFS= read -r arquivo; do
         falhar "teste ${rotulo} parou com erro de SQL"
       }
       echo "$saida"
-      if echo "$saida" | grep -qE '^(not ok|# Looks like)'; then
+      # Nunca `echo | grep -q`: com pipefail, o grep fecha o cano no primeiro achado, o echo morre e o achado vira "não achou".
+      if grep -qE '^(not ok|# Looks like)' <<<"$saida"; then
         falhar "teste ${rotulo} tem item reprovado"
       fi
-      echo "$saida" | grep -qE '^1\.\.[0-9]+' || falhar "teste ${rotulo} não rodou pgTAP (sem plano)"
+      grep -qE '^1\.\.[0-9]+' <<<"$saida" || falhar "teste ${rotulo} não rodou pgTAP (sem plano)"
       itens=$((itens + $(echo "$saida" | grep -cE '^ok ' || true)))
       ;;
   esac
