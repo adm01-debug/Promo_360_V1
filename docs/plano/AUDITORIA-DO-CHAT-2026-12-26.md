@@ -8,7 +8,7 @@ Complementa `PROGRESSO.md` (as 250 etapas) e `MATRIZ-FONTES.md` (de onde vem cad
 
 | # | Pedido do dono | O que falta | Evidência |
 |---|---|---|---|
-| L1 | Tudo por colaborador e departamento; três empresas juntas e separadas (Q31, Q54) | Nenhuma função grava pessoas, setores, cargos, escalas, feriados e empresas, e o contrato não tem bloco para isso. Mesmo que o DP e o Finance mandassem hoje, o painel não guardaria | `grep "insert into nucleo\."` só acha `nucleo.unidade`; produção: 0 pessoas, 0 setores, 0 empresas |
+| L1 | Tudo por colaborador e departamento; três empresas juntas e separadas (Q31, Q54) | **Construído em 26/12, depois da auditoria** (`20270114000000`, falta aplicar e o DP e o Finance mandarem). Antes: nenhuma função gravava pessoas, setores, cargos, escalas, feriados e empresas | `grep "insert into nucleo\."` só acha `nucleo.unidade`; produção: 0 pessoas, 0 setores, 0 empresas |
 | L2 | Ticket médio por vendedor, cliente e ramo; margem por vendedor, produto, pedido e cliente; lista do maior ao menor (23/12 11:44, Q41) | A tela filtra um de cada vez. Não há a lista com todos lado a lado, ordenada | nenhuma função de `api` devolve um número aberto por dimensão |
 | L3 | Ligações: para quem e quanto tempo; quem faltou, quem está de atestado, quem atrasou (23/12 11:44 a 11:48) | O contrato só leva número. Não há lista de nomes, ligações ou casos, nem tela para ela | `supabase/contratos/indicadores-360.v1.schema.json`, `$defs.item` |
 | L4 | Resumos de mensagens, ligações e e-mails (Q35) | Sem tabela, porta nem tela | etapas 134 e 225 `a fazer`; `medida.resumo_ia` não existe |

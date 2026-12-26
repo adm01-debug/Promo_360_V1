@@ -1,4 +1,4 @@
-# Contrato `indicadores-360` — versão 1.3
+# Contrato `indicadores-360` — versão 1.4
 
 O que cada sistema dono entrega na porta somente-leitura `indicadores-360` e como o Promo 360 a lê.
 Decisão do dono: Q70 (23/12/2026). Formato: seção 3.4 da espinha (`docs/plano/PLANO.md`).
@@ -25,6 +25,7 @@ Resposta (`200`, JSON):
 | `itens` | sim | Lista; pode vir vazia (fonte viva, sem movimento) |
 | `dimensoes` | não | Rótulos das opções de filtro (ver "Filtros") |
 | `previsoes`, `acertos` | não | Só o Fator X: o livro de previsões (`docs/contratos/livro-de-previsoes.md`), desde a versão 1.3 |
+| `cadastros` | não | Só o DP (pessoas, setores, cargos, escalas, feriados, termo…) e o Finance (empresas): `docs/contratos/cadastros.md`, desde a versão 1.4 |
 
 Cada item:
 

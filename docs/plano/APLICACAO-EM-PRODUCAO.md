@@ -541,3 +541,7 @@ Só três funções de leitura. As 3 conferências deram ok e, sem login, as dua
 ## Termo de ciência por pessoa (etapa 237) · **ainda não aplicado, espera o dono**
 
 `20270113000000_termo_por_pessoa.sql`. Aplicar antes de ligar qualquer chave jurídica: hoje a chave ligada mostraria também quem não assinou. As oito chaves estão desligadas.
+
+## Cadastros do DP e do Finance (etapas 115 e 121) · **ainda não aplicado, espera o dono**
+
+`20270114000000_cadastros_do_dono.sql`, depois da `20270113000000` (usa a tabela do termo). Sozinha não muda nada na tela: nenhum sistema manda o bloco ainda.
