@@ -6,12 +6,12 @@ Vai na mesma porta `indicadores-360`, em uma lista opcional no topo da resposta.
 | Campo | Obrigatório | Regra |
 |---|---|---|
 | `codigo` | sim | Número do catálogo que este caso ajuda a contar (`Pnn.Fx.Iyy` ou `Pnn.E.yy`). Se o número tem dono no catálogo, só o dono manda |
-| `chave` | sim | Identificador do caso no sistema de origem (até 120). Mandar de novo com a mesma chave atualiza, não duplica |
+| `chave` | sim | Identificador do caso no sistema de origem (até 120: letras, números, `.`, `_`, `:`, `-`). Mandar de novo com a mesma chave atualiza, não duplica |
 | `quando` | sim | Dia (`AAAA-MM-DD`) ou instante **com fuso** |
 | `aberto` | não | `true` enquanto ainda está acontecendo: aparece em qualquer período corrente |
 | `pessoa` | não | `dp_colaborador_id`. O nome vem do cadastro do painel |
 | `cliente` | não | `singu_empresa_id`; o nome vai em `dimensoes` |
-| `tipo` | não | Categoria curta, até 60 caracteres (`atestado`, `atraso`, `ligacao-recebida`) |
+| `tipo` | não | Categoria em minúsculas, sem acento nem número, palavras ligadas por `-` ou `_`, até 60 (`atestado`, `atraso`, `ligacao-recebida`) |
 | `valor`, `unidade` | não | Duração, dias, reais: o tamanho do caso |
 | `referencia_abrir` | não | Endereço `https` do caso no sistema de origem |
 | `removido` | não | `true` retira o caso. Sumir da lista não retira |

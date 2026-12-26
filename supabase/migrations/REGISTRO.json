@@ -632,7 +632,7 @@
     },
     {
       "nome": "20270112000000_livro_de_previsoes.sql",
-      "md5": "0f9bb8122278351985a61aed69c4f9bf",
+      "md5": "2a1e23b00d5d43de6ec403711688115a",
       "lote": "F8-1",
       "etapa": "216",
       "aplicada_em_producao": null
@@ -646,7 +646,7 @@
     },
     {
       "nome": "20270114000000_cadastros_do_dono.sql",
-      "md5": "0b19ec4f93dcba92e97d874d420bc854",
+      "md5": "6c6d56a3d31a8c4b835a171f739d030c",
       "lote": "F5-3",
       "etapa": "115",
       "aplicada_em_producao": null
@@ -660,7 +660,7 @@
     },
     {
       "nome": "20270117000000_casos_do_numero.sql",
-      "md5": "631f302d8621e3b0e3244c364e480daa",
+      "md5": "9ca674b502a0dcb0985faf18ee132875",
       "lote": "F6-2",
       "etapa": "143",
       "aplicada_em_producao": null
@@ -674,7 +674,7 @@
     },
     {
       "nome": "20270119000000_canal_anonimo.sql",
-      "md5": "3772a00422d2bc21ebea9c5f8fb5c22b",
+      "md5": "89f685d6d83229a71f2dc91086eb6de3",
       "lote": "F7-3",
       "etapa": "214",
       "aplicada_em_producao": null
