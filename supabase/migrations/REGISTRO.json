@@ -671,6 +671,13 @@
       "lote": "F5-4",
       "etapa": "139",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270119000000_canal_anonimo.sql",
+      "md5": "3772a00422d2bc21ebea9c5f8fb5c22b",
+      "lote": "F7-3",
+      "etapa": "214",
+      "aplicada_em_producao": null
     }
   ]
 }

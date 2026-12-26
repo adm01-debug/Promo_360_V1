@@ -27,6 +27,10 @@
     "enderecos": {
       "description": "Onde o dono mostra a própria fila e o quadro de tarefas (https).",
       "type": "object"
+    },
+    "avisos_anonimos": {
+      "description": "Só o DP: mês, desfecho e quantidade do canal de aviso anônimo.",
+      "type": "array"
     }
   },
   "$defs": {

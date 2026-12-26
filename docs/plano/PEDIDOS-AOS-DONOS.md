@@ -56,6 +56,8 @@ Registro dos pedidos feitos pelo mural (`~/projetos/_registros/mural-agentes.md`
 
 (1) Central de Acessos: sistema `promo360`, papéis `master`, `dev`, `leitor`; enviar `acesso.provisionar` e `acesso.revogar`, com revogação no mesmo dia do desligamento; (2) informar o coordenador de cada setor e o de RH, com contato para aviso; (3) canal de aviso simples e anônimo, entregando só contagem e desfecho, nunca a identidade; (4) aviso de desligamento previsto e de aviso prévio, para a janela de 90 dias; (5) versão e data do termo de ciência por colaborador. Para quê: acesso (Q8, Q14), alerta de posto crítico (Q63), P10.F3.I07, P10.F3.I08, alerta `A-P11-G1-10`.
 
+**Formato do canal anônimo (item 3 da etapa 113), definido em 26/12/2026:** bloco `avisos_anonimos`, em `docs/contratos/canal-anonimo.md`.
+
 ### DP V3 — etapa 237
 
 Publicar, por colaborador, a versão do termo de ciência assinada e a data (só isso; o documento fica no DP). Para quê: sem o termo assinado, na versão registrada na chave jurídica, a pessoa não aparece em nenhum bloco de monitoramento do painel (`nucleo.termo_ciencia_ref`).
