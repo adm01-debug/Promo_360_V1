@@ -18,6 +18,11 @@ Complementa `PROGRESSO.md` (as 250 etapas) e `MATRIZ-FONTES.md` (de onde vem cad
 | L8 | Componentes próprios de cada painel (jornada do pedido na Visão geral, barra do mês, matrizes) | Os 13 painéis usam um molde único | etapas 142 a 203 `em curso` |
 | L9 | Indícios do cruzamento Visão × Sentinela × tarefas (Q42) e canal anônimo (Q62) | Não iniciados | etapas 211 e 214 |
 | L10 | Vigia de fora e monitor de erros da tela | Projeto criado no Sentry em 26/12, sem código | etapa 247 |
+| L11 | Gráficos no padrão da referência (Q91) | Só são desenhados com os dados de exemplo. O banco guarda a série diária, mas nenhuma função de `api` a entrega e a tela real não a pede | `MoldeDePainel.tsx`, `desenhosDoNumero`; nenhuma ocorrência de `serie_diaria` em `src/` |
+| L12 | Botão "delegar", que abre o quadro de tarefas do sistema dono (Q57) | Não existe na tela | nenhuma ocorrência de "delegar" em `src/` |
+| L13 | Abrir a tela da fila de cada sistema (Q68) | Sem o campo `url_fila` e sem o botão | etapa 139 |
+| L14 | Marca "estimativa pelo histórico do cliente" ao dividir a previsão por empresa (Q65, Q90) | Não existe na tela | etapa 219 |
+| L15 | Quais trilhas valem para cada função, na administração (Q29) | A tela de regras de posto não tem o campo | `src/administracao/RegrasPosto.tsx` |
 
 ## 2. Construído e testado, fora de produção
 
@@ -36,7 +41,8 @@ A função `resumo-diario` está escrita e responde 404: não foi publicada.
   (data-limite de despacho, espera de arte e de material) segue aberta.
 - **Os outros 15 sistemas** não têm a porta na `main`: DP, Finance, Supply, Estoki, Loggi, Lalamove, Design, Gifts, Singu,
   Zapp, Hello, Fuxico, Fator X, Sentinela e Visão.
-- **Zapp:** cadastro do "promo_360" para enviar WhatsApp aceito, à espera do ok do dono no chat do Zapp.
+- **Zapp:** o cadastro do "promo_360" está feito desde 24/12. O envio segue desligado porque o Zapp não tem telefone nenhum e os
+  do DP são de teste; liga quando houver celulares reais.
 - **Cópia de segurança:** a rotina semanal de 25/12 19:00 não copiou nenhum sistema ("Nenhum token em tokens.txt"). Além disso, o
   Promo 360 ainda não está na lista dela: a PR #6 do `backup-supabase` está aberta desde 23/12.
 
@@ -46,10 +52,19 @@ Lista e situação em `docs/juridico/PERGUNTAS-PENDENTES.md`, seção D. As que 
 resumos de 24 e 25/12 ficaram `sem_destinatario`), acesso da Danila (Q78), Coordenador Comercial, coordenadores de RH e de setor,
 desenvolvedor, terceira empresa, caixa mínimo, metas dos OKRs (3 de 109 com meta), logotipo, advogado (47 perguntas) e contador (46).
 
-## 5. Decidido não fazer
+## 5. Combinado no chat, fora do Promo 360
+
+- Três chaves expostas em repositórios públicos (GitHub e Supabase no Sentinela, Google no Visão), apontadas ao dono em 24/12: não há
+  registro no chat de que foram trocadas. A troca exige o login do dono.
+- 28 repositórios seguem públicos; o Promo 360 é privado. A decisão ficou com o dono (24/12).
+- Chave antiga do DP exposta no histórico do código: troca não registrada.
+- Sentry do DP: PR #2024 aberta. Gitleaks do DP: PR #1989 aberta.
+- Celulares: só o Bitrix tem reais; em 24/12 faltavam 29 e 3 estavam incompletos.
+
+## 6. Decidido não fazer
 
 Trocar a senha do banco (dono, 23/12), comprar o template, frete com veículo próprio, trazer dado do passado e apagar registros.
 
-## 6. Não verificado
+## 7. Não verificado
 
 Entrada real sem a segunda etapa; números iguais nas duas pontas; envio real de WhatsApp; uso do painel com dado real.
