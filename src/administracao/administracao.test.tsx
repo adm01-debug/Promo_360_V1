@@ -379,10 +379,12 @@ describe('tempo fora', () => {
     fireEvent.change(gaveta().getByLabelText('Zonas de trabalho válidas'), { target: { value: 'Bancada' } })
     fireEvent.change(gaveta().getByLabelText('Pausas previstas'), { target: { value: '10:00-10:15' } })
     fireEvent.click(gaveta().getByLabelText('Coletor'))
+    fireEvent.click(gaveta().getByLabelText('Jornada'))
+    fireEvent.click(gaveta().getByLabelText('Leitura de coletor'))
     gravar()
     await waitFor(() =>
       expect(gravacoes('admin_definir_regra_posto')[0]?.argumentos.p_regra).toMatchObject({
-        setor_id: 's-1', cargo_id: null, sinais_em_posto: ['coletor'], zonas_validas: ['Bancada'], pausas_previstas: [{ inicio: '10:00', fim: '10:15' }], detalhe_onde_esteve: false,
+        setor_id: 's-1', cargo_id: null, sinais_em_posto: ['coletor'], zonas_validas: ['Bancada'], pausas_previstas: [{ inicio: '10:00', fim: '10:15' }], detalhe_onde_esteve: false, trilhas: ['jornada', 'leitura_coletor'],
       }),
     )
   })
@@ -391,6 +393,8 @@ describe('tempo fora', () => {
     banco.respostas.administracao_opcoes = opcoes
     abrir('tempo-fora')
     fireEvent.click(await screen.findByRole('button', { name: 'Incluir exceção' }))
+    // Trilha é da função, não da pessoa.
+    expect(gaveta().queryByLabelText('Jornada')).toBeNull()
     fireEvent.change(gaveta().getByLabelText('Pessoa'), { target: { value: 'p-1' } })
     escreverMotivo()
     gravar()

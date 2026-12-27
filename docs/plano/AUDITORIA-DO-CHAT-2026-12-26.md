@@ -22,7 +22,7 @@ Complementa `PROGRESSO.md` (as 250 etapas) e `MATRIZ-FONTES.md` (de onde vem cad
 | L12 | Botão "delegar", que abre o quadro de tarefas do sistema dono (Q57) | **Construído em 26/12**: "Delegar" abre o quadro que o sistema dono mandar (`20270118000000`, aplicada em 27/12) | nenhuma ocorrência de "delegar" em `src/` |
 | L13 | Abrir a tela da fila de cada sistema (Q68) | **Construído em 26/12**: "Abrir a fila" com o endereço que o dono mandar (mesma migration, aplicada em 27/12) | etapa 139 |
 | L14 | Marca "estimativa pelo histórico do cliente" ao dividir a previsão por empresa (Q65, Q90) | **Construído em 26/12**: a marca aparece nas previsões sobre orçamentos com uma empresa escolhida | etapa 219 |
-| L15 | Quais trilhas valem para cada função, na administração (Q29) | A tela de regras de posto não tem o campo | `src/administracao/RegrasPosto.tsx` |
+| L15 | Quais trilhas valem para cada função, na administração (Q29) | **Construído em 27/12** (`20270121000000`, falta aplicar): o campo está na tela de regras de tempo fora | `src/administracao/RegrasPosto.tsx` |
 
 ## 2. Construído e testado, fora de produção
 

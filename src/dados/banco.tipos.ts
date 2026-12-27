@@ -171,7 +171,7 @@ export type Database = {
                            },
 "administracao_regras_posto":
 { Args: Record<PropertyKey, never>; Returns: {
-              "alerta_apos_min": number,"cargo_id": string,"cargo_nome": string,"detalhe_onde_esteve": boolean,"efetivo_minimo": number,"id": string,"pausas_previstas": Json,"quem_ve": (string)[],"setor_id": string,"setor_nome": string,"sinais_em_posto": (string)[],"tolerancia_saida_curta_min": number,"vigente_ate": string,"vigente_de": string,"zonas_validas": (string)[]
+              "alerta_apos_min": number,"cargo_id": string,"cargo_nome": string,"detalhe_onde_esteve": boolean,"efetivo_minimo": number,"id": string,"pausas_previstas": Json,"quem_ve": (string)[],"setor_id": string,"setor_nome": string,"sinais_em_posto": (string)[],"tolerancia_saida_curta_min": number,"trilhas": (string)[],"vigente_ate": string,"vigente_de": string,"zonas_validas": (string)[]
             }[]
                            },
 "alertas":

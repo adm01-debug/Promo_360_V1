@@ -17,6 +17,18 @@ const SINAIS = [
   { id: 'coletor', rotulo: 'Coletor' },
   { id: 'camera_setor', rotulo: 'Câmera do setor' },
 ]
+/** Trilhas da linha do dia (Q29). Nenhuma marcada = ainda não definido para a função. */
+const TRILHAS = [
+  { id: 'jornada', rotulo: 'Jornada' },
+  { id: 'entrega', rotulo: 'Entrega' },
+  { id: 'tarefa', rotulo: 'Tarefa' },
+  { id: 'computador', rotulo: 'Computador' },
+  { id: 'posto_ocupado', rotulo: 'Posto ocupado' },
+  { id: 'setor', rotulo: 'No setor' },
+  { id: 'conversa', rotulo: 'Ligação e mensagem' },
+  { id: 'leitura_coletor', rotulo: 'Leitura de coletor' },
+  { id: 'fora_previsto', rotulo: 'Fora previsto' },
+]
 const QUEM_VE = [
   { id: 'dono', rotulo: 'Dono' },
   { id: 'coordenador_do_setor', rotulo: 'Coordenador do setor' },
@@ -38,6 +50,7 @@ function Editar(props: Contexto & { regra: Regra | null; excecao: Excecao | null
   const [cargo, setCargo] = useState(regra?.cargo_id ?? '')
   const [pessoa, setPessoa] = useState(excecao?.pessoa_id ?? '')
   const [sinais, setSinais] = useState<string[]>(atual?.sinais_em_posto ?? [])
+  const [trilhas, setTrilhas] = useState<string[]>(regra?.trilhas ?? [])
   const [tolerancia, setTolerancia] = useState(String(atual?.tolerancia_saida_curta_min ?? ''))
   const [pausas, setPausas] = useState(escreverPausas(atual?.pausas_previstas ?? null))
   const [zonas, setZonas] = useState((atual?.zonas_validas ?? []).join(', '))
@@ -72,7 +85,7 @@ function Editar(props: Contexto & { regra: Regra | null; excecao: Excecao | null
     if (ehExcecao) await gravarAdministracao('admin_definir_excecao_pessoa', { p_excecao: { ...comuns, pessoa_id: pessoa, motivo }, p_motivo: motivo })
     else {
       await gravarAdministracao('admin_definir_regra_posto', {
-        p_regra: { ...comuns, setor_id: setor || null, cargo_id: cargo || null, efetivo_minimo: inteiroOpcional(efetivo, 'Mínimo de pessoas') },
+        p_regra: { ...comuns, trilhas, setor_id: setor || null, cargo_id: cargo || null, efetivo_minimo: inteiroOpcional(efetivo, 'Mínimo de pessoas') },
         p_motivo: motivo,
       })
     }
@@ -95,6 +108,7 @@ function Editar(props: Contexto & { regra: Regra | null; excecao: Excecao | null
           <Escolha rotulo="Cargo" valor={cargo} opcoes={daLista('cargo', 'Qualquer cargo')} aoMudar={setCargo} />
         </>
       )}
+      {!ehExcecao && <Marcacoes rotulo="Trilhas do dia que valem para a função (nenhuma = não definido)" opcoes={TRILHAS} marcadas={trilhas} aoMudar={setTrilhas} />}
       <Marcacoes rotulo={`O que conta como "em posto"${ehExcecao ? ' (nenhum = herda)' : ''}`} opcoes={SINAIS} marcadas={sinais} aoMudar={setSinais} />
       <Texto rotulo="Tolerância de saída curta (min)" nota={ehExcecao ? herda.trim() : 'Em branco, vale o parâmetro geral.'} valor={tolerancia} aoMudar={setTolerancia} modo="numeric" />
       <Texto rotulo="Pausas previstas" nota={`Exemplo: 10:00-10:15, 15:00-15:15.${herda}`} valor={pausas} aoMudar={setPausas} />
@@ -121,6 +135,7 @@ function Editar(props: Contexto & { regra: Regra | null; excecao: Excecao | null
 
 function Resumo({ item }: { item: Regra | Excecao }) {
   const partes = [
+    'trilhas' in item && item.trilhas?.length && `trilhas: ${nomes(TRILHAS, item.trilhas)}`,
     item.sinais_em_posto?.length && `em posto: ${nomes(SINAIS, item.sinais_em_posto)}`,
     item.tolerancia_saida_curta_min !== null && `tolerância de ${item.tolerancia_saida_curta_min} min`,
     escreverPausas(item.pausas_previstas) && `pausas: ${escreverPausas(item.pausas_previstas)}`,
