@@ -534,35 +534,35 @@ Só três funções de leitura. As 3 conferências deram ok e, sem login, as dua
 
 `20270110000000_fonte_champions.sql`, depois da PR #1808 do Champions entrar em produção (sem a chave, a porta responde 401 com e sem `desde`). As 4 conferências deram ok. Três coletas seguidas `ok`, HTTP 200, 204 a 407 ms, a segunda e a terceira com `desde`; 0 itens, 0 recusados, saúde `viva_sem_movimento`. O Champions só manda número a partir de 05/01/2027.
 
-## Medição do próprio banco e livro de previsões (PRs #57 e #59) · **ainda não aplicado, espera o dono**
+## Medição do próprio banco e livro de previsões (PRs #57 e #59) · **aplicado em 27/12/2026**
 
-`20270111000000_sistemas_medicao_propria.sql` e `20270112000000_livro_de_previsoes.sql`. Sem a segunda, a seção "Previsões" não aparece nos painéis.
+`20270111000000_sistemas_medicao_propria.sql` e `20270112000000_livro_de_previsoes.sql`. Com as duas, a seção "Previsões" existe nos painéis (vazia até o Fator X publicar).
 
-## Termo de ciência por pessoa (etapa 237) · **ainda não aplicado, espera o dono**
+## Termo de ciência por pessoa (etapa 237) · **aplicado em 27/12/2026**
 
-`20270113000000_termo_por_pessoa.sql`. Aplicar antes de ligar qualquer chave jurídica: hoje a chave ligada mostraria também quem não assinou. As oito chaves estão desligadas.
+`20270113000000_termo_por_pessoa.sql`. Já vale: chave jurídica ligada não mostra quem não assinou. As oito chaves seguem desligadas.
 
-## Cadastros do DP e do Finance (etapas 115 e 121) · **ainda não aplicado, espera o dono**
+## Cadastros do DP e do Finance (etapas 115 e 121) · **aplicado em 27/12/2026**
 
 `20270114000000_cadastros_do_dono.sql`, depois da `20270113000000` (usa a tabela do termo). Sozinha não muda nada na tela: nenhum sistema manda o bloco ainda.
 
-## Histórico e lista do maior ao menor (etapas 143 a 203) · **ainda não aplicado, espera o dono**
+## Histórico e lista do maior ao menor (etapas 143 a 203) · **aplicado em 27/12/2026**
 
-`20270116000000_abertura_do_numero.sql`, depois da `20270113000000`. Só funções de leitura. Sem ela, o detalhe do número continua como hoje.
+`20270116000000_abertura_do_numero.sql`, depois da `20270113000000`. Só funções de leitura. O detalhe do número já desenha o histórico.
 
-## Listas de casos, um por um · **ainda não aplicado, espera o dono**
+## Listas de casos, um por um · **aplicado em 27/12/2026**
 
 `20270117000000_casos_do_numero.sql`, depois da `20270116000000`. Sozinha não muda nada na tela: nenhum sistema manda casos ainda.
 
-## Botões "Delegar" e "Abrir a fila" (etapa 139) · **ainda não aplicado, espera o dono**
+## Botões "Delegar" e "Abrir a fila" (etapa 139) · **aplicado em 27/12/2026**
 
 `20270118000000_enderecos_das_fontes.sql`, depois da `20270117000000`. Sozinha não muda nada na tela: nenhum sistema manda endereço ainda.
 
-## Canal de aviso anônimo (etapa 214) · **ainda não aplicado, espera o dono**
+## Canal de aviso anônimo (etapa 214) · **aplicado em 27/12/2026**
 
-`20270119000000_canal_anonimo.sql`, depois da `20270118000000`. Sozinha só faz o bloco dizer "aguardando implantação".
+`20270119000000_canal_anonimo.sql`, depois da `20270118000000`. Enquanto o DP não mandar a contagem, o bloco diz "aguardando implantação".
 
-## Aplicação das pendentes: ordem, ensaio e o que conferir (26/12/2026)
+## Aplicação das nove: ordem, ensaio (26/12) e resultado (27/12/2026)
 
 Ordem: `20270111` → `20270112` → `20270113` → `20270114` → `20270116` → `20270117` → `20270118` → `20270119`
 (a `20270115`, da fonte Fast, está na PR #47 e espera o Fast). Depois de cada uma, rodar **só o `.verify.sql` dela**.
@@ -580,3 +580,13 @@ Pode entrar em seguida, com o `.verify.sql` dela; sem ela a tela pede para defin
 **Ensaio refeito com as nove (26/12, tarde):** banco descartável com as 89 migrations de produção, fonte ligada e 200
 leituras; as nove entraram, as 29 linhas dos `.verify.sql` delas deram `ok`, e a leitura seguinte e as rotinas funcionaram.
 Produção lida no mesmo dia: última migration `fonte_champions`, sem leitura com erro em 24 horas.
+
+**Aplicadas em 27/12/2026, com a aprovação do dono**, uma a uma, na ordem acima e a `20270120` no fim. Depois:
+
+- 98 migrations em produção (89 + 9); 29 de 29 conferências ok, cada pergunta dos `.verify.sql` rodada em separado (a API
+  de gestão só devolve a resposta da última quando vão juntas);
+- leitura dos 13 painéis pela conta do diretor, dentro de um bloco desfeito no fim: 164 leituras, 0 erros (o canal anônimo
+  recusa os painéis fora do 10, 11 e 12, como desenhado);
+- rotinas agendadas e coletas seguidas sem erro; 5 valores que já existiam preservados, mais os dois números novos do
+  painel de Sistemas (mensagens paradas e banco em 5,5% do limite);
+- site publicado a partir da `main` (versão `bd9c87a6`), que estava uma correção de acessibilidade atrás.
