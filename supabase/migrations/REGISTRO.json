@@ -628,63 +628,63 @@
       "md5": "cbc8d39e35233a1bc9ec3bf22714f161",
       "lote": "F7-2",
       "etapa": "201",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     },
     {
       "nome": "20270112000000_livro_de_previsoes.sql",
       "md5": "2a1e23b00d5d43de6ec403711688115a",
       "lote": "F8-1",
       "etapa": "216",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     },
     {
       "nome": "20270113000000_termo_por_pessoa.sql",
       "md5": "2973b4aa400718e64c9c4233cd92c570",
       "lote": "F10-1",
       "etapa": "237",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     },
     {
       "nome": "20270114000000_cadastros_do_dono.sql",
       "md5": "6c6d56a3d31a8c4b835a171f739d030c",
       "lote": "F5-3",
       "etapa": "115",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     },
     {
       "nome": "20270116000000_abertura_do_numero.sql",
       "md5": "b8400abcd60cf6bea6faa841b13d537f",
       "lote": "F6-1",
       "etapa": "143",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     },
     {
       "nome": "20270117000000_casos_do_numero.sql",
       "md5": "9ca674b502a0dcb0985faf18ee132875",
       "lote": "F6-2",
       "etapa": "143",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     },
     {
       "nome": "20270118000000_enderecos_das_fontes.sql",
       "md5": "4a94107f3da7a3be37d3b01ca913d1ec",
       "lote": "F5-4",
       "etapa": "139",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     },
     {
       "nome": "20270119000000_canal_anonimo.sql",
       "md5": "89f685d6d83229a71f2dc91086eb6de3",
       "lote": "F7-3",
       "etapa": "214",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     },
     {
       "nome": "20270120000000_caixa_minimo.sql",
       "md5": "da0e70dde7f38bde47cd323aed10f0b3",
       "lote": "F8-3",
       "etapa": "220",
-      "aplicada_em_producao": null
+      "aplicada_em_producao": "2026-12-27"
     }
   ]
 }
