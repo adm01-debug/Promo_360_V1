@@ -60,12 +60,12 @@ Erros: chave inválida `401`; fora do ar `503`. Nunca `200` com lista vazia para
 
 Campos opcionais; quem não manda nada continua valendo como está.
 
-- **No `recorte`**, além das seis chaves: `unidade`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`, `transportadora`, `rota`, `camera`, `sistema`, `turno`, `cargo`. Cada combinação é um item próprio; o item
+- **No `recorte`**, além das seis chaves: `unidade`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`, `transportadora`, `rota`, `camera`, `sistema`, `etapa`, `turno`, `cargo`. Cada combinação é um item próprio; o item
   detalhado **não** entra no total, então o total continua sendo mandado num item sem essas chaves. Texto de até 120
   caracteres. `unidade` e `cargo` são as chaves do cadastro do DP; `pedido` é a chave única do pedido.
 - **No topo**, `dimensoes`: lista de `{ "dimensao", "chave", "rotulo" }` para o filtro mostrar o nome de cada chave.
   `dimensao` é uma de `cliente`, `ramo`, `produto`, `fornecedor`, `pedido`, `canal`, `tecnica`, `maquina`,
-  `transportadora`, `rota`, `camera`, `sistema`, `turno`. Só chave e rótulo: nenhum cadastro é copiado. **Nunca** nome
+  `transportadora`, `rota`, `camera`, `sistema`, `etapa`, `turno`. Só chave e rótulo: nenhum cadastro é copiado. **Nunca** nome
   de pessoa (departamento, cargo, unidade, empresa e pessoa vêm do cadastro espelhado). Sem carga, o filtro fica vazio.
 - **`periodo.tipo`** aceita também `trimestre` e `ano`. Se a fonte não mandar, o Promo 360 só soma os meses nos
   indicadores marcados como acontecimento (hoje, só `P13.F2.I08`); foto do momento (em risco, aguardando, abertos) não é somada.

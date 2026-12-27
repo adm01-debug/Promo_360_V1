@@ -50,7 +50,7 @@
       "additionalProperties": false,
       "required": ["dimensao", "chave", "rotulo"],
       "properties": {
-        "dimensao": { "enum": ["cliente", "ramo", "produto", "fornecedor", "pedido", "canal", "tecnica", "maquina", "transportadora", "rota", "camera", "sistema", "turno"] },
+        "dimensao": { "enum": ["cliente", "ramo", "produto", "fornecedor", "pedido", "canal", "tecnica", "maquina", "transportadora", "rota", "camera", "sistema", "etapa", "turno"] },
         "chave": { "type": "string", "minLength": 1, "maxLength": 120 },
         "rotulo": { "type": "string", "minLength": 1, "maxLength": 120 }
       }
@@ -81,6 +81,7 @@
             "rota": { "$ref": "#/$defs/chave" },
             "camera": { "$ref": "#/$defs/chave" },
             "sistema": { "$ref": "#/$defs/chave" },
+            "etapa": { "$ref": "#/$defs/chave" },
             "turno": { "$ref": "#/$defs/chave" },
             "cargo": { "$ref": "#/$defs/chave" }
           }
