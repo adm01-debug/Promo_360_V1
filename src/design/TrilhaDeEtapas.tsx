@@ -24,7 +24,7 @@ export function TrilhaDeEtapas({ rotulo, etapas, estado }: Propriedades) {
   const comDado = vazioDoEstado(estado) === null
 
   return (
-    <ol aria-label={rotulo} data-trilha data-estado={comDado ? 'ok' : (vazioDoEstado(estado) ?? 'sem-dado')} className="flex overflow-x-auto pb-1">
+    <ol aria-label={rotulo} tabIndex={0} data-trilha data-estado={comDado ? 'ok' : (vazioDoEstado(estado) ?? 'sem-dado')} className="flex overflow-x-auto pb-1">
       {etapas.map((etapa, indice) => {
         const temValor = comDado && etapa.quantidade !== null
         const gargalo = temValor && etapa.gargalo

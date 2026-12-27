@@ -57,7 +57,7 @@ function Alteracoes({ filtros, tela, pagina, aoPaginar }: { filtros: Filtros; te
   return (
     <>
       <Conteudo leitura={leitura} vazio="nenhuma alteração com estes filtros">
-        <Superficie respiro="nenhum" className="overflow-x-auto">
+        <Superficie respiro="nenhum" role="region" aria-label="Alterações na administração" tabIndex={0} className="overflow-x-auto">
           <table className="w-full border-collapse text-corpo">
             <caption className="sr-only">Alterações na administração</caption>
             <thead className="text-left text-legenda text-suave">
@@ -111,7 +111,7 @@ function Acessos({ filtros, pagina, aoPaginar }: { filtros: Filtros; pagina: num
   return (
     <>
       <Conteudo leitura={leitura} vazio="nenhum acesso com estes filtros">
-        <Superficie respiro="nenhum" className="overflow-x-auto">
+        <Superficie respiro="nenhum" role="region" aria-label="Acessos ao painel" tabIndex={0} className="overflow-x-auto">
           <table className="w-full border-collapse text-corpo">
             <caption className="sr-only">Acessos ao painel</caption>
             <thead className="text-left text-legenda text-suave">

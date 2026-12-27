@@ -81,7 +81,7 @@ export function Cascata({ rotulo, passos, estadoDaMargem }: Propriedades) {
         <span className="text-corpo font-medium">{rotulo}</span>
         <Pilula tom={TOM_DA_MARGEM[estadoDaMargem]}>{TEXTO_DA_MARGEM[estadoDaMargem]}</Pilula>
       </figcaption>
-      <ol className="flex items-stretch gap-2 overflow-x-auto">
+      <ol tabIndex={0} className="flex items-stretch gap-2 overflow-x-auto">
         {colunas(passos).map(({ passo, base, topo }) => {
           const desenhavel = base !== null && topo !== null
           return (

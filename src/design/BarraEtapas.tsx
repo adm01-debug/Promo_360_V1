@@ -30,7 +30,7 @@ export function BarraEtapas({ rotulo, etapas }: Propriedades) {
   const maior = Math.max(1, ...etapas.map((e) => (e.estado === 'ok' ? (e.quantidade ?? 0) : 0)))
 
   return (
-    <ol aria-label={rotulo} className="flex gap-2 overflow-x-auto pb-1">
+    <ol aria-label={rotulo} tabIndex={0} className="flex gap-2 overflow-x-auto pb-1">
       {etapas.map((etapa, indice) => {
         const vazio = vazioDoEstado(etapa.estado)
         const ehGargalo = indice === indiceDoGargalo
