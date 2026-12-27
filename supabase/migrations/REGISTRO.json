@@ -685,6 +685,13 @@
       "lote": "F8-3",
       "etapa": "220",
       "aplicada_em_producao": "2026-12-27"
+    },
+    {
+      "nome": "20270121000000_trilhas_por_funcao.sql",
+      "md5": "2bf1ce0607243fd088699a0e424d6ca1",
+      "lote": "F7-4",
+      "etapa": "208",
+      "aplicada_em_producao": null
     }
   ]
 }
