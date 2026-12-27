@@ -33,7 +33,7 @@ export function MapaCalor({ rotulo, linhas, colunas, celulas, formato = 'inteiro
     maximo === minimo ? 2 : Math.min(DEGRAUS.length - 1, Math.floor(((valor - minimo) / (maximo - minimo)) * DEGRAUS.length))
 
   return (
-    <div className="overflow-x-auto">
+    <div role="region" aria-label={rotulo} tabIndex={0} className="overflow-x-auto">
       <table className="w-full border-separate border-spacing-1 text-legenda">
         <caption className="sr-only">{rotulo}</caption>
         <thead>
