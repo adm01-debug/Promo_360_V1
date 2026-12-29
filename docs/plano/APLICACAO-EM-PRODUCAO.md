@@ -520,7 +520,7 @@ Liberado pelo dono em 24/12. Verificação de cada uma ok.
 | 2 | `20270105000000_papeis_de_aviso.sql` | `ae81d714e2fcc0813324b1019f7deb5f` |
 | 3 | `20270106000000_dimensao_etapa.sql` | `4ac57880cbc1c7f1a32cae2592befe3e` |
 
-Liberado pelo dono em 25/12. As 13 conferências das três e as 10 das migrations cujas funções foram trocadas deram ok; 86 migrations no projeto, 0 tabelas sem RLS, 0 rotinas com falha. A fonte `fast` (PR #47, hoje `20270108000000`) é de outra frente e ainda não foi aplicada. A pausa de expurgos (PR #50) entrou depois, em 25/12, como `20270107000000`.
+Liberado pelo dono em 25/12. As 13 conferências das três e as 10 das migrations cujas funções foram trocadas deram ok; 86 migrations no projeto, 0 tabelas sem RLS, 0 rotinas com falha. A fonte `fast` (PR #47, hoje `20270115000000`) é de outra frente e ainda não foi aplicada. A pausa de expurgos (PR #50) entrou depois, em 25/12, como `20270107000000`.
 
 ## Ficha do colaborador e linha do pedido (PR #56) · **aplicado em 25/12/2026**
 
