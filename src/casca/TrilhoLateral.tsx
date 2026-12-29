@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { podeAdministrar, type Permissoes } from '../auth/permissoes'
 import { useBuscaDoRecorte } from '../dados/useRecorte'
 import { ChipDeIcone } from '../design/ChipDeIcone'
 import { Esqueleto } from '../design/Esqueleto'
@@ -9,15 +10,12 @@ import type { NomeDoIcone } from '../design/icones'
 import { iconeDoPainel } from '../design/iconesDosPaineis'
 import { Semaforo } from '../design/Semaforo'
 import type { CorDoSemaforo } from '../design/estado'
-import type { PainelDoCatalogo } from '../paineis/fichas'
 import { gruposVisiveis } from './gruposDeNavegacao'
 import { Marca } from './Marca'
 
 interface Propriedades {
-  /** Quem decide é `src/auth/permissoes.ts`; o trilho só desenha o que foi liberado. */
-  podeVer: (painel: PainelDoCatalogo) => boolean
-  /** Mostra a Administração no pé (Q50). */
-  ehMaster: boolean
+  /** O que o banco liberou. Quem decide é `src/auth/permissoes.ts`; o trilho só desenha. */
+  permissoes: Permissoes
   /** Mostra o catálogo de componentes (só em desenvolvimento, perfil dev). */
   mostrarCatalogo?: boolean
   email?: string | null
@@ -82,8 +80,7 @@ function aoTeclar(evento: KeyboardEvent<HTMLElement>) {
 
 /** Barra lateral: aberta com ícone e nome, ou recolhida em trilho só de ícones. */
 export function TrilhoLateral({
-  podeVer,
-  ehMaster,
+  permissoes,
   mostrarCatalogo = false,
   email,
   recolhido = false,
@@ -92,7 +89,8 @@ export function TrilhoLateral({
   aoRecarregar,
   aoSair,
 }: Propriedades) {
-  const grupos = estado === 'ok' ? gruposVisiveis(podeVer) : []
+  const grupos = estado === 'ok' ? gruposVisiveis(permissoes) : []
+  const administra = podeAdministrar(permissoes)
   const recuo = recolhido ? 'px-4' : 'px-6'
   const recorteNaUrl = useBuscaDoRecorte()
   const { pathname } = useLocation()
@@ -162,9 +160,9 @@ export function TrilhoLateral({
 
       <div className={`flex shrink-0 flex-col gap-2 pb-2 ${recuo}`}>
         <hr className="lateral-divisor" />
-        {(ehMaster || mostrarCatalogo) && (
+        {(administra || mostrarCatalogo) && (
           <nav aria-label="Configuração" className="flex flex-col gap-1">
-            {ehMaster && <Item para="/administracao" icone="engrenagem" nome="Administração" recolhido={recolhido} />}
+            {administra && <Item para="/administracao" icone="engrenagem" nome="Administração" recolhido={recolhido} />}
             {mostrarCatalogo && <Item para="/dev/componentes" icone="componentes" nome="Componentes" recolhido={recolhido} />}
           </nav>
         )}

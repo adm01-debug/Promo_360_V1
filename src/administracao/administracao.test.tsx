@@ -571,7 +571,7 @@ describe('recuperação do autenticador (etapa 058)', () => {
 
     const botoes = screen.getAllByRole('button', { name: 'Registrar atendimento' })
     expect(botoes).toHaveLength(2)
-    fireEvent.click(botoes[1])
+    fireEvent.click(botoes[1] as HTMLElement)
     escreverMotivo('confirmei por telefone')
     gravar('Registrar')
     await waitFor(() =>

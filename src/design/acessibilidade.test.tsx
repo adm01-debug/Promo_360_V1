@@ -279,17 +279,17 @@ const CENAS: Record<string, ReactElement> = {
   ),
   'TrilhoLateral aberto': (
     <MemoryRouter initialEntries={['/painel/gravacao']}>
-      <TrilhoLateral podeVer={() => true} ehMaster mostrarCatalogo email="pessoa@exemplo.com" semaforos={{ gravacao: 'amarelo' }} />
+      <TrilhoLateral permissoes={{ perfil: 'master', paineis: PAINEIS.map((p) => p.n), dadosSensiveis: [], podeAdministrar: true, ativo: true }} mostrarCatalogo email="pessoa@exemplo.com" semaforos={{ gravacao: 'amarelo' }} />
     </MemoryRouter>
   ),
   'TrilhoLateral recolhido': (
     <MemoryRouter initialEntries={['/painel/gravacao']}>
-      <TrilhoLateral podeVer={() => true} ehMaster recolhido />
+      <TrilhoLateral permissoes={{ perfil: 'master', paineis: PAINEIS.map((p) => p.n), dadosSensiveis: [], podeAdministrar: true, ativo: true }} recolhido />
     </MemoryRouter>
   ),
   'TrilhoLateral carregando e com erro': (
     <MemoryRouter>
-      <TrilhoLateral podeVer={() => true} ehMaster={false} estado="carregando" />
+      <TrilhoLateral permissoes={{ perfil: null, paineis: [], dadosSensiveis: [], podeAdministrar: false, ativo: true }} estado="carregando" />
     </MemoryRouter>
   ),
   Topo: (
