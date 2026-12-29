@@ -1,18 +1,24 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { PAINEIS, type PainelDoCatalogo } from '../paineis/fichas'
+import { SEM_PERMISSOES, type Permissoes, type Perfil } from '../auth/permissoes'
+import { PAINEIS } from '../paineis/fichas'
 import { GRUPOS_DE_NAVEGACAO, gruposVisiveis } from './gruposDeNavegacao'
 import { TrilhoLateral } from './TrilhoLateral'
 
 afterEach(cleanup)
 
-const todos = () => true
+/** Permissões como o banco devolveria: quais painéis (por número) e se administra. */
+function permissoes(paineis: readonly number[] = PAINEIS.map((p) => p.n), extras: Partial<Permissoes> = {}): Permissoes {
+  return { ...SEM_PERMISSOES, perfil: 'master' as Perfil, paineis, podeAdministrar: false, ...extras }
+}
+
+const todos = permissoes()
 
 function montar(props: Partial<Parameters<typeof TrilhoLateral>[0]> = {}, rota = '/painel/visao-geral') {
   return render(
     <MemoryRouter initialEntries={[rota]}>
-      <TrilhoLateral podeVer={todos} ehMaster={false} {...props} />
+      <TrilhoLateral permissoes={todos} {...props} />
     </MemoryRouter>,
   )
 }
@@ -37,7 +43,7 @@ describe('TrilhoLateral', () => {
   })
 
   it('usuário sem Rentabilidade não vê o item nem recebe o endereço na marcação', () => {
-    const { container } = montar({ podeVer: (p: PainelDoCatalogo) => p.slug !== 'rentabilidade' })
+    const { container } = montar({ permissoes: permissoes(PAINEIS.filter((p) => p.slug !== 'rentabilidade').map((p) => p.n)) })
     expect(itens()).toHaveLength(12)
     expect(screen.queryByRole('link', { name: /Rentabilidade/ })).toBeNull()
     expect(container.innerHTML).not.toContain('rentabilidade')
@@ -45,10 +51,10 @@ describe('TrilhoLateral', () => {
   })
 
   it('grupo sem painel liberado some', () => {
-    montar({ podeVer: (p: PainelDoCatalogo) => p.slug === 'gravacao' })
+    montar({ permissoes: permissoes(PAINEIS.filter((p) => p.slug === 'gravacao').map((p) => p.n)) })
     expect(itens().map((a) => a.textContent)).toEqual(['Gravaçãosem dado'])
     expect(screen.getAllByRole('group').map((g) => g.getAttribute('aria-label'))).toEqual(['Operação'])
-    expect(gruposVisiveis(() => false)).toEqual([])
+    expect(gruposVisiveis(SEM_PERMISSOES)).toEqual([])
   })
 
   it('o item da página atual leva aria-current="page"', () => {
@@ -84,7 +90,7 @@ describe('TrilhoLateral', () => {
     expect(screen.queryByRole('link', { name: 'Administração' })).toBeNull()
     expect(screen.queryByRole('link', { name: 'Componentes' })).toBeNull()
     cleanup()
-    montar({ ehMaster: true, mostrarCatalogo: true, email: 'pessoa@exemplo.com' })
+    montar({ permissoes: permissoes(undefined, { podeAdministrar: true }), mostrarCatalogo: true, email: 'pessoa@exemplo.com' })
     expect(screen.getByRole('link', { name: 'Administração' }).getAttribute('href')).toBe('/administracao')
     expect(screen.getByRole('link', { name: 'Componentes' }).getAttribute('href')).toBe('/dev/componentes')
     expect(screen.getByText('pessoa@exemplo.com')).toBeTruthy()
@@ -95,9 +101,33 @@ describe('TrilhoLateral', () => {
     expect(screen.getAllByRole('status').length).toBeGreaterThan(0)
     expect(screen.queryAllByRole('link')).toHaveLength(0)
     cleanup()
-    montar({ estado: 'erro', ehMaster: false })
+    montar({ estado: 'erro' })
     expect(screen.getByRole('alert').textContent).toContain('não foi possível ler as suas permissões')
     expect(within(screen.getByRole('navigation', { name: 'Painéis' })).queryAllByRole('link')).toHaveLength(0)
+  })
+
+  it('cada perfil vê só o que o banco liberou, e quem não tem painel recebe o aviso', () => {
+    // visitante: permissões vazias, como antes de entrar ou para conta sem liberação
+    montar({ permissoes: SEM_PERMISSOES })
+    expect(screen.queryAllByRole('link')).toHaveLength(0)
+    expect(screen.getByText('Nenhum painel liberado')).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'Administração' })).toBeNull()
+    cleanup()
+    // leitor: só os painéis de leitura liberados (visão geral e comercial)
+    montar({ permissoes: permissoes([1, 2], { perfil: 'leitor' as Perfil }) })
+    expect(itens().map((a) => a.getAttribute('href'))).toEqual(['/painel/visao-geral', '/painel/comercial'])
+    expect(screen.queryByRole('link', { name: 'Administração' })).toBeNull()
+    cleanup()
+    // dev: a área de sistemas mais o catálogo interno, sem administração
+    montar({ permissoes: permissoes([13], { perfil: 'dev' as Perfil }), mostrarCatalogo: true })
+    expect(itens().map((a) => a.getAttribute('href'))).toEqual(['/painel/sistemas'])
+    expect(screen.getByRole('link', { name: 'Componentes' }).getAttribute('href')).toBe('/dev/componentes')
+    expect(screen.queryByRole('link', { name: 'Administração' })).toBeNull()
+    cleanup()
+    // master: os 13 painéis e a Administração
+    montar({ permissoes: permissoes(undefined, { perfil: 'master' as Perfil, podeAdministrar: true }) })
+    expect(itens()).toHaveLength(13)
+    expect(screen.getByRole('link', { name: 'Administração' }).getAttribute('href')).toBe('/administracao')
   })
 
   it('recolhido vira trilho só de ícones, mantendo o nome para leitor de tela e na dica', () => {

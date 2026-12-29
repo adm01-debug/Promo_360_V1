@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useAcesso } from '../auth/contexto'
-import { ehDev, ehMaster, podeAdministrar, podeVerPainel, SEM_PERMISSOES } from '../auth/permissoes'
+import { ehDev, ehMaster, podeVerPainel, SEM_PERMISSOES } from '../auth/permissoes'
 import { Aviso } from '../design/Aviso'
 import { BarreiraDeErro } from '../design/BarreiraDeErro'
 import { Fundo } from '../design/Fundo'
+import type { Permissoes } from '../auth/permissoes'
 import type { CorDoSemaforo } from '../design/estado'
 import { useExemplo } from '../exemplo/contexto'
 import { FaixaDeExemplo } from '../exemplo/FaixaDeExemplo'
 import { ProvedorDeExemplo } from '../exemplo/ProvedorDeExemplo'
-import { PAINEIS, type PainelDoCatalogo } from '../paineis/fichas'
+import { PAINEIS } from '../paineis/fichas'
 import { Topo } from './Topo'
 import { TrilhoLateral } from './TrilhoLateral'
 import { useJanelaEstreita } from './useJanelaEstreita'
@@ -26,8 +27,7 @@ function trilhoGuardado(): boolean {
 
 /** A casca por dentro do provedor de exemplo: é aqui que o trilho recebe as cores de demonstração. */
 function Moldura(props: {
-  podeVer: (painel: PainelDoCatalogo) => boolean
-  podeAdministrar: boolean
+  permissoes: Permissoes
   estadoDoMenu: 'carregando' | 'ok' | 'erro'
   mostrarCatalogo: boolean
   email?: string | null
@@ -40,7 +40,7 @@ function Moldura(props: {
   const [guardado, setRecolhido] = useState(trilhoGuardado)
   const estreita = useJanelaEstreita()
   const recolhido = guardado || estreita
-  const liberados = PAINEIS.filter(props.podeVer)
+  const liberados = PAINEIS.filter((painel) => podeVerPainel(props.permissoes, painel))
   const semaforos: Record<string, CorDoSemaforo> | undefined = exemplo
     ? Object.fromEntries(liberados.map((painel) => [painel.slug, exemplo.semaforoDeExemplo(painel.slug)]))
     : undefined
@@ -66,8 +66,7 @@ function Moldura(props: {
       </a>
       <Fundo />
       <TrilhoLateral
-        podeVer={props.podeVer}
-        ehMaster={props.podeAdministrar}
+        permissoes={props.permissoes}
         estado={props.estadoDoMenu}
         mostrarCatalogo={props.mostrarCatalogo}
         email={props.email}
@@ -103,8 +102,7 @@ export function Casca() {
     // O modo de exemplo é só do perfil master; a chave fica no topo e a faixa no pé de todas as telas.
     <ProvedorDeExemplo permitido={ehMaster(usuario ? { ...usuario, permissoes } : null)}>
       <Moldura
-        podeVer={(painel) => podeVerPainel(permissoes, painel)}
-        podeAdministrar={podeAdministrar(permissoes)}
+        permissoes={permissoes}
         estadoDoMenu={estadoDoMenu}
         mostrarCatalogo={import.meta.env.DEV && ehDev(permissoes)}
         email={usuario?.email}
