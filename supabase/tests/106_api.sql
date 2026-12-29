@@ -96,8 +96,9 @@ select throws_ok($$ select api.decidir_silencio('A-P07-G0-02', 'liberar', 'teste
 select teste.sair();
 
 select teste.entrar('leitor_sem');
-select is((select fontes_ligadas || ' · ' || (avaliado_em is null or avaliado_em <= now())::text from api.situacao_do_motor()), '1 · true',
-          'api.situacao_do_motor diz quantas fontes estão ligadas e quando os alertas foram avaliados');
+-- A conta de fontes ligadas é provada na 111 (fonte fast), onde ela muda. Aqui só se prova que a leitura responde.
+select is((select (avaliado_em is null or avaliado_em <= now())::text from api.situacao_do_motor()), 'true',
+          'api.situacao_do_motor diz quando os alertas foram avaliados');
 select teste.sair();
 
 -- 7. Canal em tempo real: só o crítico, com carga mínima, e a RLS vale.
