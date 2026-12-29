@@ -9,16 +9,22 @@ project_id = "kpekxndkmnrpectktpbz"
 [api]
 schemas = ["api"]
 
+# import_map nas três: o `zod` de `_shared/promo360` só tem endereço em functions/deno.json, e a
+# publicação não lê esse arquivo sozinha. Sem a linha, publicar qualquer uma delas falha.
+
 # receber-aviso (etapa 075): quem autentica o aviso é a assinatura HMAC do kit de eventos, não um
 # JWT de usuário. A função ainda NÃO está publicada: a publicação e a gravação do segredo
 # PROMO_EVENTOS_WEBHOOK_SECRETS são passos do dono (docs/plano/APLICACAO-EM-PRODUCAO.md, lote F3-2).
 [functions.receber-aviso]
 verify_jwt = false
+import_map = "./functions/deno.json"
 
 # Chamada só pela rotina enviar-avisos do banco, com chave própria no cabeçalho (etapa 101).
 [functions.enviar-aviso]
 verify_jwt = false
+import_map = "./functions/deno.json"
 
 # Prévia do texto do resumo das 8h, com chave própria no cabeçalho (etapa 102).
 [functions.resumo-diario]
 verify_jwt = false
+import_map = "./functions/deno.json"
