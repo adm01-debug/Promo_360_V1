@@ -1,4 +1,5 @@
 // Os 13 painéis em cinco grupos, na ordem de PAINEIS (Q5: quatro painéis de operação).
+import { podeVerPainel, type Permissoes } from '../auth/permissoes'
 import { PAINEIS, type PainelDoCatalogo } from '../paineis/fichas'
 
 export interface GrupoDeNavegacao {
@@ -21,10 +22,13 @@ export interface GrupoVisivel {
   paineis: PainelDoCatalogo[]
 }
 
-/** Só os painéis liberados; grupo sem painel liberado some. */
-export function gruposVisiveis(podeVer: (painel: PainelDoCatalogo) => boolean): GrupoVisivel[] {
+/**
+ * Só os painéis liberados; grupo sem painel liberado some. Quem libera é o banco, lido nas permissões:
+ * o menu nunca decide sozinho por perfil.
+ */
+export function gruposVisiveis(permissoes: Permissoes): GrupoVisivel[] {
   return GRUPOS_DE_NAVEGACAO.map((grupo) => ({
     grupo,
-    paineis: PAINEIS.filter((painel) => grupo.paineis.includes(painel.slug) && podeVer(painel)),
+    paineis: PAINEIS.filter((painel) => grupo.paineis.includes(painel.slug) && podeVerPainel(permissoes, painel)),
   })).filter((visivel) => visivel.paineis.length > 0)
 }

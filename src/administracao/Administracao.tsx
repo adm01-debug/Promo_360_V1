@@ -1,4 +1,4 @@
-// A casca da administração (etapa 227): o menu das oito telas e a tela aberta.
+// A casca da administração (etapa 227): o menu das nove telas e a tela aberta.
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTituloDaPagina } from '../useTituloDaPagina'
 
@@ -9,6 +9,7 @@ const TELAS = [
   { caminho: 'destinatarios', nome: 'Quem recebe' },
   { caminho: 'tempo-fora', nome: 'Tempo fora' },
   { caminho: 'usuarios', nome: 'Usuários' },
+  { caminho: 'recuperacao', nome: 'Recuperação' },
   { caminho: 'chaves', nome: 'Chaves jurídicas' },
   { caminho: 'historico', nome: 'Histórico' },
 ] as const
