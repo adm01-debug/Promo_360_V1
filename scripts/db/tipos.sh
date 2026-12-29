@@ -21,7 +21,9 @@ gerar() {
   echo '// GERADO por `npm run db:tipos` a partir do esquema `api` do banco. Não edite à mão:'
   echo '// mexeu em `api`, regenere na mesma PR (`npm run db:tipos:conferir` reprova a diferença).'
   # `--remote=<endereço>` é só o nome da opção do CLI para "banco por endereço"; o endereço é local.
-  DO_NOT_TRACK=1 "$CLI" gen types typescript --schema api \
+  # `PGSSLMODE=disable` cala o aviso "Connected ... without TLS" que o CLI imprime no stdout e que
+  # entraria nos tipos gerados (o `2>/dev/null` abaixo só descarta o stderr).
+  PGSSLMODE=disable DO_NOT_TRACK=1 "$CLI" gen types typescript --schema api \
     --remote="postgresql://postgres:${senha}@127.0.0.1:${PORTA}/postgres" 2>/dev/null ||
     falhar "o CLI do Supabase não conseguiu gerar os tipos (banco no ar? migrations aplicadas?)"
 }
