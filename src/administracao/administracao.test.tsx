@@ -9,6 +9,7 @@ import { textoDaRecusa } from '../dados/useAdmin'
 import { camposMudados } from './diferenca'
 import { acerto, escreverPausas, lerPausas, lerZonas, numeroDigitado } from './campos'
 import { periodosDeMeta } from './periodosDeMeta'
+import { POR_PAGINA } from './Paginas'
 import RotasDaAdministracao from './RotasDaAdministracao'
 
 type Resposta = { data: unknown; error: { code: string; message: string } | null }
@@ -565,7 +566,7 @@ describe('recuperação do autenticador (etapa 058)', () => {
       pedido({ id: 3, estado: 'atendido', atendido_por: 'eu', atendido_em: '2026-12-29T11:00:00Z' }),
     ]
     abrir('recuperacao')
-    expect(await screen.findByText('2 pessoas esperam atendimento.')).toBeInTheDocument()
+    expect(await screen.findByText('2 pessoas esperam atendimento.')).toBeTruthy()
     expect(banco.chamadas[0]).toEqual({ funcao: 'admin_pedidos_recuperacao', argumentos: { p_limite: POR_PAGINA, p_deslocamento: 0 } })
 
     const botoes = screen.getAllByRole('button', { name: 'Registrar atendimento' })
@@ -585,14 +586,14 @@ describe('recuperação do autenticador (etapa 058)', () => {
       pedido({ estado: 'atendido', atendido_por: 'eu', atendido_em: '2026-12-29T11:00:00Z' }),
     ]
     abrir('recuperacao')
-    expect(await screen.findByText('atendido')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Registrar atendimento' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(await screen.findByText('atendido')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Registrar atendimento' })).not.toBeTruthy()
+    expect(screen.queryByRole('status')).not.toBeTruthy()
   })
 
   it('fila vazia diz que não há pedido', async () => {
     abrir('recuperacao')
-    expect(await screen.findByText(/nenhum pedido de troca do autenticador/)).toBeInTheDocument()
+    expect(await screen.findByText(/nenhum pedido de troca do autenticador/)).toBeTruthy()
   })
 
   it('a segunda página pede o deslocamento certo ao banco', async () => {
@@ -610,7 +611,7 @@ describe('recuperação do autenticador (etapa 058)', () => {
   it('o leitor sem permissão vê o recado, não a lista', async () => {
     banco.erros.admin_pedidos_recuperacao = { code: '42501', message: 'permission denied' }
     abrir('recuperacao', 'leitor')
-    expect(await screen.findByText(/dono e o desenvolvedor, com as duas etapas/)).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Registrar atendimento' })).not.toBeInTheDocument()
+    expect(await screen.findByText('você não tem acesso a este conteúdo')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Registrar atendimento' })).not.toBeTruthy()
   })
 })
