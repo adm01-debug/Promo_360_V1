@@ -6,10 +6,11 @@ import { Destinatarios } from './Destinatarios'
 import { Historico } from './Historico'
 import { Metas } from './Metas'
 import { Parametros } from './Parametros'
+import { Recuperacoes } from './Recuperacoes'
 import { RegrasPosto } from './RegrasPosto'
 import { Usuarios } from './Usuarios'
 
-/** As oito telas. Ficam num pedaço à parte do pacote: só quem administra baixa. */
+/** As nove telas. Ficam num pedaço à parte do pacote: só quem administra baixa. */
 export default function RotasDaAdministracao() {
   return (
     <Routes>
@@ -22,6 +23,7 @@ export default function RotasDaAdministracao() {
         <Route path="tempo-fora" element={<RegrasPosto />} />
         <Route path="usuarios" element={<Usuarios />} />
         <Route path="chaves" element={<ChavesJuridicas />} />
+        <Route path="recuperacao" element={<Recuperacoes />} />
         <Route path="historico" element={<Historico />} />
         <Route path="*" element={<Navigate to="/administracao/parametros" replace />} />
       </Route>

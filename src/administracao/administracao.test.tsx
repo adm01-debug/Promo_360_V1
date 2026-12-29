@@ -1,4 +1,4 @@
-// As oito telas da administração (etapas 227 a 234) com um banco de mentira: o que mostram, o que mandam gravar
+// As nove telas da administração (etapas 227 a 234 e 058) com um banco de mentira: o que mostram, o que mandam gravar
 // e o que recusam. As regras de permissão de verdade são do banco (supabase/tests/122_administracao.sql).
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
@@ -89,6 +89,17 @@ const chave = (troca: Record<string, unknown> = {}) => ({
   ...troca,
 })
 
+const pedido = (troca: Record<string, unknown> = {}) => ({
+  id: 1,
+  usuario_id: 'u-1',
+  nome_exibicao: 'Leitora Fictícia',
+  pedido_em: '2026-12-29T10:00:00Z',
+  estado: 'aberto',
+  atendido_por: null,
+  atendido_em: null,
+  ...troca,
+})
+
 function abrir(tela: string, perfil: Perfil = 'master') {
   const acesso: Acesso = {
     etapa: 'autenticado',
@@ -123,9 +134,9 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('casca da administração', () => {
-  it('tem o menu das oito telas e abre em Parâmetros', async () => {
+  it('tem o menu das nove telas e abre em Parâmetros', async () => {
     abrir('')
-    expect(within(screen.getByRole('navigation', { name: 'Telas da administração' })).getAllByRole('link')).toHaveLength(8)
+    expect(within(screen.getByRole('navigation', { name: 'Telas da administração' })).getAllByRole('link')).toHaveLength(9)
     expect(await screen.findByRole('heading', { name: 'Parâmetros' })).toBeTruthy()
   })
 
@@ -543,5 +554,63 @@ describe('campos', () => {
     expect(textoDaRecusa({ code: '42501', message: 'permission denied for function x' })).toBe('Você não tem permissão para esta mudança. Nada foi gravado.')
     expect(textoDaRecusa({ code: '23505', message: 'duplicate key' })).toContain('Já existe')
     expect(textoDaRecusa({ code: 'XX000', message: 'boom' })).toContain('Não foi possível gravar agora')
+  })
+})
+
+describe('recuperação do autenticador (etapa 058)', () => {
+  it('lista quem espera, avisa a quantidade e registra o atendimento com o motivo', async () => {
+    banco.respostas.admin_pedidos_recuperacao = [
+      pedido(),
+      pedido({ id: 2, usuario_id: 'u-2', nome_exibicao: 'Outro Fictício' }),
+      pedido({ id: 3, estado: 'atendido', atendido_por: 'eu', atendido_em: '2026-12-29T11:00:00Z' }),
+    ]
+    abrir('recuperacao')
+    expect(await screen.findByText('2 pessoas esperam atendimento.')).toBeInTheDocument()
+    expect(banco.chamadas[0]).toEqual({ funcao: 'admin_pedidos_recuperacao', argumentos: { p_limite: POR_PAGINA, p_deslocamento: 0 } })
+
+    const botoes = screen.getAllByRole('button', { name: 'Registrar atendimento' })
+    expect(botoes).toHaveLength(2)
+    fireEvent.click(botoes[1])
+    escreverMotivo('confirmei por telefone')
+    gravar('Registrar')
+    await waitFor(() =>
+      expect(gravacoes('admin_registrar_troca_autenticador')).toEqual([
+        { funcao: 'admin_registrar_troca_autenticador', argumentos: { p_usuario: 'u-2', p_motivo: 'confirmei por telefone' } },
+      ]),
+    )
+  })
+
+  it('pedido já atendido não tem botão e mostra quem atendeu', async () => {
+    banco.respostas.admin_pedidos_recuperacao = [
+      pedido({ estado: 'atendido', atendido_por: 'eu', atendido_em: '2026-12-29T11:00:00Z' }),
+    ]
+    abrir('recuperacao')
+    expect(await screen.findByText('atendido')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Registrar atendimento' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('fila vazia diz que não há pedido', async () => {
+    abrir('recuperacao')
+    expect(await screen.findByText(/nenhum pedido de troca do autenticador/)).toBeInTheDocument()
+  })
+
+  it('a segunda página pede o deslocamento certo ao banco', async () => {
+    banco.respostas.admin_pedidos_recuperacao = Array.from({ length: POR_PAGINA }, (_, i) => pedido({ id: i + 1, usuario_id: `u-${i + 1}` }))
+    abrir('recuperacao')
+    fireEvent.click(await screen.findByRole('button', { name: 'Mais antigos' }))
+    await waitFor(() =>
+      expect(gravacoes('admin_pedidos_recuperacao').at(-1)).toEqual({
+        funcao: 'admin_pedidos_recuperacao',
+        argumentos: { p_limite: POR_PAGINA, p_deslocamento: POR_PAGINA },
+      }),
+    )
+  })
+
+  it('o leitor sem permissão vê o recado, não a lista', async () => {
+    banco.erros.admin_pedidos_recuperacao = { code: '42501', message: 'permission denied' }
+    abrir('recuperacao', 'leitor')
+    expect(await screen.findByText(/dono e o desenvolvedor, com as duas etapas/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Registrar atendimento' })).not.toBeInTheDocument()
   })
 })
