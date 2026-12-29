@@ -590,3 +590,10 @@ Produção lida no mesmo dia: última migration `fonte_champions`, sem leitura c
 - rotinas agendadas e coletas seguidas sem erro; 5 valores que já existiam preservados, mais os dois números novos do
   painel de Sistemas (mensagens paradas e banco em 5,5% do limite);
 - site publicado a partir da `main` (versão `bd9c87a6`), que estava uma correção de acessibilidade atrás.
+
+## Trilhas do dia por função (Q29) · **ainda não aplicado, espera o dono**
+
+`20270121000000_trilhas_por_funcao.sql`: uma coluna em `config.regra_posto` e as duas funções da administração que a
+gravam e leem. A PR fica aberta até a aprovação: a tela nova só pode ser publicada depois da mudança no banco (antes, o
+que o dono marcasse seria descartado). Ordem: aplicar, rodar o `.verify.sql`, mergear, publicar.
+
