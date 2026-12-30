@@ -10,6 +10,7 @@ import { SeloOrigem } from '../../design/SeloOrigem'
 import { Superficie } from '../../design/Superficie'
 import { vazioDoEstado } from '../../design/textosDeEstado'
 import type { NumeroDoPainel } from '../../dados/useIndicadores'
+import { estadoDoNumero } from '../dadosReais'
 import {
   NAO_CHEGOU_A_NINGUEM,
   NOTA_DOS_AVISOS,
@@ -43,7 +44,7 @@ export function AvisosEntregues({ semEntrega, naoChegou, idadeDoResumo, estado, 
   const horas = idadeDoResumoEmHoras(idadeDoResumo)
   const quantos = naoChegou?.valor ?? null
   const ultimoEnvio = horas === null ? null : new Date((idadeDoResumo?.geradoEm ? new Date(idadeDoResumo.geradoEm) : new Date()).getTime() - horas * 3_600_000)
-  const vazio = vazioDoEstado(naoChegou?.estado ?? estado)
+  const vazio = vazioDoEstado(naoChegou === null ? estado : estadoDoNumero(naoChegou.estado, estado, true))
 
   return (
     <Superficie como="section" aria-labelledby="avisos-entregues" className="flex flex-col gap-4">
@@ -79,7 +80,7 @@ export function AvisosEntregues({ semEntrega, naoChegou, idadeDoResumo, estado, 
         >
           <p className="text-legenda font-semibold">{ULTIMO_ENVIO_DO_RESUMO}</p>
           {horas === null ? (
-            <EstadoVazio tipo={vazioDoEstado(idadeDoResumo?.estado ?? estado) ?? 'sem-dado'} tamanho="marca" detalhe={SEM_ENVIO_DO_RESUMO} />
+            <EstadoVazio tipo={vazioDoEstado(idadeDoResumo === null ? estado : estadoDoNumero(idadeDoResumo.estado, estado, true)) ?? 'sem-dado'} tamanho="marca" detalhe={SEM_ENVIO_DO_RESUMO} />
           ) : (
             <>
               <p className="numero text-numero font-semibold">{duracao(horas, 'h')}</p>

@@ -9,6 +9,7 @@ import { Pilula } from '../../design/Pilula'
 import { SeloOrigem } from '../../design/SeloOrigem'
 import { Superficie } from '../../design/Superficie'
 import { vazioDoEstado } from '../../design/textosDeEstado'
+import { estadoDoNumero } from '../dadosReais'
 import { NADA_AGUARDANDO, NOTA_DAS_APROVACOES, TITULO_DAS_APROVACOES } from '../textos'
 
 const ESTAGIOS: Record<string, { rotulo: string; tom: 'cinza' | 'neutro' }> = {
@@ -34,7 +35,7 @@ function EstagioDaFonte({ numero }: { numero: NumeroDoPainel | null }) {
 
 export function AguardandoAprovacao({ numero, estado }: Propriedades) {
   const quantos = numero?.valor ?? null
-  const vazio = vazioDoEstado(numero?.estado ?? estado)
+  const vazio = vazioDoEstado(numero === null ? estado : estadoDoNumero(numero.estado, estado, true))
 
   return (
     <Superficie como="section" aria-labelledby="aguardando-aprovacao" className="flex flex-col gap-4">

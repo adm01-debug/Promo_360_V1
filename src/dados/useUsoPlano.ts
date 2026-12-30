@@ -13,17 +13,29 @@ export interface UsoDoPlano {
   mes: string | null
 }
 
+/** A linha como `api.uso_plano()` devolve, antes de virar `UsoDoPlano` (etapa 201). */
+interface LinhaDoUso {
+  espaco_usado_bytes?: number | null
+  espaco_limite_bytes?: number | null
+  chamadas_feitas?: number | null
+  chamadas_limite?: number | null
+  medido_em?: string | null
+  mes?: string | null
+}
+
 /** O que o banco manda faltar (`PGRST202`) é "ainda não implantado", não erro (etapa 201). */
 const AUSENTE_NO_BANCO = 'PGRST202'
 
 export async function lerUsoDoPlano(): Promise<UsoDoPlano | null> {
   if (!supabase) throw new FalhaDeLeitura('ambiente não configurado', 'falha')
-  const resposta = await supabase.rpc('uso_plano')
+  // A funcao nasce na etapa 201; enquanto nao existir, os tipos gerados nao a conhecem.
+  const resposta = await supabase.rpc('uso_plano' as never)
   if (resposta.error) {
     if (resposta.error.code === AUSENTE_NO_BANCO) return null
     throw falhaDoBanco('leitura do uso do plano', resposta.error.code)
   }
-  const l = (Array.isArray(resposta.data) ? resposta.data[0] : resposta.data) ?? null
+  const bruto: unknown = Array.isArray(resposta.data) ? resposta.data[0] : resposta.data
+  const l = (bruto ?? null) as LinhaDoUso | null
   if (l === null) return null
   return {
     espacoUsadoBytes: l.espaco_usado_bytes ?? null,

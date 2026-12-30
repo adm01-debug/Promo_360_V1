@@ -4,7 +4,7 @@ import type { EnderecoDaFonte } from '../dados/useEnderecos'
 import type { AlertaAberto } from '../dados/useAlertas'
 import type { ItemPrecisaDeAtencao } from '../dados/useAtencao'
 import type { SituacaoDaLeitura } from '../dados/leituraDoMotor'
-import type { NumeroDoPainel } from '../dados/useIndicadores'
+import type { EstadoDoNumero, NumeroDoPainel } from '../dados/useIndicadores'
 import { PERIODOS, rotuloDe, TODAS_AS_EMPRESAS, valeNoPainel, type Recorte } from '../dados/useRecorte'
 import { NOME_DO_FILTRO } from '../casca/textosDosFiltros'
 import type { Meta } from '../design/CartaoNumero'
@@ -127,6 +127,14 @@ export function estadoSemNumero(situacao: SituacaoDaLeitura, doPainel: EstadoDoD
   if (!temBanco) return doPainel
   if (situacao === 'carregando' || situacao === 'erro') return situacao
   return situacao === 'sem_permissao' ? 'sem-permissao' : doPainel
+}
+
+/**
+ * A mesma conversao para quem vem das portas de numero (`EstadoDoNumero`, com underline):
+ * `com_dado` vale o painel; o resto cai em `estadoSemNumero`, que fala a lingua do design.
+ */
+export function estadoDoNumero(estado: EstadoDoNumero, doPainel: EstadoDoDado, temBanco: boolean): EstadoDoDado {
+  return estado === 'com_dado' ? doPainel : estadoSemNumero(estado, doPainel, temBanco)
 }
 
 /** O recorte em uma linha, para o cabeçalho e a gaveta: nunca dizer "todas" quando há filtro. */
