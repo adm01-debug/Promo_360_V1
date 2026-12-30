@@ -17,7 +17,7 @@ const numero = (codigo: string, valor: number | null, estado: NumeroDoPainel['es
 })
 
 const alerta = (regra: string): AlertaAberto => ({
-  id: regra, regra, nome: 'aviso de teste', gravidade: 'critico', emSilencio: false, nivel: null, setor: null,
+  id: 1, regra, nome: 'aviso de teste', gravidade: 'critico', emSilencio: false, nivel: '', setor: null,
   abertaEm: new Date().toISOString(), olhadoEm: null, valorObservado: null, limiteUsado: null, segundoSinal: null,
   desfecho: null, fonte: 'vigia', atualizadaEm: new Date().toISOString(), referenciaAbrir: null,
 })
