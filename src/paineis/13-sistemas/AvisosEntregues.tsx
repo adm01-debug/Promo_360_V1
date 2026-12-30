@@ -75,7 +75,7 @@ export function AvisosEntregues({ semEntrega, naoChegou, idadeDoResumo, estado, 
         <div
           data-trecho="P13.F2.I09"
           data-resumo-nao-saiu={resumoNaoSaiuHoje ? 'sim' : 'nao'}
-          className={`flex flex-col gap-2 rounded-controle border p-3 ${resumoNaoSaiuHoje ? 'border-ambar-borda bg-ambar-fundo' : 'border-borda bg-relevo'}`}
+          className={`flex flex-col gap-2 rounded-controle border p-3 ${resumoNaoSaiuHoje ? 'border-critico-borda bg-critico-fundo' : 'border-borda bg-relevo'}`}
         >
           <p className="text-legenda font-semibold">{ULTIMO_ENVIO_DO_RESUMO}</p>
           {horas === null ? (
@@ -87,7 +87,7 @@ export function AvisosEntregues({ semEntrega, naoChegou, idadeDoResumo, estado, 
             </>
           )}
           {resumoNaoSaiuHoje && horas !== null && (
-            <Pilula tom="ambar" icone="atencao">
+            <Pilula tom="critico" icone="critico">
               {RESUMO_DE_HOJE_NAO_SAIU} {dataHora(ultimoEnvio ?? new Date())}
             </Pilula>
           )}
