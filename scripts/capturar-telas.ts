@@ -12,6 +12,8 @@
 //   /entrar                 — entrada (sem conta; nada é enviado)
 //   /dev/casca/painel/...   — prévia da casca sem login (só existe em desenvolvimento)
 //   /dev/casca/dev/componentes — catálogo interno, pela prévia (a rota direta exige perfil de desenvolvedor)
+//   /dev/casca/administracao/... — administração pela prévia; o banco é respondido por um dublê de rede
+//                                    aqui dentro, então nenhum pedido sai do computador.
 // Nenhuma delas mostra número da empresa.
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -33,8 +35,14 @@ interface Pagina {
   evaluate<T>(funcao: () => T): Promise<T>
   keyboard: { press(tecla: string): Promise<void> }
   locator(seletor: string): { first(): { focus(): Promise<void>; click(): Promise<void> }; count(): Promise<number> }
+  route(padrao: string, tratador: (rota: Rota) => Promise<void> | void): Promise<void>
   url(): string
   close(): Promise<void>
+}
+interface Rota {
+  request(): { url(): string }
+  continue(): Promise<void>
+  fulfill(opcoes: { status: number; contentType?: string; body: string }): Promise<void>
 }
 interface Contexto {
   addInitScript(funcao: (tema: string) => void, tema: string): Promise<void>
@@ -63,6 +71,58 @@ function acharPlaywright(): string {
 }
 
 /**
+ * Dublê do banco: nenhum pedido sai do computador. As telas da administração chamam RPCs em
+ * /rest/v1/rpc/<nome>; aqui as respostas são fixas, no formato que cada uma espera.
+ * `api.registrar_acesso` devolve nulo; as leituras devolvem lista; o resto devolve lista vazia.
+ * O Supabase só é montado quando há endereço e chave — por isso as fictícias abaixo.
+ */
+const DUBLE_DO_BANCO: Record<string, unknown> = {
+  admin_pedidos_recuperacao: [
+    {
+      id: 1,
+      usuario_id: '00000000-0000-0000-0000-000000000001',
+      nome_exibicao: 'Ana Ribeiro',
+      pedido_em: '2026-12-30T09:12:00-03:00',
+      estado: 'aberto',
+      atendido_por: null,
+      atendido_em: null,
+    },
+    {
+      id: 2,
+      usuario_id: '00000000-0000-0000-0000-000000000002',
+      nome_exibicao: 'Bruno Salles',
+      pedido_em: '2026-12-29T15:40:00-03:00',
+      estado: 'atendido',
+      atendido_por: null,
+      atendido_em: '2026-12-29T17:05:00-03:00',
+    },
+    {
+      id: 3,
+      usuario_id: '00000000-0000-0000-0000-000000000003',
+      nome_exibicao: 'Carla Nunes',
+      pedido_em: '2026-12-27T11:03:00-03:00',
+      estado: 'recusado',
+      atendido_por: null,
+      atendido_em: null,
+    },
+  ],
+  registrar_acesso: null,
+}
+
+function respostaDoDuble(url: string): unknown {
+  const nome = url.split('/rpc/')[1]?.split('?')[0] ?? ''
+  if (!nome) return []
+  if (nome in DUBLE_DO_BANCO) return DUBLE_DO_BANCO[nome]
+  return []
+}
+
+async function dublarBanco(contexto: Contexto): Promise<void> {
+  await contexto.route('**/rest/v1/rpc/**', async (rota) => {
+    await rota.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(respostaDoDuble(rota.request().url())) })
+  })
+}
+
+/**
  * Telas capturadas na janela de 1440 × 900. `espera` é o seletor que prova que a tela montou.
  * `exemplo`: abre a prévia como o perfil master (`?como-master`), liga a chave "ver com dados de
  * exemplo" e espera os valores de demonstração chegarem. A faixa de aviso aparece em toda imagem.
@@ -88,6 +148,8 @@ const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean
   { nome: 'catalogo-inteiro', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]', inteira: true },
   // Etapa 050: o menu de um leitor e o estado de quem não tem o painel liberado (claro e escuro).
   { nome: 'menu-leitor', endereco: '/dev/casca/painel/comercial?como-leitor', espera: '[data-painel="2"]' },
+  // Etapa 058: a administracao entra na previa; o banco responde pelo duble de rede.
+  { nome: 'administracao-recuperacao', endereco: '/dev/casca/administracao/recuperacao?como-master', espera: '[role="region"][aria-label="Pedidos de troca do autenticador"]', inteira: true },
   { nome: 'sem-permissao', endereco: '/dev/casca/painel/comercial?sem-permissao', espera: '[data-vazio="sem-permissao"]', semAcesso: true },
   // Por último: a barra recolhida fica guardada no navegador e valeria para as telas seguintes.
   { nome: 'trilho-recolhido', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]', recolhido: true },
@@ -106,10 +168,16 @@ async function capturar(navegador: Navegador, base: string, tema: Tema): Promise
   await contexto.addInitScript((escolhido) => {
     localStorage.setItem('promo360.tema', escolhido)
   }, tema)
+  await dublarBanco(contexto)
   const gravadas: string[] = []
   for (const tela of TELAS) {
     const pagina = await contexto.newPage()
     await pagina.goto(base + tela.endereco, { waitUntil: 'networkidle' })
+    // Regra 9339: tela que devia abrir e caiu em /entrar está medindo o login, não a tela.
+    const caminhoAberto = new URL(pagina.url()).pathname
+    if (caminhoAberto.endsWith('/entrar') && !tela.endereco.includes('/entrar')) {
+      falhas.push(`${tela.nome}: caiu em ${caminhoAberto} em vez de ${tela.endereco}`)
+    }
     await pagina.waitForSelector(tela.espera, { timeout: 15_000 })
     if (tela.semAcesso) {
       const caminho = new URL(pagina.url()).pathname
@@ -253,6 +321,10 @@ async function principal(): Promise<void> {
   const require = createRequire(import.meta.url)
   const { chromium } = require(acharPlaywright()) as { chromium: { launch(): Promise<Navegador> } }
 
+  // O Supabase só é montado com endereço e chave. As fictícias fazem o cliente existir e mandar os
+  // pedidos para /rest/v1, onde dublarBanco() responde. Se o ambiente real já trouxe as duas, ele vence.
+  process.env.VITE_SUPABASE_URL ??= 'https://previa.invalid'
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY ??= 'chave-de-previa'
   const servidor = await createServer({ root: RAIZ, logLevel: 'error', server: { port: 5199, strictPort: false, host: '127.0.0.1' } })
   await servidor.listen()
   const endereco = servidor.resolvedUrls?.local[0]

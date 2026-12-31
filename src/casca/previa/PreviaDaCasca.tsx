@@ -1,7 +1,8 @@
 // Prévia da casca SEM login — só existe em desenvolvimento (`npm run dev`), em /dev/casca.
 // Serve para conferir a casca e os 13 painéis por imagem e por teclado sem conta real
 // (scripts/capturar-telas.ts). Não há dado de negócio: os painéis leem só o texto das fichas, que em
-// desenvolvimento vem de docs/. A administração fica de fora: ela fala com o banco. Fica fora do pacote de produção; scripts/conferir-pacote.ts confere.
+// desenvolvimento vem de docs/. A administração entra com dublê de rede no próprio script de captura:
+// nenhum pedido sai do computador. Fica fora do pacote de produção; scripts/conferir-pacote.ts confere.
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ContextoDeAcesso, type Acesso } from '../../auth/contexto'
@@ -10,11 +11,11 @@ import { ehDev, SEM_PERMISSOES } from '../../auth/permissoes'
 import { EstadoVazio } from '../../design/EstadoVazio'
 import { PAINEIS } from '../../paineis/fichas'
 import { RotaDoPainel } from '../../paineis/registro'
-import { PaginaDeEstado } from '../../PaginaDeEstado'
 import { PaginaNaoEncontrada } from '../../PaginaNaoEncontrada'
 import { Casca } from '../Casca'
 
 const Catalogo = lazy(() => import('../../design/catalogo/Catalogo'))
+const RotasDaAdministracao = lazy(() => import('../../administracao/RotasDaAdministracao'))
 
 export const AVISO_DA_PREVIA = 'prévia da casca em desenvolvimento — sem login e sem números da empresa'
 
@@ -78,7 +79,18 @@ export default function PreviaDaCasca() {
                 </Suspense>
               }
             />
-            <Route path="administracao" element={<PaginaDeEstado aba="Administração" tipo="sem-dado" titulo="Administração" detalhe="Fica fora da prévia: ela fala com o banco." />} />
+            {/* Etapa 058: a administração entra na prévia com a mesma guarda do App. O banco responde
+                pelo dublê de network do script de captura; com ?como-master a prévia libera o perfil. */}
+            <Route element={<RotaProtegida exigeAdministracao />}>
+              <Route
+                path="administracao/*"
+                element={
+                  <Suspense fallback={<EstadoVazio tipo="carregando" tamanho="pagina" />}>
+                    <RotasDaAdministracao />
+                  </Suspense>
+                }
+              />
+            </Route>
             <Route path="*" element={<PaginaNaoEncontrada />} />
           </Route>
         </Routes>
