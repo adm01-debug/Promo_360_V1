@@ -184,7 +184,7 @@ export function TrilhoLateral({
       </div>
       {aoSair && (
         <div className={`relative flex shrink-0 py-2 ${recolhido ? 'flex-col' : 'items-center justify-between'} ${recuo}`}>
-          <span aria-hidden="true" className="topo-borda !bottom-auto top-0" />
+          <span aria-hidden="true" className="rodape-divisor" />
           <button
             type="button"
             onClick={aoSair}

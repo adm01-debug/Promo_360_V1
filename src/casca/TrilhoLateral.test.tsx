@@ -137,4 +137,13 @@ describe('TrilhoLateral', () => {
     expect(gravacao.getAttribute('title')).toBe('Gravação')
     expect(within(gravacao).getByText('Gravação').className).toBe('sr-only')
   })
+
+  it('o fio do bloco Sair usa classe própria, sem utilitário !important', () => {
+    montar({ aoSair: () => {} })
+    const fios = document.querySelectorAll('.rodape-divisor')
+    expect(fios).toHaveLength(1)
+    expect(fios[0].getAttribute('aria-hidden')).toBe('true')
+    expect(document.querySelectorAll('.topo-borda')).toHaveLength(0)
+    expect(document.querySelector('[class*="!"]')).toBeNull()
+  })
 })

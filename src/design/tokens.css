@@ -580,6 +580,17 @@
   pointer-events: none;
   background-image: var(--moldura-borda-horizontal);
 }
+
+/* Fio horizontal no topo de um bloco (rodape do menu): a borda do topo invertida, sem utilitario !important. */
+.rodape-divisor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background-image: var(--moldura-borda-horizontal);
+}
 /* Campo de busca do topo. */
 .campo-do-topo {
   border-radius: var(--raio-controle);
@@ -769,7 +780,8 @@
     background-image: none;
   }
   .topo-borda,
-  .lateral-borda {
+  .lateral-borda,
+  .rodape-divisor {
     background: rgb(var(--texto) / 0.6);
   }
   .chip-icone {
