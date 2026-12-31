@@ -38,6 +38,12 @@ de um dia útil deve ser cobrado: sem o autenticador a pessoa não trabalha no p
 
 ## O que ainda falta
 
-- A tela da administração que lista os pedidos e registra a troca (as funções do banco já existem).
-- Aplicar os lotes F2-2 e F2-3 em produção (`docs/plano/APLICACAO-EM-PRODUCAO.md`); até lá o pedido não
-  tem onde ser gravado.
+- ~~A tela da administração que lista os pedidos e registra a troca~~ — **feita em 31/12/2026**:
+  `src/administracao/Recuperacoes.tsx` em `/administracao/recuperacao`, nona entrada do menu da administração.
+  Lista quem espera, avisa a quantidade, marca o aberto com pílula e registra o atendimento com motivo.
+  Ela usa a função `api.admin_pedidos_recuperacao`, que já está em produção.
+- ~~Aplicar os lotes F2-2 e F2-3 em produção~~ — **aplicados em 23/12/2026** (`supabase/migrations/REGISTRO.json`),
+  com o usuário master criado. Continua faltando o **usuário do desenvolvedor** (etapa 049): é o dono quem
+  informa o nome, e enquanto ele não existir ninguém tem o perfil `dev` para conferir a tela com conta real.
+- Conferir o registro do atendimento com conta real: a captura de tela usa um acesso de faz de conta e um
+  banco respondido por um dublê local, então gravar de verdade contra a produção continua por provar.
