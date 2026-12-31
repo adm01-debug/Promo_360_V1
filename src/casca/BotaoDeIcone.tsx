@@ -40,7 +40,7 @@ export function BotaoDeIcone({ icone, rotulo, aoClicar, pressionado, expandido, 
         <span
           aria-hidden="true"
           data-contagem={selo}
-          className="numero absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-pilula bg-critico-texto px-1 text-[10px] font-semibold leading-none text-superficie"
+          className="numero absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-pilula bg-critico-texto px-1 text-legenda font-semibold leading-none text-superficie"
         >
           {selo}
         </span>
