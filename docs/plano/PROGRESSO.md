@@ -257,7 +257,7 @@ Uma linha por etapa do `docs/plano/PLANO.md`. Quem executa atualiza a linha da p
 | 244 | Medir o período de silêncio e calibrar os limites | F11 | F | a fazer | — | — |
 | 245 | Fazer o aceite painel a painel com o dono | F11 | F | a fazer | — | — |
 | 246 | Publicar a tela no endereço definitivo | F11 | F | a fazer | — | — |
-| 247 | Vigiar o próprio painel e o resumo das 8h | F11 | F | a fazer | — | — |
+| 247 | Vigiar o próprio painel e o resumo das 8h | F11 | F | em curso | [#104](https://github.com/adm01-debug/Promo_360_V1/pull/104) | `20270122000000_rotinas_no_horario.sql`: `nao_rodou_no_horario` para `resumo-8h` e `vigia-avisos`; `137_vigia_rotinas.sql` → 13 itens ok; `docs/operacao/MONITORAMENTO.md` atualizado. Falta: imagem do painel 13 (`P13.F2.I09`) e decisão do dono sobre `P13.F1.I05` |
 | 248 | Escrever o manual de operação e de incidentes | F11 | F | em curso | [#55](https://github.com/adm01-debug/Promo_360_V1/pull/55) | `docs/operacao/MANUAL-DE-OPERACAO.md` e `INCIDENTES.md`: 10 roteiros; as consultas dos roteiros rodaram no banco descartável sem erro; as 10 rotinas do `cron.job` e as 3 funções de borda estão citadas. Falta: outro agente executar "coleta parada" |
 | 249 | Escrever o guia de uso para o dono | F11 | F | em curso | [#55](https://github.com/adm01-debug/Promo_360_V1/pull/55) | rota `/guia` só para quem entrou; teste confere que toda cor, todo estado e todo selo da tela têm explicação; `docs/GUIA-DO-DONO.md` (15 seções + lista de conferência). Desvio: usa os componentes reais no lugar de imagens, para não envelhecer. Falta a leitura do dono |
 | 250 | Encerrar a V1: manual do ecossistema, pendências e relatório final | F11 | F | a fazer | — | — |
