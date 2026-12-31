@@ -37,6 +37,7 @@ interface Pagina {
   locator(seletor: string): { first(): { focus(): Promise<void>; click(): Promise<void> }; count(): Promise<number> }
   route(padrao: string, tratador: (rota: Rota) => Promise<void> | void): Promise<void>
   url(): string
+  waitForFunction(funcao: () => boolean, argumento?: unknown, opcoes?: object): Promise<unknown>
   close(): Promise<void>
 }
 interface Rota {
@@ -47,6 +48,7 @@ interface Rota {
 interface Contexto {
   addInitScript(funcao: (tema: string) => void, tema: string): Promise<void>
   newPage(): Promise<Pagina>
+  route(padrao: string, tratador: (rota: Rota) => Promise<void> | void): Promise<void>
   close(): Promise<void>
 }
 interface Navegador {
@@ -156,7 +158,7 @@ const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean
   { nome: 'exemplo-trilho-recolhido', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true, recolhido: true },
 ]
 
-async function capturar(navegador: Navegador, base: string, tema: Tema): Promise<string[]> {
+async function capturar(navegador: Navegador, base: string, tema: Tema, falhas: string[]): Promise<string[]> {
   const contexto = await navegador.newContext({
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1,
@@ -169,16 +171,40 @@ async function capturar(navegador: Navegador, base: string, tema: Tema): Promise
     localStorage.setItem('promo360.tema', escolhido)
   }, tema)
   await dublarBanco(contexto)
+  {
+    // Primeira visita a uma rota faz o Vite compilar o módulo dela na hora; sem aquecer, a
+    // compilação cai dentro da espera da própria tela e ela estoura por tempo.
+    const aquecimento = await contexto.newPage()
+    try {
+      for (const endereco of ['/entrar', '/entrar/definir-senha']) {
+        await aquecimento.goto(base + endereco, { waitUntil: 'networkidle' })
+        await aquecimento.waitForFunction(() => Boolean(document.querySelector('#raiz')), undefined, {
+          timeout: 30_000,
+        })
+      }
+    } finally {
+      await aquecimento.close()
+    }
+  }
   const gravadas: string[] = []
   for (const tela of TELAS) {
     const pagina = await contexto.newPage()
     await pagina.goto(base + tela.endereco, { waitUntil: 'networkidle' })
+    // Servidor que acorda devolve o índice e deixa a montagem para os módulos; sem esta espera a
+    // rota ainda não existe e o goto termina antes de o app montar.
+    await pagina.waitForFunction(() => Boolean(document.querySelector('#raiz')), undefined, { timeout: 30_000 })
     // Regra 9339: tela que devia abrir e caiu em /entrar está medindo o login, não a tela.
     const caminhoAberto = new URL(pagina.url()).pathname
     if (caminhoAberto.endsWith('/entrar') && !tela.endereco.includes('/entrar')) {
       falhas.push(`${tela.nome}: caiu em ${caminhoAberto} em vez de ${tela.endereco}`)
     }
-    await pagina.waitForSelector(tela.espera, { timeout: 15_000 })
+    try {
+      await pagina.waitForSelector(tela.espera, { timeout: 15_000 })
+    } catch (erro) {
+      falhas.push(`${tela.nome} (${tema}): não montou em ${caminhoAberto} — ${(erro as Error).message.split('\n')[0]}`)
+      await pagina.close()
+      continue
+    }
     if (tela.semAcesso) {
       const caminho = new URL(pagina.url()).pathname
       if (caminho !== tela.endereco.split('?')[0]) {
@@ -333,15 +359,22 @@ async function principal(): Promise<void> {
 
   const navegador = await chromium.launch()
   try {
+    const falhasDaCaptura: string[] = []
+    let gravadasNoTotal = 0
     for (const tema of TEMAS) {
-      const gravadas = await capturar(navegador, base, tema)
+      const gravadas = await capturar(navegador, base, tema, falhasDaCaptura)
+      gravadasNoTotal += gravadas.length
       console.log(`${tema}: ${gravadas.length} imagens`)
     }
+    for (const falha of falhasDaCaptura) console.log(`FALHA ${falha}`)
     const passos = await roteiroDeTeclado(navegador, base)
     writeFileSync(join(DESTINO, 'teclado.json'), `${JSON.stringify(passos, null, 2)}\n`)
     for (const p of passos) console.log(`${p.naoVerificado ? 'n/v  ' : p.ok ? 'ok   ' : 'FALHA'} ${p.passo} — ${p.visto}`)
-    const falhas = passos.filter((p) => !p.ok).length
-    console.log(`${TELAS.length * TEMAS.length} imagens em docs/design/conferencia-visual/; roteiro de teclado: ${falhas} falhas`)
+    const faltando = TELAS.length * TEMAS.length - gravadasNoTotal
+    if (faltando > 0) falhasDaCaptura.push(`${faltando} de ${TELAS.length * TEMAS.length} telas não foram capturadas`)
+    const reprovadosNoTeclado = passos.filter((p) => !p.ok).length
+    const falhas = reprovadosNoTeclado + falhasDaCaptura.length
+    console.log(`${gravadasNoTotal} de ${TELAS.length * TEMAS.length} imagens em docs/design/conferencia-visual/; roteiro de teclado: ${reprovadosNoTeclado} falhas; total: ${falhas}`)
     if (falhas > 0) process.exitCode = 1
   } finally {
     await navegador.close()
