@@ -10,6 +10,9 @@ import type { CorDoSemaforo } from '../design/estado'
 import { useExemplo } from '../exemplo/contexto'
 import { FaixaDeExemplo } from '../exemplo/FaixaDeExemplo'
 import { ProvedorDeExemplo } from '../exemplo/ProvedorDeExemplo'
+import { temBanco } from '../dados/leituraDoMotor'
+import { useOpcoes } from '../dados/useFiltros'
+import { ultimaColeta, useSaudeFontes } from '../dados/useSaudeFontes'
 import { PAINEIS } from '../paineis/fichas'
 import { Topo } from './Topo'
 import { TrilhoLateral } from './TrilhoLateral'
@@ -37,6 +40,14 @@ function Moldura(props: {
 }) {
   const exemplo = useExemplo()
   const { pathname } = useLocation()
+  // As empresas emissoras vêm do filtro `empresa` do banco (painel 1); sem lista, o topo usa as do painel aberto.
+  const podeVerEmpresas = !exemplo && temBanco && podeVerPainel(props.permissoes, 1)
+  const listaDeEmpresas = useOpcoes(podeVerEmpresas ? 1 : null, ['empresa'], {})
+  const asEmpresas = (listaDeEmpresas.dados.empresa ?? []).map((o) => ({ id: o.chave, nome: o.rotulo }))
+  // A hora da última coleta vem da saúde das fontes (painel 13); sem permissão, o topo diz que os dados aguardam implantação.
+  const podeVerSaude = !exemplo && temBanco && podeVerPainel(props.permissoes, 13)
+  const saude = useSaudeFontes(podeVerSaude)
+  const atualizadoEm = ultimaColeta(saude.fontes)
   const [guardado, setRecolhido] = useState(trilhoGuardado)
   const estreita = useJanelaEstreita()
   const recolhido = guardado || estreita
@@ -77,7 +88,14 @@ function Moldura(props: {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topo trilhoRecolhido={recolhido} aoAlternarTrilho={alternarTrilho} paineis={liberados} podeVerAlertas={podeVerPainel(props.permissoes, 1)} />
+        <Topo
+          trilhoRecolhido={recolhido}
+          aoAlternarTrilho={alternarTrilho}
+          paineis={liberados}
+          empresas={asEmpresas.length > 0 ? asEmpresas : undefined}
+          atualizadoEm={atualizadoEm}
+          podeVerAlertas={podeVerPainel(props.permissoes, 1)}
+        />
         {props.erro && (
           <Aviso className="mx-4 mt-4">{props.erro}</Aviso>
         )}
