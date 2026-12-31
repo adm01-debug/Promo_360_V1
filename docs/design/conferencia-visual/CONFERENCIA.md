@@ -1,4 +1,4 @@
-# Conferência visual da casca (etapa 032)
+# Conferência visual da casca (etapas 032 e 050)
 
 Telas capturadas em Chromium, 1440 × 900, por `npx tsx scripts/capturar-telas.ts`, em 2026-12-23 e refeitas em 2026-12-24 (rodada "riqueza").
 Referência: o modelo "Kinora" (decisões Q91 e Q92), em `docs/design/referencia/`. Linguagem, não cópia: nenhum código, imagem ou ícone do modelo está no repositório.
@@ -109,6 +109,27 @@ O que ainda difere da referência, e por quê:
 - No claro, `--suave` é um pouco mais escuro que o medido, para passar no contraste de texto.
 - Sem dado, os gráficos aparecem em silhueta pontilhada; a referência sempre tem valor.
 
+## Perfis e permissões (etapa 050, 31/12/2026)
+
+Duas telas novas por tema, entrando na mesma execução de `npx tsx scripts/capturar-telas.ts`: 38 imagens no total.
+
+| Tela | O que prova | Imagens |
+|---|---|---|
+| Perfil leitor | a barra lateral mostra só os painéis comuns (Comercial e Gravação), sem a administração | `menu-leitor-claro.png`, `menu-leitor-escuro.png` |
+| Sem permissão | quem não tem o painel vê o estado "Nenhum painel liberado / Quem libera o acesso é o dono." e **continua no endereço pedido** | `sem-permissao-claro.png`, `sem-permissao-escuro.png` |
+
+A prévia ganhou dois parâmetros de leitura única, na abertura da página: `?como-leitor` (perfil leitor, que `src/auth/permissoes.ts` já declara mas não tinha como ser visto) e `?sem-permissao` (acesso pronto, porém sem nenhum painel).
+
+Para a tela "sem permissão" não passar sem testar (regra do mural 9339), a captura verifica o caminho depois de achar o estado: se a guarda tiver mandado para `/entrar`, a captura falha em vez de fotografar a tela de entrada. Conferido por leitura do documento depois da rodada:
+
+| Endereço | Menu lateral | O que aparece |
+|---|---|---|
+| `/dev/casca/painel/comercial` (dev) | 13 painéis + Componentes | painel Comercial |
+| `/dev/casca/painel/comercial?como-leitor` | Comercial, Gravação | painel Comercial |
+| `/dev/casca/painel/comercial?sem-permissao` | nenhum | "Nenhum painel liberado" — e o endereço continua `.../painel/comercial` |
+
+O `teclado.json` desta rodada registra o foco inicial já em Comercial (primeiro item do menu) e a seta indo para Rentabilidade; nas rodadas anteriores o primeiro foco saía de Visão geral. O roteiro abre Visão geral e o primeiro Tab entra na barra lateral — a diferença é só qual item recebe o foco, não um desvio de rota: aberta por endereço, `/painel/visao-geral` continua em `visao-geral` com `data-painel="1"` (conferido em navegador nesta rodada).
+
 ## Teclado (roteiro da etapa 029, no navegador)
 
 Resultado gravado em `teclado.json` pela mesma execução.
@@ -116,7 +137,7 @@ Resultado gravado em `teclado.json` pela mesma execução.
 | Passo | Resultado |
 |---|---|
 | Tab alcança a barra lateral | ok |
-| Seta para baixo vai ao painel seguinte | ok (Visão geral → Comercial) |
+| Seta para baixo vai ao painel seguinte | ok (Comercial → Rentabilidade) |
 | Enter abre o painel | ok |
 | Enter no cartão abre a gaveta | ok (`?detalhe=P02.E.01`) |
 | O foco entra na gaveta e Tab não sai dela | ok |

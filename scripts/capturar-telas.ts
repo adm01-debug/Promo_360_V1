@@ -67,8 +67,10 @@ function acharPlaywright(): string {
  * `exemplo`: abre a prévia como o perfil master (`?como-master`), liga a chave "ver com dados de
  * exemplo" e espera os valores de demonstração chegarem. A faixa de aviso aparece em toda imagem.
  * `recolhido`: recolhe a barra lateral antes da captura.
+ * `semAcesso`: prova que a guarda barrou de verdade — o endereço não pode ter virado /entrar (regra
+ * 9339: teste que cai na tela de login mede o login e passa).
  */
-const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean; exemplo?: boolean; recolhido?: boolean }[] = [
+const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean; exemplo?: boolean; recolhido?: boolean; semAcesso?: boolean }[] = [
   { nome: 'entrada', endereco: '/entrar', espera: '#raiz > *' },
   { nome: 'visao-geral', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]' },
   { nome: 'visao-geral-inteira', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]', inteira: true },
@@ -84,6 +86,9 @@ const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean
   { nome: 'exemplo-gravacao-inteira', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true, inteira: true },
   { nome: 'catalogo', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]' },
   { nome: 'catalogo-inteiro', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]', inteira: true },
+  // Etapa 050: o menu de um leitor e o estado de quem não tem o painel liberado (claro e escuro).
+  { nome: 'menu-leitor', endereco: '/dev/casca/painel/comercial?como-leitor', espera: '[data-painel="2"]' },
+  { nome: 'sem-permissao', endereco: '/dev/casca/painel/comercial?sem-permissao', espera: '[data-vazio="sem-permissao"]', semAcesso: true },
   // Por último: a barra recolhida fica guardada no navegador e valeria para as telas seguintes.
   { nome: 'trilho-recolhido', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]', recolhido: true },
   { nome: 'exemplo-trilho-recolhido', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true, recolhido: true },
@@ -106,6 +111,12 @@ async function capturar(navegador: Navegador, base: string, tema: Tema): Promise
     const pagina = await contexto.newPage()
     await pagina.goto(base + tela.endereco, { waitUntil: 'networkidle' })
     await pagina.waitForSelector(tela.espera, { timeout: 15_000 })
+    if (tela.semAcesso) {
+      const caminho = new URL(pagina.url()).pathname
+      if (caminho !== tela.endereco.split('?')[0]) {
+        throw new Error(`"${tela.nome}" devia ficar em ${tela.endereco} e a guarda mandou para ${caminho}.`)
+      }
+    }
     if (tela.exemplo) {
       await pagina.locator('[data-chave-de-exemplo]').first().click()
       await pagina.waitForSelector('[data-faixa-de-exemplo]', { timeout: 5000 })
