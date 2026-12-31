@@ -12,6 +12,7 @@ import { Semaforo } from '../design/Semaforo'
 import type { CorDoSemaforo } from '../design/estado'
 import { gruposVisiveis } from './gruposDeNavegacao'
 import { Marca } from './Marca'
+import { VERSAO_PUBLICADA } from '../versaoPublicada'
 
 interface Propriedades {
   /** O que o banco liberou. Quem decide é `src/auth/permissoes.ts`; o trilho só desenha. */
@@ -203,6 +204,14 @@ export function TrilhoLateral({
           </Link>
         </div>
       )}
+      {/* Versao publicada (etapa 246): confere no rodape se o que esta no ar e o commit da main. */}
+      <p
+        data-versao={VERSAO_PUBLICADA}
+        title={`Versao publicada: ${VERSAO_PUBLICADA}`}
+        className={`shrink-0 pb-2 pt-1 text-legenda text-suave ${recuo} ${recolhido ? 'sr-only' : 'truncate'}`}
+      >
+        versao {VERSAO_PUBLICADA}
+      </p>
     </aside>
   )
 }
