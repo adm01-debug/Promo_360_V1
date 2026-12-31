@@ -77,7 +77,7 @@ function Moldura(props: {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topo trilhoRecolhido={recolhido} aoAlternarTrilho={alternarTrilho} paineis={liberados} />
+        <Topo trilhoRecolhido={recolhido} aoAlternarTrilho={alternarTrilho} paineis={liberados} podeVerAlertas={podeVerPainel(props.permissoes, 1)} />
         {props.erro && (
           <Aviso className="mx-4 mt-4">{props.erro}</Aviso>
         )}
