@@ -171,6 +171,21 @@ async function capturar(navegador: Navegador, base: string, tema: Tema, falhas: 
     localStorage.setItem('promo360.tema', escolhido)
   }, tema)
   await dublarBanco(contexto)
+  {
+    // Primeira visita a uma rota faz o Vite compilar o módulo dela na hora; sem aquecer, a
+    // compilação cai dentro da espera da própria tela e ela estoura por tempo.
+    const aquecimento = await contexto.newPage()
+    try {
+      for (const endereco of ['/entrar', '/entrar/definir-senha']) {
+        await aquecimento.goto(base + endereco, { waitUntil: 'networkidle' })
+        await aquecimento.waitForFunction(() => Boolean(document.querySelector('#raiz')), undefined, {
+          timeout: 30_000,
+        })
+      }
+    } finally {
+      await aquecimento.close()
+    }
+  }
   const gravadas: string[] = []
   for (const tela of TELAS) {
     const pagina = await contexto.newPage()
