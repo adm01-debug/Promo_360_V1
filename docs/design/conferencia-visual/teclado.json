@@ -52,7 +52,6 @@
   {
     "passo": "na entrada, Tab alcança os campos e o botão",
     "ok": true,
-    "naoVerificado": true,
-    "visto": "NÃO VERIFICADO: sem ambiente configurado a tela de entrada não mostra o formulário"
+    "visto": "input → button → button → body → input → input"
   }
 ]

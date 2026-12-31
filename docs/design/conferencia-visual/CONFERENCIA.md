@@ -1,4 +1,4 @@
-# Conferência visual da casca (etapas 032 e 050)
+# Conferência visual da casca (etapas 032, 050 e 058)
 
 Telas capturadas em Chromium, 1440 × 900, por `npx tsx scripts/capturar-telas.ts`, em 2026-12-23 e refeitas em 2026-12-24 (rodada "riqueza").
 Referência: o modelo "Kinora" (decisões Q91 e Q92), em `docs/design/referencia/`. Linguagem, não cópia: nenhum código, imagem ou ícone do modelo está no repositório.
@@ -44,6 +44,7 @@ Entrar de verdade exige conta real com duas etapas, que o agente não tem. As im
 | Catálogo (com números de exemplo) | `catalogo-claro.png` | `catalogo-escuro.png` | `../referencia/kinora-claro-visao-geral.png`, `../referencia/kinora-escuro-visao-geral.png` |
 | Catálogo, página inteira | `catalogo-inteiro-claro.png` | `catalogo-inteiro-escuro.png` | — |
 | Entrada (só o aviso de ambiente) | `entrada-claro.png` | `entrada-escuro.png` | sem par |
+| Recuperação do autenticador (administração) | `administracao-recuperacao-claro.png` | `administracao-recuperacao-escuro.png` | sem par (a referência não tem administração) |
 
 ## Traço a traço
 
@@ -130,6 +131,33 @@ Para a tela "sem permissão" não passar sem testar (regra do mural 9339), a cap
 
 O `teclado.json` desta rodada registra o foco inicial já em Comercial (primeiro item do menu) e a seta indo para Rentabilidade; nas rodadas anteriores o primeiro foco saía de Visão geral. O roteiro abre Visão geral e o primeiro Tab entra na barra lateral — a diferença é só qual item recebe o foco, não um desvio de rota: aberta por endereço, `/painel/visao-geral` continua em `visao-geral` com `data-painel="1"` (conferido em navegador nesta rodada).
 
+## Administração na prévia (etapa 058, 31/12/2026)
+
+A administração lia o banco direto, então a prévia a deixava de fora e nenhuma das nove telas dela
+tinha imagem. Nesta rodada ela entra na prévia com um dublê de rede: `/dev/casca/administracao/recuperacao?como-master`
+abre a tela real e o `scripts/capturar-telas.ts` responde ele mesmo às três funções de leitura do banco
+(`admin_pedidos_recuperacao` e `registrar_acesso`, mais um `null` para as demais). **Nenhum pedido sai do
+computador** e o dublê fica só no script: não entra no pacote publicado (o `conferir-pacote.ts` proíbe marca
+de desenvolvimento em `dist/`).
+
+| Tela | O que prova | Imagens |
+|---|---|---|
+| Recuperação do autenticador | a nona tela do menu, com três pedidos de exemplo: um aguardando, um atendido e um recusado | `administracao-recuperacao-claro.png`, `administracao-recuperacao-escuro.png` |
+
+A captura agora faz 20 telas por tema, 40 imagens no total. Conferido por leitura do documento (script de
+prova fora do pacote, apagado depois da rodada):
+
+| O que | Resultado |
+|---|---|
+| Endereço depois de abrir | `/dev/casca/administracao/recuperacao` (não caiu em `/entrar`) |
+| Título e subtítulo | "Administração" e "Recuperação do autenticador" |
+| Aviso | "1 pessoa espera atendimento." |
+| Linhas na tabela | 3 (`Ana Ribeiro`, `Bruno Salles`, `Carla Nunes`) |
+| Itens no menu da administração | 9 |
+
+NÃO VERIFICADO: a mesma tela com conta real, e o registro do atendimento gravando de verdade na produção —
+a prova acima usa acesso de faz de conta e banco de mentira.
+
 ## Teclado (roteiro da etapa 029, no navegador)
 
 Resultado gravado em `teclado.json` pela mesma execução.
@@ -151,6 +179,7 @@ Resultado gravado em `teclado.json` pela mesma execução.
 
 - Tela de entrada com o formulário e a segunda etapa.
 - A casca com sessão real (o caminho publicado); a prévia usa os mesmos componentes, com um acesso de faz de conta.
+- A administração com conta real: as nove telas estão na prévia com banco de mentira; só a Recuperação do autenticador tem imagem.
 - Gravação de desempenho no navegador (etapa 015).
 - Outros navegadores além do Chromium; larguras abaixo de 1280 px e acima de 1440 px (a moldura de 16 px e a barra de 248 px não foram capturadas).
 - Barra lateral aberta no escuro contra a referência: não há captura da referência nesse estado.

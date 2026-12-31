@@ -14,6 +14,7 @@ import { useEntrada } from '../dados/useEntrada'
 import { temBanco, ultimaBoaDeQuemFalhou } from '../dados/leituraDoMotor'
 import { useIndicadores, type NumeroDoPainel } from '../dados/useIndicadores'
 import { useMetasOkr, type MetaDoOkr } from '../dados/useMetasOkr'
+import { useUsoPlano } from '../dados/useUsoPlano'
 import { recorteNoPainel, temFiltro, useRecorte } from '../dados/useRecorte'
 import { Anel } from '../design/Anel'
 import { CabecalhoDeBloco } from '../design/CabecalhoDeBloco'
@@ -44,6 +45,7 @@ import { PrevisoesDoPainel } from '../previsoes/PrevisoesDoPainel'
 import { AlertasDoPainel, CartaoDeTendencia, SaudeDasFontes } from './BlocosDoPainel'
 import { CapaDaVisaoGeral } from './CapaDaVisaoGeral'
 import { RelogioOrcamento } from './RelogioOrcamento'
+import { Entrada } from './13-sistemas/Entrada'
 import { codigoDaEntrada, codigoDoIndicador, itensDaFicha } from './codigos'
 import { AberturaDoNumero } from './AberturaDoNumero'
 import { CanalAnonimo } from './CanalAnonimo'
@@ -211,6 +213,7 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
   const enderecos = useEnderecos(aoVivo && temBanco && ficha.n === 1)
   const alertasLidos = useAlertas(ficha.n, aoVivo && ficha.n !== 1)
   const metasLidas = useMetasOkr(ficha.n, aoVivo && temBanco)
+  const usoDoPlano = useUsoPlano(aoVivo && temBanco && ficha.n === 13)
   const entradaReal = useMemo(() => porCodigo(aoVivo ? entradaLida.dados : []), [aoVivo, entradaLida.dados])
   const indicadoresReais = useMemo(() => porCodigo(aoVivo ? indicadoresLidos.dados : []), [aoVivo, indicadoresLidos.dados])
   // O que aparece no lugar do número que não veio: carregando, erro, sem acesso ou o estado do painel.
@@ -408,6 +411,16 @@ export function MoldeDePainel({ ficha, estado = 'aguardando-implantacao', areas 
 
         {/* No modo de exemplo não entra: os trechos são só do que o motor devolve. */}
         {ficha.n === 2 && aoVivo && <RelogioOrcamento numeros={indicadoresReais} leitura={leituraDoDetalhe} estado={semDetalhe} />}
+
+        {/* Sistemas: a entrada de avisos, o medidor do plano e o que aguarda aprovacao. */}
+        {ficha.n === 13 && aoVivo && (
+          <Entrada
+            numeros={indicadoresReais}
+            alertas={alertasLidos.dados.alertas}
+            uso={usoDoPlano}
+            estado={semDetalhe}
+          />
+        )}
 
         {/* Linha do meio: o primeiro bloco é "precisa da sua atenção" na Visão geral e os alertas do painel nos demais. */}
         <div data-linha-do-meio className={`grade-2 ${exemplo ? '' : 'items-start [grid-auto-rows:auto]'}`.trim()}>
