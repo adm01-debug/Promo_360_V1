@@ -1585,7 +1585,7 @@ Não há etapa além das 150 (o plano tem menos de 150). Ficam aqui itens perceb
 - Conferência das larguras 768, 1024 e 1440 px (não capturadas nesta auditoria).
 - Estados de ponteiro dos demais controles (não capturados em imagem).
 - Revisão, como imagem, dos 8 painéis que foram só medidos por script (a lista está em `_partes/telas-renderizadas.md`, seção do que não foi verificado).
-- Tirar o `!important` do rodapé do menu (src/casca/TrilhoLateral.tsx:166).
+- [x] Tirar o `!important` do rodapé do menu (src/casca/TrilhoLateral.tsx:166). Feito: o separador do bloco Sair usa a classe dedicada `.rodape-divisor` (src/design/tokens.css), com posição e fio próprios, também na regra de alto contraste; o `topo-borda !bottom-auto top-0` saiu de src/casca/TrilhoLateral.tsx.
 - Aviso da prévia da casca feito à mão (src/casca/previa/PreviaDaCasca.tsx:66) passar a usar `Pilula`.
 
 ## Propostas além do refinamento
