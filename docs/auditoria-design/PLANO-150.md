@@ -1578,7 +1578,7 @@ Escolhidas por efeito na leitura dos números nas telas de uso diário; as depen
 Não há etapa além das 150 (o plano tem menos de 150). Ficam aqui itens percebidos sem medida suficiente para virar etapa:
 
 - Catálogo de componentes a 1366: 5 elementos além da borda direita (contados na medição; a origem não foi rastreada).
-- Rótulo visível nos seletores do topo e na busca (hoje só para leitor de tela).
+- [x] Rótulo visível nos seletores do topo e na busca (hoje só para leitor de tela). Feito: `Seletor` e `BuscaDePainel` mostram o rótulo acima do campo (legenda em caixa alta, ligada ao campo por `htmlFor`/`id`), o nome acessível continua o mesmo e a barra do topo passou a ter altura mínima em vez de fixa; teste em `Topo.test.tsx`.
 - Campo de formulário com 16 px abaixo de 640 px de largura, para o iPhone não ampliar a tela ao focar (não medido em aparelho).
 - Trechos em inglês nos textos das fichas dos painéis (não inventariados).
 - Pré-carga da fonte Inter (a troca de fonte ao abrir não foi medida).

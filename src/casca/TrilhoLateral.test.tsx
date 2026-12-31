@@ -142,7 +142,7 @@ describe('TrilhoLateral', () => {
     montar({ aoSair: () => {} })
     const fios = document.querySelectorAll('.rodape-divisor')
     expect(fios).toHaveLength(1)
-    expect(fios[0].getAttribute('aria-hidden')).toBe('true')
+    expect(fios[0]?.getAttribute('aria-hidden')).toBe('true')
     expect(document.querySelectorAll('.topo-borda')).toHaveLength(0)
     expect(document.querySelector('[class*="!"]')).toBeNull()
   })
