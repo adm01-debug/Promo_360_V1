@@ -137,6 +137,16 @@ describe('Topo', () => {
     expect(screen.queryByRole('region', { name: 'Alertas' })).toBeNull()
   })
 
+  it('mostra o rótulo visível nos seletores do topo e na busca, ligado ao campo', () => {
+    montar('/painel/gravacao')
+    for (const nome of ['Empresa', 'Período', 'Ir para o painel']) {
+      const rotulo = screen.getByText(nome)
+      expect(rotulo.className).not.toContain('sr-only')
+      expect(rotulo.className).toContain('text-legenda')
+      const campo = screen.getByLabelText(nome)
+      expect(rotulo.getAttribute('for')).toBe(campo.id)
+    }
+  })
   it('a busca leva ao painel pelo nome, sem acento', () => {
     montar('/painel/gravacao')
     const busca = screen.getByRole('combobox', { name: 'Ir para o painel' })

@@ -92,7 +92,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
     <header className="topo sticky top-[var(--moldura-borda)] z-topo">
       <span aria-hidden="true" className="topo-borda" />
       {/* Uma linha só: o recorte fica inteiro; abaixo de 1500 px o estado dos dados fica só no ícone. */}
-      <div className="flex min-h-[var(--altura-topo)] flex-wrap items-center gap-2 px-4 max-md:py-2 md:h-[var(--altura-topo)] md:flex-nowrap">
+      <div className="flex min-h-[var(--altura-topo)] flex-wrap items-center gap-2 px-4 max-md:py-2 md:flex-nowrap">
         <BotaoDeIcone
           icone="recolher-trilho"
           rotulo={trilhoRecolhido ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
