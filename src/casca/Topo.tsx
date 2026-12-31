@@ -40,10 +40,12 @@ interface Propriedades {
   atualizadoEm?: Date | string | null
   /** "Agora" para a conta de "atualizado há…" (os testes fixam a hora). */
   agora?: Date
+  /** A pessoa pode ver a lista de atenção (painel Visão geral) no sino. */
+  podeVerAlertas?: boolean
 }
 
 /** Um topo só para todos os painéis. O recorte fica no endereço; nenhuma saída de dado. */
-export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atualizadoEm, agora }: Propriedades) {
+export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atualizadoEm, agora, podeVerAlertas = false }: Propriedades) {
   const { recorte, mudar, filtrar, limpar, subirPara } = useRecorte()
   const exemplo = useExemplo()
 
@@ -164,7 +166,7 @@ export function Topo({ trilhoRecolhido, aoAlternarTrilho, paineis, empresas, atu
               pressionado={vidro === 'desligado'}
               aoClicar={() => aplicarVidro(vidro === 'desligado' ? 'ligado' : 'desligado')}
             />
-            <BotaoDeAlertas />
+            <BotaoDeAlertas podeVerAlertas={podeVerAlertas} />
           </div>
         </div>
       </div>
