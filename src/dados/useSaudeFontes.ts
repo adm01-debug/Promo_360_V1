@@ -95,6 +95,23 @@ export function origemDaFonte(fontes: SaudeDaFonte[], codigo: string): { fonte: 
 }
 
 /**
+ * Hora do dado mais recente entre as fontes ligadas (o `ultimoDadoEm` de cada uma). Fonte aguardando
+ * implantação, sem dado ou com hora inválida não conta; sem nenhuma fonte com dado, devolve `null`.
+ */
+export function ultimaColeta(fontes: readonly SaudeDaFonte[]): string | null {
+  let maior: string | null = null
+  let maiorEm = -Infinity
+  for (const f of fontes) {
+    if (f.estado === 'aguardando_implantacao' || !f.ultimoDadoEm) continue
+    const ms = Date.parse(f.ultimoDadoEm)
+    if (Number.isNaN(ms) || ms <= maiorEm) continue
+    maior = f.ultimoDadoEm
+    maiorEm = ms
+  }
+  return maior
+}
+
+/**
  * Saúde das fontes, relida a cada 60 s. `podeVer` vem das permissões (painel 13): sem ele, nada é
  * consultado. Quando uma releitura falha, as fontes da leitura anterior ficam e a situação vira `erro`.
  */

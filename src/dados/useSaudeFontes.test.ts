@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { origemDaFonte, situacaoDasFontes, useSaudeFontes, type EstadoDaFonte, type SaudeDaFonte } from './useSaudeFontes'
+import { origemDaFonte, situacaoDasFontes, ultimaColeta, useSaudeFontes, type EstadoDaFonte, type SaudeDaFonte } from './useSaudeFontes'
 
 function fonte(codigo: string, estado: EstadoDaFonte, troca: Partial<SaudeDaFonte> = {}): SaudeDaFonte {
   return {
@@ -133,5 +133,31 @@ describe('apoio do selo de origem', () => {
     expect(situacaoDasFontes([])).toBe('sem_dado')
     expect(situacaoDasFontes([fontes[1] as SaudeDaFonte])).toBe('aguardando_implantacao')
     expect(situacaoDasFontes(fontes)).toBe('pronto')
+  })
+})
+
+describe('ultimaColeta', () => {
+  it('sem fontes ou sem dado válido devolve null', () => {
+    expect(ultimaColeta([])).toBeNull()
+    expect(
+      ultimaColeta([
+        fonte('fast', 'aguardando_implantacao', { ultimoDadoEm: '2027-01-15T12:59:30Z' }),
+        fonte('dp', 'viva_com_movimento', { ultimoDadoEm: null }),
+        fonte('loggi', 'muda', { ultimoDadoEm: 'nao é data' }),
+      ]),
+    ).toBeNull()
+  })
+
+  it('devolve a coleta mais recente entre as fontes ligadas, no formato original', () => {
+    expect(
+      ultimaColeta([
+        fonte('fast', 'viva_com_movimento', { ultimoDadoEm: '2027-01-15T12:59:30Z' }),
+        fonte('loggi', 'muda', { ultimoDadoEm: '2027-01-15T12:00:00Z' }),
+        fonte('dp', 'aguardando_implantacao', { ultimoDadoEm: '2027-01-16T00:00:00Z' }),
+      ]),
+    ).toBe('2027-01-15T12:59:30Z')
+    expect(ultimaColeta([fonte('champions', 'viva_sem_movimento', { ultimoDadoEm: '2026-12-31 16:04:10+00' })])).toBe(
+      '2026-12-31 16:04:10+00',
+    )
   })
 })
