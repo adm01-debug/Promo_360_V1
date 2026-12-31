@@ -2,22 +2,22 @@
   {
     "passo": "Tab alcança a barra lateral",
     "ok": true,
-    "visto": "a:Visão geralsem dado"
+    "visto": "a:Comercialsem dado"
   },
   {
     "passo": "seta para baixo vai ao painel seguinte",
     "ok": true,
-    "visto": "a:Visão geralsem dado → a:Comercialsem dado"
+    "visto": "a:Comercialsem dado → a:Rentabilidadesem dado"
   },
   {
     "passo": "Enter abre o painel",
     "ok": true,
-    "visto": "/dev/casca/painel/comercial"
+    "visto": "/dev/casca/painel/rentabilidade"
   },
   {
     "passo": "Enter no cartão abre a gaveta",
     "ok": true,
-    "visto": "/dev/casca/painel/comercial?detalhe=P02.E.01"
+    "visto": "/dev/casca/painel/rentabilidade?detalhe=P03.E.01"
   },
   {
     "passo": "o foco entra na gaveta",
@@ -32,7 +32,7 @@
   {
     "passo": "Esc fecha a gaveta e o foco volta ao cartão",
     "ok": true,
-    "visto": "button:Realizado contra a meta do mês — abrir o detalhe"
+    "visto": "button:Margem de contribuição do mês — abrir o detalhe"
   },
   {
     "passo": "Espaço no botão de tema troca para o escuro",

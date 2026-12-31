@@ -5,7 +5,8 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ContextoDeAcesso, type Acesso } from '../../auth/contexto'
-import { ehDev } from '../../auth/permissoes'
+import { RotaProtegida } from '../../auth/RotaProtegida'
+import { ehDev, SEM_PERMISSOES } from '../../auth/permissoes'
 import { EstadoVazio } from '../../design/EstadoVazio'
 import { PAINEIS } from '../../paineis/fichas'
 import { RotaDoPainel } from '../../paineis/registro'
@@ -19,9 +20,16 @@ export const AVISO_DA_PREVIA = 'prévia da casca em desenvolvimento — sem logi
 
 /**
  * `/dev/casca/...?como-master` mostra a prévia como o perfil master a vê (com a chave do modo de
- * exemplo), para a captura das telas. Lido uma vez, na abertura da página.
+ * exemplo), para a captura das telas. `/dev/casca/...?como-leitor` a mostra como o leitor a vê: só
+ * os painéis comuns, sem a administração. Lidos uma vez, na abertura da página.
  */
-const COMO_MASTER = new URLSearchParams(window.location.search).has('como-master')
+const PARAMETROS = new URLSearchParams(window.location.search)
+const COMO_MASTER = PARAMETROS.has('como-master')
+const COMO_LEITOR = !COMO_MASTER && PARAMETROS.has('como-leitor')
+const COM_SEM_PERMISSAO = PARAMETROS.has('sem-permissao')
+
+/** Painéis do perfil leitor: os mesmos de `docs/plano/PLANO.md` da conferência de permissões. */
+const PAINEIS_DO_LEITOR = [2, 7]
 
 const ACESSO_DE_PREVIA: Acesso = {
   etapa: 'autenticado',
@@ -34,8 +42,10 @@ const ACESSO_DE_PREVIA: Acesso = {
   permissoes: {
     situacao: 'pronto',
     permissoes: {
-      perfil: COMO_MASTER ? 'master' : 'dev',
-      paineis: PAINEIS.map((painel) => painel.n),
+      perfil: COMO_MASTER ? 'master' : COMO_LEITOR ? 'leitor' : 'dev',
+      paineis: COMO_LEITOR
+        ? PAINEIS.filter((painel) => PAINEIS_DO_LEITOR.includes(painel.n)).map((painel) => painel.n)
+        : PAINEIS.map((painel) => painel.n),
       dadosSensiveis: [],
       podeAdministrar: COMO_MASTER,
       ativo: true,
@@ -43,14 +53,23 @@ const ACESSO_DE_PREVIA: Acesso = {
   },
 }
 
+/** Mesmo perfil, mas sem nenhum painel liberado: é o estado de quem não tem acesso ao painel. */
+const ACESSO_DE_PREVIA_SEM_ACESSO: Acesso = {
+  ...ACESSO_DE_PREVIA,
+  permissoes: { situacao: 'pronto', permissoes: { ...SEM_PERMISSOES, perfil: 'leitor' } },
+}
+
 export default function PreviaDaCasca() {
   return (
     <BrowserRouter basename="/dev/casca">
-      <ContextoDeAcesso.Provider value={ACESSO_DE_PREVIA}>
+      <ContextoDeAcesso.Provider value={COM_SEM_PERMISSAO ? ACESSO_DE_PREVIA_SEM_ACESSO : ACESSO_DE_PREVIA}>
         <Routes>
           <Route element={<Casca />}>
             <Route index element={<Navigate to={`/painel/${PAINEIS[0]?.slug}`} replace />} />
-            <Route path="painel/:slug" element={<RotaDoPainel />} />
+            {/* A mesma guarda do App: quem não tem o painel vê aqui o estado "sem acesso". */}
+            <Route path="painel/:slug" element={<RotaProtegida painel="da-rota" />}>
+              <Route index element={<RotaDoPainel />} />
+            </Route>
             <Route
               path="dev/componentes"
               element={
