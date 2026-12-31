@@ -88,7 +88,7 @@ isso em produção, a publicação saiu errada.
 Conferir depois de publicar:
 
 ```
-curl -s https://promo-360.adm01.workers.dev/assets/index-<hash>.js | grep -o 'versao [a-f0-9]\{7\}'
+curl -s https://promo-360.adm01.workers.dev/assets/index-<hash>.js | grep -oE 'versao [a-f0-9]{7}'
 git -C <repositório> rev-parse --short origin/main
 ```
 

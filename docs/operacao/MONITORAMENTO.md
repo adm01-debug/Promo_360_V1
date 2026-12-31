@@ -204,7 +204,7 @@ hoje), nunca com número inventado. Ligar `P13.F1.I05` exige migration nova e, p
 Na ordem, do mais rápido ao mais caro:
 
 1. **A rotina rodou?** A consulta de `cron.job_run_details` acima, das últimas 2 horas.
-2. **O número foi gravado?** `select codigo, valor, momento from medida.valor where codigo in ('P13.F2.I07','P13.F2.I08','P13.F2.I09') order by momento desc limit 9;`
+2. **O número foi gravado?** `select indicador, valor, unidade, estado, gerado_em from medida.valor_atual where indicador in ('P13.F2.I07','P13.F2.I08','P13.F2.I09') order by gerado_em desc limit 9;`
 3. **O banco responde de fora?** `select fonte, estado, rotina_parada from api.saude_fontes;`
 4. **A tela publicada é a versão da `main`?** O rodapé mostra `versao <commit> · <data>`
    (`docs/operacao/PUBLICACAO.md`). Se não bater com a `main`, a publicação está atrasada.
