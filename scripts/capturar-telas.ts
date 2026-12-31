@@ -84,6 +84,9 @@ const TELAS: { nome: string; endereco: string; espera: string; inteira?: boolean
   { nome: 'exemplo-gravacao-inteira', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true, inteira: true },
   { nome: 'catalogo', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]' },
   { nome: 'catalogo-inteiro', endereco: '/dev/casca/dev/componentes', espera: '[data-catalogo]', inteira: true },
+  // Etapa 050: o menu de um leitor e o estado de quem não tem o painel liberado (claro e escuro).
+  { nome: 'menu-leitor', endereco: '/dev/casca/painel/comercial?como-leitor', espera: '[data-painel="2"]' },
+  { nome: 'sem-permissao', endereco: '/dev/casca/sem-permissao', espera: '[data-vazio="sem-permissao"]' },
   // Por último: a barra recolhida fica guardada no navegador e valeria para as telas seguintes.
   { nome: 'trilho-recolhido', endereco: '/dev/casca/painel/visao-geral', espera: '[data-painel="1"]', recolhido: true },
   { nome: 'exemplo-trilho-recolhido', endereco: '/dev/casca/painel/gravacao?como-master', espera: '[data-painel="7"]', exemplo: true, recolhido: true },
