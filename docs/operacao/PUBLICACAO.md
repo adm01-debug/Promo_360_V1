@@ -50,6 +50,53 @@ npm run build && npx tsx scripts/conferir-pacote.ts && npx wrangler deploy
 
 - **Migrations:** 3 (`docs/plano/APLICACAO-EM-PRODUCAO.md`). Tela republicada a partir da main; as rotas respondem 200 e, sem login, a API responde 401.
 
+## Endereço definitivo conferido em 29/12/2026 (etapa 246)
+
+Conferido de fora, com `curl`, contra o endereço publicado:
+
+| Caminho | Resultado |
+| --- | --- |
+| `/` | HTTP/2 200, `content-length: 452` |
+| `/entrar` | HTTP/2 200 |
+| `/painel/7` | HTTP/2 200 |
+
+Cabeçalhos que vieram em `/`: `strict-transport-security: max-age=31536000`,
+`content-security-policy` com `default-src 'none'`, `connect-src` limitado a
+`https://kpekxndkmnrpectktpbz.supabase.co` e ao `wss://` do mesmo projeto,
+`base-uri 'none'`, `form-action 'self'` e `frame-ancestors 'none'`,
+`referrer-policy: no-referrer`, `x-content-type-options: nosniff`,
+`x-frame-options: DENY`, `permissions-policy` negando câmera, microfone,
+localização, pagamento e USB, e `server: cloudflare`.
+
+**Pendência 7 do `AGENTS.md` (regra de rota única): fechada.** É a etapa 011.
+O caminho escolhido foi a opção (b) do plano — a hospedagem devolve o
+`index.html` para qualquer caminho — e não a cópia `dist/404.html`. Quem
+garante isso é o `wrangler.jsonc` (`assets.not_found_handling:
+"single-page-application"`); por isso `dist/404.html` não pode existir, e
+`scripts/conferir-pacote.ts` reprova a publicação se ele aparecer. Os três
+endereços acima respondendo 200 são a prova de que a regra vale em produção,
+inclusive em caminho fundo como `/painel/7`.
+
+## Versão publicada aparece no rodapé (etapa 246)
+
+O rodapé da casca mostra `versao <commit> · <data>`. A informação é colada no
+pacote pelo `vite.config.ts` (`define.__VERSAO_PUBLICADA__`, lido de
+`git rev-parse --short HEAD` no momento do build) e saiu do `src/versaoPublicada.ts`.
+Sem `git` na hora do build, o valor vira `desenvolvimento` — se o rodapé mostrar
+isso em produção, a publicação saiu errada.
+
+Conferir depois de publicar:
+
+```
+curl -s https://promo-360.adm01.workers.dev/assets/index-<hash>.js | grep -o 'versao [a-f0-9]\{7\}'
+git -C <repositório> rev-parse --short origin/main
+```
+
+Os dois valores têm de bater. O `data-versao` do elemento no DOM tem o mesmo
+texto, o que dá para ver em qualquer navegador com o inspetor. Quando a aba
+estreita está recolhida, o texto continua no DOM com `sr-only`, para leitor de
+tela e para conferência — não sumir.
+
 ## Não verificado
 
 - Entrada de ponta a ponta com usuário real (depende do fluxo de definir senha e do convite do dono).
