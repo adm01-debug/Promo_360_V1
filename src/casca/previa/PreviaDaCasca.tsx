@@ -9,6 +9,7 @@ import { ContextoDeAcesso, type Acesso } from '../../auth/contexto'
 import { RotaProtegida } from '../../auth/RotaProtegida'
 import { ehDev, SEM_PERMISSOES } from '../../auth/permissoes'
 import { EstadoVazio } from '../../design/EstadoVazio'
+import { Pilula } from '../../design/Pilula'
 import { PAINEIS } from '../../paineis/fichas'
 import { RotaDoPainel } from '../../paineis/registro'
 import { PaginaNaoEncontrada } from '../../PaginaNaoEncontrada'
@@ -94,12 +95,9 @@ export default function PreviaDaCasca() {
             <Route path="*" element={<PaginaNaoEncontrada />} />
           </Route>
         </Routes>
-        <p
-          role="note"
-          className="fixed bottom-5 right-5 z-aviso rounded-pilula bg-texto px-3 py-2 text-legenda font-semibold text-superficie shadow-sombra-2"
-        >
+        <Pilula icone="info" className="fixed bottom-5 right-5 z-aviso shadow-sombra-2">
           {AVISO_DA_PREVIA}
-        </p>
+        </Pilula>
       </ContextoDeAcesso.Provider>
     </BrowserRouter>
   )
