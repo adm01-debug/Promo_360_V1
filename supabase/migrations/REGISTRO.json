@@ -652,6 +652,13 @@
       "aplicada_em_producao": "2026-12-27"
     },
     {
+      "nome": "20270115000000_fonte_fast.sql",
+      "md5": "c5c6381b556623f4747faddaf3f0bb22",
+      "lote": "F5-1",
+      "etapa": "111",
+      "aplicada_em_producao": null
+    },
+    {
       "nome": "20270116000000_abertura_do_numero.sql",
       "md5": "b8400abcd60cf6bea6faa841b13d537f",
       "lote": "F6-1",
@@ -694,10 +701,10 @@
       "aplicada_em_producao": null
     },
     {
-      "nome": "20270115000000_fonte_fast.sql",
-      "md5": "c5c6381b556623f4747faddaf3f0bb22",
-      "lote": "F5-1",
-      "etapa": "111",
+      "nome": "20270122000000_rotinas_no_horario.sql",
+      "md5": "a112e815908e96967bd5137cabc34c01",
+      "lote": "F11-1",
+      "etapa": "247",
       "aplicada_em_producao": null
     }
   ]
