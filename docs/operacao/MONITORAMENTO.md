@@ -61,23 +61,27 @@ por isso o que importa tem que estar gravado em `medida`/`alerta`, não só no l
 ## Quando uma rotina é considerada com falha
 
 A pergunta é respondida por uma função só: `ingestao.rotinas_com_falha()` (versão vigente em
-`supabase/migrations/20261225100800_medida_recalcular.sql`). Ela devolve `(rotina, motivo, ultima_ok)` e
-reconhece **dois motivos diferentes**:
+`supabase/migrations/20270122000000_rotinas_no_horario.sql`). Ela devolve `(rotina, motivo, ultima_ok)` e
+reconhece **três motivos diferentes**:
 
 | Motivo | Vale para | Quer dizer |
 |---|---|---|
 | `duas_falhas_seguidas` | **qualquer** rotina de `cron.job` | as duas últimas execuções falharam |
 | `sem_execucao_em_3_min` | **só as rotinas de coleta** (`coleta-<fonte>`) | a rotina deveria ter rodado nos últimos 3 min e não rodou |
+| `nao_rodou_no_horario` | `resumo-8h` e `vigia-avisos` | já rodou antes, mas a execução esperada não veio |
 
-Consequência prática, e é a parte que costuma enganar: **`resumo-8h` e `vigia-avisos` só entram em
-"Rotinas automáticas com falha" quando falham abertamente (erro) duas vezes seguidas.** Se elas
-simplesmente pararem de ser chamadas, o número `P13.F2.I07` **não** sobe por isso. Quem cobre esse caso é o
-`P13.F2.I09` (resumo) e o `P13.F2.I08` (aviso), que medem o **efeito** (não saiu / não chegou) e não a
-causa. Ou seja: os dois caminhos são complementares, e é por isso que os três números ficam juntos.
+Como o `nao_rodou_no_horario` mede o horário:
 
-Quando a regra `A-P13-G0-09` ("Rotina automática com falha", 2 falhas seguidas) dispara, o painel 13
-mostra a pendência e o aviso sai para o dono. Ela está ligada ao indicador `P13.F2.I07`
-(`supabase/tests/118_alertas_ligados.sql`).
+- **`resumo-8h`:** a próxima ocorrência em dia útil na hora `resumo.hora` (07:00 em Brasília) depois da última
+  execução; acusa quando essa hora + `motor.vigia_resumo_tolerancia_min` (15 min) já passou e a última
+  execução com sucesso é anterior a ela. Feriado e fim de semana não contam (calendário do núcleo).
+- **`vigia-avisos`:** 15 min depois da última execução; acusa quando a última execução com sucesso tem mais de
+  15 min + `motor.vigia_prazo_entrega_min` (15 min).
+- Rotina que nunca rodou não é acusada por este motivo (só se falhar abertamente ou for coleta).
+
+Quando a regra `A-P13-G0-09` ("Rotina automática com falha") dispara, o painel 13 mostra a pendência e o
+aviso sai para o dono. Ela está ligada ao indicador `P13.F2.I07` (`supabase/tests/118_alertas_ligados.sql`);
+a rotina que parou no horário sobe esse indicador mesmo sem erro aberto (`supabase/tests/137_vigia_rotinas.sql`).
 
 ## Os três números do checklist desta etapa
 
@@ -107,7 +111,8 @@ Ver no painel 13, faixa "avisos entregues" (`src/paineis/13-sistemas/AvisosEntre
 ### `P13.F2.I07` — Rotinas automáticas com falha
 
 - **Quem grava:** `ingestao.rodar_saude()`, pela rotina `saude-fontes`.
-- **O que conta:** quantas linhas `ingestao.rotinas_com_falha()` devolve (tabela de motivos acima).
+- **O que conta:** quantas linhas `ingestao.rotinas_com_falha()` devolve (tabela de motivos acima),
+  inclusive `nao_rodou_no_horario` de `resumo-8h` e `vigia-avisos`.
 - **Onde mais aparece:** a mesma função alimenta `rotina_parada` em `ingestao.saude_fonte`, que a tela lê
   em `src/dados/useSaudeFontes.ts` como `rotinaParada` em cada fonte.
 - **O que fazer:** identificar a rotina que falhou em `cron.job_run_details` e corrigir a causa; o número
