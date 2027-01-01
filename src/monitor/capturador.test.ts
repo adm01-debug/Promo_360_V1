@@ -39,7 +39,7 @@ describe('capturador de erro da tela', () => {
     expect(enviar.mock.calls[0]?.[0]).toMatchObject({ mensagem: 'erro sem detalhe', tipo: 'erro_js', contagem: 1 })
   })
 
-  it('agrupa o mesmo erro repetido em um envio com contagem', async () => {
+  it('L10 - agrupa o mesmo erro repetido em um envio com contagem', async () => {
     const enviar = vi.fn<Enviador>(async () => {})
     for (let i = 0; i < 3; i++) capturarErroDaTela({ tipo: 'erro_js', mensagem: 'TypeError: x', rota: '/painel/13' }, { enviar, janelaMs: 1000, agora: () => 1000 })
     vi.advanceTimersByTime(1000)

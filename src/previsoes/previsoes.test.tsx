@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import type { ConfiancaLida, PrevisaoLida } from '../dados/usePrevisoes'
 import { PossoConfiar } from './PossoConfiar'
 import { PrevisoesDoPainel } from './PrevisoesDoPainel'
-import { horizonteEmPalavras } from './textos'
+import { horizonteEmPalavras, MARCA_DA_DIVISAO } from './textos'
 
 afterEach(cleanup)
 
@@ -64,6 +64,29 @@ describe('previsões do painel', () => {
     render1('todas')
     await screen.findByText('Previsão cheia')
     expect(screen.queryByText(/histórico de cada cliente/)).toBeNull()
+  })
+
+  it('L14 - Marca "estimativa pelo histórico do cliente" ao dividir a previsão por empresa (Q65, Q90)', async () => {
+    const render1 = (empresa: string) =>
+      render(
+        <MemoryRouter>
+          <PrevisoesDoPainel
+            painel={2}
+            empresa={empresa}
+            ativo
+            ler={() => Promise.resolve([CHEIA, { ...CHEIA, codigo: 'PRV-05', nome: 'Outra de orçamento' }, { ...CHEIA, codigo: 'PRV-08', nome: 'A receber' }])}
+          />
+        </MemoryRouter>,
+      )
+    render1('empresa-um')
+    await screen.findByText('Previsão cheia')
+    expect(cartao('PRV-01').getByText(MARCA_DA_DIVISAO)).toBeTruthy()
+    expect(cartao('PRV-05').getByText(MARCA_DA_DIVISAO)).toBeTruthy()
+    expect(cartao('PRV-08').queryByText(MARCA_DA_DIVISAO)).toBeNull()
+    cleanup()
+    render1('todas')
+    await screen.findByText('Previsão cheia')
+    expect(screen.queryByText(MARCA_DA_DIVISAO)).toBeNull()
   })
 
   it('duas medições não bastam para dizer o acerto; previsão pior que a conta simples avisa', async () => {

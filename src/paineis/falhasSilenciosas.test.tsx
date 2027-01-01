@@ -228,7 +228,7 @@ describe('saúde das fontes', () => {
     expect(from).toHaveBeenCalledWith('saude_fontes')
   })
 
-  it('"Abrir a fila" só na linha do sistema que mandou o endereço (Q68); o painel não reprocessa nada', async () => {
+  it('L13 - "Abrir a fila" só na linha do sistema que mandou o endereço (Q68); o painel não reprocessa nada', async () => {
     banco.fontes = [fonte('loggi', 'com_erro'), fonte('finance', 'viva_com_movimento')]
     banco.enderecos = [{ fonte: 'loggi', url_fila: 'https://loggi.exemplo.invalid/fila', url_tarefas: null }]
     await abrir(8)
