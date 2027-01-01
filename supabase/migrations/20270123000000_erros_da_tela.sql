@@ -116,7 +116,7 @@ begin
                       from ingestao.saude_fonte s where s.estado <> 'aguardando_implantacao'), 'min'),
       ('P13.F2.I07', (select count(*) from ingestao.rotinas_com_falha())::numeric, 'rotinas'),
       ('P13.F2.I04', ingestao.recusas_pendentes(), 'mensagens'),
-      ('P13.F1.I05', (select sum(e.contagem) from ingestao.erro_da_tela e
+      ('P13.F1.I05', (select coalesce(sum(e.contagem), 0) from ingestao.erro_da_tela e
                       where e.ultima_vez_em >= v_agora - interval '24 hours'), 'erros'),
       ('P13.F4.I06', (select round(100.0 * pg_database_size(current_database()) / 1048576 / (p.valor #>> '{}')::numeric, 1)
                       from config.parametro p where p.chave = 'banco.teto_mb'), 'pct')
