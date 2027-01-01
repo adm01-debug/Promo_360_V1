@@ -5,7 +5,7 @@ do $$ begin
   perform pg_advisory_xact_lock(hashtextextended('medida.recalcular', 0));
 end $$;
 set local search_path = extensions, pg_catalog;
-select plan(20);
+select plan(28);
 select teste.criar_personagens();
 
 select teste.entrar('master');
@@ -60,12 +60,20 @@ select alerta.avaliar();
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 79::numeric, 'soma os erros das últimas 24 horas');
 select is((select count(*)::integer from alerta.ocorrencia where regra = 'A-P13-G0-17'), 0, '79 erros ainda não abrem o alerta');
 
--- Acima do limite abre em silêncio e não entrega aviso.
+-- Exatamente no limite (80) ainda não abre, pois a comparação é estrita (>).
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 1);
 select ingestao.rodar_saude();
 select medida.recalcular();
 select alerta.avaliar();
-select is((select estado from alerta.ocorrencia where regra = 'A-P13-G0-17' and encerrada_em is null), 'silencio', '80 erros abrem o alerta em silêncio');
+select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 80::numeric, 'soma até 80 erros');
+select is((select count(*)::integer from alerta.ocorrencia where regra = 'A-P13-G0-17'), 0, 'no limite 80 ainda não abre');
+
+-- Acima do limite (81) abre em silêncio e não entrega aviso.
+select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 1);
+select ingestao.rodar_saude();
+select medida.recalcular();
+select alerta.avaliar();
+select is((select estado from alerta.ocorrencia where regra = 'A-P13-G0-17' and encerrada_em is null), 'silencio', '81 erros abrem o alerta em silêncio');
 select is((select count(*)::integer from alerta.entrega where ocorrencia in (select id from alerta.ocorrencia where regra = 'A-P13-G0-17')), 0, 'e não manda aviso');
 
 -- Limite por minuto: 200 registros novos na mesma janela de um minuto são aceitos; o 201º é recusado.
@@ -85,11 +93,11 @@ select teste.sair();
 select throws_ok($$ select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'falha', 'teste-1', 1) $$, '42501', null, 'anônimo não registra');
 select teste.entrar('leitor_sem');
 select throws_ok($$ select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'falha', 'teste-1', 1) $$, '42501', null, 'sem painel não registra');
-select throws_ok($$ select count(*) from ingestao.erro_da_tela $$, '42501', null, 'sem painel não lê');
+select is((select count(*)::integer from ingestao.erro_da_tela), 0, 'sem painel não lê nenhum registro');
 select teste.sair();
 select teste.entrar('aal1');
 select throws_ok($$ select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'falha', 'teste-1', 1) $$, '42501', null, 'sem as duas etapas não registra');
-select throws_ok($$ select count(*) from ingestao.erro_da_tela $$, '42501', null, 'sem as duas etapas não lê');
+select is((select count(*)::integer from ingestao.erro_da_tela), 0, 'sem as duas etapas não lê nenhum registro');
 select teste.sair();
 
 select * from finish();

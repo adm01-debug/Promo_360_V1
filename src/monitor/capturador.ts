@@ -8,7 +8,7 @@ const JANELA_MS = 10_000
 const TRECHOS_SENSIVEIS = [
   /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
   /\b[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}\b/g,
-  /(bearer|authorization|cookie|senha|password|token|secret)\s*[:=]?\s*\S*/gi,
+  /(bearer|authorization|cookie|senha|password|token|secret)(\s*[:=]\s*|\s+)(bearer\s+)?\S*/gi,
   /\b(cpf)\b/gi,
   /[0-9]{9,}/g,
 ]
