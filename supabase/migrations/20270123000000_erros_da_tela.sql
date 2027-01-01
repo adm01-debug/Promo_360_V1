@@ -1,4 +1,4 @@
--- Etapa 247 · lote E094 · Registro de erro de tela sem dado pessoal e fonte P13.F1.I05.
+-- Etapa 247 · lote F11-1 · erros da tela: registra erro do navegador sem dado pessoal e liga o indicador P13.F1.I05 (E094)
 -- Verificação: 20270123000000_erros_da_tela.verify.sql · Reversão: supabase/rollback/20270123000000_erros_da_tela.down.sql
 
 create table ingestao.erro_da_tela (
@@ -79,15 +79,6 @@ grant execute on function api.registrar_erro_da_tela(timestamptz, text, text, te
 
 update medida.indicador set unidade = 'erros', sentido = 'menor_melhor', fonte = 'promo360', tipo_agregacao = 'ultimo_valor' where codigo = 'P13.F1.I05';
 
-select set_config('p360.motivo', 'regra de alerta de erro de tela (etapa 247)', false);
-insert into alerta.regra (codigo, painel, grupo, nome, texto_regra, tipo, indicador, comparacao, confirmacao_min, segundo_sinal_texto, quando_avisar, condicao_na_hora, nivel, chave_juridica, seguranca_fisica, grupo_destinatario, ativa)
-values ('A-P13-G0-17', 13, null, 'Erros vistos pelo usuário', '80 erros de tela em 24 horas.', 'limite_simples', null, 'maior', null, null, 'resumo_8h', null, 'setor', null, false, 'dono', true)
-on conflict (codigo) do update set indicador = excluded.indicador;
-update alerta.regra set indicador = 'P13.F1.I05' where codigo = 'A-P13-G0-17' and indicador is null;
-insert into config.limite_alerta (regra_codigo, nome_limite, valor, unidade, fonte, estado)
-values ('A-P13-G0-17', 'limite principal', 80, 'erros', 'ficha 13 (limite provisório da etapa 247)', 'vigente')
-on conflict (regra_codigo, nome_limite) do update set valor = excluded.valor, unidade = excluded.unidade, estado = excluded.estado;
-select set_config('p360.motivo', '', false);
 
 create or replace function ingestao.rodar_saude() returns integer
 language plpgsql

@@ -16,9 +16,6 @@ select case when (select fonte = 'promo360' and unidade = 'erros' and sentido = 
 select case when position('P13.F1.I05' in pg_get_functiondef('ingestao.rodar_saude()'::regprocedure)) > 0
              and position('erro_da_tela' in pg_get_functiondef('ingestao.rodar_saude()'::regprocedure)) > 0
             then 'ok: rodar_saude grava P13.F1.I05 a partir dos erros de tela' else 'FALHOU: rodar_saude não calcula P13.F1.I05' end;
-select case when (select indicador = 'P13.F1.I05' and ativa from alerta.regra where codigo = 'A-P13-G0-17')
-             and (select valor > 0 from config.limite_alerta where regra_codigo = 'A-P13-G0-17' and nome_limite = 'limite principal')
-            then 'ok: regra de erro de tela ligada com limite' else 'FALHOU: regra A-P13-G0-17 ou limite ausente' end;
 select case when exists (select 1 from pg_constraint where conname = 'erro_da_tela_sem_dado_pessoal' and conrelid = 'ingestao.erro_da_tela'::regclass)
              and exists (select 1 from pg_constraint where conname = 'erro_da_tela_agrupado' and conrelid = 'ingestao.erro_da_tela'::regclass)
             then 'ok: banco recusa dado pessoal e agrupa repetido' else 'FALHOU: restrições da tabela de erro de tela' end;

@@ -1,4 +1,4 @@
--- Etapa 247 · lote E094: registro de erro de tela sem dado pessoal e P13.F1.I05.
+-- Etapa 247 · lote F11-1: registro de erro de tela sem dado pessoal e P13.F1.I05.
 begin;
 do $$ begin
   perform pg_advisory_xact_lock(hashtextextended('alerta.avaliar', 0));
@@ -8,7 +8,6 @@ set local search_path = extensions, pg_catalog;
 select plan(28);
 select teste.criar_personagens();
 
-select teste.entrar('master');
 delete from alerta.ocorrencia;
 delete from medida.valor_atual;
 delete from ingestao.item_aceito;
@@ -16,6 +15,8 @@ delete from ingestao.ultimo_aplicado;
 delete from ingestao.rejeitado;
 delete from ingestao.execucao_coleta;
 delete from ingestao.erro_da_tela;
+
+select teste.entrar('master');
 
 -- Normal: grava sem dado pessoal e devolve contagem 1.
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 1);
@@ -48,9 +49,6 @@ select medida.recalcular();
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 0::numeric, 'sem erros grava zero');
 select is((select estado || ' ' || unidade from medida.valor_atual where indicador = 'P13.F1.I05'), 'com_dado erros', 'zero legítimo chega ao painel');
 
--- Alerta fora do limite não abre.
-select alerta.avaliar();
-select is((select count(*)::integer from alerta.ocorrencia where regra = 'A-P13-G0-17'), 0, 'sem erros o alerta não abre');
 
 -- Erro no limite não abre (abaixo de 80).
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 79);

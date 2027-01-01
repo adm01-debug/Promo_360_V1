@@ -1,7 +1,5 @@
 -- Reverte 20270123000000_erros_da_tela.sql. Dado perdido ao reverter: os erros de tela registrados por este monitor.
 update medida.indicador set unidade = null, sentido = 'neutro', fonte = null, tipo_agregacao = 'ultimo_valor' where codigo = 'P13.F1.I05';
-delete from config.limite_alerta where regra_codigo = 'A-P13-G0-17';
-delete from alerta.regra where codigo = 'A-P13-G0-17';
 drop function if exists api.registrar_erro_da_tela(timestamptz, text, text, text, text, integer);
 drop table if exists ingestao.erro_da_tela;
 create or replace function ingestao.rodar_saude() returns integer
