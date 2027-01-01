@@ -286,6 +286,9 @@ export type Database = {
 "registrar_envio_de_aviso":
 { Args: { "p_entrega": number,"p_erro"?: string,"p_resultado": string }; Returns: string
                            },
+"registrar_erro_da_tela":
+{ Args: { "p_contagem": number,"p_mensagem": string,"p_ocorrido_em": string,"p_rota": string,"p_tipo": string,"p_versao": string }; Returns: undefined
+                           },
 "registrar_evento":
 { Args: { "p_corpo"?: Json,"p_correlacao_id"?: string,"p_dialeto"?: string,"p_evento_id": string,"p_fonte": string,"p_ocorrido_em": string,"p_tipo": string,"p_versao": string }; Returns: string
                            },
