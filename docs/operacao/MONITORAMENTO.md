@@ -15,7 +15,7 @@ funções de borda) e [`INCIDENTES.md`](INCIDENTES.md) (o que fazer quando já f
 | Fonte de dado muda ou com erro | `ingestao.rodar_saude()` | 5 min | "Ligações paradas", "idade do dado", "sem sinal de vida" (`P13.F2.I01`, `I03`, `I06`) |
 | Mensagem recusada na entrada | `ingestao.rodar_saude()` | 5 min | "Mensagens recusadas" (`P13.F2.I04`) |
 | Banco chegando no teto de 500 MB | `ingestao.rodar_saude()` | 5 min | Tamanho do banco contra o teto (`P13.F4.I06`) |
-| A própria tela quebrando na mão do usuário | ainda **não** tem quem perceba | — | "Erros vistos pelo usuário" (`P13.F1.I05`) — **sem fonte** |
+| A própria tela quebrando na mão do usuário | `ingestao.rodar_saude()` (lê `ingestao.erro_da_tela`, gravada por `api.registrar_erro_da_tela`) | 5 min | "Erros vistos pelo usuário" (`P13.F1.I05`) — soma das contagens das últimas 24 h |
 
 Regra de ouro: **tudo o que o painel mostra sobre si mesmo tem que vir de uma rotina agendada no banco**.
 A tela não calcula monitoramento; ela lê o que a rotina gravou. Se a rotina parar, o número envelhece e o
@@ -165,19 +165,35 @@ order by nome;
 `estado` diferente de `viva_com_movimento` ou `rotina_parada = true` em qualquer linha **já é** a resposta
 "tem fonte com problema" — não é preciso painel nem tela para descobrir isso.
 
-## Monitor de erros da tela (o que ainda falta)
+## Monitor de erros da tela (fonte ligada; falta publicar)
 
-O painel 13 documenta um número que **ainda não tem quem o alimente**: `P13.F1.I05` "Erros vistos pelo
-usuário" — quantas vezes uma tela mostrou erro ou uma ação falhou, dividido pelo total de ações, e quantos
-usuários diferentes foram atingidos (`docs/paineis/13-sistemas.md`). Hoje `fonte` é nulo no catálogo
-(`supabase/carga/medida_indicador.sql`).
+O painel 13 documenta `P13.F1.I05` "Erros vistos pelo usuário": até aqui esse número não tinha fonte. A
+migration `20270123000000_erros_da_tela.sql` (etapa 247 · F11-1, ordem E094) ligou a fonte:
+
+- Tabela `ingestao.erro_da_tela`: um relato agrupado por rota, tipo, mensagem, versão e hora cheia
+  (`hora = date_trunc('hour', recebido_em)`), com a contagem somada do grupo e a última ocorrência. A
+  contagem é o total real do grupo (sem teto). A leitura é só de quem vê o painel 13 (`master`, `dev`) e exige
+  duas etapas (`acesso.exige_aal2()`); escrita direta não existe para ninguém.
+- RPC `api.registrar_erro_da_tela(ocorrido_em, rota, tipo, mensagem, versao, contagem)`: quem a chama
+  precisa ver o painel 13 e ter duas etapas; janela de 7 dias (até 5 min no futuro), limite de 200
+  registros por minuto (código `54000`), e as mesmas regras de "nunca pode" da tabela abaixo.
+- O navegador chama a RPC pelo capturador de `src/monitor/capturador.ts` (instalado em `src/main.tsx`,
+  com rota `window.location.pathname`).
+- `ingestao.rodar_saude()` (cada 5 min) grava `P13.F1.I05` como a soma das contagens dos grupos com
+  `hora` dentro das últimas 24 h (`unidade = 'erros'`, `sentido = 'menor_melhor'`, `tipo_agregacao = 'ultimo_valor'`).
+- Reverter a migration (`supabase/rollback/20270123000000_erros_da_tela.down.sql`) exige a tabela vazia:
+  com registros, a reversão recusa rodar e nada é apagado.
 
 Decisão tomada nesta etapa, e o motivo:
 
 - **Não** se contratou serviço pago nem se embutiu código de terceiro na tela. O plano exige plano gratuito
   e proíbe dado pessoal no relato.
-- O caminho para ligar esse número **sem custo e sem dado pessoal** está descrito abaixo e fica registrado
-  como pendência declarada, não como funcionalidade entregue.
+- O caminho foi implementado exatamente com essas regras: sem custo, sem código de terceiro e sem dado
+  pessoal. O teste `supabase/tests/138_erros_da_tela.sql` prova o caminho inteiro no banco descartável
+  (grava, agrupa, recusa dado pessoal, recusa quem não pode, limita 200/min, e o número sobe no painel).
+- **Em produção a fonte ainda não está ligada**: a migration e o capturador estão no repositório (PR), mas
+  a aplicação no banco e a publicação da tela dependem do dono. Enquanto isso, `P13.F1.I05` continua sem
+  valor em produção — o correto é aparecer sem valor, nunca com número inventado.
 
 O que um relato de erro pode conter, e o que **nunca** pode:
 
@@ -201,9 +217,9 @@ Exemplo de relato **recusado** (tem dado pessoal — não deve ser gravado):
 2026-12-30T11:42:07-03:00  usuario=joao.silva@promo.com.br  senha=...  formulario="CPF 123.456.789-00"
 ```
 
-Enquanto esse número não tiver fonte, o correto é ele aparecer **sem valor** no painel (é o que acontece
-hoje), nunca com número inventado. Ligar `P13.F1.I05` exige migration nova e, por isso, decisão do dono.
-
+A recusa é por constraint no banco (`erro_da_tela_sem_dado_pessoal`: `@`, `senha`, `token`,
+`authorization`, `cookie`, `bearer`, `cpf` e sequências de 9 ou mais dígitos) e pela RPC. A rota aceita só
+caminho em letras minúsculas, números e hífen (`/painel/13`); a mensagem tem no máximo 200 caracteres.
 ## O que conferir quando alguém diz "o painel está errado"
 
 Na ordem, do mais rápido ao mais caro:
