@@ -38,7 +38,7 @@ const abrir = (rota: string, elemento: React.ReactElement, em: string) =>
 const bloco = (nome: string) => within(document.querySelector<HTMLElement>(`[data-bloco="${nome}"]`)!)
 
 describe('ficha do colaborador', () => {
-  it('mostra o cadastro e os demais blocos, cada um com o seu estado', async () => {
+  it('L1 - mostra o cadastro e os demais blocos, cada um com o seu estado', async () => {
     abrir('/pessoa/:chave', <FichaDoColaborador ler={() => Promise.resolve(FICHA)} />, '/pessoa/dp-1')
     await screen.findByText('Pessoa Fictícia')
     expect([...document.querySelectorAll('[data-bloco]')].map((b) => b.getAttribute('data-bloco'))).toEqual([

@@ -54,7 +54,7 @@ const PASSOS: PassoDaCascata[] = [
 ]
 
 describe('Cascata', () => {
-  it('com todos os passos desenha as barras e o total recebido', () => {
+  it('L11 - com todos os passos desenha as barras e o total recebido', () => {
     const { container } = render(<Cascata rotulo="Cascata de demonstração" passos={PASSOS} estadoDaMargem="fechada" />)
     expect(container.querySelectorAll('[data-barra]')).toHaveLength(4)
     expect(container.querySelector('[data-passo="total"] [data-barra]')).not.toBeNull()

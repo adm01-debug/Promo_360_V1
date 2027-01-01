@@ -40,7 +40,7 @@ describe('ListaAtencao', () => {
     expect(container.textContent).not.toMatch(/lido|dispensar|ocultar/i)
   })
 
-  it('com o quadro de tarefas do dono, "Delegar" abre lá; sem ele, ou sem https, o botão não existe', () => {
+  it('L12 - com o quadro de tarefas do dono, "Delegar" abre lá; sem ele, ou sem https, o botão não existe', () => {
     render(<ListaAtencao itens={[{ ...item(1), delegarEm: 'https://sistema-a.exemplo.invalid/tarefas' }, { ...item(2), delegarEm: 'javascript:alert(1)' }, item(3)]} />)
     const botoes = screen.getAllByRole('link', { name: /Delegar/ })
     expect(botoes).toHaveLength(1)
