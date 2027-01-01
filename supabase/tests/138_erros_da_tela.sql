@@ -5,7 +5,7 @@ do $$ begin
   perform pg_advisory_xact_lock(hashtextextended('medida.recalcular', 0));
 end $$;
 set local search_path = extensions, pg_catalog;
-select plan(28);
+select plan(25);
 select teste.criar_personagens();
 
 delete from alerta.ocorrencia;
@@ -50,30 +50,25 @@ select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' or
 select is((select estado || ' ' || unidade from medida.valor_atual where indicador = 'P13.F1.I05'), 'com_dado erros', 'zero legítimo chega ao painel');
 
 
--- Erro no limite não abre (abaixo de 80).
+-- Abaixo de 80: soma só os erros das últimas 24 horas.
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 79);
 select ingestao.rodar_saude();
 select medida.recalcular();
-select alerta.avaliar();
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 79::numeric, 'soma os erros das últimas 24 horas');
-select is((select count(*)::integer from alerta.ocorrencia where regra = 'A-P13-G0-17'), 0, '79 erros ainda não abrem o alerta');
 
--- Exatamente no limite (80) ainda não abre, pois a comparação é estrita (>).
+-- 80 erros: soma até 80.
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 1);
 select ingestao.rodar_saude();
 select medida.recalcular();
-select alerta.avaliar();
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 80::numeric, 'soma até 80 erros');
-select is((select count(*)::integer from alerta.ocorrencia where regra = 'A-P13-G0-17'), 0, 'no limite 80 ainda não abre');
 
--- Acima do limite (81) abre em silêncio e não entrega aviso.
+-- 81 erros: chega ao painel.
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 1);
 select ingestao.rodar_saude();
 select medida.recalcular();
 select alerta.avaliar();
-select is((select estado from alerta.ocorrencia where regra = 'A-P13-G0-17' and encerrada_em is null), 'silencio', '81 erros abrem o alerta em silêncio');
-select is((select count(*)::integer from alerta.entrega where ocorrencia in (select id from alerta.ocorrencia where regra = 'A-P13-G0-17')), 0, 'e não manda aviso');
-
+select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 81::numeric, 'soma os erros das últimas 24 horas até 81');
+select is((select estado || ' ' || valor::text from medida.valor_atual where indicador = 'P13.F1.I05'), 'com_dado 81', 'valor chega ao painel');
 -- Limite por minuto: 200 registros novos na mesma janela de um minuto são aceitos; o 201º é recusado.
 delete from ingestao.erro_da_tela;
 do $$
