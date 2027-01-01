@@ -49,7 +49,6 @@ select medida.recalcular();
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 0::numeric, 'sem erros grava zero');
 select is((select estado || ' ' || unidade from medida.valor_atual where indicador = 'P13.F1.I05'), 'com_dado erros', 'zero legítimo chega ao painel');
 
-
 -- Abaixo de 80: soma só os erros das últimas 24 horas.
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 79);
 select ingestao.rodar_saude();
@@ -66,7 +65,6 @@ select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' or
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 1);
 select ingestao.rodar_saude();
 select medida.recalcular();
-select alerta.avaliar();
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 81::numeric, 'soma os erros das últimas 24 horas até 81');
 select is((select estado || ' ' || valor::text from medida.valor_atual where indicador = 'P13.F1.I05'), 'com_dado 81', 'valor chega ao painel');
 -- Limite por minuto: 200 registros novos na mesma janela de um minuto são aceitos; o 201º é recusado.
