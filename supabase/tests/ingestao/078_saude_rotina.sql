@@ -18,11 +18,11 @@ values ('simulador', 'ok', now() - interval '30 seconds', now() - interval '31 s
 
 -- O catálogo já vem carregado (etapa 085): os quatro códigos da saúde saem daqui para provar que,
 -- sem o código no catálogo, a rotina roda e não grava item nenhum.
-delete from medida.serie_diaria where indicador in ('P13.F2.I01', 'P13.F2.I03', 'P13.F2.I04', 'P13.F2.I06', 'P13.F2.I07', 'P13.F2.I08', 'P13.F2.I09', 'P13.F4.I06');
-delete from medida.valor_atual where indicador in ('P13.F2.I01', 'P13.F2.I03', 'P13.F2.I04', 'P13.F2.I06', 'P13.F2.I07', 'P13.F2.I08', 'P13.F2.I09', 'P13.F4.I06');
+delete from medida.serie_diaria where indicador in ('P13.F1.I05', 'P13.F2.I01', 'P13.F2.I03', 'P13.F2.I04', 'P13.F2.I06', 'P13.F2.I07', 'P13.F2.I08', 'P13.F2.I09', 'P13.F4.I06');
+delete from medida.valor_atual where indicador in ('P13.F1.I05', 'P13.F2.I01', 'P13.F2.I03', 'P13.F2.I04', 'P13.F2.I06', 'P13.F2.I07', 'P13.F2.I08', 'P13.F2.I09', 'P13.F4.I06');
 -- As regras de alerta que leem estes códigos (F4, etapa 094) soltam o indicador antes: o teste é da rotina de saúde.
-update alerta.regra set indicador = null where indicador in ('P13.F2.I01', 'P13.F2.I03', 'P13.F2.I04', 'P13.F2.I06', 'P13.F2.I07', 'P13.F4.I06');
-delete from medida.indicador where codigo in ('P13.F2.I01', 'P13.F2.I03', 'P13.F2.I04', 'P13.F2.I06', 'P13.F2.I07', 'P13.F4.I06');
+update alerta.regra set indicador = null where indicador in ('P13.F1.I05', 'P13.F2.I01', 'P13.F2.I03', 'P13.F2.I04', 'P13.F2.I06', 'P13.F2.I07', 'P13.F4.I06');
+delete from medida.indicador where codigo in ('P13.F1.I05', 'P13.F2.I01', 'P13.F2.I03', 'P13.F2.I04', 'P13.F2.I06', 'P13.F2.I07', 'P13.F4.I06');
 select is(ingestao.rodar_saude(), (select count(*)::integer from ingestao.fonte), 'rodar_saude passa por todas as fontes');
 select is((select count(*) from ingestao.item_aceito where fonte = 'promo360'), 0::bigint, 'sem o código no catálogo, nenhum item é inventado');
 select is((select estado from ingestao.saude_fonte where fonte = 'simulador'), 'viva_sem_movimento', 'fonte coletando: viva');

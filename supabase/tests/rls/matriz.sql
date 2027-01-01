@@ -154,6 +154,7 @@ insert into matriz (objeto, tipo, sonda, esperado) values
   ('api.casos(integer,text,jsonb,jsonb,integer)', 'autoriza', $$select * from api.casos(7, 'P07.E.01')$$, 'negado negado negado responde negado responde negado negado'),
   ('api.enderecos_das_fontes()', 'exec', $$select * from api.enderecos_das_fontes()$$, 'negado responde responde responde responde responde responde responde'),
   ('api.canal_anonimo(integer)', 'autoriza', $$select * from api.canal_anonimo(10)$$, 'negado negado negado negado negado responde negado negado'),
+  ('api.registrar_erro_da_tela(timestamp with time zone,text,text,text,text,integer)', 'autoriza', $$select api.registrar_erro_da_tela(now(), '/painel/13', 'erro', 'Erro na tela', 'teste', 1)$$, 'negado negado negado negado negado responde responde negado'),
   ('api.comparar_pessoas(integer,text[],jsonb,jsonb)', 'autoriza', $$select * from api.comparar_pessoas(7, array['dp-ficticio-master','dp-ficticio-dev'])$$, 'negado responde negado negado negado negado negado negado'),
   ('api.termos_pendentes(text,text[])', 'autoriza', $$select * from api.termos_pendentes('linha_do_dia_individual', '{}')$$, 'negado negado negado negado negado responde negado negado'),
   ('api.linha_do_dia(text,date)', 'autoriza', $$select * from api.linha_do_dia('dp-ficticio-master')$$, 'negado responde negado negado negado negado negado negado'),
