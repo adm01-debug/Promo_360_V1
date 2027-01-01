@@ -68,7 +68,7 @@ begin
   insert into ingestao.erro_da_tela (ocorrido_em, rota, tipo, mensagem, versao, contagem, ultima_vez_em, recebido_em)
   values (p_ocorrido_em, p_rota, p_tipo, trim(p_mensagem), p_versao, p_contagem, v_agora, v_agora)
   on conflict (rota, tipo, mensagem, versao) do update
-    set contagem = least(ingestao.erro_da_tela.contagem + excluded.contagem, 2147483647),
+    set contagem = least(ingestao.erro_da_tela.contagem + excluded.contagem, 1000),
         ultima_vez_em = greatest(ingestao.erro_da_tela.ultima_vez_em, excluded.ultima_vez_em),
         ocorrido_em = greatest(ingestao.erro_da_tela.ocorrido_em, excluded.ocorrido_em);
 end;

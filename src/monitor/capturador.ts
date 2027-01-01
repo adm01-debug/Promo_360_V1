@@ -44,7 +44,7 @@ export function limparMensagem(bruta: string): string {
 }
 
 export type Relato = { ocorrido_em: string; rota: string; tipo: string; mensagem: string; versao: string; contagem: number }
-type Enviador = (relato: Relato) => Promise<void>
+export type Enviador = (relato: Relato) => Promise<void>
 type Opcoes = { enviar?: Enviador; agora?: () => number; janelaMs?: number; maxFalhasSeguidas?: number; versao?: string; rotaAtual?: () => string }
 
 const pendentes = new Map<string, { relato: Relato; temporizador: ReturnType<typeof setTimeout> }>()
