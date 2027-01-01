@@ -22,7 +22,7 @@ revoke all on table ingestao.erro_da_tela from public, anon, authenticated;
 grant select on table ingestao.erro_da_tela to authenticated;
 grant all on table ingestao.erro_da_tela to service_role;
 create policy duas_etapas on ingestao.erro_da_tela as restrictive for all using (acesso.exige_aal2()) with check (acesso.exige_aal2());
-create policy leitura_de_quem_pode on ingestao.erro_da_tela for select to authenticated using (acesso.usuario_ativo());
+create policy leitura_de_quem_pode on ingestao.erro_da_tela for select to authenticated using (acesso.pode_ver_painel(13));
 
 create function api.registrar_erro_da_tela(
   p_ocorrido_em timestamptz,
@@ -37,9 +37,9 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_agora timestamptz := date_trunc('second', clock_timestamp());
+  v_agora timestamptz := clock_timestamp();
 begin
-  if not acesso.exige_aal2() or not acesso.usuario_ativo() then
+  if not acesso.exige_aal2() or not acesso.pode_ver_painel(13) then
     raise exception 'sem acesso ao registro de erro' using errcode = '42501';
   end if;
   if p_ocorrido_em is null or p_ocorrido_em > v_agora + interval '5 minutes'
@@ -86,7 +86,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_agora timestamptz := date_trunc('second', clock_timestamp());
+  v_agora timestamptz := clock_timestamp();
   v_fontes integer;
   v_item record;
 begin
