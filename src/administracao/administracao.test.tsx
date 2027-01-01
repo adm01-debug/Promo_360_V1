@@ -615,3 +615,77 @@ describe('recuperação do autenticador (etapa 058)', () => {
     expect(screen.queryByRole('button', { name: 'Registrar atendimento' })).not.toBeTruthy()
   })
 })
+
+describe('tempo fora', () => {
+  const regraPosto = {
+    id: 'r1',
+    setor_id: 's1',
+    setor_nome: 'Setor Fictício',
+    cargo_id: null,
+    cargo_nome: 'Auxiliar',
+    trilhas: ['jornada', 'entrega'],
+    vigente_de: '2026-12-01',
+    vigente_ate: null,
+    sinais_em_posto: null,
+    tolerancia_saida_curta_min: null,
+    pausas_previstas: null,
+    zonas_validas: null,
+    alerta_apos_min: null,
+    quem_ve: null,
+    efetivo_minimo: null,
+    detalhe_onde_esteve: null,
+  }
+  const excecaoPessoa = {
+    id: 'e1',
+    pessoa_id: 'p1',
+    pessoa_nome: 'Pessoa Fictícia',
+    motivo: 'acordo',
+    vigente_de: null,
+    vigente_ate: null,
+    alerta_apos_min: null,
+    detalhe_onde_esteve: null,
+    pausas_previstas: null,
+    quem_ve: null,
+    sinais_em_posto: null,
+    tolerancia_saida_curta_min: null,
+    zonas_validas: null,
+  }
+
+  beforeEach(() => {
+    banco.respostas.administracao_regras_posto = [regraPosto]
+    banco.respostas.administracao_opcoes = [
+      { id: 's1', nome: 'Setor Fictício', tipo: 'setor', escala: '08h–18h' },
+      { id: 'c1', nome: 'Auxiliar', tipo: 'cargo', escala: '' },
+      { id: 'p1', nome: 'Pessoa Fictícia', tipo: 'pessoa', escala: '' },
+    ]
+    banco.respostas.administracao_excecoes = [excecaoPessoa]
+    banco.respostas.administracao_chaves = []
+  })
+
+  it('L15 - trilhas da linha do dia por função: o dono marca no setor, a regra aparece resumida e a exceção da pessoa não tem trilhas', async () => {
+    abrir('tempo-fora')
+    await screen.findByText(/trilhas: Jornada, Entrega/)
+    expect(screen.getByText('Setor Fictício · Auxiliar')).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Incluir regra' }))
+    expect(gaveta().getByRole('checkbox', { name: 'Tarefa' })).toBeTruthy()
+    fireEvent.change(gaveta().getByLabelText('Setor'), { target: { value: 's1' } })
+    fireEvent.click(gaveta().getByRole('checkbox', { name: 'Jornada' }))
+    fireEvent.click(gaveta().getByRole('checkbox', { name: 'Entrega' }))
+    fireEvent.click(gaveta().getByRole('checkbox', { name: 'Tarefa' }))
+    escreverMotivo()
+    gravar()
+    await waitFor(() => expect(gravacoes('admin_definir_regra_posto')).toHaveLength(1))
+    const args = gravacoes('admin_definir_regra_posto')[0]?.argumentos
+    expect((args?.p_regra as { trilhas: string[]; setor_id: string }).trilhas).toEqual(['jornada', 'entrega', 'tarefa'])
+    expect((args?.p_regra as { setor_id: string }).setor_id).toBe('s1')
+    expect(args?.p_motivo).toBe('motivo do teste')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+    fireEvent.click(screen.getByRole('button', { name: /Mudar.*Pessoa Fictícia/ }))
+    expect(gaveta().getByText('Exceção para uma pessoa')).toBeTruthy()
+    expect(gaveta().queryByText('Trilhas do dia')).toBeNull()
+    expect(gaveta().getByText('Exceção para uma pessoa')).toBeTruthy()
+    expect(gaveta().queryByText(/Trilhas do dia/)).toBeNull()
+  })
+})

@@ -14,7 +14,7 @@ const numero = (codigo: string, valor: number | null): NumeroDoPainel => ({
 const trecho = (codigo: string) => document.querySelector<HTMLElement>(`[data-trecho="${codigo}"]`)!.textContent!.replace(/\s/g, ' ')
 
 describe('relógio do orçamento', () => {
-  it('mostra os quatro trechos na ordem, cada um com o seu número e origem', () => {
+  it('L8 - mostra os quatro trechos na ordem, cada um com o seu número e origem', () => {
     render(<RelogioOrcamento numeros={porCodigo([numero('P02.F2.I01', 6), numero('P02.F2.I03', null)])} leitura={{}} estado="aguardando-implantacao" />)
     expect([...document.querySelectorAll('[data-trecho]')].map((e) => e.getAttribute('data-trecho'))).toEqual(TRECHOS_DO_ORCAMENTO.map(([c]) => c))
     expect(trecho('P02.F2.I01')).toContain('6 h')
