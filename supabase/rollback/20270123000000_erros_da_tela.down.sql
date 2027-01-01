@@ -1,4 +1,5 @@
--- Reverte 20270123000000_erros_da_tela.sql. Dado perdido ao reverter: os erros de tela registrados por este monitor.
+-- Reverte 20270123000000_erros_da_tela.sql. Dado perdido ao reverter: os erros de tela registrados por este monitor (a reversão recusa rodar com registros; exporte e esvazie antes).
+do $$ begin if to_regclass('ingestao.erro_da_tela') is not null then lock table ingestao.erro_da_tela in access exclusive mode; if exists (select 1 from ingestao.erro_da_tela) then raise exception 'erro_da_tela tem registros: exporte e esvazie antes de reverter'; end if; end if; end $$;
 update medida.indicador set unidade = null, sentido = 'neutro', fonte = null, tipo_agregacao = 'ultimo_valor' where codigo = 'P13.F1.I05';
 drop function if exists api.registrar_erro_da_tela(timestamptz, text, text, text, text, integer);
 drop table if exists ingestao.erro_da_tela;

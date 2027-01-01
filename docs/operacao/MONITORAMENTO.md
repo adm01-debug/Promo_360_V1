@@ -170,16 +170,19 @@ order by nome;
 O painel 13 documenta `P13.F1.I05` "Erros vistos pelo usuário": até aqui esse número não tinha fonte. A
 migration `20270123000000_erros_da_tela.sql` (etapa 247 · F11-1, ordem E094) ligou a fonte:
 
-- Tabela `ingestao.erro_da_tela`: um relato agrupado por rota, tipo, mensagem e versão, com contagem (teto
-  de 1000 por grupo) e última ocorrência. A leitura é só de quem vê o painel 13 (`master`, `dev`) e exige
+- Tabela `ingestao.erro_da_tela`: um relato agrupado por rota, tipo, mensagem, versão e hora cheia
+  (`hora = date_trunc('hour', recebido_em)`), com a contagem somada do grupo e a última ocorrência. A
+  contagem é o total real do grupo (sem teto). A leitura é só de quem vê o painel 13 (`master`, `dev`) e exige
   duas etapas (`acesso.exige_aal2()`); escrita direta não existe para ninguém.
 - RPC `api.registrar_erro_da_tela(ocorrido_em, rota, tipo, mensagem, versao, contagem)`: quem a chama
   precisa ver o painel 13 e ter duas etapas; janela de 7 dias (até 5 min no futuro), limite de 200
   registros por minuto (código `54000`), e as mesmas regras de "nunca pode" da tabela abaixo.
 - O navegador chama a RPC pelo capturador de `src/monitor/capturador.ts` (instalado em `src/main.tsx`,
   com rota `window.location.pathname`).
-- `ingestao.rodar_saude()` (cada 5 min) grava `P13.F1.I05` como a soma das contagens das últimas 24 h
-  (`unidade = 'erros'`, `sentido = 'menor_melhor'`, `tipo_agregacao = 'ultimo_valor'`).
+- `ingestao.rodar_saude()` (cada 5 min) grava `P13.F1.I05` como a soma das contagens dos grupos com
+  `hora` dentro das últimas 24 h (`unidade = 'erros'`, `sentido = 'menor_melhor'`, `tipo_agregacao = 'ultimo_valor'`).
+- Reverter a migration (`supabase/rollback/20270123000000_erros_da_tela.down.sql`) exige a tabela vazia:
+  com registros, a reversão recusa rodar e nada é apagado.
 
 Decisão tomada nesta etapa, e o motivo:
 

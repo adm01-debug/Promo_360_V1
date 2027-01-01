@@ -9,14 +9,15 @@ create table ingestao.erro_da_tela (
   tipo text not null check (char_length(tipo) between 1 and 40 and tipo ~ '^[A-Za-z_][A-Za-z0-9_]*$'),
   mensagem text not null check (char_length(mensagem) between 1 and 200),
   versao text not null check (char_length(versao) between 1 and 60 and versao !~ '[<>]'),
-  contagem integer not null default 1 check (contagem between 1 and 1000),
+  contagem integer not null default 1 check (contagem >= 1),
   ultima_vez_em timestamptz not null default now(),
+  hora timestamptz not null,
   constraint erro_da_tela_sem_dado_pessoal check (
     mensagem !~* '@' and mensagem !~* 'senha|token|authorization|cookie|bearer|cpf' and mensagem !~ '[0-9]{9,}'),
   constraint erro_da_tela_ocorrido_no_passado check (ocorrido_em > timestamptz '2020-01-01'),
-  constraint erro_da_tela_agrupado unique (rota, tipo, mensagem, versao)
+  constraint erro_da_tela_agrupado unique (rota, tipo, mensagem, versao, hora)
 );
-comment on table ingestao.erro_da_tela is 'Erros vistos pelo usuário, agrupados por rota, tipo, mensagem e versão. Nunca guarda nome, e-mail, texto digitado, chave ou token.';
+comment on table ingestao.erro_da_tela is 'Erros vistos pelo usuário, agrupados por rota, tipo, mensagem, versão e hora cheia. Nunca guarda nome, e-mail, texto digitado, chave ou token.';
 alter table ingestao.erro_da_tela enable row level security;
 revoke all on table ingestao.erro_da_tela from public, anon, authenticated;
 grant select on table ingestao.erro_da_tela to authenticated;
@@ -65,10 +66,10 @@ begin
   if (select count(*) from ingestao.erro_da_tela where recebido_em > v_agora - interval '1 minute') >= 200 then
     raise exception 'limite de registros por minuto atingido' using errcode = '54000';
   end if;
-  insert into ingestao.erro_da_tela (ocorrido_em, rota, tipo, mensagem, versao, contagem, ultima_vez_em, recebido_em)
-  values (p_ocorrido_em, p_rota, p_tipo, trim(p_mensagem), p_versao, p_contagem, v_agora, v_agora)
-  on conflict (rota, tipo, mensagem, versao) do update
-    set contagem = least(ingestao.erro_da_tela.contagem + excluded.contagem, 1000),
+  insert into ingestao.erro_da_tela (ocorrido_em, rota, tipo, mensagem, versao, contagem, ultima_vez_em, recebido_em, hora)
+  values (p_ocorrido_em, p_rota, p_tipo, trim(p_mensagem), p_versao, p_contagem, v_agora, v_agora, date_trunc('hour', v_agora))
+  on conflict (rota, tipo, mensagem, versao, hora) do update
+    set contagem = ingestao.erro_da_tela.contagem + excluded.contagem,
         ultima_vez_em = greatest(ingestao.erro_da_tela.ultima_vez_em, excluded.ultima_vez_em),
         ocorrido_em = greatest(ingestao.erro_da_tela.ocorrido_em, excluded.ocorrido_em);
 end;
@@ -108,7 +109,7 @@ begin
       ('P13.F2.I07', (select count(*) from ingestao.rotinas_com_falha())::numeric, 'rotinas'),
       ('P13.F2.I04', ingestao.recusas_pendentes(), 'mensagens'),
       ('P13.F1.I05', (select coalesce(sum(e.contagem), 0) from ingestao.erro_da_tela e
-                      where e.ultima_vez_em >= v_agora - interval '24 hours'), 'erros'),
+                      where e.hora > v_agora - interval '24 hours'), 'erros'),
       ('P13.F4.I06', (select round(100.0 * pg_database_size(current_database()) / 1048576 / (p.valor #>> '{}')::numeric, 1)
                       from config.parametro p where p.chave = 'banco.teto_mb'), 'pct')
     ) as n (codigo, valor, unidade)

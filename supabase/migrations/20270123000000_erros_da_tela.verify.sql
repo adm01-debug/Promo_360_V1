@@ -1,6 +1,6 @@
 -- Verifica 20270123000000_erros_da_tela.sql. Só lê. Cada linha devolve `ok: …` ou `FALHOU: motivo`.
 select case when to_regclass('ingestao.erro_da_tela') is not null then 'ok: ingestao.erro_da_tela existe' else 'FALHOU: tabela de erro de tela não existe' end;
-select case when (select string_agg(column_name, ',' order by ordinal_position) from information_schema.columns where table_schema = 'ingestao' and table_name = 'erro_da_tela') = 'id,recebido_em,ocorrido_em,rota,tipo,mensagem,versao,contagem,ultima_vez_em'
+select case when (select string_agg(column_name, ',' order by ordinal_position) from information_schema.columns where table_schema = 'ingestao' and table_name = 'erro_da_tela') = 'id,recebido_em,ocorrido_em,rota,tipo,mensagem,versao,contagem,ultima_vez_em,hora'
              and not has_table_privilege('anon', 'ingestao.erro_da_tela', 'SELECT') and not has_table_privilege('anon', 'ingestao.erro_da_tela', 'INSERT')
              and not has_table_privilege('authenticated', 'ingestao.erro_da_tela', 'INSERT')
              and has_table_privilege('authenticated', 'ingestao.erro_da_tela', 'SELECT')
