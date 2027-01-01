@@ -37,38 +37,58 @@ select is((select count(*)::integer from ingestao.erro_da_tela), 2, 'rota difere
 select throws_ok($$ select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'falha de a@b.com', 'teste-1', 1) $$, '22023', null, 'mensagem com @ é recusada');
 select throws_ok($$ select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'cpf 12345678901', 'teste-1', 1) $$, '22023', null, 'mensagem com CPF é recusada');
 select throws_ok($$ select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'Bearer token xyz', 'teste-1', 1) $$, '22023', null, 'mensagem com token é recusada');
-select throws_ok($$ select api.registrar_erro_da_tela(now(), '/pessoa/abc', 'erro_js', 'falha', 'teste-1', 1) $$, '22023', null, 'rota fora do formato é recusada');
+select throws_ok($$ select api.registrar_erro_da_tela(now(), '/Pessoa/ABC', 'erro_js', 'falha', 'teste-1', 1) $$, '22023', null, 'rota fora do formato é recusada');
 select throws_ok($$ select api.registrar_erro_da_tela(now() + interval '10 minutes', '/painel/13', 'erro_js', 'falha', 'teste-1', 1) $$, '22023', null, 'horário no futuro é recusado');
 select throws_ok($$ select api.registrar_erro_da_tela(now() - interval '8 days', '/painel/13', 'erro_js', 'falha', 'teste-1', 1) $$, '22023', null, 'horário antigo demais é recusado');
 select throws_ok($$ select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'falha', 'teste-1', 0) $$, '22023', null, 'contagem zero é recusada');
 
 -- Vazio/sem dado: limpa e confere que rodar_saude grava zero legítimo.
+select teste.sair();
 delete from ingestao.erro_da_tela;
+select teste.entrar('master');
+select teste.sair();
 select ingestao.rodar_saude();
+select teste.entrar('master');
+select teste.sair();
 select medida.recalcular();
+select teste.entrar('master');
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 0::numeric, 'sem erros grava zero');
 select is((select estado || ' ' || unidade from medida.valor_atual where indicador = 'P13.F1.I05'), 'com_dado erros', 'zero legítimo chega ao painel');
 
 -- Abaixo de 80: soma só os erros das últimas 24 horas.
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 79);
+select teste.sair();
 select ingestao.rodar_saude();
+select teste.entrar('master');
+select teste.sair();
 select medida.recalcular();
+select teste.entrar('master');
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 79::numeric, 'soma os erros das últimas 24 horas');
 
 -- 80 erros: soma até 80.
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 1);
+select teste.sair();
 select ingestao.rodar_saude();
+select teste.entrar('master');
+select teste.sair();
 select medida.recalcular();
+select teste.entrar('master');
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 80::numeric, 'soma até 80 erros');
 
 -- 81 erros: chega ao painel.
 select api.registrar_erro_da_tela(now(), '/painel/13', 'erro_js', 'TypeError: falha', 'teste-1', 1);
+select teste.sair();
 select ingestao.rodar_saude();
+select teste.entrar('master');
+select teste.sair();
 select medida.recalcular();
+select teste.entrar('master');
 select is((select valor from ingestao.item_aceito where codigo = 'P13.F1.I05' order by id desc limit 1), 81::numeric, 'soma os erros das últimas 24 horas até 81');
 select is((select estado || ' ' || valor::text from medida.valor_atual where indicador = 'P13.F1.I05'), 'com_dado 81', 'valor chega ao painel');
 -- Limite por minuto: 200 registros novos na mesma janela de um minuto são aceitos; o 201º é recusado.
+select teste.sair();
 delete from ingestao.erro_da_tela;
+select teste.entrar('master');
 do $$
 declare v_i integer;
 begin
