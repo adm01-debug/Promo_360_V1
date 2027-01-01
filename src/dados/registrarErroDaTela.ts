@@ -1,5 +1,4 @@
 import { supabase } from './cliente'
-import type { VersaoPublicada } from '../versaoPublicada'
 
 export type RelatoDeErro = {
   ocorrido_em: string
@@ -22,7 +21,7 @@ export async function registrarErroDaTela(relato: RelatoDeErro): Promise<void> {
       p_contagem: relato.contagem,
     })
     if (error) console.error(`erro da tela não gravado: ${error.code}`)
-  } catch (e) {
+  } catch {
     console.error('erro da tela não gravado: rede')
   }
 }
