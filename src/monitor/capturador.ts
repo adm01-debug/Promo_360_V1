@@ -1,3 +1,6 @@
+import { registrarErroDaTela } from '../dados/registrarErroDaTela'
+import { VERSAO_PUBLICADA } from '../versaoPublicada'
+
 const LIMITE_MENSAGEM = 200
 const LIMITE_CONTAGEM = 1000
 const MAX_FALHAS_SEGUIDAS = 5
@@ -10,23 +13,25 @@ const TRECHOS_SENSIVEIS = [
   /[0-9]{9,}/g,
 ]
 const ROTAS_SIMPLES = new Set(['/', '/guia', '/outra'])
-import { registrarErroDaTela } from '../dados/registrarErroDaTela'
-import { VERSAO_PUBLICADA } from '../versaoPublicada'
 
 export function normalizarRota(caminho: string): string {
-  const limpo = (caminho || '/').split('?')[0].split('#')[0]
-  const partes = limpo.split('/').filter(Boolean)
-  const primeiro = partes[0] ?? ''
+  const base: string = caminho || '/'
+  const semConsulta: string = base.split('?')[0] ?? ''
+  const limpo: string = semConsulta.split('#')[0] ?? ''
+  const partes: string[] = limpo.split('/').filter(Boolean)
+  const primeiro: string = partes[0] ?? ''
+  const segundo: string = partes[1] ?? ''
   if (primeiro === 'entrar') return '/entrar'
-  if (primeiro === 'painel' && partes.length === 2 && /^[a-z0-9-]{1,30}$/.test(partes[1])) return `/painel/${partes[1]}`
+  if (primeiro === 'painel' && partes.length === 2 && /^[a-z0-9-]{1,30}$/.test(segundo)) return `/painel/${segundo}`
   if (primeiro === 'painel') return '/painel'
   if (primeiro === 'pessoa') return '/pessoa'
   if (primeiro === 'pedido') return '/pedido'
-  if (primeiro === 'previsoes' && partes[1] === 'confianca' && partes.length === 2) return '/previsoes/confianca'
+  if (primeiro === 'previsoes' && segundo === 'confianca' && partes.length === 2) return '/previsoes/confianca'
   if (primeiro === 'administracao') return '/administracao'
   if (ROTAS_SIMPLES.has(limpo)) return limpo
   return '/outra'
 }
+
 export function limparMensagem(bruta: string): string {
   let texto = String(bruta ?? '').split(/[\r\n]+/)[0] ?? ''
   texto = texto.trim()
@@ -37,12 +42,15 @@ export function limparMensagem(bruta: string): string {
   if (!texto) return 'erro sem detalhe'
   return texto.slice(0, LIMITE_MENSAGEM)
 }
+
 export type Relato = { ocorrido_em: string; rota: string; tipo: string; mensagem: string; versao: string; contagem: number }
 type Enviador = (relato: Relato) => Promise<void>
 type Opcoes = { enviar?: Enviador; agora?: () => number; janelaMs?: number; maxFalhasSeguidas?: number; versao?: string; rotaAtual?: () => string }
+
 const pendentes = new Map<string, { relato: Relato; temporizador: ReturnType<typeof setTimeout> }>()
 let falhasSeguidas = 0
 let instalado = false
+
 export function capturarErroDaTela(bruto: { tipo: string; mensagem: string; rota?: string }, opcoes: Opcoes = {}): void {
   const enviar = opcoes.enviar ?? registrarErroDaTela
   const agora = opcoes.agora ?? (() => Date.now())
@@ -68,6 +76,7 @@ export function capturarErroDaTela(bruto: { tipo: string; mensagem: string; rota
   }, janela)
   pendentes.set(chave, { relato, temporizador })
 }
+
 export function instalarCapturador(opcoes: Opcoes = {}): void {
   if (instalado) return
   instalado = true
@@ -77,11 +86,12 @@ export function instalarCapturador(opcoes: Opcoes = {}): void {
     capturarErroDaTela({ tipo: 'erro_js', mensagem: detalhe }, opcoes)
   })
   window.addEventListener('unhandledrejection', (evento) => {
-    const motivo = evento.reason
+    const motivo: unknown = evento.reason
     const detalhe = motivo instanceof Error ? `${motivo.name}: ${motivo.message}` : String(motivo ?? 'promessa')
     capturarErroDaTela({ tipo: 'promessa_rejeitada', mensagem: detalhe }, opcoes)
   })
 }
+
 export function __reiniciarParaTeste(): void {
   for (const p of pendentes.values()) clearTimeout(p.temporizador)
   pendentes.clear()
