@@ -713,6 +713,13 @@
       "lote": "F11-1",
       "etapa": "247",
       "aplicada_em_producao": null
+    },
+    {
+      "nome": "20270124000000_troca_autenticador_um_atendimento.sql",
+      "md5": "774abf821b663a5571b4ec5b9e175dcd",
+      "lote": "F2-4",
+      "etapa": "058",
+      "aplicada_em_producao": null
     }
   ]
 }
