@@ -581,6 +581,16 @@ describe('recuperação do autenticador (etapa 058)', () => {
     )
   })
 
+  it('quem ficou com a lista antiga e atende de novo lê o motivo da recusa', async () => {
+    banco.respostas.admin_pedidos_recuperacao = [pedido()]
+    banco.erros.admin_registrar_troca_autenticador = { code: '22023', message: 'este pedido já foi atendido' }
+    abrir('recuperacao')
+    fireEvent.click(await screen.findByRole('button', { name: 'Registrar atendimento' }))
+    escreverMotivo('confirmei por telefone')
+    gravar('Registrar')
+    expect((await screen.findByRole('alert')).textContent).toBe('Não gravado: este pedido já foi atendido.')
+  })
+
   it('pedido já atendido não tem botão e mostra quem atendeu', async () => {
     banco.respostas.admin_pedidos_recuperacao = [
       pedido({ estado: 'atendido', atendido_por: 'eu', atendido_em: '2026-12-29T11:00:00Z' }),

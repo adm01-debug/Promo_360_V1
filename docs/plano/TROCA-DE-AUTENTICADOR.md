@@ -18,6 +18,8 @@ sozinho: isso seria uma porta para alguém que só descobriu a senha.
 4. **O dono ou o desenvolvedor registra a troca** na administração (`api.admin_registrar_troca_autenticador`),
    com o motivo ("identidade conferida por telefone em …"). O pedido passa a "atendido" e a ação entra no
    histórico de alterações, com autor.
+   Cada pedido é atendido uma vez: a segunda tentativa é recusada com o motivo na tela, e para outra
+   troca a pessoa registra um novo pedido.
 5. **A pessoa entra com a senha** e a tela leva ao cadastro do autenticador novo.
 
 ## Quem vê os pedidos
