@@ -4,7 +4,7 @@ begin;
 set local search_path = extensions, pg_catalog;
 select plan(28);
 select teste.criar_personagens();
-delete from alerta.sinal_critico; delete from alerta.atencao; delete from alerta.entrega; delete from alerta.condicao_pendente; delete from alerta.ocorrencia;
+delete from alerta.sinal_critico; delete from alerta.atencao; delete from alerta.entrega; delete from alerta.condicao_pendente; delete from alerta.ocorrencia; delete from alerta.pendencia;
 delete from medida.estado_semaforo; delete from medida.serie_diaria; delete from medida.valor_atual;
 insert into ingestao.fonte (codigo, nome, tipo, url_porta, ativa, ligada_em, estagio)
 values ('simulador', 'Simulador local', 'teste', 'http://127.0.0.1:9/x', true, timestamptz '2026-01-01 08:00-03', 'em_implantacao');

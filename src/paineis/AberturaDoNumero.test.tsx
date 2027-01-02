@@ -34,7 +34,7 @@ describe('abertura do número', () => {
     expect(pontosPorDia([], 1)).toEqual([])
   })
 
-  it('mostra o histórico, a lista do maior ao menor, a fonte e o link seguro', async () => {
+  it('L2 - mostra o histórico, a lista do maior ao menor, a fonte e o link seguro', async () => {
     abrir()
     const lista = await screen.findByRole('list')
     expect(within(lista).getAllByRole('listitem').map((li) => li.textContent)).toEqual([expect.stringContaining('Cooperativa A'), expect.stringContaining('Cooperativa B')])
@@ -68,7 +68,7 @@ describe('abertura do número', () => {
     expect(await screen.findByText('você não tem acesso a este conteúdo')).toBeTruthy()
   })
 
-  it('um por um: quem, quando, o que segue aberto, a duração e a contagem', async () => {
+  it('L3 - um por um: quem, quando, o que segue aberto, a duração e a contagem', async () => {
     const caso = { aberto: false, pessoa: null, cliente: null, tipo: null, valor: null, unidade: null, referenciaAbrir: null, fonte: 'dp', geradoEm: '2027-01-15T13:00:00Z', total: 3 }
     abrir({
       lerOsCasos: () =>
